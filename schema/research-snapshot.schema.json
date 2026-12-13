@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-snapshot/1",
+  "title": "Research snapshot",
+  "description": "Company and sector research at one cutoff, for the asset-management app (docs/ARCHITECTURE.md section 8). Within research-snapshot/1 fields are only added; consumers ignore fields they do not know. Missing data is available:false with a reason, never null.",
+  "type": "object",
+  "required": ["schema", "generated_at", "as_of", "lineage", "companies", "sectors"],
+  "properties": {
+    "schema": {"const": "research-snapshot/1"},
+    "generated_at": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT"},
+    "as_of": {
+      "type": "object",
+      "required": ["cutoff", "date", "timezone"],
+      "properties": {
+        "cutoff": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT"},
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\d$"},
+        "timezone": {"type": "string", "minLength": 1}
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "required": ["macro", "methods"],
+      "properties": {
+        "macro": {"$ref": "#/$defs/availability"},
+        "methods": {"type": "object"}
+      }
+    },
+    "companies": {"type": "array", "items": {"$ref": "#/$defs/company"}},
+    "sectors": {"type": "array", "items": {"$ref": "#/$defs/sector"}}
+  },
+  "$defs": {
+    "availability": {
+      "type": "object",
+      "required": ["available"],
+      "properties": {"available": {"type": "boolean"}, "reason": {"type": "string", "minLength": 1}}
+    },
+    "company": {
+      "type": "object",
+      "required": ["ticker", "cik", "name", "available"],
+      "properties": {
+        "ticker": {"type": "string", "pattern": "^[A-Z0-9-]+$"},
+        "cik": {"type": "string", "pattern": "^\\d{10}$"},
+        "name": {"type": "string", "minLength": 1},
+        "available": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1},
+        "sector": {"type": "object"},
+        "macro_links": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "price": {"$ref": "#/$defs/availability"},
+        "returns": {"type": "object"},
+        "summary": {"type": "object"},
+        "ratios": {"type": "object"},
+        "valuation": {"type": "object"},
+        "health": {"type": "object"}
+      }
+    },
+    "sector": {
+      "type": "object",
+      "required": ["id", "name", "members", "rule_version"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "etf": {"type": "string"},
+        "rule_version": {"type": "string", "minLength": 1},
+        "members": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "rollups": {"type": "object"},
+        "macro": {"type": "array"}
+      }
+    }
+  }
+}
