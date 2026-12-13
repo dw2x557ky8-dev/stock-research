@@ -88,6 +88,12 @@ test('Berkshire-style share classes: Class A equivalents x 1,500 for BRK-B', () 
   const b = tradedShares(buildStatements(brk, fm, {cutoff: '2026-03-01T00:00:00Z'}), 'BRK-B', shareClasses);
   assert.equal(b.value, 2_085_000_000);
   assert.match(b.calculation.formula, /^basic_shares x 1500/);
+  // No share count at all: implied from net income / EPS per Class A share.
+  delete brk.facts['us-gaap'].WeightedAverageNumberOfSharesOutstandingBasic;
+  brk.facts['us-gaap'].EarningsPerShareDiluted.units['USD/shares'] = [{start: '2025-01-01', end: '2025-12-31', val: 0.00008, accn: '0000000001-25-000012', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20'}];
+  const im = tradedShares(buildStatements(brk, fm, {cutoff: '2026-03-01T00:00:00Z'}), 'BRK-B', shareClasses);
+  assert.equal(Math.round(im.value), 1_500 * 1_500_000);
+  assert.match(im.calculation.formula, /^implied_from_eps x 1500/);
 });
 
 test('without a cover-page share count, the latest diluted average is used and says so', () => {
