@@ -29,6 +29,13 @@ test('only filings before the cutoff count, and a restatement replaces the earli
   assert.match(fy24.source.url, /edgar\/data\/1\/000000000125000012\/$/);
 });
 
+test('a proxy statement repeating a figure does not become its source', () => {
+  const p = structuredClone(facts);
+  p.facts['us-gaap'].NetIncomeLoss.units.USD.push({start: '2025-01-01', end: '2025-12-31', val: 120, accn: '0000000002-26-000342', fy: null, fp: null, form: 'DEF 14A', filed: '2026-04-24'});
+  const fy = lineSeries(p, 'net_income', fm.lines.net_income, {cutoff: '2026-06-01T00:00:00Z'}).find(f => f.period.type === 'FY' && f.period.end === '2025-12-31');
+  assert.equal(fy.source.form, '10-K');
+});
+
 test('fourth quarter derived from the 10-K, then TTM from four quarters', () => {
   const s = buildStatements(facts, fm, {cutoff: '2026-03-01T00:00:00Z', artifact: {sha256: 'a'.repeat(64), retrieved_at: '2026-12-13T00:00:00Z'}});
   const q4 = s.lines.revenue.series.find(f => f.period.type === 'Q' && f.period.end === '2025-12-31');
