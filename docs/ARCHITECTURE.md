@@ -1,6 +1,7 @@
 # Research app: architecture and data sources (proposal)
 
-Status: **proposed** (2026-12-13). No application code yet.
+Status: **agreed** (2026-12-13): snapshot fetch option B, Tiingo for prices, on-demand lookup with
+AAPL, GOOG, MP and BRK-B preloaded.
 
 ## 1. Goal and limits
 
@@ -36,11 +37,33 @@ macro snap.  ─┘    and retrieved_at      unit checks         sector rollups 
 - **Schedule**: a daily run after the US close (about 18:30 New York) for prices, filings and a new
   snapshot, plus a manual "add company" run. Filings arrive at most a few times a quarter per
   company; prices once a day. More frequent runs add nothing.
-- **Coverage**: a watchlist file (`config/coverage.json`: tickers, and optional sector overrides)
-  rather than the whole market. That keeps API use inside free tiers and the site small.
-  Sector ETFs are always covered (section 6).
+- **Coverage**: any US-listed company can be **looked up on demand** (section 2a). A *tracked* list
+  (`config/coverage.json`) holds the preloaded companies and every company looked up so far; the
+  daily run refreshes those. Sector ETFs are always covered (section 6). Preloaded test set:
+  **AAPL, GOOG, MP, BRK-B**. Anthropic (ANT) was considered but listed on Nasdaq only in late
+  November 2026, so it has no 10-K or 10-Q facts and under a month of prices yet; it is kept as a
+  recorded fixture for the "new listing" path (everything `available: false` with reasons) and can
+  join the preloaded set once it has filed a 10-Q.
 - **Hosting**: Cloudflare Pages behind Cloudflare Access with the same email sign-in as the
   dashboard. Private, nothing public.
+
+## 2a. On-demand lookup
+
+A lookup box on every page takes a ticker or company name:
+
+1. The page asks a small **Pages Function** (inside the same Cloudflare Access protection) to resolve
+   the ticker against SEC `company_tickers.json`. Unknown tickers get a plain "not found".
+2. If the company is already tracked, its page opens at once.
+3. If not, the function starts the `lookup` workflow in this repo (`workflow_dispatch` with the
+   ticker, the same way the dashboard's scheduler Worker starts its builds) and shows "building,
+   about 2 to 3 minutes". The workflow runs the normal pipeline for that one company, adds it to the
+   tracked list, and deploys the site; the waiting page then reloads into the company page.
+
+Why not compute in the Worker directly: a large company's EDGAR facts file is several MB of JSON,
+which needs more CPU time than the free Workers plan allows, and it would mean a second copy of the
+pipeline outside the store and its checks. If the 2 to 3 minute first-lookup wait turns out to be
+annoying, the upgrade is the paid Workers plan running the same pure-ESM core, writing results to
+R2; the data model does not change.
 
 ## 3. Data sources
 
@@ -200,6 +223,7 @@ test/          node --test, with small recorded fixtures (no network in tests)
 ## 10. Build order
 
 1. Macro reader: fetch, verify and validate the snapshot; backdrop panel; fixture tests.
+   Lookup: ticker resolution, Pages Function, `lookup` workflow.
 2. EDGAR: tickers → CIK, companyfacts acquire, FM-1 mapping, accounting checks, statements.
 3. Prices: Tiingo acquire and checks; company price chart.
 4. Valuation VAL-1 and the company page.
@@ -208,8 +232,9 @@ test/          node --test, with small recorded fixtures (no network in tests)
 
 Each step lands as its own PR with tests.
 
-## 11. Open questions for Joshua
+## 11. Decisions so far
 
-1. Starting watchlist: which companies (rough count is enough to size API use)?
-2. Is a free Tiingo account acceptable as the price source, or do you prefer another?
-3. Use the same Cloudflare Access application as the dashboard, or a separate one?
+1. Macro snapshot: GitHub release copy (Decision 0001, option B); dashboard PR #35.
+2. On-demand lookup, preloaded AAPL, GOOG, MP, BRK-B.
+3. Prices: Tiingo free account.
+4. Sign-in: open, see the thread (same Access sign-in as the dashboard is the default).

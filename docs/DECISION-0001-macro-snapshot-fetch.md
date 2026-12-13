@@ -1,6 +1,6 @@
 # Decision 0001: How the research app gets the macro snapshot
 
-Status: **proposed** (2026-12-13)
+Status: **accepted** (2026-12-13): option B. Dashboard side: macro-dashboard PR #35.
 
 ## Question
 
