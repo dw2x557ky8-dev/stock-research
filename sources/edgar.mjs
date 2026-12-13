@@ -58,3 +58,56 @@ export function sectorOf(profile, sectors, override) {
   return hit ? {id: hit[2], basis: 'sic', sic: profile.sic, rule_version: sectors.version}
     : {available: false, reason: `SIC ${profile.sic} (${profile.sic_description ?? 'no description'}) has no sector in ${sectors.version}`};
 }
+
+// Cover-page share counts per class from a filing's XBRL instance. SEC company facts leave out
+// values reported by class (Alphabet, Berkshire), so the latest 10-Q or 10-K is read directly:
+// its inline XBRL has an extracted instance at <primary document>_htm.xml.
+export function latestPeriodicFiling(submissions) {
+  const r = submissions?.filings?.recent;
+  if (!r) return undefined;
+  for (let i = 0; i < r.form.length; i++)
+    if (/^(10-K|10-Q|20-F|40-F)(\/A)?$/.test(r.form[i]) && r.primaryDocument[i]?.endsWith('.htm'))
+      return {form: r.form[i], accession: r.accessionNumber[i], filed: r.filingDate[i], primary: r.primaryDocument[i]};
+  return undefined;
+}
+export function instanceUrl(cik, filing) {
+  return `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}/${filing.primary.replace(/\.htm$/, '_htm.xml')}`;
+}
+
+// Parse dei:EntityCommonStockSharesOutstanding from an XBRL instance: one value per share class
+// (by StatementClassOfStockAxis member), or a single undimensioned value.
+export function parseCoverShares(xml) {
+  const contexts = new Map();
+  for (const m of xml.matchAll(/<(?:xbrli:)?context\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/(?:xbrli:)?context>/g)) {
+    const members = [...m[2].matchAll(/<xbrldi:explicitMember[^>]*dimension="([^"]+)"[^>]*>\s*([^<\s]+)\s*<\/xbrldi:explicitMember>/g)].map(x => ({dimension: x[1], member: x[2]}));
+    const date = m[2].match(/<(?:xbrli:)?instant>\s*([\d-]+)\s*</)?.[1];
+    contexts.set(m[1], {members, date});
+  }
+  const classes = [];
+  for (const m of xml.matchAll(/<dei:EntityCommonStockSharesOutstanding\b([^>]*)>\s*([\d.]+)\s*<\/dei:EntityCommonStockSharesOutstanding>/g)) {
+    const ctx = contexts.get(m[1].match(/contextRef="([^"]+)"/)?.[1]);
+    if (!ctx) continue;
+    const other = ctx.members.filter(x => !/StatementClassOfStockAxis$/.test(x.dimension));
+    if (other.length) continue;   // e.g. a legal-entity axis: not the registrant's own count
+    const cls = ctx.members.find(x => /StatementClassOfStockAxis$/.test(x.dimension));
+    classes.push({member: cls?.member ?? 'total', value: Number(m[2]), date: ctx.date});
+  }
+  return classes;
+}
+
+export async function coverShares(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date()} = {}) {
+  const filing = latestPeriodicFiling(submissions);
+  if (!filing) return {available: false, reason: 'No 10-Q or 10-K with inline XBRL found'};
+  const url = instanceUrl(cik, filing);
+  const wait = last + MIN_GAP_MS - Date.now();
+  if (wait > 0) await pause(wait);
+  last = Date.now();
+  userAgent = String(userAgent ?? '').replace(/\s+/g, ' ').trim();
+  const r = await fetch(url, {headers: {'user-agent': userAgent}});
+  if (!r.ok) return {available: false, reason: `SEC answered ${r.status} for the XBRL instance of ${filing.accession}`};
+  const bytes = Buffer.from(await r.arrayBuffer());
+  const classes = parseCoverShares(bytes.toString('utf8'));
+  if (!classes.length) return {available: false, reason: `No cover-page share count in ${filing.form} ${filing.accession}`};
+  return {available: true, classes, source: {publisher: 'SEC', kind: 'xbrl-instance', concept: 'dei:EntityCommonStockSharesOutstanding', form: filing.form, accession: filing.accession, filed: filing.filed, url,
+    artifact_sha256: createHash('sha256').update(bytes).digest('hex'), retrieved_at: now().toISOString()}};
+}
