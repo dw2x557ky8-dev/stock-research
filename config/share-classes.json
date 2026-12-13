@@ -1,0 +1,12 @@
+{
+  "version": "SC-1",
+  "note": "Companies whose share classes do not have equal economic rights. EDGAR's company facts do not say which class a cover-page share count belongs to, so for these the share count comes from the line named in share_basis, and is converted to units of the traded ticker. Default for everyone else: sum the cover-page counts of all classes (equal economic rights assumed, as for Alphabet's A, B and C).",
+  "companies": {
+    "0001067983": {
+      "name": "Berkshire Hathaway",
+      "share_basis": "diluted_shares",
+      "traded_units_per_reported_share": {"BRK-A": 1, "BRK-B": 1500},
+      "source": "Berkshire 10-K: each Class A share converts into 1,500 Class B shares; Class B has 1/1,500 of Class A's economic rights. Share counts and EPS are reported per average equivalent Class A share."
+    }
+  }
+}
