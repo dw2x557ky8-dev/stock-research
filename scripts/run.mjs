@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {loadMacroSnapshot, loadMacroSnapshotFile} from '../sources/macro.mjs';
-import {getJson, TICKERS_URL, submissionsUrl, companyFactsUrl, resolveCompany, normalizeTicker, profileOf} from '../sources/edgar.mjs';
+import {getJson, TICKERS_URL, submissionsUrl, companyFactsUrl, resolveCompany, normalizeTicker, profileOf, coverShares} from '../sources/edgar.mjs';
 import {getPrices} from '../sources/tiingo.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
 import {buildCompany} from '../lib/company.mjs';
@@ -68,13 +68,15 @@ async function main() {
         let companyFacts, factsArtifact;
         try { ({json: companyFacts, artifact: factsArtifact} = await sec(companyFactsUrl(r.cik))); }
         catch (e) { if (!/ 404 /.test(e.message)) throw e; }   // no XBRL facts yet: a new listing
+        let cover;
+        try { cover = await coverShares(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { cover = {available: false, reason: e.message}; }
         let priceRows = [], priceArtifact, priceReason;
         try { const p = await getPrices(r.ticker, {apiKey: env.TIINGO_API_KEY}); priceRows = p.rows; priceArtifact = p.artifact; priceReason = p.reason; }
         catch (e) { priceReason = e.message; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro}, {fm, sectors, shareClasses, coverage, cutoff}));
+        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover}, {fm, sectors, shareClasses, coverage, cutoff}));
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.
-        log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
+        log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
       } catch (e) {
         failed.push({ticker, reason: e.message});
         log(`${ticker}: ${e.message}`);

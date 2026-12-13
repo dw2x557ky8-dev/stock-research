@@ -6,6 +6,7 @@ import {buildStatements} from '../lib/statements.mjs';
 import {valuation, tradedShares} from '../lib/valuation.mjs';
 import {loadMacroSnapshotFile} from '../sources/macro.mjs';
 import {getPrices} from '../sources/tiingo.mjs';
+import {parseCoverShares, latestPeriodicFiling, instanceUrl} from '../sources/edgar.mjs';
 
 const load = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const facts = load('./fixtures/companyfacts-synthetic.json');
@@ -110,4 +111,35 @@ test('Tiingo key goes in a header, not the URL', async () => {
   const r = await getPrices('BRK-B', {apiKey: ' KEY\n', fetch});
   assert.match(r.artifact.url, /daily\/brk-b\/prices/);
   await assert.rejects(getPrices('AAPL', {}), /TIINGO_API_KEY/);
+});
+
+const COVER_XML = `<xbrl>
+<xbrli:context id="c-1"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001067983</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2026-10-27</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="c-2"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001067983</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:instant>2026-10-27</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="c-3"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001067983</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">us-gaap:CommonClassBMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:instant>2026-10-27</xbrli:instant></xbrli:period></xbrli:context>
+<dei:EntityCommonStockSharesOutstanding contextRef="c-2" decimals="INF" unitRef="shares">500</dei:EntityCommonStockSharesOutstanding>
+<dei:EntityCommonStockSharesOutstanding contextRef="c-3" decimals="INF" unitRef="shares">1000000</dei:EntityCommonStockSharesOutstanding>
+</xbrl>`;
+
+test('cover-page shares by class from an XBRL instance, converted for BRK-B; summed elsewhere', () => {
+  const classes = parseCoverShares(COVER_XML);
+  assert.deepEqual(classes, [{member: 'us-gaap:CommonClassAMember', value: 500, date: '2026-10-27'}, {member: 'us-gaap:CommonClassBMember', value: 1000000, date: '2026-10-27'}]);
+  const cover = {available: true, classes, source: {publisher: 'SEC', kind: 'xbrl-instance', accession: 'x'}};
+  const brk = structuredClone(facts); brk.cik = 1067983;
+  const s = buildStatements(brk, fm, {cutoff: '2026-12-13T00:00:00Z'});
+  assert.equal(tradedShares(s, 'BRK-B', shareClasses, cover).value, 500 * 1500 + 1000000);
+  assert.ok(Math.abs(tradedShares(s, 'BRK-A', shareClasses, cover).value - (500 + 1000000 / 1500)) < 1e-6);
+  const plain = buildStatements(facts, fm, {cutoff: '2026-12-13T00:00:00Z'});
+  const t = tradedShares(plain, 'XMPL', shareClasses, cover);
+  assert.equal(t.value, 1000500);
+  assert.equal(t.calculation.formula, 'sum of 2 share classes on the cover page');
+  // An old cover page is not used.
+  assert.notEqual(tradedShares(plain, 'XMPL', shareClasses, {...cover, classes: classes.map(c => ({...c, date: '2025-01-01'}))}).value, 1000500);
+});
+
+test('latest periodic filing and its instance URL', () => {
+  const sub = {filings: {recent: {form: ['8-K', '10-Q', '10-K'], accessionNumber: ['a', '0001193125-26-452412', 'c'], filingDate: ['2026-12-01', '2026-11-09', '2026-03-02'], primaryDocument: ['x.htm', 'brk-20260930.htm', 'y.htm']}}};
+  const f = latestPeriodicFiling(sub);
+  assert.equal(f.accession, '0001193125-26-452412');
+  assert.equal(instanceUrl('0001067983', f), 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brk-20260930_htm.xml');
 });

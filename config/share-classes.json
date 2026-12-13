@@ -1,6 +1,6 @@
 {
-  "version": "SC-3",
-  "note": "Companies whose share classes do not have equal economic rights. EDGAR's company facts do not say which class a cover-page share count belongs to, so for these the share count comes from the first line in share_basis with a recent value, and is converted to units of the traded ticker. Default for everyone else: sum the cover-page counts of all classes (equal economic rights assumed, as for Alphabet's A, B and C). 'implied_from_eps' means net income / earnings per reported share for the same latest period.",
+  "version": "SC-4",
+  "note": "Companies whose share classes do not have equal economic rights. Preferred: the latest 10-Q or 10-K cover page, per class, converted to units of the traded ticker with cover_class_ratios. Fallbacks, in order: share_basis lines ('implied_from_eps' = net income / EPS). Default for everyone else: the cover-page counts of all classes summed (equal economic rights assumed, as for Alphabet's A, B and C).",
   "companies": {
     "0001067983": {
       "name": "Berkshire Hathaway",
@@ -13,7 +13,17 @@
         "BRK-A": 1,
         "BRK-B": 1500
       },
-      "source": "Berkshire 10-K: each Class A share converts into 1,500 Class B shares; Class B has 1/1,500 of Class A's economic rights. Share counts and EPS are reported per average equivalent Class A share."
+      "source": "Berkshire 10-K: each Class A share converts into 1,500 Class B shares; Class B has 1/1,500 of Class A's economic rights. Share counts and EPS are reported per average equivalent Class A share.",
+      "cover_class_ratios": {
+        "BRK-B": {
+          "us-gaap:CommonClassAMember": 1500,
+          "us-gaap:CommonClassBMember": 1
+        },
+        "BRK-A": {
+          "us-gaap:CommonClassAMember": 1,
+          "us-gaap:CommonClassBMember": 0.0006666666666666666
+        }
+      }
     }
   }
 }
