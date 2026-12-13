@@ -1,0 +1,215 @@
+# Research app: architecture and data sources (proposal)
+
+Status: **proposed** (2026-12-13). No application code yet.
+
+## 1. Goal and limits
+
+Company-by-company and sector research, set against the macro picture from the dashboard.
+
+- **In scope**: company pages (financials from SEC filings, price history, valuation), sector views
+  that roll companies up and link them to macro modules, a macro backdrop panel on every page, and a
+  versioned `research-snapshot.json` for the future asset-management app.
+- **Not built here**: anything the dashboard already computes. Rates, inflation, growth, nominal
+  spending vs the 4.5% target, recession risk, module scores and the outlook questions are read from
+  `snapshot.json` and shown as they are. This app never re-derives or re-scores them.
+- **Data flow**: dashboard → this app → asset-management app. Nothing is written back upstream.
+
+## 2. Shape
+
+The same shape as the dashboard, so both are maintained the same way: Node 24 ES modules with
+almost no dependencies, run only in GitHub Actions (nothing needs Joshua's PC), output a static
+site plus one JSON contract.
+
+```
+sources            acquire               validate            compute                publish
+---------          -----------           ----------          ---------              ---------
+SEC EDGAR    ─┐    raw files kept,       JSON Schema +       facts → statements     research-snapshot.json
+price source ─┼──► each with SHA-256 ──► accounting and ───► valuation (VAL-1)  ──► (GitHub release asset)
+macro snap.  ─┘    and retrieved_at      unit checks         sector rollups (SM-1)  static site on Cloudflare
+                                         (rejects recorded)                         Pages behind Access
+```
+
+- **Store**: one SQLite file (`node:sqlite`, as the dashboard uses) holding raw-artifact records,
+  normalized facts, prices and rejections. Its durable copy is a release asset with a `.sha256`,
+  restored and verified at the start of each run (the dashboard's `store-release.sh` pattern).
+  Nothing large is committed to git.
+- **Schedule**: a daily run after the US close (about 18:30 New York) for prices, filings and a new
+  snapshot, plus a manual "add company" run. Filings arrive at most a few times a quarter per
+  company; prices once a day. More frequent runs add nothing.
+- **Coverage**: a watchlist file (`config/coverage.json`: tickers, and optional sector overrides)
+  rather than the whole market. That keeps API use inside free tiers and the site small.
+  Sector ETFs are always covered (section 6).
+- **Hosting**: Cloudflare Pages behind Cloudflare Access with the same email sign-in as the
+  dashboard. Private, nothing public.
+
+## 3. Data sources
+
+| Need | Source | Why | Notes |
+| --- | --- | --- | --- |
+| Macro context | Dashboard `snapshot.json` | The only macro input. | Fetched as in [Decision 0001](DECISION-0001-macro-snapshot-fetch.md). |
+| Ticker → CIK, name, SIC code | SEC `company_tickers.json` and `submissions/CIK##########.json` | Free, official. | SIC gives a sector without a paid classification (GICS is licensed). |
+| Financial statements | SEC XBRL `api/companyfacts/CIK##########.json` | Every tagged fact from 10-K/10-Q/8-K with accession number, form, fiscal period and **filed date**. | Free, no key. SEC fair access: at most 10 requests/second and a declared User-Agent with a contact address, kept as a secret (`SEC_USER_AGENT`), never in code. |
+| Filing text when tags fall short | SEC filing index for the accession | Fallback only, linked rather than parsed in v1. | |
+| Daily prices (split- and dividend-adjusted) | **Tiingo** end-of-day API (free account, key in `TIINGO_API_KEY`) | Clean adjusted history back decades, split and dividend fields, documented API. | Free accounts are for personal and internal use with no redistribution; a private app read only by Joshua's own apps fits that. Hourly, daily and monthly-symbol caps apply, so a watchlist of tens of names is fine; check the pricing page for the current numbers before relying on more. |
+| Price cross-check | SEC shares outstanding + a second price source (Stooq, if its key is obtained) | Catch bad prints and missed splits. | Stooq started requiring an API key in March 2026. Optional in v1. |
+
+Rejected: scraping Yahoo or similar (unofficial, breaks, terms), paid fundamentals feeds (EDGAR is
+the primary source they resell), and pulling S&P 500, VIX or Treasury yields from a price API (the
+dashboard already carries `E-M3.sp500`, `E-M4.vix` and the Treasury curve).
+
+## 4. Provenance and validation
+
+Every number on a page or in the output is a **fact** with its origin attached, mirroring the
+dashboard's `evidence` (observation id, source, artifact SHA-256):
+
+```jsonc
+{ "value": 391035000000, "unit": "USD", "period": { "start": "2023-10-01", "end": "2024-09-28", "fp": "FY" },
+  "source": { "publisher": "SEC", "kind": "xbrl", "concept": "us-gaap:Revenues", "form": "10-K",
+              "accession": "0000320193-24-000123", "filed": "2024-11-01",
+              "url": "https://www.sec.gov/…", "artifact_sha256": "…", "retrieved_at": "…" },
+  "validation": { "status": "valid", "checks": ["unit", "period", "identity:balance"] } }
+```
+
+Computed values (TTM revenue, EV, P/E) carry `calculation` (a named formula and its `method`
+version) and `inputs` (the facts used), so any number can be traced back to a filing line or a
+price print.
+
+Rules:
+
+- **Point in time.** A research snapshot at cutoff *T* only uses filings with `filed < T` and
+  prices dated before *T*. Restated figures replace older ones from their own filed date on; both
+  are kept. This matches the dashboard's cutoff rule and keeps old snapshots reproducible.
+- **Schema checks** on every input file (EDGAR shapes, Tiingo rows, the macro snapshot).
+- **Accounting checks**: assets = liabilities + equity (within 0.5%), quarterly figures sum to the
+  fiscal year where both exist, units are USD or shares as the concept requires, periods do not
+  overlap ambiguously.
+- **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
+  explains them, adjusted vs raw consistent with the split factors.
+- **Concept mapping** is a small, versioned table (`FM-1`) from statement lines to ordered lists of
+  XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
+  Which concept was used is recorded on the fact.
+- A value that fails a check is **not shown as a number**: it is `available: false` with the
+  reason, and the rejection is stored for review. Never `null`, never silently dropped.
+
+## 5. Company page
+
+1. **Header**: name, ticker, CIK, sector (SIC and this app's sector), latest price and date, links to EDGAR.
+2. **Macro backdrop panel** (section 7).
+3. **Price history**: adjusted close, total return vs its sector ETF and vs the S&P 500 from the
+   macro snapshot's last value (no separate index feed).
+4. **Financials**: income statement, balance sheet, cash flow; annual and quarterly with TTM;
+   margins, growth, leverage, share count. Each cell opens its fact (filing, concept, filed date).
+5. **Valuation** (`VAL-1`): market cap, EV, P/E, EV/EBIT, EV/sales, FCF yield, P/B, dividend yield,
+   each as now and as a history band (min, median, max over available years). Plus an
+   **earnings-yield spread** against the 10-year real yield (`A-R3.10y`) and nominal 10-year
+   (`A-R1.10y`) read from the snapshot, with the series id and observation id cited. No price
+   targets or forecasts in v1.
+6. **Data health**: what was rejected or is unavailable, and why.
+
+## 6. Sectors and their macro links
+
+- **Sectors**: SIC codes map to about 11 sectors in a versioned table (`SM-1`), with per-company
+  overrides in the watchlist. Each sector also has a reference ETF (XLK, XLF, XLE, XLV, XLI, XLY,
+  XLP, XLU, XLB, XLRE, XLC) for price comparison.
+- **Rollups**: member count, market-cap-weighted and median multiples, revenue and earnings growth,
+  margins and leverage, ETF and member returns. Only from facts that passed validation; each rollup
+  states how many members it covers.
+- **Macro links** (`SM-1`, versioned like the dashboard's `rule_version`): a fixed mapping from each
+  sector to the dashboard modules that matter most for it, with one line on why. The sector page shows
+  each linked module's `status` and `direction` straight from the snapshot. A first draft:
+
+| Sector | Linked modules | Why |
+| --- | --- | --- |
+| Financials | rates, fed, credit | Net interest margins, curve shape, loan losses |
+| Real estate | rates, housing, credit | Financing costs, property demand |
+| Utilities | rates, inflation | Bond-like valuation, regulated cost pass-through |
+| Technology | rates, financial_conditions, growth | Long-duration cash flows, risk appetite |
+| Communication | consumer, growth, financial_conditions | Ad spending, consumer demand |
+| Consumer discretionary | consumer, labor, nominal spending | Household income and spending |
+| Consumer staples | inflation, consumer | Input costs vs pricing power |
+| Industrials | growth, global_transmission, fiscal | Capital spending, trade, public spending |
+| Materials | global_transmission, inflation, growth | Commodity demand and prices |
+| Energy | inflation, global_transmission, markets_cross_asset | Oil and gas prices, the dollar |
+| Health care | fiscal, labor | Public spending, wage costs; defensive |
+
+  "Nominal spending" is the snapshot's `summary.nominal_spending` (gap to the 4.5% target), not a
+  module. Measured sensitivities (sector returns regressed on macro series) are a later option, not v1.
+
+## 7. Macro backdrop panel
+
+One shared component, built only from the snapshot:
+
+- **Headlines**: recession risk and nominal spending vs 4.5% (`label`, `value`, `gap`, `direction`).
+- **Linked modules** for the page's sector: `status.label`, `tone`, `direction.label`, `explain`.
+- **Outlook**: the outlook rows relevant to those modules (verdict and headline).
+- **Footer**: `as_of.cutoff`, `window`, `snapshot_id` (short), and a stale warning when applicable.
+
+If the snapshot is missing or invalid, the panel says so with the reason and the rest of the page
+still builds.
+
+## 8. Output contract: `research-snapshot/1`
+
+Written each run to `dist/research-snapshot.json`, validated against
+`schema/research-snapshot.schema.json`, and published the same way the macro snapshot is under
+Decision 0001 (release asset with `.sha256`, `latest` plus dated copies), so the asset-management app
+reads both the same way. Same compatibility rules as the dashboard: fields only added within v1;
+missing data is `available: false` with a `reason`; optional fields left out, never `null`;
+method changes show up in version ids, not schema changes.
+
+```jsonc
+{
+  "schema": "research-snapshot/1",
+  "generated_at": "…",
+  "as_of": { "cutoff": "…", "date": "2026-12-14", "timezone": "America/New_York" },
+  "lineage": {
+    "macro": { "schema": "macro-snapshot/1", "snapshot_id": "…", "sha256": "…", "cutoff": "…" },
+    "store_sha256": "…", "methods": { "fm": "FM-1", "valuation": "VAL-1", "sectors": "SM-1" }
+  },
+  "companies": [
+    { "ticker": "…", "cik": "…", "name": "…", "sector": "technology", "available": true,
+      "price": { "date": "…", "close": 0, "adj_close": 0, "currency": "USD", "source": { … } },
+      "fundamentals": { "revenue_ttm": { /* fact */ }, "…": { } },
+      "valuation": { "pe_ttm": { /* fact with calculation + inputs */ }, "…": { } },
+      "macro_links": ["rates", "financial_conditions", "growth"],
+      "health": { "rejected": 0, "unavailable": ["…"] } }
+  ],
+  "sectors": [
+    { "id": "technology", "name": "Technology", "etf": "XLK", "members": ["…"],
+      "rollups": { "…": { /* fact */ } },
+      "macro": [ { "module": "rates", "status": "Restrictive for growth", "tone": "bad", "direction": "Steady" } ] }
+  ]
+}
+```
+
+Sector `macro` entries copy labels from the macro snapshot (with its `snapshot_id` in lineage);
+they are references, not new numbers.
+
+## 9. Repository layout (planned)
+
+```
+config/        coverage.json, sector map SM-1, concept map FM-1
+schema/        research-snapshot.schema.json, vendored macro-snapshot.schema.json (+ sha256)
+sources/       edgar.mjs, tiingo.mjs, macro.mjs   (acquire + validate, one per source)
+lib/           store, facts, valuation, sectors, provenance
+scripts/       run.mjs (acquire → compute → build), store-release.sh
+site/          static page templates (company, sector, index)
+test/          node --test, with small recorded fixtures (no network in tests)
+.github/workflows/daily.yml
+```
+
+## 10. Build order
+
+1. Macro reader: fetch, verify and validate the snapshot; backdrop panel; fixture tests.
+2. EDGAR: tickers → CIK, companyfacts acquire, FM-1 mapping, accounting checks, statements.
+3. Prices: Tiingo acquire and checks; company price chart.
+4. Valuation VAL-1 and the company page.
+5. Sectors: SM-1 map, rollups, ETF prices, sector pages.
+6. `research-snapshot/1` schema, publish step, and the Pages deploy behind Access.
+
+Each step lands as its own PR with tests.
+
+## 11. Open questions for Joshua
+
+1. Starting watchlist: which companies (rough count is enough to size API use)?
+2. Is a free Tiingo account acceptable as the price source, or do you prefer another?
+3. Use the same Cloudflare Access application as the dashboard, or a separate one?
