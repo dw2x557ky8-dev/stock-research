@@ -22,7 +22,8 @@ const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const fixture = args.includes('--fixture');
 const out = path.resolve(opt('--out') ?? path.join(root, 'dist'));
-const cutoff = opt('--cutoff') ?? new Date().toISOString();
+// The synthetic fixture's filings end in early 2026, so an offline build defaults to a cutoff soon after.
+const cutoff = opt('--cutoff') ?? (fixture ? '2026-06-01T00:00:00Z' : new Date().toISOString());
 const readJson = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, JSON.stringify(v) + '\n'); };
 const log = (...m) => console.error(...m);
@@ -71,7 +72,9 @@ async function main() {
         try { const p = await getPrices(r.ticker, {apiKey: env.TIINGO_API_KEY}); priceRows = p.rows; priceArtifact = p.artifact; priceReason = p.reason; }
         catch (e) { priceReason = e.message; }
         companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro}, {fm, sectors, shareClasses, coverage, cutoff}));
-        log(`${r.ticker}: ok`);
+        const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
+        // One line per company in the job log, so a run can be checked against the 10-K without the site.
+        log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
       } catch (e) {
         failed.push({ticker, reason: e.message});
         log(`${ticker}: ${e.message}`);

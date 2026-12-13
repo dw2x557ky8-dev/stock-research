@@ -82,6 +82,21 @@ test('Berkshire-style share classes: Class A equivalents x 1,500 for BRK-B', () 
   assert.equal(tradedShares(s, 'BRK-B', shareClasses).value, 2_100_000_000);
   assert.equal(tradedShares(s, 'BRK-A', shareClasses).value, 1_400_000);
   assert.equal(tradedShares(s, 'BRK-C', shareClasses).available, false);
+  // No diluted count (Berkshire has no dilution): basic Class A equivalents are used instead.
+  delete brk.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding;
+  brk.facts['us-gaap'].WeightedAverageNumberOfSharesOutstandingBasic = {units: {shares: [{start: '2025-07-01', end: '2025-09-30', val: 1_390_000, accn: '0001067983-25-000008', fy: 2025, fp: 'Q3', form: '10-Q', filed: '2025-11-01'}]}};
+  const b = tradedShares(buildStatements(brk, fm, {cutoff: '2026-03-01T00:00:00Z'}), 'BRK-B', shareClasses);
+  assert.equal(b.value, 2_085_000_000);
+  assert.match(b.calculation.formula, /^basic_shares x 1500/);
+});
+
+test('without a cover-page share count, the latest diluted average is used and says so', () => {
+  const g = structuredClone(facts);
+  delete g.facts.dei;
+  g.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding = {units: {shares: [{start: '2025-10-01', end: '2025-12-31', val: 120, accn: '0000000001-25-000012', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20'}]}};
+  const t = tradedShares(buildStatements(g, fm, {cutoff: '2026-03-01T00:00:00Z'}), 'XMPL', shareClasses);
+  assert.equal(t.value, 120);
+  assert.match(t.note, /cover-page share count is not in SEC company facts/);
 });
 
 test('Tiingo key goes in a header, not the URL', async () => {
