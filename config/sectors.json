@@ -1,0 +1,18 @@
+{
+  "version": "SM-1",
+  "note": "Sector map and macro links (docs/ARCHITECTURE.md section 6). A change to any mapping is a new version.",
+  "outlook_modules": {"G": "growth", "I": "inflation", "C": "consumer"},
+  "sectors": [
+    {"id": "financials", "name": "Financials", "etf": "XLF", "modules": ["rates", "fed", "credit"], "why": "Net interest margins, curve shape and loan losses"},
+    {"id": "real_estate", "name": "Real estate", "etf": "XLRE", "modules": ["rates", "housing", "credit"], "why": "Financing costs and property demand"},
+    {"id": "utilities", "name": "Utilities", "etf": "XLU", "modules": ["rates", "inflation"], "why": "Bond-like valuation and regulated cost pass-through"},
+    {"id": "technology", "name": "Technology", "etf": "XLK", "modules": ["rates", "financial_conditions", "growth"], "why": "Long-duration cash flows and risk appetite"},
+    {"id": "communication", "name": "Communication", "etf": "XLC", "modules": ["consumer", "growth", "financial_conditions"], "why": "Advertising budgets and consumer demand"},
+    {"id": "consumer_discretionary", "name": "Consumer discretionary", "etf": "XLY", "modules": ["consumer", "labor"], "nominal_spending": true, "why": "Household income and spending"},
+    {"id": "consumer_staples", "name": "Consumer staples", "etf": "XLP", "modules": ["inflation", "consumer"], "why": "Input costs against pricing power"},
+    {"id": "industrials", "name": "Industrials", "etf": "XLI", "modules": ["growth", "global_transmission", "fiscal"], "why": "Capital spending, trade and public spending"},
+    {"id": "materials", "name": "Materials", "etf": "XLB", "modules": ["global_transmission", "inflation", "growth"], "why": "Commodity demand and prices"},
+    {"id": "energy", "name": "Energy", "etf": "XLE", "modules": ["inflation", "global_transmission", "markets_cross_asset"], "why": "Oil and gas prices and the dollar"},
+    {"id": "health_care", "name": "Health care", "etf": "XLV", "modules": ["fiscal", "labor"], "why": "Public spending and wage costs; defensive"}
+  ]
+}

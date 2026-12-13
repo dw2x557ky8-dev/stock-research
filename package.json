@@ -1,0 +1,11 @@
+{
+  "name": "stock-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Company and sector research set against the macro dashboard's snapshot",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
