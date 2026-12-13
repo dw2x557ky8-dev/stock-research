@@ -1,0 +1,17 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/project-thread-krjh19]
+    paths: [.github/workflows/inspect.yml]
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - env: {SEC_USER_AGENT: '${{ secrets.SEC_USER_AGENT }}'}
+        run: |
+          node scripts/inspect.mjs BRK-B revenue 2023-01-01
+          node scripts/inspect.mjs GOOG net_income 2025-01-01
+          node scripts/inspect.mjs GOOG operating_income 2025-06-01
