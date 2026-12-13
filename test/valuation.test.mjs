@@ -86,7 +86,7 @@ test('Berkshire-style share classes: Class A equivalents x 1,500 for BRK-B', () 
 
 test('Tiingo key goes in a header, not the URL', async () => {
   const fetch = async (url, o) => { assert.ok(!url.includes('KEY')); assert.equal(o.headers.authorization, 'Token KEY'); return {ok: true, status: 200, arrayBuffer: async () => Buffer.from('[]')}; };
-  const r = await getPrices('BRK-B', {apiKey: 'KEY', fetch});
+  const r = await getPrices('BRK-B', {apiKey: ' KEY\n', fetch});
   assert.match(r.artifact.url, /daily\/brk-b\/prices/);
   await assert.rejects(getPrices('AAPL', {}), /TIINGO_API_KEY/);
 });

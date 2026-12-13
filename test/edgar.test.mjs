@@ -101,7 +101,7 @@ test('sector from SIC, with overrides', () => {
 test('SEC requests need a contact User-Agent and record a hash', async () => {
   await assert.rejects(getJson('https://data.sec.gov/x', {userAgent: 'anon'}), /contact email/);
   const fetch = async (url, o) => { assert.equal(o.headers['user-agent'], 'Me me@x.org'); return {ok: true, arrayBuffer: async () => Buffer.from('{"cik":1,"name":"X","sic":"3571"}')}; };
-  const r = await getJson('https://data.sec.gov/x', {userAgent: 'Me me@x.org', fetch});
+  const r = await getJson('https://data.sec.gov/x', {userAgent: 'Me\nme@x.org \n', fetch});
   assert.equal(r.artifact.sha256.length, 64);
   assert.equal(profileOf(r.json, r.artifact).sic, 3571);
 });

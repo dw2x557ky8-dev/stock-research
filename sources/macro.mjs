@@ -47,6 +47,7 @@ export function pickNewest(assets) {
 // Download and check the newest snapshot. Never throws: failures come back as
 // {available:false, reason}, so pages still build with the backdrop marked unavailable.
 export async function loadMacroSnapshot({repo, token, fetch = globalThis.fetch, now = () => new Date()}) {
+  token = String(token ?? '').trim();
   if (!repo || !token) return {available: false, reason: 'MACRO_SNAPSHOT_TOKEN or the dashboard repository is not configured'};
   const api = `https://api.github.com/repos/${repo}`;
   const headers = {authorization: `Bearer ${token}`, 'x-github-api-version': '2022-11-28', 'user-agent': 'stock-research'};

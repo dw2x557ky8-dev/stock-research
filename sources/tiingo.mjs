@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 export const pricesUrl = (ticker, startDate) => `https://api.tiingo.com/tiingo/daily/${encodeURIComponent(ticker.toLowerCase())}/prices?startDate=${startDate}`;
 
 export async function getPrices(ticker, {apiKey, startDate = '1990-01-01', fetch = globalThis.fetch, now = () => new Date()} = {}) {
+  apiKey = String(apiKey ?? '').trim();
   if (!apiKey) throw Error('TIINGO_API_KEY is not set');
   const url = pricesUrl(ticker, startDate);
   const r = await fetch(url, {headers: {authorization: `Token ${apiKey}`, 'content-type': 'application/json'}});
