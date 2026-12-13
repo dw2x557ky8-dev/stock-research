@@ -21,7 +21,9 @@
     },
     {
       "ticker": "META",
-      "added": "2026-12-13"
+      "added": "2026-12-13",
+      "sector": "communication",
+      "why": "SIC 7370 (computer services) would put Meta in technology; almost all its revenue is advertising, as for Alphabet."
     },
     {
       "ticker": "MSFT",
