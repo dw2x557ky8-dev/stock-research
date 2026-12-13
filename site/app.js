@@ -1,0 +1,243 @@
+// Research site: renders the JSON written by scripts/run.mjs. Routes: #/, #/company/TICKER, #/sector/ID.
+// Every number can be opened to show where it came from (its source, formula and inputs).
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const get = async url => { const r = await fetch(url, {cache: 'no-store'}); if (!r.ok) throw Error(`${r.status}`); return r.json(); };
+const facts = new Map(); let factId = 0;
+
+// ---------- number formatting ----------
+function money(v) {
+  if (v < 0) return `-${money(-v)}`;
+  const a = Math.abs(v);
+  if (a >= 1e12) return `$${(v / 1e12).toFixed(2)}T`;
+  if (a >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
+  return `$${v.toLocaleString('en-US', {maximumFractionDigits: 2})}`;
+}
+function fmt(f) {
+  const v = f.value;
+  switch (f.unit) {
+    case 'USD': return money(v);
+    case 'USD/shares': return `${v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`;
+    case 'shares': return v >= 1e9 ? `${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v.toLocaleString('en-US');
+    case 'ratio': return `${v.toFixed(1)}×`;
+    case 'percent': return `${v.toFixed(1)}%`;
+    case 'percent a year': return `${v.toFixed(1)}%/yr`;
+    case 'percentage points': return `${v >= 0 ? '+' : ''}${v.toFixed(2)} pts`;
+    default: return typeof v === 'number' ? v.toLocaleString('en-US', {maximumFractionDigits: 2}) : esc(v);
+  }
+}
+// A fact as clickable text, or "n/a" with its reason. Never a bare blank.
+function val(f, text) {
+  if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">n/a</span>`;
+  const id = ++factId; facts.set(id, f);
+  return `<span class="src" data-fact="${id}" title="Where this number came from">${text ?? fmt(f)}</span>`;
+}
+const reasonLine = f => f && f.available === false ? `<div class="small muted">${esc(f.reason)}</div>` : '';
+const tone = (t, label) => `<span class="tone ${esc(t ?? 'neutral')}">${esc(label)}</span>`;
+
+// ---------- source dialog ----------
+const dialog = document.createElement('dialog');
+document.body.append(dialog);
+function describeSource(s) {
+  if (!s) return '';
+  if (s.publisher === 'SEC') return `SEC ${esc(s.form ?? s.kind)} ${s.accession ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.accession)}</a>` : ''}, filed ${esc(s.filed ?? '')}${s.concept ? `, concept <code>${esc(s.concept)}</code>` : ''}`;
+  if (s.publisher === 'Tiingo') return `Tiingo end-of-day price for ${esc(s.date)}`;
+  if (s.publisher === 'macro-dashboard') return `Macro dashboard snapshot, series <code>${esc(s.series)}</code>${s.observation_id ? ` (observation ${esc(s.observation_id)})` : ''}`;
+  return esc(JSON.stringify(s));
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-fact]');
+  if (!el) return;
+  const f = facts.get(Number(el.dataset.fact));
+  const inputs = (f.inputs ?? []).map(i => i.publisher ? `<li>${describeSource(i)}</li>` : `<li>${esc(i.name ?? i.ticker ?? '')}${typeof i.value === 'number' ? ` = ${esc(i.value.toLocaleString('en-US'))}` : ''}${i.period?.end ? ` (${esc(i.period.start ? i.period.start + ' to ' : '')}${esc(i.period.end)})` : ''}${i.source ? `: ${describeSource(i.source)}` : ''}${i.calculation ? `: ${esc(i.calculation.formula)}` : ''}</li>`).join('');
+  dialog.innerHTML = `<h3>${esc(fmt(f))}</h3>
+    ${f.period ? `<p>Period: ${esc(f.period.start ? f.period.start + ' to ' : '')}${esc(f.period.end ?? '')} ${esc(f.period.type ?? '')}</p>` : ''}
+    ${f.source ? `<p>Source: ${describeSource(f.source)}</p>` : ''}
+    ${f.calculation ? `<p>Formula (${esc(f.calculation.method)}): <code>${esc(f.calculation.formula)}</code></p>` : ''}
+    ${inputs ? `<p>Inputs:</p><ul>${inputs}</ul>` : ''}
+    ${f.note ? `<p class="muted">${esc(f.note)}</p>` : ''}
+    ${f.superseded ? `<p class="muted">Earlier filed values: ${f.superseded.map(x => `${esc(x.value.toLocaleString('en-US'))} (${esc(x.accession)}, ${esc(x.filed)})`).join('; ')}</p>` : ''}
+    <details><summary>Raw record</summary><pre>${esc(JSON.stringify(f, null, 1))}</pre></details>
+    <form method="dialog"><button class="link">Close</button></form>`;
+  dialog.showModal();
+});
+
+// ---------- macro backdrop ----------
+function backdrop(b) {
+  if (!b?.available) return `<section class="panel"><h3>Macro backdrop</h3><p class="muted">Not available: ${esc(b?.reason ?? 'no macro snapshot')}</p></section>`;
+  const h = b.headlines, rr = h.recession_risk, ns = h.nominal_spending;
+  const head = `<div class="row">
+    <div><div class="small muted">Recession risk</div>${rr.available ? tone(rr.tone, rr.label) + `<div class="small muted">${esc(rr.explain ?? '')}</div>` : `<span class="muted">${esc(rr.reason)}</span>`}</div>
+    <div><div class="small muted">Nominal spending vs ${esc(ns.target ?? 4.5)}% target</div>${ns.available ? tone(ns.tone, `${ns.label}: ${ns.value}% (${ns.gap >= 0 ? '+' : ''}${ns.gap} pts, ${ns.reference})`) + (ns.direction ? `<div class="small muted">${esc(ns.direction.label)}</div>` : '') : `<span class="muted">${esc(ns.reason)}</span>`}</div>
+  </div>`;
+  const mods = b.modules?.length ? `<h3 style="margin-top:12px">${esc(b.sector?.name ?? '')} sensitivities <span class="muted small">(${esc(b.sector?.why ?? '')})</span></h3><div class="row">${b.modules.map(m => m.available
+    ? `<div><div class="small muted">${esc(m.name)}</div>${tone(m.status.tone, m.status.label)}${m.direction ? ` <span class="small muted">· ${esc(m.direction.label)}</span>` : ''}</div>`
+    : `<div><div class="small muted">${esc(m.name ?? m.id)}</div><span class="muted">${esc(m.reason)}</span></div>`).join('')}</div>` : '';
+  const outlook = `<h3 style="margin-top:12px">Outlook (3 to 6 months)</h3><div class="row">${b.outlook.map(o => `<div${o.related ? '' : ' class="muted"'}><div class="small muted">${esc(o.question ?? o.cell)}</div>${tone(o.tone, o.verdict)}</div>`).join('')}</div>`;
+  const stale = b.stale ? `<div class="warnbox">${esc(b.stale.reason)}</div>` : '';
+  return `<section class="panel"><h3>Macro backdrop</h3>${stale}${head}${mods}${outlook}
+    <p class="small muted" style="margin:10px 0 0">From the macro dashboard snapshot at ${esc(b.as_of.cutoff)} (${esc(b.as_of.window)}), id ${esc((b.provenance?.snapshot_id ?? '').slice(0, 12))}.</p></section>`;
+}
+
+// ---------- price chart (one series: no legend; crosshair tooltip) ----------
+function priceChart(points) {
+  if (!points.length) return '<p class="muted">No price history.</p>';
+  const id = `c${++factId}`;
+  setTimeout(() => drawChart(id, points, '5y'));
+  return `<div class="ranges" id="${id}-r">${['1y', '5y', 'max'].map(r => `<button type="button" data-r="${r}" aria-pressed="${r === '5y'}">${r === 'max' ? 'Max' : r.toUpperCase()}</button>`).join('')}</div>
+    <div class="chart" id="${id}"><svg role="img" aria-label="Adjusted close price"></svg><div class="tip"></div></div>
+    <p class="small muted">Adjusted close (splits and dividends), Tiingo. Weekly before the last two years.</p>`;
+}
+function drawChart(id, all, range) {
+  const box = document.getElementById(id); if (!box) return;
+  const r = document.getElementById(`${id}-r`);
+  r.onclick = e => { const b = e.target.closest('button'); if (!b) return; r.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(id, all, b.dataset.r); };
+  const last = new Date(all.at(-1)[0]);
+  const from = range === 'max' ? '' : new Date(Date.UTC(last.getUTCFullYear() - (range === '1y' ? 1 : 5), last.getUTCMonth(), last.getUTCDate())).toISOString().slice(0, 10);
+  const pts = all.filter(p => p[0] >= from);
+  const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
+  const W = box.clientWidth || 800, H = 260, L = 8, R = 56, T = 10, B = 24;
+  const xs = pts.map(p => Date.parse(p[0])), ys = pts.map(p => p[2]);
+  const [x0, x1] = [xs[0], xs.at(-1)], lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.06 || 1;
+  const X = t => L + (t - x0) / Math.max(x1 - x0, 1) * (W - L - R), Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
+  const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
+  const years = [...new Set(pts.map(p => p[0].slice(0, 4)))]; const step = Math.ceil(years.length / 6);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W - R + 6}" y="${Y(v) + 4}" font-size="11" fill="var(--text-2)">$${v.toFixed(v < 10 ? 2 : 0)}</text>`).join('')
+    + (range === '1y' ? '' : years.filter((_, i) => i % step === 0).map(y => { const t = Date.parse(`${y}-01-01`); return t >= x0 ? `<text x="${X(t)}" y="${H - 6}" font-size="11" fill="var(--text-2)" text-anchor="middle">${y}</text>` : ''; }).join(''))
+    + `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join('')}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`
+    + `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--text-2)" stroke-width="1" visibility="hidden"/><circle class="dot" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`
+    + `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+  const xh = svg.querySelector('.xh'), dot = svg.querySelector('.dot');
+  svg.onpointermove = e => {
+    const rect = svg.getBoundingClientRect(), px = (e.clientX - rect.left) * W / rect.width;
+    let i = 0, best = Infinity; xs.forEach((t, j) => { const d = Math.abs(X(t) - px); if (d < best) { best = d; i = j; } });
+    const cx = X(xs[i]), cy = Y(pts[i][2]);
+    xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('visibility', 'visible');
+    tip.style.display = 'block'; tip.innerHTML = `${pts[i][0]}<br>Adjusted $${pts[i][2].toFixed(2)} · Close $${pts[i][1].toFixed(2)}`;
+    tip.style.left = `${Math.min(cx * rect.width / W + 10, rect.width - 170)}px`; tip.style.top = `${cy * rect.height / H - 40}px`;
+  };
+  svg.onpointerleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+}
+
+// ---------- pages ----------
+async function home() {
+  const ix = await get('data/index.json');
+  const rows = ix.companies.map(c => c.available === false
+    ? `<tr><td>${esc(c.ticker)}</td><td colspan="5" class="muted">${esc(c.reason)}</td></tr>`
+    : `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a>` : '<span class="muted">n/a</span>'}</td>
+       <td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.return_1y)}</td></tr>`).join('');
+  app.innerHTML = `<h1>Research</h1><p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Click any number to see where it came from.</p>
+    ${backdrop(ix.backdrop)}
+    <h2>Tracked companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="value" style="font-size:16px">${esc(s.name)}</div><div class="label">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'} · ETF ${esc(s.etf)}</div></a>`).join('')}</div>`;
+}
+
+const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
+function statementTable(lines, type) {
+  const periods = [...new Set(Object.keys(LINE_NAMES).flatMap(k => lines[k].series.filter(f => f.period.type === type).map(f => f.period.end)))].sort().slice(type === 'FY' ? -5 : -8);
+  if (!periods.length) return `<p class="muted">No ${type === 'FY' ? 'annual' : 'quarterly'} figures filed.</p>`;
+  const head = `<tr><th></th>${periods.map(p => `<th>${type === 'FY' ? 'FY ending ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
+  const body = Object.entries(LINE_NAMES).map(([k, name]) => `<tr><td>${name}</td>${periods.map(p => { const f = lines[k].series.find(x => x.period.type === type && x.period.end === p); return `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`; }).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`).join('');
+  return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
+
+async function company(t) {
+  let c;
+  try { c = await get(`data/companies/${encodeURIComponent(t)}.json`); }
+  catch { return lookupStart(t); }
+  const v = c.valuation, s = c.summary, h = v.history;
+  const spread = v.earnings_yield_spread;
+  app.innerHTML = `<h1>${esc(c.name)} <span class="muted">${esc(c.ticker)}</span></h1>
+    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> (${c.sector.basis === 'override' ? esc(c.sector.why) : `SIC ${esc(c.sector.sic)}`})` : `Sector: ${esc(c.sector?.reason)}`}
+      · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
+      · ${c.price.available ? `Last close ${val({...c.price, value: c.price.close, unit: 'USD/shares'})} on ${esc(c.price.date)}` : `Price: ${esc(c.price.reason)}`}</p>
+    ${backdrop(c.backdrop)}
+    <h2>Price</h2>${priceChart(c.chart)}
+    <div class="grid">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
+    <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
+    <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
+      ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
+      ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
+    <h2>Profitability and balance sheet</h2>
+    <div class="grid">${card('Gross margin (TTM)', c.ratios.gross_margin)}${card('Operating margin (TTM)', c.ratios.operating_margin)}${card('Net margin (TTM)', c.ratios.net_margin)}${card('Revenue growth (latest FY)', c.ratios.revenue_growth_fy)}
+      ${card('Cash', s.cash)}${card('Long-term debt', s.debt_noncurrent)}${card('Equity', s.equity)}${card('Debt / equity', c.ratios.debt_to_equity)}${card('Shares outstanding', s.shares_outstanding)}</div>
+    <h2>Annual figures <span class="muted small">(FM-1, from SEC filings)</span></h2>${statementTable(c.statements.lines, 'FY')}
+    <h2>Quarterly figures</h2>${statementTable(c.statements.lines, 'Q')}
+    <h2>Data checks</h2>
+    <ul class="small">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}</li>`).join('')}
+      <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
+      ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
+}
+
+async function sector(id) {
+  const s = await get(`data/sectors/${encodeURIComponent(id)}.json`);
+  const r = s.rollups;
+  const roll = (label, f) => card(label, f, f?.available ? `<div class="small muted">${f.members_used} of ${f.members_total} companies</div>` : '');
+  app.innerHTML = `<h1>${esc(s.name)}</h1><p class="sub">${esc(s.why)} · reference ETF ${esc(s.etf)} · ${esc(s.rule_version)}</p>
+    ${backdrop(s.macro)}
+    <h2>${esc(s.etf)}</h2><div class="grid">${card('1-year total return', s.etf_returns['1y'] ?? s.etf_returns)}${card('3-year total return', s.etf_returns['3y'] ?? s.etf_returns)}${card('5-year total return', s.etf_returns['5y'] ?? s.etf_returns)}</div>
+    <h2>Tracked companies</h2>
+    ${s.companies.length ? `<div class="scroll"><table><thead><tr><th>Company</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>Operating margin</th><th>1-year return</th></tr></thead><tbody>
+      ${s.companies.map(c => `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.operating_margin)}</td><td>${val(c.return_1y)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet. Look one up to add it.</p>'}
+    <h2>Rollups</h2>${r.available === false ? `<p class="muted">${esc(r.reason)}</p>` : `<div class="grid">${roll('Aggregate P/E', r.pe_aggregate)}${roll('Median P/E', r.pe_median)}${roll('Median EV / sales', r.ev_sales_median)}${roll('Median operating margin', r.operating_margin_median)}${roll('Median revenue growth', r.revenue_growth_median)}${roll('Median debt / equity', r.debt_to_equity_median)}${roll('Median 1-year return', r.return_1y_median)}</div>`}`;
+}
+
+// ---------- lookup ----------
+let tickerList;
+async function tickers() { tickerList ??= await get('data/tickers.json').catch(() => []); return tickerList; }
+const q = document.getElementById('q'), dl = document.getElementById('tickers');
+q.addEventListener('input', async () => {
+  const s = q.value.trim().toUpperCase(); if (s.length < 1) return;
+  const hits = (await tickers()).filter(([t, n]) => t.startsWith(s) || n.toUpperCase().includes(s)).slice(0, 12);
+  dl.innerHTML = hits.map(([t, n]) => `<option value="${esc(t)}">${esc(n)}</option>`).join('');
+});
+document.getElementById('lookup').addEventListener('submit', async e => {
+  e.preventDefault();
+  const s = q.value.trim().toUpperCase().replace(/[./]/g, '-'); if (!s) return;
+  const list = await tickers();
+  const hit = list.find(([t]) => t === s) ?? list.find(([, n]) => n.toUpperCase().includes(s));
+  location.hash = `#/company/${encodeURIComponent(hit ? hit[0] : s)}`;
+});
+
+async function lookupStart(t) {
+  const list = await tickers();
+  const known = list.find(([x]) => x === t);
+  if (list.length && !known) { app.innerHTML = `<h1>${esc(t)}</h1><p>No SEC-registered company has that ticker. Try the company name in the box above.</p>`; return; }
+  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span class="muted">${esc(t)}</span></h1><p>Not researched yet. Gathering filings and prices now; this takes about 2 to 3 minutes the first time.</p><p class="muted small" id="lk">Starting…</p>`;
+  const status = m => { const el = document.getElementById('lk'); if (el) el.textContent = m; };
+  try {
+    const r = await fetch('api/lookup', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({ticker: t})});
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) { status(`Could not start: ${body.error ?? r.status}`); return; }
+  } catch (e) { status(`Could not start: ${e.message}`); return; }
+  const started = Date.now();
+  const poll = async () => {
+    if (!location.hash.endsWith(`/${encodeURIComponent(t)}`)) return;
+    const ok = await fetch(`data/companies/${encodeURIComponent(t)}.json`, {method: 'HEAD', cache: 'no-store'}).then(r => r.ok).catch(() => false);
+    if (ok) return route();
+    const min = Math.round((Date.now() - started) / 60000);
+    if (min >= 10) return status('Still not ready after 10 minutes. The run may have failed; check the Actions tab of the stock-research repository.');
+    status(`Building… ${min ? `${min} min` : 'under a minute'} so far.`);
+    setTimeout(poll, 15000);
+  };
+  setTimeout(poll, 15000);
+}
+
+// ---------- router ----------
+async function route() {
+  facts.clear();
+  const [, kind, id] = location.hash.split('/').map(decodeURIComponent);
+  try {
+    if (kind === 'company' && id) await company(id.toUpperCase());
+    else if (kind === 'sector' && id) await sector(id);
+    else await home();
+  } catch (e) { app.innerHTML = `<p>Could not load this page (${esc(e.message)}).</p>`; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+get('data/index.json').then(ix => { document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
+route();

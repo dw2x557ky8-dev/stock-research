@@ -30,10 +30,10 @@ macro snap.  ─┘    and retrieved_at      unit checks         sector rollups 
                                          (rejects recorded)                         Pages behind Access
 ```
 
-- **Store**: one SQLite file (`node:sqlite`, as the dashboard uses) holding raw-artifact records,
-  normalized facts, prices and rejections. Its durable copy is a release asset with a `.sha256`,
-  restored and verified at the start of each run (the dashboard's `store-release.sh` pattern).
-  Nothing large is committed to git.
+- **Store**: none in v1. SEC filings never change once filed and Tiingo history is re-served in
+  full, so each run re-fetches and records each file's URL, SHA-256 and retrieval time. The exact
+  macro snapshot behind each build is kept beside the research snapshot (section 8). A SQLite store,
+  as the dashboard has, is added only if a source turns out to change history silently.
 - **Schedule**: a daily run after the US close (about 18:30 New York) for prices, filings and a new
   snapshot, plus a manual "add company" run. Filings arrive at most a few times a quarter per
   company; prices once a day. More frequent runs add nothing.

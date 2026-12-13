@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock research</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Stock research</a>
+  <form id="lookup" class="lookup" autocomplete="off">
+    <input id="q" name="q" list="tickers" placeholder="Look up a ticker or company" aria-label="Ticker or company name">
+    <datalist id="tickers"></datalist>
+    <button type="submit">Look up</button>
+  </form>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+<footer id="foot" class="muted"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

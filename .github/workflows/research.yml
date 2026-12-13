@@ -1,0 +1,84 @@
+name: Research build
+run-name: ${{ inputs.ticker && format('lookup {0}', inputs.ticker) || 'daily build' }}
+
+# Daily after the US close (18:45 New York in winter, 19:45 in summer), and on demand from the
+# site's lookup box (functions/api/lookup.js dispatches this workflow with a ticker).
+on:
+  schedule:
+    - cron: '45 23 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: Ticker to add and research (leave empty to rebuild the tracked list)
+        type: string
+        default: ''
+
+# One build at a time; a lookup waits for a running build rather than cancelling it.
+concurrency:
+  group: research-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit the tracked list, publish research-snapshot release assets
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CF_PAGES_PROJECT: stock-research
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        env:
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TICKER: ${{ inputs.ticker }}
+        run: node scripts/run.mjs --out dist ${TICKER:+--add "$TICKER"}
+
+      - name: Save the tracked list
+        if: inputs.ticker != ''
+        run: |
+          if ! git diff --quiet config/coverage.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Track ${{ inputs.ticker }} (lookup)" config/coverage.json
+            git push origin HEAD:main
+          fi
+
+      - name: Publish research snapshot
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/publish-release.sh dist
+
+      - name: Create Pages project if missing
+        if: env.HAS_CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch=main || echo "Project exists or could not be created; deploy will report it."
+
+      # Private site: Cloudflare Pages behind Cloudflare Access. Deploying from the repo root
+      # includes functions/ (the lookup endpoint).
+      - name: Publish private site
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true

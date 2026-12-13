@@ -1,0 +1,57 @@
+:root {
+  --surface: #ffffff; --surface-2: #f6f6f4; --border: #e2e2de;
+  --text: #191919; --text-2: #666666; --link: #1b64be;
+  --series-1: #257de0; --grid: #ececea;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --bad: #dc3c3d;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text); background: var(--surface);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #191919; --surface-2: #222221; --border: #383838; --text: #efefef; --text-2: #9c9c9c; --link: #84b9f3; --series-1: #338ced; --grid: #2c2c2c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--text-2); }
+.small { font-size: 13px; }
+.top { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--border); }
+.brand { font-weight: 650; color: var(--text); }
+.lookup { display: flex; gap: 8px; }
+.lookup input { width: min(340px, 60vw); padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.lookup button, button.link { padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 24px 40px; }
+footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 28px 0 10px; }
+h3 { font-size: 14px; margin: 0 0 6px; }
+.sub { color: var(--text-2); margin: 0 0 16px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.card .label { color: var(--text-2); font-size: 13px; }
+.card .value { font-size: 20px; font-weight: 600; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.panel { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface-2); margin: 12px 0 8px; }
+.panel .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tone { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.tone::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--text-2); flex: none; }
+.tone.good::before { background: var(--good); }
+.tone.warn::before { background: var(--warn); border-radius: 1px; transform: rotate(45deg); }
+.tone.bad::before { background: var(--bad); border-radius: 1px; }
+.tone.neutral::before { background: var(--text-2); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--text-2); font-size: 13px; }
+.scroll { overflow-x: auto; }
+.na { color: var(--text-2); cursor: help; border-bottom: 1px dotted var(--text-2); }
+.src { cursor: pointer; }
+.src:hover { background: var(--surface-2); }
+.warnbox { border-left: 3px solid var(--warn); padding: 8px 12px; background: var(--surface-2); margin: 10px 0; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 260px; }
+.chart .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 12px; white-space: nowrap; display: none; }
+.ranges { display: flex; gap: 6px; margin: 6px 0; }
+.ranges button { padding: 3px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; }
+.ranges button[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+dialog { border: 1px solid var(--border); border-radius: 10px; max-width: min(720px, 92vw); background: var(--surface); color: var(--text); }
+dialog pre { white-space: pre-wrap; font-size: 12px; background: var(--surface-2); padding: 10px; border-radius: 6px; max-height: 60vh; overflow: auto; }

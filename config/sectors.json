@@ -1,0 +1,367 @@
+{
+ "version": "SM-1",
+ "note": "Sector map and macro links (docs/ARCHITECTURE.md section 6). A change to any mapping is a new version.",
+ "outlook_modules": {
+  "G": "growth",
+  "I": "inflation",
+  "C": "consumer"
+ },
+ "sectors": [
+  {
+   "id": "financials",
+   "name": "Financials",
+   "etf": "XLF",
+   "modules": [
+    "rates",
+    "fed",
+    "credit"
+   ],
+   "why": "Net interest margins, curve shape and loan losses"
+  },
+  {
+   "id": "real_estate",
+   "name": "Real estate",
+   "etf": "XLRE",
+   "modules": [
+    "rates",
+    "housing",
+    "credit"
+   ],
+   "why": "Financing costs and property demand"
+  },
+  {
+   "id": "utilities",
+   "name": "Utilities",
+   "etf": "XLU",
+   "modules": [
+    "rates",
+    "inflation"
+   ],
+   "why": "Bond-like valuation and regulated cost pass-through"
+  },
+  {
+   "id": "technology",
+   "name": "Technology",
+   "etf": "XLK",
+   "modules": [
+    "rates",
+    "financial_conditions",
+    "growth"
+   ],
+   "why": "Long-duration cash flows and risk appetite"
+  },
+  {
+   "id": "communication",
+   "name": "Communication",
+   "etf": "XLC",
+   "modules": [
+    "consumer",
+    "growth",
+    "financial_conditions"
+   ],
+   "why": "Advertising budgets and consumer demand"
+  },
+  {
+   "id": "consumer_discretionary",
+   "name": "Consumer discretionary",
+   "etf": "XLY",
+   "modules": [
+    "consumer",
+    "labor"
+   ],
+   "nominal_spending": true,
+   "why": "Household income and spending"
+  },
+  {
+   "id": "consumer_staples",
+   "name": "Consumer staples",
+   "etf": "XLP",
+   "modules": [
+    "inflation",
+    "consumer"
+   ],
+   "why": "Input costs against pricing power"
+  },
+  {
+   "id": "industrials",
+   "name": "Industrials",
+   "etf": "XLI",
+   "modules": [
+    "growth",
+    "global_transmission",
+    "fiscal"
+   ],
+   "why": "Capital spending, trade and public spending"
+  },
+  {
+   "id": "materials",
+   "name": "Materials",
+   "etf": "XLB",
+   "modules": [
+    "global_transmission",
+    "inflation",
+    "growth"
+   ],
+   "why": "Commodity demand and prices"
+  },
+  {
+   "id": "energy",
+   "name": "Energy",
+   "etf": "XLE",
+   "modules": [
+    "inflation",
+    "global_transmission",
+    "markets_cross_asset"
+   ],
+   "why": "Oil and gas prices and the dollar"
+  },
+  {
+   "id": "health_care",
+   "name": "Health care",
+   "etf": "XLV",
+   "modules": [
+    "fiscal",
+    "labor"
+   ],
+   "why": "Public spending and wage costs; defensive"
+  }
+ ],
+ "sic": [
+  [
+   1311,
+   1389,
+   "energy"
+  ],
+  [
+   2830,
+   2836,
+   "health_care"
+  ],
+  [
+   2840,
+   2844,
+   "consumer_staples"
+  ],
+  [
+   2900,
+   2999,
+   "energy"
+  ],
+  [
+   3570,
+   3579,
+   "technology"
+  ],
+  [
+   3630,
+   3639,
+   "consumer_discretionary"
+  ],
+  [
+   3710,
+   3716,
+   "consumer_discretionary"
+  ],
+  [
+   3841,
+   3851,
+   "health_care"
+  ],
+  [
+   5122,
+   5122,
+   "health_care"
+  ],
+  [
+   5140,
+   5149,
+   "consumer_staples"
+  ],
+  [
+   5171,
+   5172,
+   "energy"
+  ],
+  [
+   5400,
+   5499,
+   "consumer_staples"
+  ],
+  [
+   5912,
+   5912,
+   "consumer_staples"
+  ],
+  [
+   6500,
+   6553,
+   "real_estate"
+  ],
+  [
+   6798,
+   6798,
+   "real_estate"
+  ],
+  [
+   7310,
+   7319,
+   "communication"
+  ],
+  [
+   7370,
+   7379,
+   "technology"
+  ],
+  [
+   7800,
+   7899,
+   "communication"
+  ],
+  [
+   1000,
+   1499,
+   "materials"
+  ],
+  [
+   1500,
+   1799,
+   "industrials"
+  ],
+  [
+   2000,
+   2199,
+   "consumer_staples"
+  ],
+  [
+   2200,
+   2399,
+   "consumer_discretionary"
+  ],
+  [
+   2400,
+   2499,
+   "materials"
+  ],
+  [
+   2500,
+   2599,
+   "consumer_discretionary"
+  ],
+  [
+   2600,
+   2699,
+   "materials"
+  ],
+  [
+   2700,
+   2799,
+   "communication"
+  ],
+  [
+   2800,
+   2899,
+   "materials"
+  ],
+  [
+   3000,
+   3099,
+   "materials"
+  ],
+  [
+   3100,
+   3199,
+   "consumer_discretionary"
+  ],
+  [
+   3200,
+   3399,
+   "materials"
+  ],
+  [
+   3400,
+   3599,
+   "industrials"
+  ],
+  [
+   3600,
+   3699,
+   "technology"
+  ],
+  [
+   3700,
+   3799,
+   "industrials"
+  ],
+  [
+   3800,
+   3899,
+   "technology"
+  ],
+  [
+   3900,
+   3999,
+   "consumer_discretionary"
+  ],
+  [
+   4000,
+   4799,
+   "industrials"
+  ],
+  [
+   4800,
+   4899,
+   "communication"
+  ],
+  [
+   4900,
+   4949,
+   "utilities"
+  ],
+  [
+   4950,
+   4959,
+   "industrials"
+  ],
+  [
+   4960,
+   4999,
+   "utilities"
+  ],
+  [
+   5000,
+   5199,
+   "industrials"
+  ],
+  [
+   5200,
+   5999,
+   "consumer_discretionary"
+  ],
+  [
+   6000,
+   6799,
+   "financials"
+  ],
+  [
+   7000,
+   7299,
+   "consumer_discretionary"
+  ],
+  [
+   7900,
+   7999,
+   "consumer_discretionary"
+  ],
+  [
+   8000,
+   8099,
+   "health_care"
+  ],
+  [
+   7300,
+   8999,
+   "industrials"
+  ]
+ ],
+ "sic_note": "[from, to, sector] SIC code ranges, first match wins. SIC is the SEC's own industry code; GICS is licensed and not used."
+}

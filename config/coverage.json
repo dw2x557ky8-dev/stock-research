@@ -1,0 +1,9 @@
+{
+  "note": "Tracked companies: preloaded ones plus every company looked up. The daily run refreshes all of them. sector overrides the SIC-based sector (SM-1) where SIC is misleading; each override says why.",
+  "companies": [
+    {"ticker": "AAPL", "preloaded": true},
+    {"ticker": "GOOG", "preloaded": true, "sector": "communication", "why": "SIC 7370 (computer services) would put Alphabet in technology; most of its revenue is advertising."},
+    {"ticker": "MP", "preloaded": true},
+    {"ticker": "BRK-B", "preloaded": true}
+  ]
+}
