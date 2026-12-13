@@ -13,6 +13,8 @@ export const companyFactsUrl = cik => `https://data.sec.gov/api/xbrl/companyfact
 
 // GET a JSON file and keep what provenance needs: bytes, SHA-256, URL and time.
 export async function getJson(url, {userAgent, fetch = globalThis.fetch, now = () => new Date()} = {}) {
+  // A secret pasted on two lines (name, then email) would be an invalid header: join it into one.
+  userAgent = String(userAgent ?? '').replace(/\s+/g, ' ').trim();
   if (!userAgent || !/@/.test(userAgent)) throw Error('SEC_USER_AGENT must name you and a contact email (SEC fair access policy)');
   const wait = last + MIN_GAP_MS - Date.now();
   if (wait > 0) await pause(wait);
