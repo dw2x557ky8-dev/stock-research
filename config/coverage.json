@@ -22,6 +22,10 @@
     {
       "ticker": "META",
       "added": "2026-12-13"
+    },
+    {
+      "ticker": "MSFT",
+      "added": "2026-12-13"
     }
   ]
 }
