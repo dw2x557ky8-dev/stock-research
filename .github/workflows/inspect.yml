@@ -1,0 +1,21 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/project-thread-krjh19]
+    paths: [.github/workflows/inspect.yml]
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - env: {SEC_USER_AGENT: '${{ secrets.SEC_USER_AGENT }}'}
+        run: |
+          node scripts/inspect.mjs BRK-B eps_diluted 2025-01-01
+          node scripts/inspect.mjs BRK-B net_income 2025-06-01
+          node -e '
+          const {getJson,companyFactsUrl}=await import("./sources/edgar.mjs");
+          const f=(await getJson(companyFactsUrl("0001067983"),{userAgent:process.env.SEC_USER_AGENT})).json;
+          for (const [ns,c] of Object.entries(f.facts)) for (const [k,v] of Object.entries(c)) if (/share|PerShare/i.test(k)) { const rows=Object.values(v.units).flat(); const last=rows.sort((a,b)=>a.end.localeCompare(b.end)).at(-1); console.log(ns+":"+k, Object.keys(v.units).join(","), last.end, last.val, last.form); }
+          ' --input-type=module
