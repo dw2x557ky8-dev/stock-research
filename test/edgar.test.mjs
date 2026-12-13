@@ -10,10 +10,12 @@ const facts = load('./fixtures/companyfacts-synthetic.json');
 const fm = load('../config/concepts.json');
 const sectors = load('../config/sectors.json');
 
-test('period types: a year, a quarter, and year-to-date columns skipped', () => {
+test('period types: a year, a quarter and year-to-date columns', () => {
   assert.equal(periodType('2025-01-01', '2025-12-31'), 'FY');
   assert.equal(periodType('2025-04-01', '2025-06-30'), 'Q');
-  assert.equal(periodType('2025-01-01', '2025-06-30'), null);
+  assert.equal(periodType('2025-01-01', '2025-06-30'), 'H');
+  assert.equal(periodType('2025-01-01', '2025-09-30'), '9M');
+  assert.equal(periodType('2025-01-01', '2025-02-28'), null);
 });
 
 test('only filings before the cutoff count, and a restatement replaces the earlier value', () => {
@@ -54,11 +56,45 @@ test('the balance sheet identity is checked; a failure hides the balance sheet w
   const ok = buildStatements(facts, fm, {cutoff: '2026-03-01T00:00:00Z'});
   assert.ok(ok.checks.every(c => c.ok), JSON.stringify(ok.checks));
   assert.equal(ok.lines.cash.latest.value, 300);
+  // Parts that do not add up while the filed total balances: shown, with a warning.
+  const parts = structuredClone(facts);
+  parts.facts['us-gaap'].Liabilities.units.USD[0].val = 1100;
+  const w = buildStatements(parts, fm, {cutoff: '2026-03-01T00:00:00Z'});
+  assert.equal(w.lines.cash.latest.value, 300);
+  assert.match(w.checks.find(c => !c.ok).warning, /filed total balances/);
+  // Temporary equity closes the gap.
+  parts.facts['us-gaap'].TemporaryEquityCarryingAmountAttributableToParent = {units: {USD: [{end: '2025-12-31', val: 100, accn: '0000000001-25-000012', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20'}]}};
+  assert.ok(buildStatements(parts, fm, {cutoff: '2026-03-01T00:00:00Z'}).checks.every(c => c.ok));
+  // Assets that do not equal the filed total: the balance sheet is hidden with the reason.
   const bad = structuredClone(facts);
-  bad.facts['us-gaap'].Liabilities.units.USD[0].val = 1500;
+  bad.facts['us-gaap'].LiabilitiesAndStockholdersEquity.units.USD[0].val = 2500;
   const s = buildStatements(bad, fm, {cutoff: '2026-03-01T00:00:00Z'});
   assert.equal(s.lines.cash.latest.available, false);
-  assert.match(s.lines.cash.latest.reason, /fails identity:assets=liabilities\+equity/);
+  assert.match(s.lines.cash.latest.reason, /fails identity:assets=liabilities\+equity\(total\)/);
+});
+
+test('quarters come from year-to-date columns, and old values are not shown as latest', () => {
+  const ytd = structuredClone(facts);
+  const r = (val, start, end, accn, filed, fp) => ({start, end, val, accn, fy: 2025, fp, form: fp === 'FY' ? '10-K' : '10-Q', filed});
+  ytd.facts['us-gaap'].NetCashProvidedByUsedInOperatingActivities = {units: {USD: [
+    r(50, '2025-01-01', '2025-03-31', '0000000001-25-000002', '2025-05-01', 'Q1'), r(110, '2025-01-01', '2025-06-30', '0000000001-25-000005', '2025-08-01', 'Q2'),
+    r(180, '2025-01-01', '2025-09-30', '0000000001-25-000008', '2025-11-01', 'Q3'), r(260, '2025-01-01', '2025-12-31', '0000000001-25-000012', '2026-02-20', 'FY')]}};
+  const s = buildStatements(ytd, fm, {cutoff: '2026-03-01T00:00:00Z'});
+  const q = s.lines.operating_cash_flow.series.filter(f => f.period.type === 'Q').map(f => f.value);
+  assert.deepEqual(q, [50, 60, 70, 80]);
+  assert.match(s.lines.operating_cash_flow.series.find(f => f.period.end === '2025-06-30' && f.period.type === 'Q').calculation.formula, /^H to 2025-06-30 - Q to 2025-03-31$/);
+  assert.equal(s.lines.operating_cash_flow.ttm.value, 260);
+  const old = buildStatements(ytd, fm, {cutoff: '2027-06-01T00:00:00Z'});
+  assert.match(old.lines.operating_cash_flow.ttm.reason, /more than 200 days before the cutoff/);
+  assert.match(old.lines.cash.latest.reason, /more than 200 days before the cutoff/);
+});
+
+test('gross profit is derived where only revenue and cost of revenue are filed', () => {
+  const g = structuredClone(facts);
+  g.facts['us-gaap'].CostOfRevenue = {units: {USD: [{start: '2025-01-01', end: '2025-12-31', val: 600, accn: '0000000001-25-000012', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20'}]}};
+  const gp = buildStatements(g, fm, {cutoff: '2026-03-01T00:00:00Z'}).lines.gross_profit.series.find(f => f.period.type === 'FY' && f.period.end === '2025-12-31');
+  assert.equal(gp.value, 500);
+  assert.equal(gp.calculation.formula, 'revenue - cost_of_revenue');
 });
 
 test('a company with no filings yet is unavailable with reasons, never null', () => {

@@ -165,10 +165,10 @@ async function company(t) {
     <h2>Profitability and balance sheet</h2>
     <div class="grid">${card('Gross margin (TTM)', c.ratios.gross_margin)}${card('Operating margin (TTM)', c.ratios.operating_margin)}${card('Net margin (TTM)', c.ratios.net_margin)}${card('Revenue growth (latest FY)', c.ratios.revenue_growth_fy)}
       ${card('Cash', s.cash)}${card('Long-term debt', s.debt_noncurrent)}${card('Equity', s.equity)}${card('Debt / equity', c.ratios.debt_to_equity)}${card('Shares outstanding', s.shares_outstanding)}</div>
-    <h2>Annual figures <span class="muted small">(FM-1, from SEC filings)</span></h2>${statementTable(c.statements.lines, 'FY')}
+    <h2>Annual figures <span class="muted small">(${esc(c.statements.method)}, from SEC filings)</span></h2>${statementTable(c.statements.lines, 'FY')}
     <h2>Quarterly figures</h2>${statementTable(c.statements.lines, 'Q')}
     <h2>Data checks</h2>
-    <ul class="small">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}</li>`).join('')}
+    <ul class="small">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
       ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
 }

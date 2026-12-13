@@ -108,7 +108,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, now `FM-2`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the

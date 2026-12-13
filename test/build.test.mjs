@@ -9,7 +9,7 @@ import {checkResearchSnapshot, findNulls} from '../lib/research-snapshot.mjs';
 test('offline build writes a valid research-snapshot/1, company, sector and index files', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rs-'));
   try {
-    const r = spawnSync(process.execPath, ['scripts/run.mjs', '--fixture', '--out', out, '--cutoff', '2026-12-13T12:00:00Z'], {encoding: 'utf8', cwd: new URL('..', import.meta.url).pathname});
+    const r = spawnSync(process.execPath, ['scripts/run.mjs', '--fixture', '--out', out, '--cutoff', '2026-06-01T00:00:00Z'], {encoding: 'utf8', cwd: new URL('..', import.meta.url).pathname});
     assert.equal(r.status, 0, r.stderr);
     const snap = JSON.parse(fs.readFileSync(path.join(out, 'research-snapshot.json')));
     assert.deepEqual(checkResearchSnapshot(snap), []);
