@@ -228,34 +228,8 @@ function part2(d) {
     ? `<blockquote class="quote10k">${i.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}${i.complete ? '' : '<p class="muted">[…]</p>'}</blockquote>
       <p class="foot">${esc(d.method)}: ${esc(i.label)}. ${esc(i.heading)}, ${filed}. Quoted: the first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words; the rest is in the filing.</p>`
     : `<p class="muted">10-K description: ${esc(i?.reason ?? 'not available')}${filed ? ` (${filed})` : ''}</p>`;
-  return `<div class="grid facts">${facts}</div>${aiSummary(d.ai_summary)}<h3>In its own words</h3>${quote}`;
+  return `<div class="grid facts">${facts}</div><h3>In its own words</h3>${quote}`;
 }
-
-// Part 2 stage 2 (AI-1): Claude's summary of Item 1; every sentence cites the 10-K paragraphs it
-// rests on, and the cited passages are shown below it word for word.
-function aiSummary(a) {
-  if (!a) return '';
-  if (!a.available) return `<h3>AI summary</h3><p class="muted small">${esc(a.reason)}</p>`;
-  const id = `ai${++factId}`;
-  const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${c.paragraph}" title="${esc(`"${c.quote}"`)}">P${c.paragraph}</a>`).join('');
-  const list = xs => `<ul class="ai">${xs.map(x => `<li>${esc(x.text)} ${cites(x)}</li>`).join('')}</ul>`;
-  const src = a.source, u = a.usage;
-  return `<h3>AI summary <span class="tag ai-tag">AI</span></h3>
-    ${list(a.summary)}
-    ${a.edge.length ? `<h3>What it says sets it apart</h3>${list(a.edge)}` : '<p class="muted small">Item 1 does not say what sets the company apart.</p>'}
-    <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.paragraphs_cited.length})</summary>
-      ${a.paragraphs_cited.map(p => `<blockquote class="quote10k" data-p="${p.paragraph}"><p><b>P${p.paragraph}</b> ${esc(p.text)}</p></blockquote>`).join('')}</details>
-    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.form)} filed ${esc(src.filed)}</a>` : 'the 10-K'}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} sentence${a.removed.length > 1 ? 's' : ''} removed for failing the citation check.` : ''}</p>`;
-}
-document.addEventListener('click', e => {
-  const c = e.target.closest('a.cite'); if (!c) return;
-  e.preventDefault();
-  const box = document.getElementById(c.dataset.ai); if (!box) return;
-  box.open = true;
-  const q = box.querySelector(`blockquote[data-p="${c.dataset.p}"]`);
-  box.querySelectorAll('blockquote').forEach(b => b.classList.toggle('hit', b === q));
-  q?.scrollIntoView({behavior: 'smooth', block: 'center'});
-});
 
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
@@ -385,7 +359,7 @@ async function company(t) {
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
-    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
+    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')})</span></h2></summary>${part2(c.part2)}</details>
     <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4)</span></h2></summary>${part3(c.part3)}</details>
     <h2>Macro links</h2>${backdrop(c.backdrop)}
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
