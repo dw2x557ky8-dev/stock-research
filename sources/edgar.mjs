@@ -106,24 +106,26 @@ export async function coverShares(cik, submissions, {userAgent, fetch = globalTh
 
 
 // The latest annual report (10-K; 10-K/A only when no original is listed) and its main document.
-export function latestAnnualReport(submissions) {
+// The registrant's 10-Ks, newest first (a 10-K/A only stands in for a year with no original).
+export function annualReports(submissions) {
   const r = submissions?.filings?.recent;
-  if (!r) return undefined;
-  let amended;
+  if (!r) return [];
+  const out = [], amended = [];
   for (let i = 0; i < r.form.length; i++) {
     const f = {form: r.form[i], accession: r.accessionNumber[i], filed: r.filingDate[i], period: r.reportDate[i], primary: r.primaryDocument[i]};
     if (!/\.html?$/i.test(f.primary ?? '')) continue;
-    if (f.form === '10-K') return f;
-    if (f.form === '10-K/A' && !amended) amended = f;
+    if (f.form === '10-K') out.push(f);
+    else if (f.form === '10-K/A') amended.push(f);
   }
-  return amended;
+  for (const a of amended) if (!out.some(f => f.period === a.period)) out.push(a);
+  return out.sort((x, y) => (y.filed > x.filed) - (y.filed < x.filed));
 }
-export const documentUrl = (cik, filing) => `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}/${filing.primary}`;
+export const latestAnnualReport = submissions => annualReports(submissions)[0];
 
-// Fetch the 10-K's main HTML document, with its provenance.
-export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date()} = {}) {
-  const filing = latestAnnualReport(submissions);
-  if (!filing) return {available: false, reason: 'No 10-K among this registrant\'s recent SEC filings (foreign companies file a 20-F or 40-F instead)'};
+// which = 0 for the latest 10-K, 1 for the one before it.
+export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date(), which = 0} = {}) {
+  const filing = annualReports(submissions)[which];
+  if (!filing) return {available: false, reason: which ? 'No earlier 10-K among this registrant\'s recent SEC filings' : 'No 10-K among this registrant\'s recent SEC filings (foreign companies file a 20-F or 40-F instead)'};
   const url = documentUrl(cik, filing);
   const wait = last + MIN_GAP_MS - Date.now();
   if (wait > 0) await pause(wait);

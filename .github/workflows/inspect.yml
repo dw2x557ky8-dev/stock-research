@@ -1,0 +1,19 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/ai-summary-1797260699]
+    paths: [.github/workflows/inspect.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: npm test && node scripts/ai-inputs.mjs AAPL GOOG MP BRK-B KO JPM MSFT
+# run 1

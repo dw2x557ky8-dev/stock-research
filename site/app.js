@@ -231,21 +231,23 @@ function part2(d) {
   return `<div class="grid facts">${facts}</div>${aiSummary(d.ai_summary)}<h3>In its own words</h3>${quote}`;
 }
 
-// Part 2 stage 2 (AI-1): Claude's summary of Item 1; every sentence cites the 10-K paragraphs it
-// rests on, and the cited passages are shown below it word for word.
+// Part 2 stage 2 (AI-1): Claude's summary of the 10-K in fixed fields; every item cites the filing
+// paragraphs it quotes, and the cited passages are shown below word for word.
 function aiSummary(a) {
   if (!a) return '';
   if (!a.available) return `<h3>AI summary</h3><p class="muted small">${esc(a.reason)}</p>`;
   const id = `ai${++factId}`;
-  const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${c.paragraph}" title="${esc(`"${c.quote}"`)}">P${c.paragraph}</a>`).join('');
-  const list = xs => `<ul class="ai">${xs.map(x => `<li>${esc(x.text)} ${cites(x)}</li>`).join('')}</ul>`;
-  const src = a.source, u = a.usage;
+  const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${esc(c.id)}" title="${esc(`"${c.quote}"`)}">${esc(c.id)}</a>`).join('');
+  const field = f => `<div class="ai-field"><div class="label">${esc(f.title)}</div>${f.items.length
+    ? `<ul class="ai">${f.items.map(x => `<li>${esc(x.text)} ${cites(x)}</li>`).join('')}</ul>` : `<p class="muted small">${esc(f.note)}</p>`}</div>`;
+  const src = a.source, prior = a.prior_source, u = a.usage;
+  const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.form)} filed ${esc(s.filed)}</a>`;
+  const where = p => p.removed ? 'last year\'s 10-K, no longer in the latest' : `${p.section === '1A' ? 'Item 1A. Risk Factors' : 'Item 1. Business'}${p.new ? ', new this year' : ''}`;
   return `<h3>AI summary <span class="tag ai-tag">AI</span></h3>
-    ${list(a.summary)}
-    ${a.edge.length ? `<h3>What it says sets it apart</h3>${list(a.edge)}` : '<p class="muted small">Item 1 does not say what sets the company apart.</p>'}
-    <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.paragraphs_cited.length})</summary>
-      ${a.paragraphs_cited.map(p => `<blockquote class="quote10k" data-p="${p.paragraph}"><p><b>P${p.paragraph}</b> ${esc(p.text)}</p></blockquote>`).join('')}</details>
-    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.form)} filed ${esc(src.filed)}</a>` : 'the 10-K'}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} sentence${a.removed.length > 1 ? 's' : ''} removed for failing the citation check.` : ''}</p>`;
+    <div class="ai-grid">${a.fields.map(field).join('')}</div>
+    <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.passages.length})</summary>
+      ${a.passages.map(p => `<blockquote class="quote10k" data-p="${esc(p.id)}"><p><b>${esc(p.id)}</b> <span class="muted small">${esc(where(p))}</span><br>${esc(p.text)}</p></blockquote>`).join('')}</details>
+    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? link(src) : 'the 10-K'}${prior ? `, compared with ${link(prior)}` : ''}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} item${a.removed.length > 1 ? 's' : ''} dropped by the quote check: ${a.removed.map(r => `${esc(r.field)} (${esc(r.reason)})`).join('; ')}.` : ''}</p>`;
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('a.cite'); if (!c) return;

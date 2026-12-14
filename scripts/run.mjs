@@ -22,8 +22,8 @@ import {buildSectors} from '../lib/sectors.mjs';
 import {loadSectorMap} from '../lib/sector-map.mjs';
 import {macroBackdrop} from '../lib/backdrop.mjs';
 import {loadSp500} from '../lib/market.mjs';
-import {htmlToBlocks, extractItem1} from '../lib/business.mjs';
-import {summarize, METHOD as AI_METHOD, inputHash} from '../lib/summary.mjs';
+import {htmlToBlocks, extractItem} from '../lib/business.mjs';
+import {summarize, METHOD as AI_METHOD} from '../lib/summary.mjs';
 import {buildResearchSnapshot, checkResearchSnapshot} from '../lib/research-snapshot.mjs';
 
 const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
@@ -47,18 +47,25 @@ const sec = url => getJson(url, {userAgent: env.SEC_USER_AGENT});
 const aiFile = opt('--summaries') ? path.join(path.resolve(opt('--summaries')), 'ai-summaries.json') : undefined;
 const aiCache = aiFile && fs.existsSync(aiFile) ? JSON.parse(fs.readFileSync(aiFile, 'utf8')) : {format: 'ai-summaries/1', companies: {}};
 let aiBudget = Number(env.AI_MAX_NEW ?? 8);
-function aiSummary(ticker, name, annual) {
+async function aiSummary(ticker, name, annual, fetchPrior) {
   if (!annual?.available) return {available: false, reason: `No 10-K: ${annual?.reason ?? 'not fetched'}`};
-  const item1 = extractItem1(htmlToBlocks(annual.html), {maxWords: Infinity});
+  const blocks = htmlToBlocks(annual.html);
+  const item1 = extractItem(blocks, '1', {maxWords: Infinity});
   if (!item1.available) return {available: false, reason: `No Item 1 text to summarize: ${item1.reason}`};
+  const item1a = extractItem(blocks, '1A', {maxWords: Infinity});
   const prev = aiCache.companies[ticker];
-  if (prev && prev.method === AI_METHOD && prev.accession === annual.source.accession && prev.input_sha256 === inputHash(item1.paragraphs)) return prev;
+  // Kept until a new 10-K is filed or the method changes; the prior 10-K is fetched only when needed.
+  if (prev && prev.method === AI_METHOD && prev.accession === annual.source.accession) return prev;
   if (!env.CLAUDE_CODE_OAUTH_TOKEN) return {available: false, reason: 'Not written yet: this build has no Claude token'};
   if (aiBudget <= 0) return {available: false, reason: 'Waiting: this run reached its limit of new AI summaries; the next run writes it'};
   aiBudget--;
-  const r = summarize({name, item1, source: annual.source});
-  log(`${ticker}: AI summary ${r.available ? 'written' : `failed: ${r.reason}`}${r.usage ? ` (${r.usage.input_tokens} in, ${r.usage.output_tokens} out tokens)` : ''}`);
-  if (r.available || r.usage) aiCache.companies[ticker] = r;   // a failed citation check is kept; a failed call is retried next run
+  let prior;
+  try { prior = await fetchPrior(); } catch (e) { prior = {available: false, reason: e.message}; }
+  const pb = prior.available ? htmlToBlocks(prior.html) : [];
+  const r = summarize({name, item1, item1a, prior1: prior.available ? extractItem(pb, '1', {maxWords: Infinity}) : prior, prior1a: prior.available ? extractItem(pb, '1A', {maxWords: Infinity}) : prior,
+    source: annual.source, priorSource: prior.source});
+  log(`${ticker}: AI summary ${r.available ? 'written' : `failed: ${r.reason}`}${r.usage ? ` (${r.usage.input_tokens} in, ${r.usage.output_tokens} out tokens; ${r.removed?.length ?? 0} items dropped)` : ''}`);
+  if (r.available || r.usage) aiCache.companies[ticker] = r;   // a failed quote check is kept; a failed call is retried next run
   return r;
 }
 
@@ -108,7 +115,7 @@ async function main() {
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
         companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4}));
-        companies.at(-1).part2.ai_summary = aiSummary(r.ticker, profile.name, annual);
+        companies.at(-1).part2.ai_summary = await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.
         log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);

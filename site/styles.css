@@ -202,3 +202,5 @@ td.spark { width: 150px; min-width: 150px; }
   table.metrics.checks4 td { text-align: left; }
 }
 details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > summary h2 { margin-bottom: 0; }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
+.ai-field .label { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
