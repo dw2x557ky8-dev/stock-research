@@ -164,6 +164,31 @@ Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept m
   latest month at most 75 days old. Shown with its source and month; never used in any value.
 - Filing data older than 5 years stays in the page under "All filed years" and "All filed quarters".
 
+## 5b. Part 3 stage 1: P/E against its own history (`VAL-2`)
+
+`lib/pe-history.mjs` rebuilds the company's daily P/E over the last 5 years and places today's
+P/E in that history. Everything is point in time: on each trading day it uses only figures
+already filed by that day.
+
+- **P/E on day d** = price(d) / (net income over the latest 4 contiguous quarters filed by d /
+  diluted shares of the latest of those quarters). Fourth quarters come from the 10-K minus nine
+  months, as in Part 1. Quarters older than 200 days on day d count as stale.
+- **When a figure was known**: its first filing (`first_filed`, kept by `lineSeries` when a later
+  filing repeats the same period), so a prior-year comparative column does not delay it.
+- **Splits**: price is divided by the splits after day d; shares are multiplied by the splits after
+  the filing *the value was taken from* (a later filing may restate a figure for a split, so the
+  first-filing date would count the split twice).
+- **Shares**: the line named in the share class table, else `diluted_shares`; where a quarter has
+  no share count, net income / diluted EPS of the same quarter stands in (flagged as implied).
+- **Gaps**: days with non-positive trailing earnings, stale quarters or no share count have no
+  P/E; they are counted and shown as gaps, never filled. Fewer than 250 P/E days: unavailable.
+- **Outputs** (`part3.own_pe`): current P/E (unavailable unless the latest trading day has one),
+  5-year median, 25th/75th percentile, rank (share of days at or below today's), the chart
+  (daily for the last year, weekly before) and the splits applied. The page caps the chart axis
+  at 3x the 75th percentile and says so when values run off the top.
+
+The S&P 500 and Fama-French sector comparisons follow in the next PR with the nightly batch.
+
 ## 6. Sectors and their macro links
 
 - **Sectors** (`SM-2`): the Fama-French 12 industries. A company's sector comes only from the SIC
