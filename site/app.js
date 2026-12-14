@@ -313,20 +313,25 @@ function checkRow(name, c) {
   return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
-  const pts = [v.low.per_share, v.middle.per_share, v.high.per_share, v.margin_of_safety_price, v.price];
-  const max = Math.max(...pts) * 1.08, x = n => (n / max * 100).toFixed(2);
   const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: 'VAL-4'}, inputs: v.inputs});
   const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: 'VAL-4'}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
-  return `<div class="vrange" role="img" aria-label="Value range ${fmt(share(v.low))} to ${fmt(share(v.high))}, price ${fmt({value: v.price, unit: 'USD/shares'})}">
-      <div class="vr-band" style="left:${x(v.low.per_share)}%;width:${(x(v.high.per_share) - x(v.low.per_share)).toFixed(2)}%"></div>
-      <div class="vr-mark mid" style="left:${x(v.middle.per_share)}%"></div>
-      <div class="vr-mark mos" style="left:${x(v.margin_of_safety_price)}%"></div>
-      <div class="vr-mark price" style="left:${x(v.price)}%"></div></div>
+  // A price scale split into the three verdict zones (at a discount / fair / expensive), with the
+  // estimated worth range drawn over it and a pin at today's price.
+  const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100));
+  const m = x(v.margin_of_safety_price), h = x(v.high.per_share), lo = x(v.low.per_share), p = x(v.price);
+  const usd = n => `$${Math.round(n).toLocaleString('en-US')}`;
+  const zone = (cls, from, to, name) => `<div class="pz-zone ${cls}" style="left:${from}%;width:${to - from}%">${to - from > (name.length > 5 ? 24 : 12) ? `<span>${name}</span>` : ''}</div>`;
+  return `<div class="pscale" role="img" aria-label="Price ${usd(v.price)} against an estimated worth of ${usd(v.low.per_share)} to ${usd(v.high.per_share)}; at a discount below ${usd(v.margin_of_safety_price)}, expensive above ${usd(v.high.per_share)}">
+      <div class="pz-pin" style="left:${p}%"><span class="${p > 70 ? 'r' : p < 30 ? 'l' : ''}">Price ${usd(v.price)}</span></div>
+      <div class="pz-bar">${zone('good', 0, m, 'discount')}${zone('neutral', m, h, 'fair')}${zone('bad', h, 100, 'expensive')}
+        <div class="pz-worth" style="left:${lo}%;width:${h - lo}%"></div><div class="pz-now" style="left:${p}%"></div></div>
+      <div class="pz-ticks"><span style="left:${m}%">${usd(v.margin_of_safety_price)}</span><span style="left:${lo}%" class="${lo - m < 12 ? 'hide' : ''}">${usd(v.low.per_share)}</span><span style="left:${h}%">${usd(v.high.per_share)}</span></div>
+      <div class="pz-key small muted"><i class="sw worth"></i>estimated worth ${usd(v.low.per_share)}–${usd(v.high.per_share)} · buy-below mark ${usd(v.margin_of_safety_price)}</div></div>
     <div class="grid" style="margin-top:8px">
       ${`<div class="card"><div class="label">Value range per share</div><div class="value">${val(share(v.low, 'low'))}–${val(share(v.high, 'high'))}</div><div class="small muted">what the cash is worth per share if you ask ${v.high.discount_rate}% to ${v.low.discount_rate}% a year</div></div>`}
-      <div class="card"><div class="label"><i class="key mid"></i>Middle value</div><div class="value">${val(share(v.middle, 'middle'))}</div><div class="small muted">the midpoint, asking ${v.middle.discount_rate}% a year</div></div>
-      <div class="card"><div class="label"><i class="key mos"></i>Margin-of-safety mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
-      <div class="card"><div class="label"><i class="key price"></i>Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
+      <div class="card"><div class="label">Middle value</div><div class="value">${val(share(v.middle, 'middle'))}</div><div class="small muted">the midpoint, asking ${v.middle.discount_rate}% a year</div></div>
+      <div class="card"><div class="label">Buy-below mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
+      <div class="card"><div class="label">Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
 }
 function checksPart(k) {
   if (!k) return '';

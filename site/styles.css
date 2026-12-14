@@ -204,3 +204,19 @@ td.spark { width: 150px; min-width: 150px; }
 details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > summary h2 { margin-bottom: 0; }
 .ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
 .ai-field .label { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
+
+/* Price scale (replaces the floating marks): verdict zones, the worth range and a price pin. */
+.pscale { position: relative; padding: 26px 0 4px; margin: 6px 0 4px; }
+.pz-bar { position: relative; height: 22px; }
+.pz-zone { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; overflow: hidden; white-space: nowrap; }
+.pz-zone.good { background: rgba(111, 207, 127, .16); color: var(--good); }
+.pz-zone.neutral { background: rgba(201, 201, 204, .10); color: var(--neutral); }
+.pz-zone.bad { background: rgba(236, 107, 107, .16); color: var(--bad); }
+.pz-worth { position: absolute; top: -3px; height: 28px; border: 1px solid var(--series-1); border-radius: 2px; pointer-events: none; }
+.pz-now { position: absolute; top: -6px; height: 34px; border-left: 2px solid var(--text); }
+.pz-pin { position: absolute; top: 0; height: 20px; }
+.pz-pin span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 700; }
+.pz-pin span.r { transform: translateX(-100%); } .pz-pin span.l { transform: none; }
+.pz-ticks { position: relative; height: 16px; font-size: 10px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pz-ticks span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; } .pz-ticks span.hide { display: none; }
+.pz-key { margin-top: 4px; } .sw.worth { display: inline-block; width: 14px; height: 8px; border: 1px solid var(--series-1); margin-right: 6px; vertical-align: middle; }
