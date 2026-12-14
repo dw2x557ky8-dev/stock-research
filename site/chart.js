@@ -24,10 +24,14 @@ export function lineChart(spec) {
     <p class="foot">${spec.footnote}</p>`;
 }
 
+// Redraw the charts inside an element that was hidden when they were first drawn (a closed part).
+export function redrawIn(el) { el.querySelectorAll('.chart').forEach(b => b._spec && draw(b.id, b._spec, b._range)); }
+
 const yearsBack = (iso, years) => { const d = new Date(iso); d.setUTCFullYear(d.getUTCFullYear() - years); return d.toISOString().slice(0, 10); };
 
 function draw(id, spec, range) {
   const box = document.getElementById(id); if (!box) return;
+  box._spec = spec; box._range = range;
   const tabs = document.getElementById(`${id}-r`);
   if (tabs) tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(id, spec, b.dataset.r); };
   const last = spec.series.flatMap(s => s.points.length ? [s.points.at(-1)[0]] : []).sort().at(-1);
@@ -98,15 +102,21 @@ function monthAxis(first, last, X, y, width) {
 }
 
 // A small trend line for a table row. values: numbers in time order (at least 2).
-export function sparkline(values, {label = 'trend'} = {}) {
+export function sparkline(values, {label = 'trend', format} = {}) {
   const v = values.filter(x => typeof x === 'number' && Number.isFinite(x));
   if (v.length < 2) return '';
-  const W = 100, H = 24, lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+  const W = 100, H = 30, lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+  const y = x => (2 + (1 - (x - lo) / span) * (H - 4)).toFixed(1);
   // Missing periods leave a gap rather than joining their neighbours.
   let d = '', pen = false;
   values.forEach((x, i) => {
     if (typeof x !== 'number' || !Number.isFinite(x)) { pen = false; return; }
-    d += `${pen ? 'L' : 'M'}${(1 + i / (values.length - 1) * (W - 2)).toFixed(1)},${(2 + (1 - (x - lo) / span) * (H - 4)).toFixed(1)}`; pen = true;
+    d += `${pen ? 'L' : 'M'}${(1 + i / (values.length - 1) * (W - 2)).toFixed(1)},${y(x)}`; pen = true;
   });
-  return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  // A minimal y axis: the high and low values at the top and bottom edge (so the size of the move
+  // reads, not only its direction), guide lines at both, and a zero line when the range crosses it.
+  const guides = `<path d="M0,2H${W}M0,${H - 2}H${W}" stroke="var(--grid)" stroke-width="1" vector-effect="non-scaling-stroke"/>` +
+    (lo < 0 && hi > 0 ? `<path d="M0,${y(0)}H${W}" stroke="var(--text-2)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>` : '');
+  const svg = `<svg class="sparkline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}${format ? `, from ${esc(format(lo))} to ${esc(format(hi))}` : ''}">${guides}<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  return format ? `<span class="spark-wrap"><span class="spark-y" aria-hidden="true"><i>${esc(format(hi))}</i><i>${esc(format(lo))}</i></span>${svg}</span>` : svg;
 }
