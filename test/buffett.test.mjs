@@ -30,7 +30,12 @@ test('durability passes only when ROIC, gross margin range and debt all pass', (
   // VAL-4.3: a steady climb is not wobble (the old 5-point range would have failed it).
   const climb = durability(lines({gm: [40, 42, 44, 46, 48]}), part1(), cfg).checks.margins;
   assert.equal(climb.pass, true); assert.equal(climb.value, 0); assert.equal(climb.trend_points_per_year, 2); assert.equal(climb.range_points, 8);
-  assert.equal(durability(lines({gm: [40, 45, 39, 46, 40]}), part1(), cfg).checks.margins.pass, false);
+  const erratic = durability(lines({gm: [40, 45, 39, 46, 40]}), part1(), cfg).checks.margins;
+  assert.equal(erratic.pass, false); assert.equal(erratic.failure, 'Erratic margins');
+  // A steady fall of 1 point a year is not wobble but fails as shrinking margins; 0.25 a year passes.
+  const fall = durability(lines({gm: [48, 47, 46, 45, 44]}), part1(), cfg).checks.margins;
+  assert.equal(fall.pass, false); assert.equal(fall.failure, 'Shrinking margins'); assert.equal(fall.value, 0);
+  assert.equal(durability(lines({gm: [41, 40.75, 40.5, 40.25, 40]}), part1(), cfg).checks.margins.pass, true);
   const d = durability(lines(), part1({debt: 500, fcf: 100}), cfg);
   assert.equal(d.checks.debt.value, 5);
   assert.equal(d.state, 'not durable');

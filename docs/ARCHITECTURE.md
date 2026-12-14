@@ -243,7 +243,9 @@ check unavailable with its reason.
 - **Durability**, three checks: return on invested capital above 12% in at least 4 of the last 5
   fiscal years; gross margin wobble at most 2 percentage points around its trend line over the last 5
   fiscal years (standard deviation of the residuals of a least-squares line, n - 2; `VAL-4.3`,
-  2026-12-14, replaced the 5-point lowest-to-highest range so steady expansion is not penalized); debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
+  2026-12-14, replaced the 5-point lowest-to-highest range so steady expansion is not penalized), and
+  the trend line falling no faster than 0.5 points a year. Failures are named: low returns on capital,
+  erratic margins, shrinking margins, too much debt; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
   all three pass, not durable when any fails, otherwise not determined.
 - **Owner earnings** (TTM, `VAL-4.2`, 2026-12-14): net income + depreciation and amortization -
   maintenance capital spending (Greenwald). Growth capex = average of net PP&E / revenue over the
