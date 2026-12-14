@@ -321,17 +321,17 @@ function rangeBar(v) {
       <div class="vr-mark mos" style="left:${x(v.margin_of_safety_price)}%"></div>
       <div class="vr-mark price" style="left:${x(v.price)}%"></div></div>
     <div class="grid" style="margin-top:8px">
-      ${`<div class="card"><div class="label">Value range per share</div><div class="value">${val(share(v.low, 'low'))}–${val(share(v.high, 'high'))}</div><div class="small muted">discount rate ${v.high.discount_rate}% to ${v.low.discount_rate}%</div></div>`}
-      <div class="card"><div class="label"><i class="key mid"></i>Middle value</div><div class="value">${val(share(v.middle, 'middle'))}</div><div class="small muted">at ${v.middle.discount_rate}%</div></div>
-      <div class="card"><div class="label"><i class="key mos"></i>Margin-of-safety mark</div><div class="value">${val(mos)}</div><div class="small muted">middle value less 25%</div></div>
-      <div class="card"><div class="label"><i class="key price"></i>Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">close ${esc(v.price_date)}</div></div></div>`;
+      ${`<div class="card"><div class="label">Value range per share</div><div class="value">${val(share(v.low, 'low'))}–${val(share(v.high, 'high'))}</div><div class="small muted">what the cash is worth per share if you ask ${v.high.discount_rate}% to ${v.low.discount_rate}% a year</div></div>`}
+      <div class="card"><div class="label"><i class="key mid"></i>Middle value</div><div class="value">${val(share(v.middle, 'middle'))}</div><div class="small muted">the midpoint, asking ${v.middle.discount_rate}% a year</div></div>
+      <div class="card"><div class="label"><i class="key mos"></i>Margin-of-safety mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
+      <div class="card"><div class="label"><i class="key price"></i>Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
 }
 function checksPart(k) {
   if (!k) return '';
   const d = k.durability, v = k.value_range, w = k.verdict, m = k.macro;
   const tn = !v.available ? 'neutral' : w.durability === 'not durable' ? 'warn' : VERDICT_TONE[w.price_word];
   const yieldCard = k.owner_earnings_yield.available
-    ? card('Owner earnings yield', k.owner_earnings_yield, `<div class="small">vs 10y Treasury ${val(k.owner_earnings_yield.vs_10y)}</div>`) : card('Owner earnings yield', k.owner_earnings_yield);
+    ? card('Owner earnings yield', k.owner_earnings_yield, `<div class="small muted">that cash as a share of the company's market value</div><div class="small">vs 10-year Treasury ${val(k.owner_earnings_yield.vs_10y)}</div>`) : card('Owner earnings yield', k.owner_earnings_yield);
   const g = k.growth;
   const macroLine = [
     m.ten_year.available ? `discount rate starts from the 10-year Treasury, ${val({...m.ten_year, unit: 'percent'})} on ${esc(m.ten_year.period.end)}` : `10-year Treasury: ${esc(m.ten_year.reason)}`,
@@ -343,8 +343,9 @@ function checksPart(k) {
     <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
     <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
       ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
-    <h3>Owner earnings and value</h3>
-    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings)}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `5-year revenue growth ${g.inputs[0].value}%, capped` : '5-year revenue growth, under the cap'}</div>` : '')}</div>
+    <h3>Price vs. estimated worth</h3>
+    <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
+    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after paying for all investment</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">how fast the cash is assumed to grow: ${g.capped ? `5-year sales growth ${g.inputs[0].value}%, held to the 4.5% cap` : 'the 5-year sales growth, under the 4.5% cap'}</div>` : '')}</div>
     ${v.available ? `<div style="margin-top:10px">${rangeBar(v)}</div>` : `<p class="muted">Value range: ${esc(v.reason)}</p>`}
     <p class="foot">${esc(k.method)}. Owner earnings: ${esc(k.owner_earnings_text)}. Value: ${esc(k.rules.model)}; ${esc(k.rules.discount)} (4 to 6 points); g = ${esc(k.rules.growth)}. Per-share values scale equity value by today's price over market cap. This is a range, not a price target. ${esc(k.rules.verdict)}</p>
     <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;
