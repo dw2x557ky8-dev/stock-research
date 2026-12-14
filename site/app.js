@@ -381,8 +381,8 @@ async function company(t) {
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
     <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4.1)</span></h2></summary>${part3(c.part3)}</details>
-    <h2>Macro links</h2>${backdrop(c.backdrop)}
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
+    <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
     <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
       ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
@@ -396,9 +396,8 @@ async function company(t) {
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
       ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
-  // The three parts start open on wide screens and closed on phones; tap a part's title to open it.
-  const phone = matchMedia('(max-width: 600px)').matches;
-  app.querySelectorAll('details[data-part]').forEach(d => { d.open = !phone; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
+  // Parts 1 to 3 start open; the macro links start closed (Joshua, 2026-12-14).
+  app.querySelectorAll('details[data-part]').forEach(d => { d.open = d.dataset.part !== 'macro'; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
 }
 
 async function sector(id) {
