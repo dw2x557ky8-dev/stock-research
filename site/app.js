@@ -187,6 +187,25 @@ function part1(p) {
     ${analystBlock(p.analyst)}`;
 }
 
+// ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
+function part3(p3) {
+  const h = p3?.own_pe;
+  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>`;
+  const cap = Math.round(h.p75.value * 3), capped = h.chart.some(p => p[1] > cap);
+  const chart = lineChart({
+    label: 'P/E over the last 5 years against its own median and middle half',
+    series: [{name: 'P/E', points: h.chart, gapDays: 12}, {name: `5-year median ${h.median.value}×`, points: h.chart.map(([d]) => [d, h.median.value]), dash: true, color: 'var(--series-2)'}],
+    band: {name: '25th to 75th percentile', points: h.chart.map(([d]) => [d, h.p25.value, h.p75.value])},
+    ranges: [{id: '1y', label: '1Y', years: 1}, {id: '5y', label: '5Y', years: 5}], range: '5y',
+    format: v => `${v.toFixed(0)}×`, yCap: cap, xEnd: h.last_day,
+    footnote: `${esc(h.method)}: ${esc(h.formula)}.${capped ? ` The axis stops at ${cap}× (three times the 75th percentile); higher values, from earnings near zero, run off the top and show in the tooltip.` : ''} Gaps in the line are days with no P/E. Only figures filed by each day are used; fourth quarters derived from the 10-K. ${esc(h.note)}${h.splits.length ? ` Splits applied: ${h.splits.map(x => `${esc(x.date)} ${esc(Number(x.factor.toFixed(2)))}:1`).join(', ')}.` : ''}`,
+  });
+  return `<h3>Against its own history</h3>
+    <div class="grid">${card('P/E now', h.current)}${card('5-year median', h.median)}<div class="card"><div class="label">Middle half of 5 years</div><div class="value">${val(h.p25, `${h.p25.value.toFixed(1)}×`)}–${val(h.p75, `${h.p75.value.toFixed(1)}×`)}</div><div class="small muted">25th to 75th percentile</div></div>${card('Cheaper than today on', h.rank, '<div class="small muted">of the last 5 years\' trading days</div>')}</div>
+    <div style="margin-top:10px">${chart}</div>
+    <p class="small muted">The S&amp;P 500 and Fama-French sector comparisons come with the nightly S&amp;P 500 batch.</p>`;
+}
+
 // Day change from the last two daily closes in the build's price data (raw close, so a split day
 // shows its split; the dialog names both inputs).
 function dayChange(c) {
@@ -221,6 +240,7 @@ async function company(t) {
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2>${part1(c.part1)}
+    <h2>Part 3: Fair value <span class="muted small">(stage 1, VAL-2)</span></h2>${part3(c.part3)}
     <h2>Macro links</h2>${backdrop(c.backdrop)}
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
     <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}

@@ -5,7 +5,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 let seq = 0;
 
 // spec: {label, series: [{name, color?, dash?, points: [[isoDate, value]]}], band?: {name, points: [[isoDate, lo, hi]]},
-//        ranges?: [{id, label, years?}] (years omitted = all), range?: default id, format?: v => text, footnote}
+//        ranges?: [{id, label, years?}] (years omitted = all), range?: default id, format?: v => text, footnote,
+//        yCap?: top of the axis (higher values run off the top, the tooltip still shows them),
+//        xEnd?: isoDate the axis runs to}; a series' gapDays breaks its line where points are further apart
 // Returns HTML; the chart draws itself once the HTML is in the page.
 export function lineChart(spec) {
   const has = spec.series.some(s => s.points.length);
@@ -37,19 +39,20 @@ function draw(id, spec, range) {
   const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
   const W = box.clientWidth || 800, H = 280, L = 8, R = 64, T = 12, B = 30;
   const all = [...series.flatMap(s => s.pts.map(p => p[1])), ...band.flatMap(p => [p[1], p[2]])];
-  const dates = [...series.flatMap(s => s.pts.map(p => p[0])), ...band.map(p => p[0])].sort();
+  const dates = [...series.flatMap(s => s.pts.map(p => p[0])), ...band.map(p => p[0]), ...(spec.xEnd ? [spec.xEnd] : [])].sort();
   if (!dates.length) { svg.innerHTML = ''; return; }
   const x0 = Date.parse(dates[0]), x1 = Date.parse(dates.at(-1));
-  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.05 || 1;
+  const lo = Math.min(...all), hi = Math.min(Math.max(...all), spec.yCap ?? Infinity), pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.05 || 1;
   const X = d => L + (Date.parse(d) - x0) / Math.max(x1 - x0, 1) * (W - L - R);
   const Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
   const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
-  const path = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+  const path = (pts, gapDays = Infinity) => pts.map((p, i) => `${i && Date.parse(p[0]) - Date.parse(pts[i - 1][0]) <= gapDays * 864e5 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W - R + 6}" y="${Y(v) + 4}">${esc(fmt(v))}</text>`).join('')
+  const clip = `${id}-clip`;
+  svg.innerHTML = `<clipPath id="${clip}"><rect x="0" y="${T}" width="${W - R}" height="${H - T - B}"/></clipPath>` + ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W - R + 6}" y="${Y(v) + 4}">${esc(fmt(v))}</text>`).join('')
     + monthAxis(dates[0], dates.at(-1), X, H - B, W - L - R)
     + (band.length ? `<path d="${band.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join('')}${[...band].reverse().map(p => `L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}Z" fill="var(--band)"/>` : '')
-    + series.map(s => s.pts.length ? `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.5 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>` : '').join('')
+    + series.map(s => s.pts.length ? `<path clip-path="url(#${clip})" d="${path(s.pts, s.gapDays)}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.5 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>` : '').join('')
     + `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--text-2)" stroke-width="1" visibility="hidden"/>`
     + series.map((s, i) => `<circle class="dot" data-s="${i}" r="3.5" fill="${s.color}" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`).join('')
     + `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
@@ -63,7 +66,7 @@ function draw(id, spec, range) {
     xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.setAttribute('visibility', 'visible');
     const lines = [esc(p[0])];
     series.forEach((s, i) => { const q = s === series.find(x => x.pts === base) ? p : near(s.pts, p[0]); const dot = dots[i];
-      if (q) { dot.setAttribute('cx', X(q[0])); dot.setAttribute('cy', Y(q[1])); dot.setAttribute('visibility', 'visible'); lines.push(`${esc(s.name)} ${esc(fmt(q[1]))}`); }
+      if (q) { dot.setAttribute('cx', X(q[0])); dot.setAttribute('cy', Math.max(T, Y(q[1]))); dot.setAttribute('visibility', 'visible'); lines.push(`${esc(s.name)} ${esc(fmt(q[1]))}`); }
       else dot.setAttribute('visibility', 'hidden'); });
     const b = band.length ? near(band, p[0]) : undefined;
     if (b) lines.push(`${esc(spec.band.name)} ${esc(fmt(b[1]))} to ${esc(fmt(b[2]))}`);
