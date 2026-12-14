@@ -157,3 +157,5 @@ blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }
 .vr-mark.mid { border-color: var(--series-1); } .vr-mark.mos { border-color: var(--good); border-left-style: dashed; } .vr-mark.price { border-color: var(--text); border-left-width: 3px; }
 .key { display: inline-block; width: 10px; height: 2px; margin: 0 6px 3px 0; vertical-align: middle; }
 .key.mid { background: var(--series-1); } .key.mos { background: var(--good); } .key.price { background: var(--text); height: 3px; }
+.card.verdict { margin-bottom: 14px; }
+table.checks4 td:first-child { max-width: 420px; }

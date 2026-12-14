@@ -36,10 +36,21 @@ test('durability passes only when ROIC, gross margin range and debt all pass', (
 });
 
 test('a missing check leaves durability undetermined unless another check fails', () => {
-  const short = part1({roic: [15, 16, 14, 18, 20]});
+  const short = part1({roic: [15, 16, 10, 18, 20]});
   short.metrics[0].annual[0] = {available: false, reason: 'x'};
+  short.metrics[0].annual[1] = {available: false, reason: 'x'};
   assert.equal(durability(lines(), short, cfg).state, 'durability not determined');
   assert.equal(durability(lines({gm: [30, 41, 42, 41, 40]}), short, cfg).state, 'not durable');
+  const three = part1({roic: [15, 16, 10, 18, 20]});
+  three.metrics[0].annual[0] = {available: false, reason: 'x'};
+  three.metrics[0].annual[1] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), three, cfg).checks.roic.available, false);
+  const settledPass = part1();
+  settledPass.metrics[0].annual[0] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), settledPass, cfg).checks.roic.pass, true);
+  const settledFail = part1({roic: [5, 6, 14, 18, 20]});
+  settledFail.metrics[0].annual[4] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), settledFail, cfg).checks.roic.pass, false);
 });
 
 test('owner earnings are net income plus depreciation minus all capex', () => {

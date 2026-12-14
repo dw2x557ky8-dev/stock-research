@@ -265,9 +265,9 @@ function marketPart(m, own) {
 // Buffett-style checks (VAL-4): durability, owner earnings, value range and fixed verdict words.
 const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'};
 function checkRow(name, c) {
-  if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted" colspan="2">${esc(c.reason)}</td></tr>`;
+  if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}</td><td class="${c.pass ? 'good' : 'bad'}">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td><td class="small muted">${esc(c.rule)}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'}">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
   const pts = [v.low.per_share, v.middle.per_share, v.high.per_share, v.margin_of_safety_price, v.price];
@@ -300,7 +300,7 @@ function checksPart(k) {
   return `<h3>Buffett-style checks <span class="muted small">(stage 2, ${esc(k.method)})</span></h3>
     <div class="card verdict ${esc(tn)}"><div class="label">Verdict, from fixed rules</div><div class="value">${tone(tn, w.word)}</div><div class="small muted">${esc(w.reason ?? `Price is ${w.price_word}; ${w.durability}.`)}</div></div>
     <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
-    <div class="scroll"><table class="metrics"><thead><tr><th>Check</th><th>Result</th><th>Value</th><th>Rule</th></tr></thead><tbody>
+    <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
       ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
     <h3>Owner earnings and value</h3>
     <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings)}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `5-year revenue growth ${g.inputs[0].value}%, capped` : '5-year revenue growth, under the cap'}</div>` : '')}</div>
