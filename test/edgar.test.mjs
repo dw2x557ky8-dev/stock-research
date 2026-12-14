@@ -153,9 +153,9 @@ test('10-Ks are listed newest first, and the one before the latest can be fetche
 test('an older 10-K pushed out of the recent list is found on the first older page', async () => {
   const {annualReportHtml} = await import('../sources/edgar.mjs');
   const sub = {filings: {recent: {form: ['10-K', '424B2'], accessionNumber: ['0002-26-1', 'n'], filingDate: ['2026-02-13', '2026-01-02'], reportDate: ['2025-12-31', ''], primaryDocument: ['a.htm', 'n.htm']},
-    files: [{name: 'CIK0000000123-submissions-001.json'}]}};
+    files: [{name: 'CIK0000000123-submissions-001.json', filingFrom: '2025-12-01', filingTo: '2026-01-01'}, {name: 'CIK0000000123-submissions-002.json', filingFrom: '2025-01-01', filingTo: '2025-03-01'}]}};
   const older = {form: ['10-K'], accessionNumber: ['0001-25-1'], filingDate: ['2025-02-14'], reportDate: ['2024-12-31'], primaryDocument: ['b.htm']};
-  const fetch = async url => /submissions-001/.test(url) ? {ok: true, arrayBuffer: async () => Buffer.from(JSON.stringify(older))} : {ok: true, arrayBuffer: async () => Buffer.from('<p>x</p>')};
+  const fetch = async url => /submissions-002/.test(url) ? {ok: true, arrayBuffer: async () => Buffer.from(JSON.stringify(older))} : {ok: true, arrayBuffer: async () => Buffer.from('<p>x</p>')};
   const prior = await annualReportHtml('123', sub, {fetch, which: 1, userAgent: 'test test@example.com'});
   assert.equal(prior.source.accession, '0001-25-1');
 });
