@@ -144,3 +144,8 @@ details.older summary:hover { color: var(--amber); }
   table.metrics td:last-child:empty { display: none; }
   table.metrics tr.group { display: block; border: 0; }
 }
+
+/* Part 2: the 10-K quote */
+.facts > div { padding: 8px 0; line-height: 1.5; }
+blockquote.quote10k { margin: 8px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--series-1); color: var(--text); max-width: 80ch; }
+blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }

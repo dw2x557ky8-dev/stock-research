@@ -199,6 +199,23 @@ function part1(p) {
     ${analystBlock(p.analyst)}`;
 }
 
+// ---------- Part 2: company description (DESC-1: the company's own words from its 10-K) ----------
+function part2(d) {
+  if (!d) return '<p class="muted">Part 2 is not in this build.</p>';
+  const facts = [
+    d.sic_description ? `<div><span class="muted small">SEC industry</span><br>${esc(d.sic_description)} <span class="muted small">(SIC ${esc(String(d.sic).padStart(4, '0'))})</span></div>` : '',
+    d.address ? `<div><span class="muted small">Headquarters</span><br>${esc(d.address)}${d.phone ? ` · ${esc(d.phone)}` : ''}</div>` : '',
+    d.website ? `<div><span class="muted small">Website</span><br><a href="${esc(/^https?:/.test(d.website) ? d.website : `https://${d.website}`)}" target="_blank" rel="noopener">${esc(d.website)}</a></div>` : '',
+  ].filter(Boolean).join('');
+  const i = d.item1, src = i?.source;
+  const filed = src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.form)} filed ${esc(src.filed)}</a>${src.period_end ? ` for the year ended ${esc(src.period_end)}` : ''}` : '';
+  const quote = i?.available
+    ? `<blockquote class="quote10k">${i.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}${i.complete ? '' : '<p class="muted">[…]</p>'}</blockquote>
+      <p class="foot">${esc(d.method)}: ${esc(i.label)}. ${esc(i.heading)}, ${filed}. Quoted: the first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words; the rest is in the filing.</p>`
+    : `<p class="muted">10-K description: ${esc(i?.reason ?? 'not available')}${filed ? ` (${filed})` : ''}</p>`;
+  return `<div class="grid facts">${facts}</div><h3>In its own words</h3>${quote}`;
+}
+
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
   const h = p3?.own_pe;
@@ -279,6 +296,7 @@ async function company(t) {
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2>${part1(c.part1)}
+    <h2>Part 2: Company <span class="muted small">(stage 1, ${esc(c.part2?.method ?? '')})</span></h2>${part2(c.part2)}
     <h2>Part 3: Fair value <span class="muted small">(stage 1, VAL-2)</span></h2>${part3(c.part3)}
     <h2>Macro links</h2>${backdrop(c.backdrop)}
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>

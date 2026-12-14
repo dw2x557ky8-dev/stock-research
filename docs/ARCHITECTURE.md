@@ -216,7 +216,25 @@ compares each company with them.
   without past holdings, so none is invented.
 
 
-## 6. Sectors and their macro links
+## 5d. Part 2 stage 1: the company in its own words (`DESC-1`)
+
+No AI. Each company page shows the SEC industry name (SIC), the business address and phone from
+the SEC submissions file, and the first paragraphs of Item 1 ("Business") of the latest 10-K,
+quoted as filed and labeled as the company's own words, with a link to the filing.
+
+- The 10-K is the newest `10-K` in the submissions list (a `10-K/A` only when there is no
+  original); its main HTML document is read directly from EDGAR (`annualReportHtml`).
+- `lib/business.mjs` turns the HTML into text blocks (the hidden inline XBRL header removed),
+  then takes the "Item 1. Business" heading with the most text before the next item, since the
+  table of contents lists the same heading with nothing under it. Page headers that repeat the
+  heading inside the section are ignored.
+- Whole paragraphs of at least 12 words are quoted until about 350 words. Paragraphs about
+  forward-looking statements are skipped as boilerplate.
+- Unavailable, with the reason: no 10-K (foreign filers), an Item 1 that only points to other
+  pages of the report (GE, Intel, McDonald's), or no Item 1 heading at all. On a sample of 50
+  large companies, 45 quote cleanly.
+
+
 
 - **Sectors** (`SM-2`): the Fama-French 12 industries. A company's sector comes only from the SIC
   code it files with the SEC (`submissions` API), looked up in Ken French's published
