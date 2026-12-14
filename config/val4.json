@@ -1,6 +1,6 @@
 {
- "version": "VAL-4",
- "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version.",
+ "version": "VAL-4.1",
+ "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap.",
  "years": 5,
  "durability": {
   "roic_min_percent": 12,
@@ -13,16 +13,28 @@
   "text": "Net income plus depreciation and amortization, minus all capital spending (every dollar of capex counted as upkeep, the conservative reading), trailing twelve months"
  },
  "value": {
-  "growth": "lower of the company's 5-year revenue growth (compound, per year) and the growth cap",
-  "growth_cap_percent": 4.5,
-  "growth_cap_source": "the macro dashboard's 4.5% nominal spending target",
   "discount": "10-year Treasury from the macro snapshot plus a fixed premium",
-  "premium_percent": {"low_value": 6, "middle": 5, "high_value": 4},
-  "model": "owner earnings x (1 + g) / (r - g): a business growing at g forever, discounted at r",
+  "premium_percent": {
+   "low_value": 6,
+   "middle": 5,
+   "high_value": 4
+  },
+  "model": "sum of 10 years of owner earnings growing as above, each discounted at r, plus a final value of year-10 owner earnings x (1 + long-run rate) / (r - long-run rate), discounted 10 years",
   "min_spread_points": 1,
-  "margin_of_safety_percent": 25
+  "margin_of_safety_percent": 25,
+  "growth": "two stages: for 10 years, growth fades in a straight line from the company's 5-year revenue growth (compound, per year) to the long-run rate; after that, the long-run rate forever"
  },
  "verdict": {
-  "text": "Price at or below the middle value less the margin of safety: at a discount. Above that but within the high value: fair. Above the high value: expensive. Durable when all three durability checks pass. Words: 'quality at a discount', 'quality, fairly priced', 'quality, but expensive'; for a company that fails a durability check the price word is followed by 'not durable'; when a check cannot be made, 'durability not determined'. 'Not enough history' when owner earnings or 5 years of revenue are not available; 'cannot be valued' when owner earnings are zero or negative."
+  "text": "Price at or below the middle value less the margin of safety: at a discount. Above that but within the high value: fair. Above the high value: expensive. Durable when all three durability checks pass. Words: 'quality at a discount', 'quality, fairly priced', 'quality, but expensive'; for a company that fails a durability check the price word is followed by 'not durable'; when a check cannot be made, 'durability not determined'. 'Not enough history' when owner earnings, 5 years of revenue or the long-run rate are not available; 'cannot be valued' when owner earnings are zero or negative."
+ },
+ "long_run": {
+  "stage_years": 10,
+  "file": "config/cbo/long-term-economic-levels_2026-02.csv",
+  "sha256": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
+  "vintage": "CBO, The Long-Term Budget Outlook: 2026 to 2056 (February 2026), economic projections",
+  "url": "https://raw.githubusercontent.com/US-CBO/cbo-data/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/long_term_economic/levels_2026-02.csv",
+  "canonical": "https://www.cbo.gov/data/budget-economic-data",
+  "retrieved": "2026-12-14",
+  "rule": "compound annual growth of CBO's projected nominal GDP from the year the 10-year stage ends to CBO's last projected year; replace the file when CBO publishes a new long-term outlook"
  }
 }

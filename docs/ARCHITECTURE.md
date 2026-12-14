@@ -248,18 +248,27 @@ check unavailable with its reason.
   plan's "maintenance capex = depreciation" would make this equal net income, so every dollar of
   capex is counted as upkeep instead (conservative; the choice is in the config).
 - **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
-- **Value range**: owner earnings x (1 + g) / (r - g). g = the lower of 5-year revenue growth
-  (compound) and the 4.5% nominal spending target. r = 10-year Treasury + 4, 5 or 6 points (high,
-  middle and low value). Per share = equity value x price / market cap. Refused when r - g is under
-  1 point or owner earnings are not positive. Margin-of-safety mark = middle value less 25%. No
-  price targets.
+- **Value range** (`VAL-4.1`, 2026-12-14; replaced `VAL-4`'s 4.5% cap, which is the dashboard's
+  nominal spending test, not a growth forecast): two stages. For 10 years owner earnings grow at a
+  rate that starts at the company's 5-year revenue growth (compound) and fades in a straight line
+  to the long-run rate by year 10; each year is discounted at r. After year 10 they grow at the
+  long-run rate forever: year-10 owner earnings x (1 + long-run) / (r - long-run), discounted 10
+  years. r = 10-year Treasury + 4, 5 or 6 points (high, middle and low value). Per share = equity
+  value x price / market cap. Refused when r is under 1 point above the long-run rate or owner
+  earnings are not positive. Margin-of-safety (buy-below) mark = middle value less 25%. No price
+  targets.
+- **Long-run rate**: compound annual growth of CBO's projected nominal GDP from the year the
+  10-year stage ends to CBO's last projected year (3.65% a year, 2036 to 2056, for a 2026 build).
+  From CBO's long-term economic projections (February 2026), vendored in `config/cbo/` from CBO's
+  own open-data repository (US-CBO/cbo-data, pinned commit) because cbo.gov refuses automated
+  downloads; sha256-checked at every build. Replace the file when CBO publishes a new outlook.
 - **Verdict words**: at or below the margin-of-safety mark "at a discount", up to the high value
   "fair", above it "expensive"; with durability: "quality at a discount", "quality, fairly priced",
   "quality, but expensive", or the price word with "not durable" / "durability not determined".
   "Not enough history" without owner earnings or 5 years of revenue; "cannot be valued" when
   owner earnings are zero or negative.
-- **Macro tie-ins** in this stage: the discount rate (10y) and the growth cap (4.5%). Nominal GDP
-  growth is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
+- **Macro tie-ins** in this stage: the discount rate (10y) and the long-run growth rate (CBO).
+  Nominal GDP growth over the last four quarters is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
   against nominal GDP) and balance-sheet rate exposure need history the snapshot does not carry
   (it holds latest values only) and are a later step.
 
