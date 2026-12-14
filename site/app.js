@@ -173,11 +173,12 @@ function part1Rows(p, tier) {
   return Object.entries(p.groups).map(([g, gname]) => {
     const ms = shown.filter(m => m.group === g); if (!ms.length) return '';
     return `<tr class="group"><td colspan="6">${esc(gname)}</td></tr>` + ms.map(m => {
-      const spark = m.annual ? m.annual.map(f => f.available ? f.value : undefined) : m.series.map(f => f.available ? f.value : undefined);
+      // Row charts show the last 5 fiscal years (Joshua, 2026-12-14); the quarterly view is in the metric's details.
+      const spark = (m.annual ?? (m.fiscal_years ?? m.series).slice(m.fiscal_years ? -5 : 0)).map(f => f.available ? f.value : undefined);
       const when = m.latest.available ? (m.latest.period?.type === 'TTM' ? 'TTM' : m.annual ? `FY ${m.latest.period.end.slice(0, 4)}` : esc(m.latest.period?.end ?? '')) : '';
       const extra = m.cagr5 ? `5y growth ${val(m.cagr5)}` : m.change5 ? `5y change ${val(m.change5)}` : m.average ? `5y avg ${val(m.average)}${m.average.available ? ` <span class="muted">(${m.average.min.toFixed(1)}% to ${m.average.max.toFixed(1)}%)</span>` : ''}` : '';
       const tr = m.trend.available ? `<span class="tone ${esc(m.trend.tone)}">${val(m.trend, esc(m.trend.label))}${arrow(m.trend.move)}</span>` : `<span class="na" title="${esc(m.trend.reason)}">${m.annual ? 'see 5y avg' : 'n/a'}</span>`;
-      return `<tr class="m-row"><td><button type="button" class="m-open" data-m="${esc(m.id)}" aria-expanded="false"><span class="caret">▸</span>${esc(m.name)}</button> <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr><tr class="m-detail" data-m="${esc(m.id)}" hidden><td colspan="6"></td></tr>`;
+      return `<tr class="m-row"><td><button type="button" class="m-open" data-m="${esc(m.id)}" aria-expanded="false"><span class="caret">▸</span>${esc(m.name)}</button> <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual || m.fiscal_years ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr><tr class="m-detail" data-m="${esc(m.id)}" hidden><td colspan="6"></td></tr>`;
     }).join('');
   }).join('');
 }
@@ -202,7 +203,8 @@ function metricDetail(m, mode) {
 function wireMetricRows(tbody, p) {
   const byId = Object.fromEntries(p.metrics.map(m => [m.id, m]));
   tbody.onclick = e => {
-    const open = e.target.closest('.m-open'), tab = e.target.closest('.m-mode button');
+    // The name, or anywhere on the row except a number (which opens its source), opens and closes the details.
+    const open = e.target.closest('.m-open') ?? (!e.target.closest('.src, a, .na') ? e.target.closest('tr.m-row')?.querySelector('.m-open') : null), tab = e.target.closest('.m-mode button');
     if (open) {
       const row = tbody.querySelector(`tr.m-detail[data-m="${open.dataset.m}"]`), show = row.hidden;
       row.hidden = !show; open.setAttribute('aria-expanded', show); open.querySelector('.caret').textContent = show ? '▾' : '▸';
@@ -230,7 +232,7 @@ function part1(p) {
       document.getElementById(`${id}-b`).innerHTML = part1Rows(p, b.dataset.t); }; });
   const q = p.quarters;
   return `<div class="tabs" id="${id}-t" style="margin-bottom:8px">${Object.keys(TIER_RANK).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === 'basic'}">${t[0].toUpperCase() + t.slice(1)} ${counts[t]}</button>`).join('')}</div>
-    <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>${q.length} quarters</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
+    <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>5 fiscal years</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
     <p class="small muted" style="margin:6px 0 0">Select a metric's name to see its filed figures, annual or quarterly.</p>
     <p class="foot">SEC 10-Q and 10-K filings, ${esc(q[0]?.end ?? '')} to ${esc(q.at(-1)?.end ?? '')}; fourth quarters derived as full year minus nine months · ${esc(p.method)} · trend rule ${esc(p.trend_rule.version)}: ${esc(p.trend_rule.text)}</p>
     ${analystBlock(p.analyst)}`;

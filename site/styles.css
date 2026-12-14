@@ -236,3 +236,7 @@ table.m-figs .num { text-align: right; }
   table.metrics table.m-figs td, table.metrics table.m-figs th { display: table-cell; padding: 4px 6px; border-bottom: 1px solid var(--border); font-weight: 400; }
   table.metrics table.m-figs td.num { text-align: right; }
 }
+
+/* A closed metric detail stays closed even where rows are laid out as grids (phones) */
+tr.m-detail[hidden] { display: none !important; }
+tr.m-row { cursor: pointer; }
