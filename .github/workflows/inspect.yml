@@ -12,8 +12,9 @@ jobs:
     steps:
       - name: Find CBO long-term projection data files
         run: |
-          UA="research-app build (github actions)"
+          UA="Mozilla/5.0 (X11; Linux x86_64) research-app"
           for u in https://www.cbo.gov/topics/budget/long-term-budget-projections https://www.cbo.gov/data/budget-economic-data; do
-            echo "== $u"; curl -sSL -A "$UA" "$u" | grep -oE 'href="[^"]*(publication/[0-9]+|\.xlsx|long-term[^"]*)"' | sort -u | head -60
+            echo "== $u"; curl -sSL -A "$UA" -o page.html -w "status %{http_code} size %{size_download}\n" "$u"
+            grep -oiE 'href="[^"]+"' page.html | grep -iE 'xlsx|publication/6|long-term' | sort -u | head -60
           done
-# run 1
+# run 2
