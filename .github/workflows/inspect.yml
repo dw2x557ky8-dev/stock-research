@@ -1,0 +1,28 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/project-thread-3hd8ei]
+    paths: [.github/workflows/inspect.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: First S&P 500 batch (same steps as sp500.yml, which GitHub has not registered yet)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          npm test
+          gh release download sp500-pe -R "$GH_REPO" -p sp500-history.json -D prev || echo "No history yet"
+          node scripts/sp500.mjs --out sp500 --history prev/sp500-history.json
+          scripts/publish-sp500.sh sp500
+# first batch
