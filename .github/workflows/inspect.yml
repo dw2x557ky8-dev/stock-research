@@ -1,0 +1,19 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/project-thread-3hd8ei]
+    paths: [.github/workflows/inspect.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Find CBO long-term projection data files
+        run: |
+          UA="research-app build (github actions)"
+          for u in https://www.cbo.gov/topics/budget/long-term-budget-projections https://www.cbo.gov/data/budget-economic-data; do
+            echo "== $u"; curl -sSL -A "$UA" "$u" | grep -oE 'href="[^"]*(publication/[0-9]+|\.xlsx|long-term[^"]*)"' | sort -u | head -60
+          done
+# run 1
