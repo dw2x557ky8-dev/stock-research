@@ -89,3 +89,11 @@ test('macroSeries cites the series and snapshot it came from', () => {
   assert.ok(y.source.snapshot_sha256);
   assert.equal(macroSeries(macro, 'nope').available, false);
 });
+
+test('backdrop strip lists every dashboard headline in order, as published', () => {
+  const macro = loadMacroSnapshotFile(FIXTURE);
+  const b = macroBackdrop(macro, {outlookModules: sectors.outlook_modules, now: new Date('2026-12-14T15:00:00Z')});
+  assert.deepEqual(b.strip.map(m => m.id), macro.snapshot.modules.map(m => m.id));
+  const rates = macro.snapshot.modules.find(m => m.id === 'rates');
+  assert.deepEqual(b.strip[0], {id: 'rates', name: rates.name, available: true, label: rates.status.label, tone: rates.status.tone, move: rates.direction.move, direction: rates.direction.label, rule_version: rates.measure.rule_version});
+});

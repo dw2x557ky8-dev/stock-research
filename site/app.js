@@ -1,5 +1,7 @@
 // Research site: renders the JSON written by scripts/run.mjs. Routes: #/, #/company/TICKER, #/sector/ID.
 // Every number can be opened to show where it came from (its source, formula and inputs).
+import {lineChart, sparkline} from './chart.js';
+
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const get = async url => { const r = await fetch(url, {cache: 'no-store'}); if (!r.ok) throw Error(`${r.status}`); return r.json(); };
@@ -35,6 +37,8 @@ function val(f, text) {
 }
 const reasonLine = f => f && f.available === false ? `<div class="small muted">${esc(f.reason)}</div>` : '';
 const tone = (t, label) => `<span class="tone ${esc(t ?? 'neutral')}">${esc(label)}</span>`;
+const ARROW = {up: '▲', down: '▼', flat: '▶'};
+const arrow = move => ARROW[move] ? `<span class="arrow" aria-label="${esc(move)}">${ARROW[move]}</span>` : '';
 
 // ---------- source dialog ----------
 const dialog = document.createElement('dialog');
@@ -64,62 +68,56 @@ document.addEventListener('click', e => {
 });
 
 // ---------- macro backdrop ----------
-function backdrop(b) {
-  if (!b?.available) return `<section class="panel"><h3>Macro backdrop</h3><p class="muted">Not available: ${esc(b?.reason ?? 'no macro snapshot')}</p></section>`;
+// Dashboard-style tiles: label, status in its tone, direction arrow. Copied from the snapshot as is.
+const tile = (name, f, extra = '') => f.available
+  ? `<div class="card ${esc(f.tone ?? '')}"><div class="label">${esc(name)}</div><div>${tone(f.tone, f.label)}${arrow(f.move)}</div>${extra}</div>`
+  : `<div class="card"><div class="label">${esc(name)}</div><div class="muted small">${esc(f.reason)}</div></div>`;
+function backdrop(b, {all = false} = {}) {
+  if (!b?.available) return `<section class="panel"><h3>Macro links</h3><p class="muted">Not available: ${esc(b?.reason ?? 'no macro snapshot')}</p></section>`;
   const h = b.headlines, rr = h.recession_risk, ns = h.nominal_spending;
-  const head = `<div class="row">
-    <div><div class="small muted">Recession risk</div>${rr.available ? tone(rr.tone, rr.label) + `<div class="small muted">${esc(rr.explain ?? '')}</div>` : `<span class="muted">${esc(rr.reason)}</span>`}</div>
-    <div><div class="small muted">Nominal spending vs ${esc(ns.target ?? 4.5)}% target</div>${ns.available ? tone(ns.tone, `${ns.label}: ${ns.value}% (${ns.gap >= 0 ? '+' : ''}${ns.gap} pts, ${ns.reference})`) + (ns.direction ? `<div class="small muted">${esc(ns.direction.label)}</div>` : '') : `<span class="muted">${esc(ns.reason)}</span>`}</div>
-  </div>`;
-  const mods = b.modules?.length ? `<h3 style="margin-top:12px">${esc(b.sector?.name ?? '')} sensitivities <span class="muted small">(${esc(b.sector?.why ?? '')})</span></h3><div class="row">${b.modules.map(m => m.available
-    ? `<div><div class="small muted">${esc(m.name)}</div>${tone(m.status.tone, m.status.label)}${m.direction ? ` <span class="small muted">· ${esc(m.direction.label)}</span>` : ''}</div>`
-    : `<div><div class="small muted">${esc(m.name ?? m.id)}</div><span class="muted">${esc(m.reason)}</span></div>`).join('')}</div>` : '';
-  const outlook = `<h3 style="margin-top:12px">Outlook (3 to 6 months)</h3><div class="row">${b.outlook.map(o => `<div${o.related ? '' : ' class="muted"'}><div class="small muted">${esc(o.question ?? o.cell)}</div>${tone(o.tone, o.verdict)}</div>`).join('')}</div>`;
+  const head = !all ? '' : `<div class="grid">${tile('Recession risk', rr, rr.available ? `<div class="small muted">${esc(rr.explain ?? '')}</div>` : '')}
+    ${tile(`Nominal spending vs ${ns.target ?? 4.5}% target`, {...ns, move: ns.direction?.move}, ns.available ? `<div class="small muted">${esc(ns.value)}% (${ns.gap >= 0 ? '+' : ''}${esc(ns.gap)} pts, ${esc(ns.reference)})</div>` : '')}</div>`;
+  const list = all ? b.strip.map(m => ({...m, why: ''})) : (b.modules ?? []).map(m => m.available ? {id: m.id, name: m.name, available: true, label: m.status.label, tone: m.status.tone, move: m.direction?.move, direction: m.direction?.label} : m);
+  const mods = list.length ? `<h3 style="margin-top:${all ? 14 : 0}px">${all ? 'Where things stand' : `${esc(b.sector?.name ?? '')} links <span class="muted small" style="text-transform:none;letter-spacing:0;font-weight:400">(${esc(b.sector?.why ?? '')})</span>`}</h3>
+    <div class="grid">${list.map(m => tile(m.name ?? m.id, m, m.available && m.direction ? `<div class="small muted">${esc(m.direction)}</div>` : '')).join('')}</div>` : '';
+  const outlook = !all ? '' : `<h3 style="margin-top:14px">Outlook, 3 to 6 months</h3><div class="grid">${b.outlook.map(o => `<div class="card ${esc(o.tone)}${o.related || all ? '' : ' muted'}"><div class="label">${esc(o.question ?? o.cell)}</div>${tone(o.tone, o.verdict)}</div>`).join('')}</div>`;
   const stale = b.stale ? `<div class="warnbox">${esc(b.stale.reason)}</div>` : '';
-  return `<section class="panel"><h3>Macro backdrop</h3>${stale}${head}${mods}${outlook}
-    <p class="small muted" style="margin:10px 0 0">From the macro dashboard snapshot at ${esc(b.as_of.cutoff)} (${esc(b.as_of.window)}), id ${esc((b.provenance?.snapshot_id ?? '').slice(0, 12))}.</p></section>`;
+  return `<section class="panel">${stale}${head}${mods}${outlook}
+    <p class="foot">From the macro dashboard snapshot at ${esc(b.as_of.cutoff)} (${esc(b.as_of.window)}), id ${esc((b.provenance?.snapshot_id ?? '').slice(0, 12))}. Labels and colors are the dashboard's own.${all ? '' : ' Select the strip at the top for the full backdrop.'}</p></section>`;
 }
 
-// ---------- price chart (one series: no legend; crosshair tooltip) ----------
-function priceChart(points) {
-  if (!points.length) return '<p class="muted">No price history.</p>';
-  const id = `c${++factId}`;
-  setTimeout(() => drawChart(id, points, '5y'));
-  return `<div class="ranges" id="${id}-r">${['1y', '5y', 'max'].map(r => `<button type="button" data-r="${r}" aria-pressed="${r === '5y'}">${r === 'max' ? 'Max' : r.toUpperCase()}</button>`).join('')}</div>
-    <div class="chart" id="${id}"><svg role="img" aria-label="Adjusted close price"></svg><div class="tip"></div></div>
-    <p class="small muted">Adjusted close (splits and dividends), Tiingo. Weekly before the last two years.</p>`;
-}
-function drawChart(id, all, range) {
-  const box = document.getElementById(id); if (!box) return;
-  const r = document.getElementById(`${id}-r`);
-  r.onclick = e => { const b = e.target.closest('button'); if (!b) return; r.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(id, all, b.dataset.r); };
-  const last = new Date(all.at(-1)[0]);
-  const from = range === 'max' ? '' : new Date(Date.UTC(last.getUTCFullYear() - (range === '1y' ? 1 : 5), last.getUTCMonth(), last.getUTCDate())).toISOString().slice(0, 10);
-  const pts = all.filter(p => p[0] >= from);
-  const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
-  const W = box.clientWidth || 800, H = 260, L = 8, R = 56, T = 10, B = 24;
-  const xs = pts.map(p => Date.parse(p[0])), ys = pts.map(p => p[2]);
-  const [x0, x1] = [xs[0], xs.at(-1)], lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.06 || 1;
-  const X = t => L + (t - x0) / Math.max(x1 - x0, 1) * (W - L - R), Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
-  const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
-  const years = [...new Set(pts.map(p => p[0].slice(0, 4)))]; const step = Math.ceil(years.length / 6);
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W - R + 6}" y="${Y(v) + 4}" font-size="11" fill="var(--text-2)">$${v.toFixed(v < 10 ? 2 : 0)}</text>`).join('')
-    + (range === '1y' ? '' : years.filter((_, i) => i % step === 0).map(y => { const t = Date.parse(`${y}-01-01`); return t >= x0 ? `<text x="${X(t)}" y="${H - 6}" font-size="11" fill="var(--text-2)" text-anchor="middle">${y}</text>` : ''; }).join(''))
-    + `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join('')}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`
-    + `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--text-2)" stroke-width="1" visibility="hidden"/><circle class="dot" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`
-    + `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
-  const xh = svg.querySelector('.xh'), dot = svg.querySelector('.dot');
-  svg.onpointermove = e => {
-    const rect = svg.getBoundingClientRect(), px = (e.clientX - rect.left) * W / rect.width;
-    let i = 0, best = Infinity; xs.forEach((t, j) => { const d = Math.abs(X(t) - px); if (d < best) { best = d; i = j; } });
-    const cx = X(xs[i]), cy = Y(pts[i][2]);
-    xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.setAttribute('visibility', 'visible');
-    dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('visibility', 'visible');
-    tip.style.display = 'block'; tip.innerHTML = `${pts[i][0]}<br>Adjusted $${pts[i][2].toFixed(2)} · Close $${pts[i][1].toFixed(2)}`;
-    tip.style.left = `${Math.min(cx * rect.width / W + 10, rect.width - 170)}px`; tip.style.top = `${cy * rect.height / H - 40}px`;
+// ---------- macro ticker strip (every page) ----------
+const asOfText = iso => { const d = new Date(iso); if (isNaN(d)) return esc(iso);
+  const o = {timeZone: 'America/New_York'};
+  return `<span class="wide">${d.toLocaleString('en-US', {...o, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})} ET</span><span class="narrow">${d.toLocaleString('en-US', {...o, month: 'numeric', day: 'numeric'})}</span>`; };
+function renderStrip(b) {
+  const el = document.getElementById('strip'), open = document.getElementById('backdrop-open');
+  if (!b?.available) { el.innerHTML = `<div class="asof">MACRO&gt; <span class="muted">unavailable: ${esc(b?.reason ?? 'no snapshot')}</span></div>`; return; }
+  const items = b.strip.map(m => `<span class="item"><b>${esc(m.name)}</b>${m.available ? `<span class="${esc(m.tone ?? 'neutral')}">${esc(m.label)}</span>${arrow(m.move)}` : `<span class="muted">n/a</span>`}</span>`).join('');
+  el.innerHTML = `<div class="asof">MACRO&gt; <span class="muted">${asOfText(b.as_of.cutoff)}${b.stale ? ' · stale' : ''}</span></div>
+    <div class="view" role="button" tabindex="0" aria-expanded="false" aria-controls="backdrop-open" title="Show the full macro backdrop">
+      <div class="track">${items}<span class="dup" aria-hidden="true" style="display:contents">${items}</span></div></div>`;
+  el.querySelector('.track').style.setProperty('--strip-secs', `${Math.max(30, b.strip.length * 5)}s`);
+  const view = el.querySelector('.view');
+  const toggle = () => {
+    const show = open.hidden; open.hidden = !show; view.setAttribute('aria-expanded', show); el.classList.toggle('paused', show);
+    if (show) open.innerHTML = backdrop(b, {all: true});
   };
-  svg.onpointerleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+  view.onclick = toggle;
+  view.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+}
+
+// ---------- price chart (PX-1 data from the build) ----------
+function priceChart(points, method) {
+  const rows = points.map(p => [p[0], p[2]]), sma = points.filter(p => p.length > 3).map(p => [p[0], p[3]]);
+  return lineChart({
+    label: 'Adjusted close price and 200-day average',
+    series: [{name: 'Adjusted close', points: rows}, {name: '200-day average', points: sma, dash: true, color: 'var(--series-2)'}],
+    ranges: [{id: '1y', label: '1Y', years: 1}, {id: '5y', label: '5Y', years: 5}, {id: '10y', label: '10Y', years: 10}], range: '5y',
+    format: v => `$${v.toFixed(v < 10 ? 2 : 0)}`,
+    empty: 'No price history.',
+    footnote: `Tiingo end-of-day adjusted close (splits and dividends) · ${esc(method?.id ?? 'PX-1')}: 200-day average = ${esc(method?.sma200_adj ?? '')} · ${esc(method?.sampling ?? '')}`,
+  });
 }
 
 // ---------- pages ----------
@@ -129,21 +127,41 @@ async function home() {
     ? `<tr><td>${esc(c.ticker)}</td><td colspan="5" class="muted">${esc(c.reason)}</td></tr>`
     : `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a>` : '<span class="muted">n/a</span>'}</td>
        <td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.return_1y)}</td></tr>`).join('');
-  app.innerHTML = `<h1>Research</h1><p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Click any number to see where it came from.</p>
-    ${backdrop(ix.backdrop)}
+  app.innerHTML = `<p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Select any number to see where it came from; select the strip at the top for the full macro backdrop.</p>
     <h2>Tracked companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="value" style="font-size:16px">${esc(s.name)}</div><div class="label">FF${esc(s.ff)} ${esc(s.code)} · ${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
+    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="label">FF${esc(s.ff)} ${esc(s.code)}</div><div style="font-weight:700">${esc(s.name)}</div><div class="small muted">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
 }
 
 const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
 function statementTable(lines, type) {
   const periods = [...new Set(Object.keys(LINE_NAMES).flatMap(k => lines[k].series.filter(f => f.period.type === type).map(f => f.period.end)))].sort().slice(type === 'FY' ? -5 : -8);
   if (!periods.length) return `<p class="muted">No ${type === 'FY' ? 'annual' : 'quarterly'} figures filed.</p>`;
-  const head = `<tr><th></th>${periods.map(p => `<th>${type === 'FY' ? 'FY ending ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
-  const body = Object.entries(LINE_NAMES).map(([k, name]) => `<tr><td>${name}</td>${periods.map(p => { const f = lines[k].series.find(x => x.period.type === type && x.period.end === p); return `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`; }).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`).join('');
+  const head = `<tr><th></th><th>Trend</th>${periods.map(p => `<th>${type === 'FY' ? 'FY ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
+  const body = Object.entries(LINE_NAMES).map(([k, name]) => {
+    const cells = periods.map(p => lines[k].series.find(x => x.period.type === type && x.period.end === p));
+    return `<tr><td>${name}</td><td class="spark">${sparkline(cells.map(f => f?.value), {label: `${name} trend`})}</td>${cells.map(f => `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`;
+  }).join('');
   return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
+
+// Day change from the last two daily closes in the build's price data (raw close, so a split day
+// shows its split; the dialog names both inputs).
+function dayChange(c) {
+  const p = c.chart, a = p.at(-2), b = p.at(-1);
+  if (!a || !b || Date.parse(b[0]) - Date.parse(a[0]) > 5 * 864e5) return {available: false, reason: 'Fewer than two recent daily closes'};
+  return {available: true, value: Number(((b[2] / a[2] - 1) * 100).toFixed(2)), unit: 'percent', period: {start: a[0], end: b[0]},
+    calculation: {formula: 'adj_close(last) / adj_close(previous) - 1', method: c.chart_method?.id ?? 'PX-1'},
+    inputs: [{name: `Adjusted close ${a[0]}`, value: a[2], source: {publisher: 'Tiingo', date: a[0]}}, {name: `Adjusted close ${b[0]}`, value: b[2], source: {publisher: 'Tiingo', date: b[0]}}]};
+}
+// The newest 10-K or 10-Q behind any statement line.
+function latestFiling(lines) {
+  let best;
+  for (const l of Object.values(lines)) for (const f of l.series ?? []) {
+    const s = f.source; if (s?.filed && /^10-[KQ]/.test(s.form ?? '') && (!best || s.filed > best.filed)) best = s;
+  }
+  return best;
+}
 
 async function company(t) {
   let c;
@@ -151,24 +169,30 @@ async function company(t) {
   catch { return lookupStart(t); }
   const v = c.valuation, s = c.summary, h = v.history;
   const spread = v.earnings_yield_spread;
-  app.innerHTML = `<h1>${esc(c.name)} <span class="muted">${esc(c.ticker)}</span></h1>
-    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> <span class="muted small" title="${esc(c.sector.basis)}">(Fama-French ${esc(c.sector.ff)} ${esc(c.sector.code)}, from SIC ${esc(String(c.sector.sic).padStart(4, '0'))})</span>` : `Sector: ${esc(c.sector?.reason)}`}
+  const day = dayChange(c);
+  const filing = latestFiling(c.statements.lines);
+  app.innerHTML = `<h1>${esc(c.ticker)} <span class="muted">${esc(c.name)}</span></h1>
+    <div class="quote">${c.price.available ? `<span class="price">${val({...c.price, value: c.price.close, unit: 'USD/shares'})}</span> ${day.available ? `<span class="${day.value > 0 ? 'good' : day.value < 0 ? 'bad' : 'neutral'}">${arrow(day.value > 0 ? 'up' : day.value < 0 ? 'down' : 'flat')} ${val(day, `${day.value >= 0 ? '+' : ''}${day.value.toFixed(2)}%`)}</span>` : ''} <span class="muted small">close ${esc(c.price.date)}</span>` : `<span class="muted">Price: ${esc(c.price.reason)}</span>`}</div>
+    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> <span title="${esc(c.sector.basis)}">(Fama-French ${esc(c.sector.ff)} ${esc(c.sector.code)}, SIC ${esc(String(c.sector.sic).padStart(4, '0'))})</span>` : `Sector: ${esc(c.sector?.reason)}`}
       · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
-      · ${c.price.available ? `Last close ${val({...c.price, value: c.price.close, unit: 'USD/shares'})} on ${esc(c.price.date)}` : `Price: ${esc(c.price.reason)}`}</p>
-    ${backdrop(c.backdrop)}
-    <h2>Price</h2>${priceChart(c.chart)}
-    <div class="grid">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
+      · ${filing ? `latest filing <a href="${esc(filing.url)}" target="_blank" rel="noopener">${esc(filing.form)} ${esc(filing.filed)}</a>` : 'no filing found'}</p>
+    <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
+    <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
+    <h2>Macro links</h2>${backdrop(c.backdrop)}
+    <div class="cols"><div>
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
     <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
       ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
       ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
+    </div><div>
     <h2>Profitability and balance sheet</h2>
     <div class="grid">${card('Gross margin (TTM)', c.ratios.gross_margin)}${card('Operating margin (TTM)', c.ratios.operating_margin)}${card('Net margin (TTM)', c.ratios.net_margin)}${card('Revenue growth (latest FY)', c.ratios.revenue_growth_fy)}
       ${card('Cash', s.cash)}${card('Long-term debt', s.debt_noncurrent)}${card('Equity', s.equity)}${card('Debt / equity', c.ratios.debt_to_equity)}${card('Shares outstanding', s.shares_outstanding)}</div>
+    </div></div>
     <h2>Annual figures <span class="muted small">(${esc(c.statements.method)}, from SEC filings)</span></h2>${statementTable(c.statements.lines, 'FY')}
     <h2>Quarterly figures</h2>${statementTable(c.statements.lines, 'Q')}
     <h2>Data checks</h2>
-    <ul class="small">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
+    <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
       ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
 }
@@ -240,5 +264,7 @@ async function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-get('data/index.json').then(ix => { document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
+// "/" jumps to the search box, as on the dashboard.
+document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); q.focus(); } });
+get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
 route();

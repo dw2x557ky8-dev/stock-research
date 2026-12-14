@@ -38,3 +38,15 @@ test('the contract check catches nulls and wrong shapes', () => {
   assert.ok(errors.some(e => /cik: pattern/.test(e)));
   assert.ok(errors.some(e => /price: null is not allowed/.test(e)));
 });
+
+test('chart prices carry a 200-day average of daily adjusted closes (PX-1)', async () => {
+  const {chartPrices, SMA_DAYS} = await import('../lib/company.mjs');
+  const rows = [...Array(900)].map((_, i) => ({date: new Date(Date.UTC(2020, 0, 1) + i * 864e5).toISOString().slice(0, 10), close: i + 1, adj_close: i + 1}));
+  const pts = chartPrices(rows);
+  assert.equal(pts.find(p => p[0] === rows[SMA_DAYS - 2].date)?.length ?? 3, 3, 'no average before 200 days');
+  const last = pts.at(-1);
+  assert.equal(last[3], (900 + 901 - SMA_DAYS) / 2, 'mean of the last 200 daily values');
+  const weekly = pts.filter(p => p[0] < '2021-06-01' && p.length === 4)[0];
+  const i = rows.findIndex(r => r.date === weekly[0]);
+  assert.equal(weekly[3], (i + 1 + i + 2 - SMA_DAYS) / 2, 'weekly points keep the daily-based average');
+});
