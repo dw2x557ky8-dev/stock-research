@@ -256,3 +256,15 @@ footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
 .back { all: unset; cursor: pointer; color: var(--amber); margin-right: 10px; padding: 4px 6px 4px 0; }
 @media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
 @media (max-width: 600px) { .back:not([hidden]) ~ .brand + span { display: none; } }
+/* all: unset above also unsets the hidden attribute's display: none */
+.back[hidden] { display: none !important; }
+/* Home page company list on phones: one block per company, sector under the name, four figures in a row */
+@media (max-width: 600px) {
+  table.companies thead { display: none; }
+  table.companies tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.companies td { border: 0; padding: 0; white-space: normal; text-align: left; }
+  table.companies td:first-child, table.companies td.sec { grid-column: 1 / -1; }
+  table.companies td.sec { font-size: 12px; }
+  table.companies td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+  table.companies td[colspan] { grid-column: 1 / -1; }
+}
