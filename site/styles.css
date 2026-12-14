@@ -218,3 +218,14 @@ details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > sum
 .oe-how summary { cursor: pointer; color: var(--text-2); }
 table.oe-steps td.num { text-align: right; white-space: nowrap; }
 table.oe-steps tr.total td { border-top: 1px solid currentColor; font-weight: 600; }
+
+/* Valuation and return tiles: three to a row on wide screens, so nine tiles fill three rows */
+@media (min-width: 601px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Part 1: a metric's name opens its filed figures */
+button.m-open { all: unset; cursor: pointer; color: var(--text); }
+button.m-open:hover, button.m-open:focus-visible { color: var(--amber); }
+button.m-open .caret { display: inline-block; width: 1.2em; color: var(--text-2); }
+tr.m-detail > td { background: var(--panel); padding: 10px 12px 14px; }
+.m-body .m-mode { margin-bottom: 8px; }
+table.m-figs { width: auto; min-width: 280px; }
+table.m-figs .num { text-align: right; }
