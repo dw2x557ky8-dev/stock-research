@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {periodType, lineSeries, ttm} from '../lib/facts.mjs';
 import {buildStatements} from '../lib/statements.mjs';
-import {resolveCompany, normalizeTicker, sectorOf, getJson, profileOf} from '../sources/edgar.mjs';
+import {resolveCompany, normalizeTicker, getJson, profileOf} from '../sources/edgar.mjs';
 
 const load = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
 const facts = load('./fixtures/companyfacts-synthetic.json');
 const fm = load('../config/concepts.json');
-const sectors = load('../config/sectors.json');
 
 test('period types: a year, a quarter and year-to-date columns', () => {
   assert.equal(periodType('2025-01-01', '2025-12-31'), 'FY');
@@ -128,17 +127,6 @@ test('ticker and name lookup', () => {
   assert.equal(resolveCompany(tickers, 'apple').ticker, 'AAPL');
   assert.equal(resolveCompany(tickers, 'alphabet').suggestions.length, 2);
   assert.match(resolveCompany(tickers, 'ZZZZ').reason, /No SEC-registered company/);
-});
-
-test('sector from SIC, with overrides', () => {
-  assert.equal(sectorOf({sic: 3571}, sectors).id, 'technology');
-  assert.equal(sectorOf({sic: 6331}, sectors).id, 'financials');
-  assert.equal(sectorOf({sic: 1000}, sectors).id, 'materials');
-  assert.equal(sectorOf({sic: 2834}, sectors).id, 'health_care');
-  assert.equal(sectorOf({sic: 6798}, sectors).id, 'real_estate');
-  assert.equal(sectorOf({sic: 7370}, sectors, {sector: 'communication', why: 'ads'}).basis, 'override');
-  assert.equal(sectorOf({sic: 9995}, sectors).available, false);
-  assert.ok(sectors.sic.every(([, , id]) => sectors.sectors.some(s => s.id === id)), 'every SIC range names a known sector');
 });
 
 test('SEC requests need a contact User-Agent and record a hash', async () => {

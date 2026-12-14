@@ -132,7 +132,7 @@ async function home() {
   app.innerHTML = `<h1>Research</h1><p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Click any number to see where it came from.</p>
     ${backdrop(ix.backdrop)}
     <h2>Tracked companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="value" style="font-size:16px">${esc(s.name)}</div><div class="label">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'} · ETF ${esc(s.etf)}</div></a>`).join('')}</div>`;
+    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="value" style="font-size:16px">${esc(s.name)}</div><div class="label">FF${esc(s.ff)} ${esc(s.code)} · ${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
 }
 
 const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
@@ -152,7 +152,7 @@ async function company(t) {
   const v = c.valuation, s = c.summary, h = v.history;
   const spread = v.earnings_yield_spread;
   app.innerHTML = `<h1>${esc(c.name)} <span class="muted">${esc(c.ticker)}</span></h1>
-    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> (${c.sector.basis === 'override' ? esc(c.sector.why) : `SIC ${esc(c.sector.sic)}`})` : `Sector: ${esc(c.sector?.reason)}`}
+    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> <span class="muted small" title="${esc(c.sector.basis)}">(Fama-French ${esc(c.sector.ff)} ${esc(c.sector.code)}, from SIC ${esc(String(c.sector.sic).padStart(4, '0'))})</span>` : `Sector: ${esc(c.sector?.reason)}`}
       · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
       · ${c.price.available ? `Last close ${val({...c.price, value: c.price.close, unit: 'USD/shares'})} on ${esc(c.price.date)}` : `Price: ${esc(c.price.reason)}`}</p>
     ${backdrop(c.backdrop)}
@@ -177,9 +177,10 @@ async function sector(id) {
   const s = await get(`data/sectors/${encodeURIComponent(id)}.json`);
   const r = s.rollups;
   const roll = (label, f) => card(label, f, f?.available ? `<div class="small muted">${f.members_used} of ${f.members_total} companies</div>` : '');
-  app.innerHTML = `<h1>${esc(s.name)}</h1><p class="sub">${esc(s.why)} · reference ETF ${esc(s.etf)} · ${esc(s.rule_version)}</p>
+  app.innerHTML = `<h1>${esc(s.name)}</h1><p class="sub">Fama-French 12 group ${esc(s.ff)} (${esc(s.code)})${s.detail ? `: ${esc(s.detail)}` : ''} · ${esc(s.rule_version)}</p>
+    <p class="small muted">SIC codes: ${s.sic_ranges.length ? esc(s.sic_ranges.map(r => r.map(n => String(n).padStart(4, '0')).join('-')).join(', ')) : 'every code outside groups 1 to 11'} ·
+      source <a href="${esc(s.classification.url)}" target="_blank" rel="noopener">${esc(s.classification.publisher)}</a> (sha256 ${esc(s.classification.file_sha256.slice(0, 12))}) · macro links: ${esc(s.why)}</p>
     ${backdrop(s.macro)}
-    <h2>${esc(s.etf)}</h2><div class="grid">${card('1-year total return', s.etf_returns['1y'] ?? s.etf_returns)}${card('3-year total return', s.etf_returns['3y'] ?? s.etf_returns)}${card('5-year total return', s.etf_returns['5y'] ?? s.etf_returns)}</div>
     <h2>Tracked companies</h2>
     ${s.companies.length ? `<div class="scroll"><table><thead><tr><th>Company</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>Operating margin</th><th>1-year return</th></tr></thead><tbody>
       ${s.companies.map(c => `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.operating_margin)}</td><td>${val(c.return_1y)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet. Look one up to add it.</p>'}

@@ -50,15 +50,6 @@ export function profileOf(submissions, artifact) {
     source: {publisher: 'SEC', kind: 'submissions', ...artifact}};
 }
 
-// SIC code -> SM-1 sector, with a per-company override from config/coverage.json.
-export function sectorOf(profile, sectors, override) {
-  if (override?.sector) return {id: override.sector, basis: 'override', why: override.why, rule_version: sectors.version};
-  if (!profile.sic) return {available: false, reason: 'No SIC code on file'};
-  const hit = sectors.sic.find(([from, to]) => profile.sic >= from && profile.sic <= to);
-  return hit ? {id: hit[2], basis: 'sic', sic: profile.sic, rule_version: sectors.version}
-    : {available: false, reason: `SIC ${profile.sic} (${profile.sic_description ?? 'no description'}) has no sector in ${sectors.version}`};
-}
-
 // Cover-page share counts per class from a filing's XBRL instance. SEC company facts leave out
 // values reported by class (Alphabet, Berkshire), so the latest 10-Q or 10-K is read directly:
 // its inline XBRL has an extracted instance at <primary document>_htm.xml.
