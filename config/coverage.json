@@ -24,6 +24,10 @@
     {
       "ticker": "MSFT",
       "added": "2026-12-13"
+    },
+    {
+      "ticker": "ORCL",
+      "added": "2026-12-14"
     }
   ]
 }
