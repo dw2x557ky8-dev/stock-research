@@ -285,8 +285,8 @@ function checkRow(name, c) {
   return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
-  const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: 'VAL-4'}, inputs: v.inputs});
-  const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: 'VAL-4'}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
+  const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
+  const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: v.calculation.method}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
   // A price scale split into the three verdict zones (at a discount / fair / expensive), with the
   // estimated worth range drawn over it and a pin at today's price.
   const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100));
@@ -314,7 +314,7 @@ function checksPart(k) {
   const g = k.growth;
   const macroLine = [
     m.ten_year.available ? `discount rate starts from the 10-year Treasury, ${val({...m.ten_year, unit: 'percent'})} on ${esc(m.ten_year.period.end)}` : `10-year Treasury: ${esc(m.ten_year.reason)}`,
-    `growth is capped at ${esc(m.growth_cap.value)}%, ${esc(m.growth_cap.source)}`,
+    m.long_run?.available ? `after 10 years the cash grows at CBO's long-run nominal GDP growth, ${val(m.long_run)} a year (${esc(m.long_run.period.start)} to ${esc(m.long_run.period.end)}, ${esc(m.long_run.source.vintage)})` : `long-run growth: ${esc(m.long_run?.reason ?? 'not loaded')}`,
     m.nominal_gdp_now.available ? `nominal GDP grew ${val({...m.nominal_gdp_now, unit: 'percent'})} over the four quarters to ${esc(m.nominal_gdp_now.period.end)} (shown for context, not used)` : '',
   ].filter(Boolean).join('; ');
   return `<h3>Buffett-style checks <span class="muted small">(stage 2, ${esc(k.method)})</span></h3>
@@ -324,7 +324,7 @@ function checksPart(k) {
       ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
     <h3>Price vs. estimated worth</h3>
     <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
-    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after paying for all investment</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">how fast the cash is assumed to grow: ${g.capped ? `5-year sales growth ${g.inputs[0].value}%, held to the 4.5% cap` : 'the 5-year sales growth, under the 4.5% cap'}</div>` : '')}</div>
+    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after paying for all investment</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
     ${v.available ? `<div style="margin-top:10px">${rangeBar(v)}</div>` : `<p class="muted">Value range: ${esc(v.reason)}</p>`}
     <p class="foot">${esc(k.method)}. Owner earnings: ${esc(k.owner_earnings_text)}. Value: ${esc(k.rules.model)}; ${esc(k.rules.discount)} (4 to 6 points); g = ${esc(k.rules.growth)}. Per-share values scale equity value by today's price over market cap. This is a range, not a price target. ${esc(k.rules.verdict)}</p>
     <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;
@@ -365,7 +365,7 @@ async function company(t) {
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
     <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4)</span></h2></summary>${part3(c.part3)}</details>
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4.1)</span></h2></summary>${part3(c.part3)}</details>
     <h2>Macro links</h2>${backdrop(c.backdrop)}
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
     <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
