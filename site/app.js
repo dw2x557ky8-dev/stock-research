@@ -159,17 +159,6 @@ function sp500Table(sp) {
     ${sp.excluded.length ? `<details class="small"><summary>Left out: ${sp.excluded.length} members, ${esc(sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2))}% of the weight</summary><ul>${sp.excluded.map(x => `<li>${esc(x.ticker)} (${esc(x.weight)}%): ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
-const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
-function statementTable(lines, type, {all = false} = {}) {
-  const periods = [...new Set(Object.keys(LINE_NAMES).flatMap(k => lines[k].series.filter(f => f.period.type === type).map(f => f.period.end)))].sort().slice(all ? 0 : type === 'FY' ? -5 : -8);
-  if (!periods.length) return `<p class="muted">No ${type === 'FY' ? 'annual' : 'quarterly'} figures filed.</p>`;
-  const head = `<tr><th></th><th>Trend</th>${periods.map(p => `<th>${type === 'FY' ? 'FY ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
-  const body = Object.entries(LINE_NAMES).map(([k, name]) => {
-    const cells = periods.map(p => lines[k].series.find(x => x.period.type === type && x.period.end === p));
-    return `<tr><td>${name}</td><td class="spark">${sparkline(cells.map(f => f?.value), {label: `${name} trend`, format: v => short(v, cells.find(f => f?.unit)?.unit)})}</td>${cells.map(f => `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`;
-  }).join('');
-  return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
-}
 const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
 
 // ---------- Part 1: financial metrics (P1-1, trend rule TR-1) ----------
@@ -188,9 +177,41 @@ function part1Rows(p, tier) {
       const when = m.latest.available ? (m.latest.period?.type === 'TTM' ? 'TTM' : m.annual ? `FY ${m.latest.period.end.slice(0, 4)}` : esc(m.latest.period?.end ?? '')) : '';
       const extra = m.cagr5 ? `5y growth ${val(m.cagr5)}` : m.change5 ? `5y change ${val(m.change5)}` : m.average ? `5y avg ${val(m.average)}${m.average.available ? ` <span class="muted">(${m.average.min.toFixed(1)}% to ${m.average.max.toFixed(1)}%)</span>` : ''}` : '';
       const tr = m.trend.available ? `<span class="tone ${esc(m.trend.tone)}">${val(m.trend, esc(m.trend.label))}${arrow(m.trend.move)}</span>` : `<span class="na" title="${esc(m.trend.reason)}">${m.annual ? 'see 5y avg' : 'n/a'}</span>`;
-      return `<tr><td>${esc(m.name)} <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr>`;
+      return `<tr class="m-row"><td><button type="button" class="m-open" data-m="${esc(m.id)}" aria-expanded="false"><span class="caret">▸</span>${esc(m.name)}</button> <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr><tr class="m-detail" data-m="${esc(m.id)}" hidden><td colspan="6"></td></tr>`;
     }).join('');
   }).join('');
+}
+// One metric's filed figures, opened from its Part 1 row: a chart and the values, annual or quarterly.
+const fmtPeriod = f => f.period.type === 'FY' ? `FY ${f.period.end}` : f.period.type === 'I' ? f.period.end : `Quarter ending ${f.period.end}`;
+function metricDetail(m, mode) {
+  const annualOnly = !m.series, list = annualOnly ? m.annual : mode === 'annual' ? m.fiscal_years ?? [] : m.series;
+  const unit = (list.find(f => f.available) ?? {}).unit;
+  const pts = list.filter(f => f.available).map(f => [f.period.end, f.value]);
+  const tabs = annualOnly ? '<span class="small muted">Annual only: returns on capital use fiscal-year figures</span>'
+    : `<div class="tabs m-mode">${['annual', 'quarterly'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${k === 'annual' ? 'Annual' : 'Quarterly'}</button>`).join('')}</div>`;
+  const keep = annualOnly ? list.length : mode === 'annual' ? 5 : 8, recent = list.slice(-keep), older = list.slice(0, -keep);
+  const rows = fs => [...fs].reverse().map(f => `<tr><td>${esc(fmtPeriod(f))}</td><td class="num">${val(f)}</td></tr>`).join('');
+  const chart = pts.length >= 2 ? lineChart({label: `${m.name}, ${mode}`, series: [{name: m.name, points: pts, gapDays: mode === 'annual' || annualOnly ? 400 : 100}],
+    ...(mode === 'annual' && !annualOnly && pts.length > 5 ? {ranges: [{id: '5y', label: '5Y', years: 5}, {id: 'all', label: 'All'}], range: '5y'} : {}),
+    format: v => short(v, unit), footnote: `${esc(m.name)}, ${annualOnly || mode === 'annual' ? 'each filed fiscal year' : 'each quarter (fourth quarters = full year minus nine months)'} · SEC 10-K and 10-Q filings · select a value for its source`})
+    : `<p class="muted small">Not enough ${mode} values for a chart.</p>`;
+  return `<div class="m-body">${tabs}${chart}
+    <div class="scroll"><table class="m-figs"><thead><tr><th>Period</th><th class="num">${esc(m.name)}</th></tr></thead><tbody>${rows(recent)}</tbody></table></div>
+    ${older.length ? `<details class="older"><summary class="small">${mode === 'annual' ? `Older years (${older.length}; trend calls use only the last 5)` : `Older quarters (${older.length})`}</summary><table class="m-figs"><tbody>${rows(older)}</tbody></table></details>` : ''}</div>`;
+}
+function wireMetricRows(tbody, p) {
+  const byId = Object.fromEntries(p.metrics.map(m => [m.id, m]));
+  tbody.onclick = e => {
+    const open = e.target.closest('.m-open'), tab = e.target.closest('.m-mode button');
+    if (open) {
+      const row = tbody.querySelector(`tr.m-detail[data-m="${open.dataset.m}"]`), show = row.hidden;
+      row.hidden = !show; open.setAttribute('aria-expanded', show); open.querySelector('.caret').textContent = show ? '▾' : '▸';
+      if (show && !row.dataset.mode) { row.dataset.mode = 'annual'; row.firstElementChild.innerHTML = metricDetail(byId[open.dataset.m], 'annual'); }
+    } else if (tab) {
+      const row = tab.closest('tr.m-detail'); row.dataset.mode = tab.dataset.mode;
+      row.firstElementChild.innerHTML = metricDetail(byId[row.dataset.m], tab.dataset.mode);
+    }
+  };
 }
 function analystBlock(a) {
   if (!a?.available) return `<p class="small muted">Analyst ratings: ${esc(a?.reason ?? 'not available')}</p>`;
@@ -204,12 +225,13 @@ function part1(p) {
   if (!p) return '<p class="muted">Part 1 is not in this build.</p>';
   const counts = Object.fromEntries(Object.keys(TIER_RANK).map(t => [t, p.metrics.filter(m => TIER_RANK[m.tier] <= TIER_RANK[t]).length]));
   const id = `p1${++factId}`;
-  setTimeout(() => { const tabs = document.getElementById(`${id}-t`); if (!tabs) return;
+  setTimeout(() => { const tabs = document.getElementById(`${id}-t`); if (!tabs) return; wireMetricRows(document.getElementById(`${id}-b`), p);
     tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
       document.getElementById(`${id}-b`).innerHTML = part1Rows(p, b.dataset.t); }; });
   const q = p.quarters;
   return `<div class="tabs" id="${id}-t" style="margin-bottom:8px">${Object.keys(TIER_RANK).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === 'basic'}">${t[0].toUpperCase() + t.slice(1)} ${counts[t]}</button>`).join('')}</div>
     <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>${q.length} quarters</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
+    <p class="small muted" style="margin:6px 0 0">Select a metric's name to see its filed figures, annual or quarterly.</p>
     <p class="foot">SEC 10-Q and 10-K filings, ${esc(q[0]?.end ?? '')} to ${esc(q.at(-1)?.end ?? '')}; fourth quarters derived as full year minus nine months · ${esc(p.method)} · trend rule ${esc(p.trend_rule.version)}: ${esc(p.trend_rule.text)}</p>
     ${analystBlock(p.analyst)}`;
 }
@@ -282,7 +304,7 @@ const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'
 function checkRow(name, c) {
   if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
   const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
@@ -336,7 +358,7 @@ function checksPart(k) {
     <div class="card verdict ${esc(tn)}"><div class="label">Verdict, from fixed rules</div><div class="value">${tone(tn, w.word)}</div><div class="small muted">${esc(w.reason ?? `Price is ${w.price_word}; ${w.durability}.`)}</div></div>
     <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
     <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
-      ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
+      ${checkRow('Returns on capital', d.checks.roic)}${checkRow('Gross margin trend', d.checks.margins)}${checkRow('Debt load', d.checks.debt)}</tbody></table></div>
     <h3>Price vs. estimated worth</h3>
     <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
     <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after the spending needed to keep the business as it is</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
@@ -378,20 +400,15 @@ async function company(t) {
       · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
       · ${filing ? `latest filing <a href="${esc(filing.url)}" target="_blank" rel="noopener">${esc(filing.form)} ${esc(filing.filed)}</a>` : 'no filing found'}</p>
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
-    <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
+    <div class="grid g3" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
+    <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
+    <div class="grid g3">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
+      ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
+      ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
     <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')})</span></h2></summary>${part2(c.part2)}</details>
     <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
     <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
-    <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
-    <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
-      ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
-      ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
-    <h2>Filed figures <span class="muted small">(${esc(c.statements.method)}, from SEC filings)</span></h2>
-    <h3>Annual, last 5 years</h3>${statementTable(c.statements.lines, 'FY')}
-    <details class="older"><summary>All filed years (older data is kept for review; trend calls use only the last 5 years)</summary>${statementTable(c.statements.lines, 'FY', {all: true})}</details>
-    <h3 style="margin-top:18px">Quarterly, last 8 quarters</h3>${statementTable(c.statements.lines, 'Q')}
-    <details class="older"><summary>All filed quarters</summary>${statementTable(c.statements.lines, 'Q', {all: true})}</details>
     <h2>Data checks</h2>
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
