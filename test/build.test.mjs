@@ -16,16 +16,16 @@ test('offline build writes a valid research-snapshot/1, company, sector and inde
     assert.equal(snap.schema, 'research-snapshot/1');
     assert.equal(snap.lineage.macro.available, true);
     assert.equal(snap.lineage.methods.valuation, 'VAL-1');
-    const tech = snap.sectors.find(s => s.id === 'technology');
+    const tech = snap.sectors.find(s => s.id === 'buseq');
     assert.deepEqual(tech.members, ['XMPL']);
     assert.equal(tech.rollups.pe_aggregate.members_used, 1);
     assert.equal(tech.macro[0].id, 'rates');
-    assert.equal(snap.sectors.find(s => s.id === 'energy').rollups.available, false);
+    assert.equal(snap.sectors.find(s => s.id === 'enrgy').rollups.available, false);
     const c = JSON.parse(fs.readFileSync(path.join(out, 'data/companies/XMPL.json')));
-    assert.equal(c.backdrop.sector.id, 'technology');
+    assert.equal(c.backdrop.sector.id, 'buseq');
     assert.ok(c.chart.length > 100);
     assert.ok(fs.existsSync(path.join(out, 'index.html')) && fs.existsSync(path.join(out, 'macro-snapshot.json')));
-    for (const f of ['research-snapshot.json', 'data/index.json', 'data/companies/XMPL.json', 'data/sectors/technology.json'])
+    for (const f of ['research-snapshot.json', 'data/index.json', 'data/companies/XMPL.json', 'data/sectors/buseq.json'])
       assert.deepEqual(findNulls(JSON.parse(fs.readFileSync(path.join(out, f)))), [], f);
   } finally { fs.rmSync(out, {recursive: true, force: true}); }
 });

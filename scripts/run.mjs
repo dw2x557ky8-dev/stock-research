@@ -14,6 +14,7 @@ import {getPrices} from '../sources/tiingo.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
 import {buildCompany} from '../lib/company.mjs';
 import {buildSectors} from '../lib/sectors.mjs';
+import {loadSectorMap} from '../lib/sector-map.mjs';
 import {macroBackdrop} from '../lib/backdrop.mjs';
 import {buildResearchSnapshot, checkResearchSnapshot} from '../lib/research-snapshot.mjs';
 
@@ -28,7 +29,7 @@ const readJson = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, JSON.stringify(v) + '\n'); };
 const log = (...m) => console.error(...m);
 
-const fm = readJson('config/concepts.json'), sectors = readJson('config/sectors.json'), shareClasses = readJson('config/share-classes.json');
+const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json');
 const coverageFile = path.join(root, 'config/coverage.json');
 const coverage = JSON.parse(fs.readFileSync(coverageFile, 'utf8'));
 const env = process.env;
@@ -84,17 +85,7 @@ async function main() {
     }
   }
 
-  // Sector ETFs, for sectors that have members.
-  const etfs = {};
-  for (const s of sectors.sectors) {
-    if (!companies.some(c => c.sector?.id === s.id)) continue;
-    try {
-      const p = fixture ? {rows: synthPrices(), artifact: {url: 'fixture'}} : await getPrices(s.etf, {apiKey: env.TIINGO_API_KEY});
-      const checked = checkPrices(p.rows, {cutoff});
-      etfs[s.etf] = {price: latestPrice(checked, p.artifact), returns: totalReturns(checked, p.artifact)};
-    } catch (e) { etfs[s.etf] = {reason: e.message}; }
-  }
-  const sectorViews = buildSectors(companies, sectors, {macro, etfs});
+  const sectorViews = buildSectors(companies, sectors, {macro});
 
   const methods = {fm: fm.version, valuation: 'VAL-1', sectors: sectors.version, share_classes: shareClasses.version};
   const snap = buildResearchSnapshot({companies, failed, sectors: sectorViews, macro, methods, cutoff});
@@ -114,7 +105,7 @@ async function main() {
     backdrop: macroBackdrop(macro, {outlookModules: sectors.outlook_modules}),
     companies: [...companies.map(c => ({ticker: c.ticker, name: c.name, sector: c.sector, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, return_1y: c.returns['1y']})),
       ...failed.map(f => ({ticker: f.ticker, available: false, reason: f.reason}))],
-    sectors: sectorViews.map(s => ({id: s.id, name: s.name, etf: s.etf, members: s.members}))});
+    sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members}))});
   writeJson(path.join(out, 'data/tickers.json'), Object.values(tickers).map(t => [normalizeTicker(t.ticker), t.title]));
   log(`Built ${companies.length} companies (${failed.length} failed) into ${out}`);
 }

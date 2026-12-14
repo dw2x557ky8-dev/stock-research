@@ -52,7 +52,7 @@ test('VAL-1 ratios from synthetic facts, with formulas and inputs', () => {
   const statements = buildStatements(facts, fm, {cutoff: '2026-03-01T00:00:00Z'});
   const prices = checkPrices(synthPrices(), {cutoff: '2026-03-01T00:00:00Z'});
   const price = latestPrice(prices, artifact);
-  const v = valuation({statements, price, ticker: 'XMPL', sector: {id: 'technology'}, shareClasses, macro, prices});
+  const v = valuation({statements, price, ticker: 'XMPL', sector: {id: 'buseq'}, shareClasses, macro, prices});
   assert.equal(v.market_cap.value, price.close * 100);
   assert.equal(v.enterprise_value.value, price.close * 100 + 500 - 300);
   assert.equal(v.pe_ttm.value, Number((price.close * 100 / 120).toFixed(4)));
@@ -71,7 +71,7 @@ test('VAL-1 ratios from synthetic facts, with formulas and inputs', () => {
 test('financials get no enterprise value; no price means every ratio says why', () => {
   const statements = buildStatements(facts, fm, {cutoff: '2026-03-01T00:00:00Z'});
   const price = latestPrice(checkPrices(synthPrices()), artifact);
-  assert.match(valuation({statements, price, ticker: 'X', sector: {id: 'financials'}, shareClasses, macro}).ev_sales_ttm.reason, /not meaningful for financial/);
+  assert.match(valuation({statements, price, ticker: 'X', sector: {id: 'money'}, shareClasses, macro}).ev_sales_ttm.reason, /not meaningful for financial/);
   const none = valuation({statements, price: {available: false, reason: 'No prices before the cutoff'}, ticker: 'X', shareClasses, macro});
   assert.equal(none.pe_ttm.reason, 'No prices before the cutoff');
 });

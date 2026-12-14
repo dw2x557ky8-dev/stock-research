@@ -26,7 +26,7 @@ sources            acquire               validate            compute            
 ---------          -----------           ----------          ---------              ---------
 SEC EDGAR    ─┐    raw files kept,       JSON Schema +       facts → statements     research-snapshot.json
 price source ─┼──► each with SHA-256 ──► accounting and ───► valuation (VAL-1)  ──► (GitHub release asset)
-macro snap.  ─┘    and retrieved_at      unit checks         sector rollups (SM-1)  static site on Cloudflare
+macro snap.  ─┘    and retrieved_at      unit checks         sector rollups (SM-2)  static site on Cloudflare
                                          (rejects recorded)                         Pages behind Access
 ```
 
@@ -39,7 +39,7 @@ macro snap.  ─┘    and retrieved_at      unit checks         sector rollups 
   company; prices once a day. More frequent runs add nothing.
 - **Coverage**: any US-listed company can be **looked up on demand** (section 2a). A *tracked* list
   (`config/coverage.json`) holds the preloaded companies and every company looked up so far; the
-  daily run refreshes those. Sector ETFs are always covered (section 6). Preloaded test set:
+  daily run refreshes those. Preloaded test set:
   **AAPL, GOOG, MP, BRK-B**. Anthropic (ANT) was considered but listed on Nasdaq only in late
   November 2026, so it has no 10-K or 10-Q facts and under a month of prices yet; it is kept as a
   recorded fixture for the "new listing" path (everything `available: false` with reasons) and can
@@ -118,7 +118,7 @@ Rules:
 
 1. **Header**: name, ticker, CIK, sector (SIC and this app's sector), latest price and date, links to EDGAR.
 2. **Macro backdrop panel** (section 7).
-3. **Price history**: adjusted close, total return vs its sector ETF and vs the S&P 500 from the
+3. **Price history**: adjusted close, total return vs the S&P 500 from the
    macro snapshot's last value (no separate index feed).
 4. **Financials**: income statement, balance sheet, cash flow; annual and quarterly with TTM;
    margins, growth, leverage, share count. Each cell opens its fact (filing, concept, filed date).
@@ -131,29 +131,38 @@ Rules:
 
 ## 6. Sectors and their macro links
 
-- **Sectors**: SIC codes map to about 11 sectors in a versioned table (`SM-1`), with per-company
-  overrides in the watchlist. Each sector also has a reference ETF (XLK, XLF, XLE, XLV, XLI, XLY,
-  XLP, XLU, XLB, XLRE, XLC) for price comparison.
+- **Sectors** (`SM-2`): the Fama-French 12 industries. A company's sector comes only from the SIC
+  code it files with the SEC (`submissions` API), looked up in Ken French's published
+  `Siccodes12.txt`, which is vendored verbatim in `config/ff12/` with its source URL, sha256 and
+  retrieval date in `config/sectors.json`. SIC codes outside groups 1 to 11 fall in group 12 (Other),
+  as in the Fama-French construction. **No per-company overrides**, and the app never chooses a
+  sector by judgment: if a company has no SIC code, its sector is unavailable with that reason. The
+  build stops if the file's hash changes, a line does not parse, ranges overlap, or the config's
+  groups do not match the file's. Each company's sector record cites the SIC code, the matching
+  range and the file's hash.
 - **Rollups**: member count, market-cap-weighted and median multiples, revenue and earnings growth,
-  margins and leverage, ETF and member returns. Only from facts that passed validation; each rollup
-  states how many members it covers.
-- **Macro links** (`SM-1`, versioned like the dashboard's `rule_version`): a fixed mapping from each
-  sector to the dashboard modules that matter most for it, with one line on why. The sector page shows
-  each linked module's `status` and `direction` straight from the snapshot. A first draft:
+  margins, leverage and member returns. Only from facts that passed validation; each rollup states
+  how many members it covers. (SM-1's reference ETFs were removed with SM-1's hand-built groups,
+  since no published ETF matches a Fama-French group.)
+- **Macro links**: a fixed mapping from each Fama-French group to the dashboard modules that matter
+  most for it, with one line on why. This is context on the page, not part of any sector choice or
+  value. The sector page shows each linked module's `status` and `direction` straight from the
+  snapshot.
 
-| Sector | Linked modules | Why |
+| Group | Linked modules | Why |
 | --- | --- | --- |
-| Financials | rates, fed, credit | Net interest margins, curve shape, loan losses |
-| Real estate | rates, housing, credit | Financing costs, property demand |
-| Utilities | rates, inflation | Bond-like valuation, regulated cost pass-through |
-| Technology | rates, financial_conditions, growth | Long-duration cash flows, risk appetite |
-| Communication | consumer, growth, financial_conditions | Ad spending, consumer demand |
-| Consumer discretionary | consumer, labor, nominal spending | Household income and spending |
-| Consumer staples | inflation, consumer | Input costs vs pricing power |
-| Industrials | growth, global_transmission, fiscal | Capital spending, trade, public spending |
-| Materials | global_transmission, inflation, growth | Commodity demand and prices |
-| Energy | inflation, global_transmission, markets_cross_asset | Oil and gas prices, the dollar |
-| Health care | fiscal, labor | Public spending, wage costs; defensive |
+| 1 NoDur | inflation, consumer | Input costs against pricing power |
+| 2 Durbl | consumer, rates, credit, nominal spending | Big-ticket purchases, often financed on credit |
+| 3 Manuf | growth, global_transmission, fiscal | Capital spending, trade and public spending |
+| 4 Enrgy | inflation, global_transmission, markets_cross_asset | Oil and gas prices and the dollar |
+| 5 Chems | global_transmission, inflation, growth | Commodity inputs and industrial demand |
+| 6 BusEq | rates, financial_conditions, growth | Long-duration cash flows and risk appetite |
+| 7 Telcm | rates, credit, consumer | Debt-funded networks and subscriber demand |
+| 8 Utils | rates, inflation | Bond-like valuation and regulated cost pass-through |
+| 9 Shops | consumer, labor, nominal spending | Household income and spending |
+| 10 Hlth | fiscal, labor | Public spending and wage costs; defensive |
+| 11 Money | rates, fed, credit, housing | Net interest margins, curve shape, loan losses and property values |
+| 12 Other | growth, housing, global_transmission | Mixed group: mining, construction, transport, hotels and services |
 
   "Nominal spending" is the snapshot's `summary.nominal_spending` (gap to the 4.5% target), not a
   module. Measured sensitivities (sector returns regressed on macro series) are a later option, not v1.
@@ -186,7 +195,7 @@ method changes show up in version ids, not schema changes.
   "as_of": { "cutoff": "…", "date": "2026-12-14", "timezone": "America/New_York" },
   "lineage": {
     "macro": { "schema": "macro-snapshot/1", "snapshot_id": "…", "sha256": "…", "cutoff": "…" },
-    "store_sha256": "…", "methods": { "fm": "FM-1", "valuation": "VAL-1", "sectors": "SM-1" }
+    "store_sha256": "…", "methods": { "fm": "FM-1", "valuation": "VAL-1", "sectors": "SM-2" }
   },
   "companies": [
     { "ticker": "…", "cik": "…", "name": "…", "sector": "technology", "available": true,
@@ -197,7 +206,7 @@ method changes show up in version ids, not schema changes.
       "health": { "rejected": 0, "unavailable": ["…"] } }
   ],
   "sectors": [
-    { "id": "technology", "name": "Technology", "etf": "XLK", "members": ["…"],
+    { "id": "buseq", "name": "Business Equipment", "members": ["…"],
       "rollups": { "…": { /* fact */ } },
       "macro": [ { "module": "rates", "status": "Restrictive for growth", "tone": "bad", "direction": "Steady" } ] }
   ]
@@ -210,7 +219,7 @@ they are references, not new numbers.
 ## 9. Repository layout (planned)
 
 ```
-config/        coverage.json, sector map SM-1, concept map FM-1
+config/        coverage.json, sector map SM-2 (+ ff12/ Fama-French file), concept map FM-1
 schema/        research-snapshot.schema.json, vendored macro-snapshot.schema.json (+ sha256)
 sources/       edgar.mjs, tiingo.mjs, macro.mjs   (acquire + validate, one per source)
 lib/           store, facts, valuation, sectors, provenance
@@ -227,7 +236,7 @@ test/          node --test, with small recorded fixtures (no network in tests)
 2. EDGAR: tickers → CIK, companyfacts acquire, FM-1 mapping, accounting checks, statements.
 3. Prices: Tiingo acquire and checks; company price chart.
 4. Valuation VAL-1 and the company page.
-5. Sectors: SM-1 map, rollups, ETF prices, sector pages.
+5. Sectors: SM-2 Fama-French map, rollups, sector pages.
 6. `research-snapshot/1` schema, publish step, and the Pages deploy behind Access.
 
 Each step lands as its own PR with tests.

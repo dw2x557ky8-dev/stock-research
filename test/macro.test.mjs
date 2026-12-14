@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {checkMacroSnapshot, loadMacroSnapshot, loadMacroSnapshotFile, pickNewest, sha256} from '../sources/macro.mjs';
 import {macroBackdrop, macroSeries, businessDaysBetween} from '../lib/backdrop.mjs';
+import {loadSectorMap} from '../lib/sector-map.mjs';
 
 const FIXTURE = new URL('./fixtures/macro-snapshot-2026-12-13.json', import.meta.url).pathname;
 const bytes = fs.readFileSync(FIXTURE);
-const sectors = JSON.parse(fs.readFileSync(new URL('../config/sectors.json', import.meta.url)));
-const tech = {...sectors.sectors.find(s => s.id === 'technology'), version: sectors.version};
+const sectors = loadSectorMap(new URL('..', import.meta.url).pathname);
+const tech = {...sectors.sectors.find(s => s.id === 'buseq'), version: sectors.version};
 
 test('the sample snapshot passes the vendored schema', () => {
   const r = checkMacroSnapshot(bytes);
