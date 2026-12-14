@@ -7,6 +7,7 @@ const tickers = (await getJson(TICKERS_URL, {userAgent: ua})).json;
 for (const t of process.argv.slice(2)) {
   const r = resolveCompany(tickers, t);
   const sub = (await getJson(submissionsUrl(r.cik), {userAgent: ua})).json;
+  { const rc = sub.filings.recent; const idx = rc.form.map((f, i) => /10-K/.test(f) ? `${f} ${rc.filingDate[i]} ${rc.primaryDocument[i]}` : '').filter(Boolean); console.log(`${t} recent ${rc.form.length} from ${rc.filingDate.at(-1)}; 10-K rows: ${idx.join(' | ')}; files ${JSON.stringify(sub.filings.files)}`); }
   const cur = await annualReportHtml(r.cik, sub, {userAgent: ua}), pri = await annualReportHtml(r.cik, sub, {userAgent: ua, which: 1});
   const x = h => { const b = htmlToBlocks(h.html); return [extractItem(b, '1', {maxWords: Infinity}), extractItem(b, '1A', {maxWords: Infinity})]; };
   const [i1, i1a] = cur.available ? x(cur) : [cur, cur], [p1, p1a] = pri.available ? x(pri) : [pri, pri];
