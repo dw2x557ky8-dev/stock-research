@@ -1,11 +1,11 @@
 {
- "version": "VAL-4.2",
- "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap; starting growth capped at 15% (Joshua, 2026-12-14). VAL-4.2 (2026-12-14): owner earnings subtract maintenance capex only (Greenwald), not all capex (Joshua).",
+ "version": "VAL-4.3",
+ "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap; starting growth capped at 15% (Joshua, 2026-12-14). VAL-4.2 (2026-12-14): owner earnings subtract maintenance capex only (Greenwald), not all capex (Joshua). VAL-4.3 (2026-12-14): gross margin check measures wobble around the 5-year trend line (at most 2 points) instead of the lowest-to-highest range, so steady expansion is not penalized (Joshua).",
  "years": 5,
  "durability": {
   "roic_min_percent": 12,
   "roic_years_needed": 4,
-  "gross_margin_max_range_points": 5,
+  "gross_margin_max_wobble_points": 2,
   "debt_max_years_of_fcf": 3
  },
  "owner_earnings": {

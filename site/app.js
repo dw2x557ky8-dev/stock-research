@@ -189,14 +189,15 @@ function metricDetail(m, mode) {
   const pts = list.filter(f => f.available).map(f => [f.period.end, f.value]);
   const tabs = annualOnly ? '<span class="small muted">Annual only: returns on capital use fiscal-year figures</span>'
     : `<div class="tabs m-mode">${['annual', 'quarterly'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${k === 'annual' ? 'Annual' : 'Quarterly'}</button>`).join('')}</div>`;
-  const recent = mode === 'annual' && !annualOnly ? list.slice(-5) : list, older = mode === 'annual' && !annualOnly ? list.slice(0, -5) : [];
+  const keep = annualOnly ? list.length : mode === 'annual' ? 5 : 8, recent = list.slice(-keep), older = list.slice(0, -keep);
   const rows = fs => [...fs].reverse().map(f => `<tr><td>${esc(fmtPeriod(f))}</td><td class="num">${val(f)}</td></tr>`).join('');
   const chart = pts.length >= 2 ? lineChart({label: `${m.name}, ${mode}`, series: [{name: m.name, points: pts, gapDays: mode === 'annual' || annualOnly ? 400 : 100}],
+    ...(mode === 'annual' && !annualOnly && pts.length > 5 ? {ranges: [{id: '5y', label: '5Y', years: 5}, {id: 'all', label: 'All'}], range: '5y'} : {}),
     format: v => short(v, unit), footnote: `${esc(m.name)}, ${annualOnly || mode === 'annual' ? 'each filed fiscal year' : 'each quarter (fourth quarters = full year minus nine months)'} · SEC 10-K and 10-Q filings · select a value for its source`})
     : `<p class="muted small">Not enough ${mode} values for a chart.</p>`;
   return `<div class="m-body">${tabs}${chart}
     <div class="scroll"><table class="m-figs"><thead><tr><th>Period</th><th class="num">${esc(m.name)}</th></tr></thead><tbody>${rows(recent)}</tbody></table></div>
-    ${older.length ? `<details class="older"><summary class="small">Older years (${older.length}; trend calls use only the last 5)</summary><table class="m-figs"><tbody>${rows(older)}</tbody></table></details>` : ''}</div>`;
+    ${older.length ? `<details class="older"><summary class="small">${mode === 'annual' ? `Older years (${older.length}; trend calls use only the last 5)` : `Older quarters (${older.length})`}</summary><table class="m-figs"><tbody>${rows(older)}</tbody></table></details>` : ''}</div>`;
 }
 function wireMetricRows(tbody, p) {
   const byId = Object.fromEntries(p.metrics.map(m => [m.id, m]));
@@ -303,7 +304,7 @@ const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'
 function checkRow(name, c) {
   if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
   const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
