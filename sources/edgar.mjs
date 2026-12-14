@@ -121,6 +121,9 @@ export function annualReports(submissions) {
   return out.sort((x, y) => (y.filed > x.filed) - (y.filed < x.filed));
 }
 export const latestAnnualReport = submissions => annualReports(submissions)[0];
+export const documentUrl = (cik, filing) => `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}/${filing.primary}`;
+
+// Fetch a 10-K's main HTML document, with its provenance.
 
 // which = 0 for the latest 10-K, 1 for the one before it.
 export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date(), which = 0} = {}) {
