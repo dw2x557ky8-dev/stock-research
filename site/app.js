@@ -1,6 +1,6 @@
 // Research site: renders the JSON written by scripts/run.mjs. Routes: #/, #/company/TICKER, #/sector/ID.
 // Every number can be opened to show where it came from (its source, formula and inputs).
-import {lineChart, sparkline} from './chart.js';
+import {lineChart, sparkline, redrawIn} from './chart.js';
 
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -29,6 +29,16 @@ function fmt(f) {
     default: return typeof v === 'number' ? v.toLocaleString('en-US', {maximumFractionDigits: 2}) : esc(v);
   }
 }
+// Short axis labels: $416B, 45%, 1.2×.
+function short(v, unit) {
+  const a = Math.abs(v), sign = v < 0 ? '-' : '';
+  if (unit === 'USD') return a >= 1e12 ? `${sign}$${(a / 1e12).toFixed(1)}T` : a >= 1e9 ? `${sign}$${(a / 1e9).toFixed(a >= 1e11 ? 0 : 1)}B` : a >= 1e6 ? `${sign}$${(a / 1e6).toFixed(0)}M` : `${sign}$${a.toFixed(0)}`;
+  if (unit === 'USD/shares') return `${sign}$${a.toFixed(2)}`;
+  if (unit === 'ratio') return `${v.toFixed(1)}×`;
+  if (/^percent/.test(unit ?? '')) return `${v.toFixed(a >= 10 ? 0 : 1)}%`;
+  if (unit === 'shares') return a >= 1e9 ? `${(a / 1e9).toFixed(1)}B` : `${(a / 1e6).toFixed(0)}M`;
+  return v.toLocaleString('en-US', {maximumFractionDigits: 1});
+}
 // A fact as clickable text, or "n/a" with its reason. Never a bare blank.
 function val(f, text) {
   if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">n/a</span>`;
@@ -50,6 +60,11 @@ function describeSource(s) {
   if (s.publisher === 'macro-dashboard') return `Macro dashboard snapshot, series <code>${esc(s.series)}</code>${s.observation_id ? ` (observation ${esc(s.observation_id)})` : ''}`;
   return esc(JSON.stringify(s));
 }
+// Footnotes under sections and charts show one line until tapped.
+document.addEventListener('click', e => {
+  const f = e.target.closest('.foot');
+  if (f && !e.target.closest('a, [data-fact], button')) f.classList.toggle('open');
+});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-fact]');
   if (!el) return;
@@ -151,7 +166,7 @@ function statementTable(lines, type, {all = false} = {}) {
   const head = `<tr><th></th><th>Trend</th>${periods.map(p => `<th>${type === 'FY' ? 'FY ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
   const body = Object.entries(LINE_NAMES).map(([k, name]) => {
     const cells = periods.map(p => lines[k].series.find(x => x.period.type === type && x.period.end === p));
-    return `<tr><td>${name}</td><td class="spark">${sparkline(cells.map(f => f?.value), {label: `${name} trend`})}</td>${cells.map(f => `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`;
+    return `<tr><td>${name}</td><td class="spark">${sparkline(cells.map(f => f?.value), {label: `${name} trend`, format: v => short(v, cells.find(f => f?.unit)?.unit)})}</td>${cells.map(f => `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`;
   }).join('');
   return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
@@ -173,7 +188,7 @@ function part1Rows(p, tier) {
       const when = m.latest.available ? (m.latest.period?.type === 'TTM' ? 'TTM' : m.annual ? `FY ${m.latest.period.end.slice(0, 4)}` : esc(m.latest.period?.end ?? '')) : '';
       const extra = m.cagr5 ? `5y growth ${val(m.cagr5)}` : m.change5 ? `5y change ${val(m.change5)}` : m.average ? `5y avg ${val(m.average)}${m.average.available ? ` <span class="muted">(${m.average.min.toFixed(1)}% to ${m.average.max.toFixed(1)}%)</span>` : ''}` : '';
       const tr = m.trend.available ? `<span class="tone ${esc(m.trend.tone)}">${val(m.trend, esc(m.trend.label))}${arrow(m.trend.move)}</span>` : `<span class="na" title="${esc(m.trend.reason)}">${m.annual ? 'see 5y avg' : 'n/a'}</span>`;
-      return `<tr><td>${esc(m.name)} <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`})}</td><td>${tr}</td><td class="small">${extra}</td></tr>`;
+      return `<tr><td>${esc(m.name)} <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr>`;
     }).join('');
   }).join('');
 }
@@ -263,7 +278,7 @@ function part3(p3) {
 
 // Against the S&P 500 and the company's Fama-French sector (VAL-3).
 const times = f => f?.available ? `${f.value.toFixed(2)}×` : undefined;
-function coverLine(f) { const c = f?.coverage; return c ? `<div class="small muted">${c.members} of ${c.members_total} members, ${c.share_of_weight_pct}% of the weight${c.losses ? `, ${c.losses} with losses` : ''}</div>` : ''; }
+function coverLine(f) { const c = f?.coverage; return c ? `<div class="small muted" title="${c.members} of ${c.members_total} members, ${c.share_of_weight_pct}% of the weight${c.losses ? `, ${c.losses} with losses` : ''}">${c.members}/${c.members_total} members · ${Math.round(c.share_of_weight_pct)}% of weight</div>` : ''; }
 function vsLine(f, what) {
   if (!f?.available) return '';
   const pct = Math.round((f.value - 1) * 100);
@@ -282,7 +297,7 @@ function marketPart(m, own) {
     footnote: `${esc(m.method)}: nightly S&amp;P 500 batch since ${esc(m.history.start)}. The company line is its own P/E (VAL-2) on the same days.`,
   }) : `<p class="small muted">The nightly history of the S&amp;P 500 and sector P/E starts ${esc(m.history.start ?? m.price_date)}; its chart appears once there are two nights.</p>`;
   return `<h3>Against the S&amp;P 500 and its sector</h3>
-    <div class="grid">${card('P/E now', own?.current ?? {available: false, reason: own?.reason})}${card('S&amp;P 500 P/E', m.index, coverLine(m.index))}${card(`${sec} sector P/E`, m.sector, coverLine(m.sector))}
+    <div class="grid">${card('P/E now', own?.current ?? {available: false, reason: own?.reason}, '<div class="small muted">price over the last 4 quarters\' earnings</div>')}${card('S&amp;P 500 P/E', m.index, coverLine(m.index))}${card(`${sec} sector P/E`, m.sector, coverLine(m.sector))}
       ${vsCard('Against the S&amp;P 500', m.vs_index, 'the index')}${vsCard(`Against the ${sec} sector`, m.vs_sector, 'the sector')}</div>
     <div style="margin-top:10px">${chart}</div>
     <p class="foot">${esc(m.method)}: ${esc(m.formula)}. S&amp;P 500 members from the SPY holdings of ${esc(m.holdings_as_of)}; prices from Finnhub on ${esc(m.price_date)}; earnings from SEC filings; sectors from each member's SIC code grouped by the Fama-French 12 map. Members that fail a check are left out of both sums and listed on the home page.</p>`;
@@ -293,7 +308,7 @@ const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'
 function checkRow(name, c) {
   if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'}">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
   const pts = [v.low.per_share, v.middle.per_share, v.high.per_share, v.margin_of_safety_price, v.price];
@@ -368,9 +383,9 @@ async function company(t) {
       · ${filing ? `latest filing <a href="${esc(filing.url)}" target="_blank" rel="noopener">${esc(filing.form)} ${esc(filing.filed)}</a>` : 'no filing found'}</p>
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
     <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
-    <h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2>${part1(c.part1)}
-    <h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2>${part2(c.part2)}
-    <h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4)</span></h2>${part3(c.part3)}
+    <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
+    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4)</span></h2></summary>${part3(c.part3)}</details>
     <h2>Macro links</h2>${backdrop(c.backdrop)}
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
     <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
@@ -385,6 +400,9 @@ async function company(t) {
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
       ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
+  // The three parts start open on wide screens and closed on phones; tap a part's title to open it.
+  const phone = matchMedia('(max-width: 600px)').matches;
+  app.querySelectorAll('details[data-part]').forEach(d => { d.open = !phone; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
 }
 
 async function sector(id) {

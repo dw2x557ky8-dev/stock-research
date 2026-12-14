@@ -164,3 +164,40 @@ table.checks4 td:first-child { max-width: 420px; }
 ul.ai { margin: 4px 0 10px; padding-left: 18px; } ul.ai li { margin: 4px 0; line-height: 1.5; }
 a.cite { font-size: 11px; color: var(--amber); margin-left: 4px; text-decoration: none; border-bottom: 1px dotted var(--amber); }
 blockquote.quote10k.hit { border-left-color: var(--amber); background: var(--band); }
+
+/* ---------- Design feedback 2026-12-14 ---------- */
+/* Parts 1 to 3 collapse; the title is the toggle. */
+details.part > summary { list-style: none; cursor: pointer; }
+details.part > summary::-webkit-details-marker { display: none; }
+details.part > summary h2 { display: flex; align-items: baseline; gap: 8px; }
+details.part > summary h2::before { content: "▾"; color: var(--amber); font-size: 12px; width: 10px; }
+details.part:not([open]) > summary h2::before { content: "▸"; }
+details.part:not([open]) > summary h2 { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+/* Footnotes: one line until tapped. */
+.foot { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.foot.open { display: block; }
+.foot.open::before { content: "▾ "; }
+.foot:hover::before { color: var(--amber); }
+/* Sparkline y axis: high and low values beside the line. */
+.spark-wrap { display: flex; align-items: stretch; gap: 4px; }
+.spark-y { display: flex; flex-direction: column; justify-content: space-between; font-size: 9px; line-height: 1; color: var(--text-2); text-align: right; min-width: 34px; font-variant-numeric: tabular-nums; }
+.spark-y i { font-style: normal; white-space: nowrap; }
+svg.sparkline { width: 100px; height: 30px; }
+td.spark { width: 150px; min-width: 150px; }
+/* Tiles: a row is filled edge to edge, every tile in a row is the same height, the value sits on the
+   same line, and the sub-line is pinned to the bottom. */
+.grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid > .card { display: flex; flex-direction: column; }
+.grid > .card .label { min-height: 2.6em; }
+.grid > .card > .small:last-child, .grid > .card > div:last-child:not(.value):not(.label) { margin-top: auto; padding-top: 4px; }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .grid > .card:last-child:nth-child(odd) .label { min-height: 0; }
+}
+.nowrap { white-space: nowrap; }
+.foot + h3, .foot + .card, p.foot + div > h3 { margin-top: 18px; }
+@media (max-width: 600px) {
+  table.checks4 tr { grid-template-columns: auto 1fr; gap: 0 10px; }
+  table.metrics.checks4 td { text-align: left; }
+}
