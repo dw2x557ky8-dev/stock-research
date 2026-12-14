@@ -47,6 +47,7 @@ export function resolveCompany(tickers, query) {
 export function profileOf(submissions, artifact) {
   return {cik: String(submissions.cik).padStart(10, '0'), name: submissions.name, tickers: submissions.tickers ?? [], exchanges: submissions.exchanges ?? [],
     sic: submissions.sic ? Number(submissions.sic) : undefined, sic_description: submissions.sicDescription, fiscal_year_end: submissions.fiscalYearEnd,
+    addresses: submissions.addresses, phone: submissions.phone, website: submissions.website,
     source: {publisher: 'SEC', kind: 'submissions', ...artifact}};
 }
 
@@ -103,3 +104,33 @@ export async function coverShares(cik, submissions, {userAgent, fetch = globalTh
     artifact_sha256: createHash('sha256').update(bytes).digest('hex'), retrieved_at: now().toISOString()}};
 }
 
+
+// The latest annual report (10-K; 10-K/A only when no original is listed) and its main document.
+export function latestAnnualReport(submissions) {
+  const r = submissions?.filings?.recent;
+  if (!r) return undefined;
+  let amended;
+  for (let i = 0; i < r.form.length; i++) {
+    const f = {form: r.form[i], accession: r.accessionNumber[i], filed: r.filingDate[i], period: r.reportDate[i], primary: r.primaryDocument[i]};
+    if (!/\.html?$/i.test(f.primary ?? '')) continue;
+    if (f.form === '10-K') return f;
+    if (f.form === '10-K/A' && !amended) amended = f;
+  }
+  return amended;
+}
+export const documentUrl = (cik, filing) => `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}/${filing.primary}`;
+
+// Fetch the 10-K's main HTML document, with its provenance.
+export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date()} = {}) {
+  const filing = latestAnnualReport(submissions);
+  if (!filing) return {available: false, reason: 'No 10-K among this registrant\'s recent SEC filings (foreign companies file a 20-F or 40-F instead)'};
+  const url = documentUrl(cik, filing);
+  const wait = last + MIN_GAP_MS - Date.now();
+  if (wait > 0) await pause(wait);
+  last = Date.now();
+  const r = await fetch(url, {headers: {'user-agent': String(userAgent ?? '').replace(/\s+/g, ' ').trim()}});
+  if (!r.ok) return {available: false, reason: `SEC answered ${r.status} for the 10-K document`};
+  const bytes = Buffer.from(await r.arrayBuffer());
+  return {available: true, html: bytes.toString('utf8'), source: {publisher: 'SEC', kind: '10-K', section: 'Item 1. Business', form: filing.form, accession: filing.accession, filed: filing.filed, period_end: filing.period, url,
+    artifact_sha256: createHash('sha256').update(bytes).digest('hex'), retrieved_at: now().toISOString()}};
+}
