@@ -485,8 +485,19 @@ async function route() {
     else await home();
   } catch (e) { app.innerHTML = `<p>Could not load this page (${esc(e.message)}).</p>`; }
   window.scrollTo(0, 0);
+  backBtn.hidden = !standalone || !location.hash || location.hash === '#/';
 }
 window.addEventListener('hashchange', route);
+// Opened from the Home Screen there is no browser back button or pull-to-refresh: show a Back
+// button on inner pages, and reload on return after an hour away so the daily data is fresh.
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const backBtn = document.getElementById('back');
+backBtn.onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (standalone && hiddenAt && Date.now() - hiddenAt > 3600e3) location.reload();
+});
 // "/" jumps to the search box, as on the dashboard.
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); q.focus(); } });
 get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});

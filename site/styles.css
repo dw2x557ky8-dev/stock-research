@@ -242,3 +242,17 @@ tr.m-detail[hidden] { display: none !important; }
 tr.m-row { cursor: pointer; }
 /* iOS zooms into a text box whose font is under 16px; touch screens get 16px so tapping the lookup box doesn't zoom */
 @media (pointer: coarse) { .lookup input { font-size: 16px; } }
+
+/* ---------- Home Screen web app (iPhone) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+/* The status bar is translucent over the page: the strip starts below the notch, and content keeps
+   clear of the rounded corners and the home indicator in landscape and at the bottom. */
+.strip { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+main, .top, footer { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
+@media (max-width: 600px) { main, .top, footer { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); } }
+/* No browser back button when opened from the Home Screen, so the page shows its own. */
+.back { all: unset; cursor: pointer; color: var(--amber); margin-right: 10px; padding: 4px 6px 4px 0; }
+@media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
+@media (max-width: 600px) { .back:not([hidden]) ~ .brand + span { display: none; } }
