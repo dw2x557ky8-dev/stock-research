@@ -129,7 +129,19 @@ async function home() {
        <td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.return_1y)}</td></tr>`).join('');
   app.innerHTML = `<p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Select any number to see where it came from; select the strip at the top for the full macro backdrop.</p>
     <h2>Tracked companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${sp500Table(ix.sp500)}
     <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="label">FF${esc(s.ff)} ${esc(s.code)}</div><div style="font-weight:700">${esc(s.name)}</div><div class="small muted">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
+}
+
+function sp500Table(sp) {
+  if (!sp) return '';
+  if (!sp.available) return `<h2>S&amp;P 500 P/E</h2><p class="muted">${esc(sp.reason)}</p>`;
+  const row = (name, f, href) => `<tr><td>${href ? `<a href="${href}">${name}</a>` : name}</td><td>${val(f, times(f))}</td><td class="small muted">${f.coverage ? `${f.coverage.members}/${f.coverage.members_total} · ${Math.round(f.coverage.share_of_weight_pct)}%` : ''}</td></tr>`;
+  const fact = x => x.available ? {...x, calculation: {formula: sp.formula, method: sp.method}, inputs: [{name: `SPY holdings ${sp.holdings_as_of}, prices ${sp.price_date}`, source: {publisher: 'S&P 500 batch (VAL-3)', file_sha256: sp.file_sha256}}]} : x;
+  return `<h2>S&amp;P 500 P/E</h2><div class="scroll"><table><thead><tr><th>Group</th><th>P/E</th><th>Covered</th></tr></thead><tbody>
+    ${row('<b>S&amp;P 500</b>', fact(sp.index))}${sp.sectors.map(x => row(`<span title="${esc(x.name)}">FF${esc(x.ff)} ${esc(x.code)}</span>`, fact(x), `#/sector/${esc(x.id)}`)).join('')}</tbody></table></div>
+    <p class="foot">${esc(sp.method)}: ${esc(sp.formula)}. SPY holdings of ${esc(sp.holdings_as_of)}, Finnhub prices of ${esc(sp.price_date)}, SEC filings. Covered: members used and share of the group's weight. Hover a group for its full name.</p>
+    ${sp.excluded.length ? `<details class="small"><summary>Left out: ${sp.excluded.length} members, ${esc(sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2))}% of the weight</summary><ul>${sp.excluded.map(x => `<li>${esc(x.ticker)} (${esc(x.weight)}%): ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
 const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
@@ -190,7 +202,7 @@ function part1(p) {
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
   const h = p3?.own_pe;
-  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>`;
+  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}`;
   const cap = Math.round(h.p75.value * 3), capped = h.chart.some(p => p[1] > cap);
   const chart = lineChart({
     label: 'P/E over the last 5 years against its own median and middle half',
@@ -203,7 +215,34 @@ function part3(p3) {
   return `<h3>Against its own history</h3>
     <div class="grid">${card('P/E now', h.current)}${card('5-year median', h.median)}<div class="card"><div class="label">Middle half of 5 years</div><div class="value">${val(h.p25, `${h.p25.value.toFixed(1)}×`)}–${val(h.p75, `${h.p75.value.toFixed(1)}×`)}</div><div class="small muted">25th to 75th percentile</div></div>${card('Cheaper than today on', h.rank, '<div class="small muted">of the last 5 years\' trading days</div>')}</div>
     <div style="margin-top:10px">${chart}</div>
-    <p class="small muted">The S&amp;P 500 and Fama-French sector comparisons come with the nightly S&amp;P 500 batch.</p>`;
+    ${marketPart(p3.market, h)}`;
+}
+
+// Against the S&P 500 and the company's Fama-French sector (VAL-3).
+const times = f => f?.available ? `${f.value.toFixed(2)}×` : undefined;
+function coverLine(f) { const c = f?.coverage; return c ? `<div class="small muted">${c.members} of ${c.members_total} members, ${c.share_of_weight_pct}% of the weight${c.losses ? `, ${c.losses} with losses` : ''}</div>` : ''; }
+function vsLine(f, what) {
+  if (!f?.available) return '';
+  const pct = Math.round((f.value - 1) * 100);
+  return `<div class="small muted">${pct === 0 ? `in line with ${what}` : `${Math.abs(pct)}% ${pct > 0 ? 'above' : 'below'} ${what}`}</div>`;
+}
+const vsCard = (label, f, what) => `<div class="card"><div class="label">${label}</div><div class="value">${val(f, times(f))}</div>${reasonLine(f)}${vsLine(f, what)}</div>`;
+function marketPart(m, own) {
+  if (!m?.available) return `<h3>Against the S&amp;P 500 and its sector</h3><p class="muted">${esc(m?.reason ?? 'Not in this build')}</p>`;
+  const sec = m.sector_info ? `${esc(m.sector_info.code)}` : 'Sector';
+  const h = m.history.rows;
+  const chart = h.length >= 2 ? lineChart({
+    label: 'P/E of the company, the S&P 500 and its sector, from the nightly batch',
+    series: [{name: 'Company', points: h.filter(r => r[3] != null).map(r => [r[0], r[3]])}, {name: 'S&P 500', points: h.map(r => [r[0], r[1]]), color: 'var(--series-2)'},
+      ...(m.sector_info ? [{name: `${m.sector_info.code} sector`, points: h.filter(r => r[2] != null).map(r => [r[0], r[2]]), dash: true, color: 'var(--text-2)'}] : [])],
+    format: v => `${v.toFixed(0)}×`,
+    footnote: `${esc(m.method)}: nightly S&amp;P 500 batch since ${esc(m.history.start)}. The company line is its own P/E (VAL-2) on the same days.`,
+  }) : `<p class="small muted">The nightly history of the S&amp;P 500 and sector P/E starts ${esc(m.history.start ?? m.price_date)}; its chart appears once there are two nights.</p>`;
+  return `<h3>Against the S&amp;P 500 and its sector</h3>
+    <div class="grid">${card('P/E now', own?.current ?? {available: false, reason: own?.reason})}${card('S&amp;P 500 P/E', m.index, coverLine(m.index))}${card(`${sec} sector P/E`, m.sector, coverLine(m.sector))}
+      ${vsCard('Against the S&amp;P 500', m.vs_index, 'the index')}${vsCard(`Against the ${sec} sector`, m.vs_sector, 'the sector')}</div>
+    <div style="margin-top:10px">${chart}</div>
+    <p class="foot">${esc(m.method)}: ${esc(m.formula)}. S&amp;P 500 members from the SPY holdings of ${esc(m.holdings_as_of)}; prices from Finnhub on ${esc(m.price_date)}; earnings from SEC filings; sectors from each member's SIC code grouped by the Fama-French 12 map. Members that fail a check are left out of both sums and listed on the home page.</p>`;
 }
 
 // Day change from the last two daily closes in the build's price data (raw close, so a split day
@@ -268,6 +307,7 @@ async function sector(id) {
     <h2>Tracked companies</h2>
     ${s.companies.length ? `<div class="scroll"><table><thead><tr><th>Company</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>Operating margin</th><th>1-year return</th></tr></thead><tbody>
       ${s.companies.map(c => `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.operating_margin)}</td><td>${val(c.return_1y)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet. Look one up to add it.</p>'}
+    <h2>S&amp;P 500 members in this sector</h2>${s.sp500?.available ? `<div class="grid">${card('Sector P/E (S&amp;P 500 members)', s.sp500, coverLine(s.sp500))}</div><p class="foot">VAL-3, SPY holdings of ${esc(s.sp500.holdings_as_of)}, prices of ${esc(s.sp500.price_date)}.</p>` : `<p class="muted">${esc(s.sp500?.reason ?? 'Not in this build')}</p>`}
     <h2>Rollups</h2>${r.available === false ? `<p class="muted">${esc(r.reason)}</p>` : `<div class="grid">${roll('Aggregate P/E', r.pe_aggregate)}${roll('Median P/E', r.pe_median)}${roll('Median EV / sales', r.ev_sales_median)}${roll('Median operating margin', r.operating_margin_median)}${roll('Median revenue growth', r.revenue_growth_median)}${roll('Median debt / equity', r.debt_to_equity_median)}${roll('Median 1-year return', r.return_1y_median)}</div>`}`;
 }
 

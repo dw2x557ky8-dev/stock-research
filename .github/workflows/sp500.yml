@@ -1,0 +1,42 @@
+name: S&P 500 batch
+# Nightly after the US close, before the research build (23:45 UTC) reads it: S&P 500 and
+# Fama-French sector P/E (VAL-3) from the SPY holdings, SEC frames and Finnhub quotes.
+on:
+  schedule:
+    - cron: '50 21 * * 1-5'
+  workflow_dispatch:
+
+concurrency:
+  group: sp500-batch
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # publish sp500-pe release assets
+
+jobs:
+  batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test
+        run: npm test
+      - name: Last night's history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download sp500-pe -R "${{ github.repository }}" -p sp500-history.json -D prev || echo "No history yet; starting it tonight."
+      - name: Batch
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: node scripts/sp500.mjs --out sp500 --history prev/sp500-history.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/publish-sp500.sh sp500

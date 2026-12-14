@@ -40,6 +40,11 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: S&P 500 batch files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download sp500-pe -R "${{ github.repository }}" -p sp500-latest.json -p sp500-history.json -D sp500 || echo "No S&P 500 batch yet; the comparison shows as unavailable."
+
       - name: Build
         env:
           MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
@@ -48,7 +53,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
-        run: node scripts/run.mjs --out dist ${TICKER:+--add "$TICKER"}
+        run: node scripts/run.mjs --out dist --sp500 sp500 ${TICKER:+--add "$TICKER"}
 
       - name: Save the tracked list
         if: inputs.ticker != ''

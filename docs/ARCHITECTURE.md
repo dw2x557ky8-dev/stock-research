@@ -108,7 +108,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, now `FM-3`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-4`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the
@@ -187,7 +187,34 @@ already filed by that day.
   (daily for the last year, weekly before) and the splits applied. The page caps the chart axis
   at 3x the 75th percentile and says so when values run off the top.
 
-The S&P 500 and Fama-French sector comparisons follow in the next PR with the nightly batch.
+## 5c. Part 3 stage 1: against the S&P 500 and its sector (`VAL-3`)
+
+A nightly batch (`scripts/sp500.mjs`, workflow `sp500.yml`, 21:50 UTC on weekdays) computes the
+S&P 500 P/E and one P/E per Fama-French 12 group, and publishes them as assets of the release
+tagged `sp500-pe` (`sp500-latest.json`, `sp500-history.json` with one row per night, and a dated
+copy kept 400 days, each with a `.sha256`). The research build downloads the latest pair and
+compares each company with them.
+
+- **Members and weights**: the SPDR S&P 500 ETF Trust (SPY) daily holdings file from State Street
+  (public xlsx, read by `lib/xlsx.mjs`): ticker, weight and the shares the fund holds. iShares'
+  file sits behind a site-entry gate, so it is not used.
+- **Earnings**: each member's SEC company facts through the same statement build as the company
+  pages (`FM-4`); trailing EPS = net income over the latest 4 quarters / diluted shares of the
+  latest quarter with a count (the `VAL-2` rule), else net income / diluted EPS.
+- **Prices**: Finnhub quotes (free tier, 60 a minute, so about 9 minutes a night). Tiingo's free
+  tier does not cover 500 symbols a night; it stays the source for company pages.
+- **Sectors**: each member's SIC code from its SEC submissions file, grouped by `SM-2`.
+- **Index P/E** = sum(shares held x price) / sum(shares held x trailing EPS): the P/E of the
+  fund's portfolio, which tracks the index's float-adjusted weights. Losses stay in.
+- **Checks** (a member that fails is left out of both sums, listed with its reason and weight):
+  trailing quarters back to back and the latest within 200 days; a price whose market value
+  does not fit its SPY weight within 15%; shares held / diluted shares more than 1.5x or under
+  0.3x the median fraction (a split, merger or share-class difference since the filing).
+- **Coverage**: an index or sector figure needs 80% of its weight to pass, else it is unavailable
+  with the reason. The page shows members used, weight covered and members with losses.
+- **History** only grows from the first night: past index P/E cannot be rebuilt point in time
+  without past holdings, so none is invented.
+
 
 ## 6. Sectors and their macro links
 
