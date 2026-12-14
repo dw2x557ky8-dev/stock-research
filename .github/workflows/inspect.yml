@@ -4,16 +4,23 @@ on:
     branches: [claude/ai-summary-1797260699]
     paths: [.github/workflows/inspect.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346
       - env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: npm test && node scripts/ai-inputs.mjs JPM
-# run 6
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "CLAUDE_CODE_OAUTH_TOKEN is not set"; exit 1; }
+          npm test && node scripts/ai-sample.mjs AAPL MSFT BRK-B MP
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp/ai && git commit -m "AI sample output" && git push
+# ai sample run 1
