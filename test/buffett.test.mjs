@@ -59,6 +59,34 @@ test('owner earnings are net income plus depreciation minus all capex', () => {
   assert.match(ownerEarnings({...lines(), depreciation: {ttm: {available: false, reason: 'not filed'}}}).reason, /depreciation/);
 });
 
+test('owner earnings subtract only maintenance capex (Greenwald): growth capex = average PP&E/sales x rise in sales', () => {
+  const q = (start, end, value) => ({available: true, value, period: {type: 'Q', start, end}});
+  // Prior twelve months 1000 (four quarters of 250), trailing twelve months 1200.
+  const quarters = [q('2024-10-01', '2024-12-31', 250), q('2025-01-01', '2025-03-31', 250), q('2025-04-01', '2025-06-30', 250), q('2025-07-01', '2025-09-30', 250),
+    q('2025-10-01', '2025-12-31', 300), q('2026-01-01', '2026-03-31', 300), q('2026-04-01', '2026-06-30', 300), q('2026-07-01', '2026-09-30', 300)];
+  const withPpe = (rev, capex, ppeEnds = ends) => {
+    const L = lines({capex});
+    L.revenue = {series: [...ends.map(e => fy(e, 1000)), ...quarters], ttm: {available: true, value: rev, period: {start: '2025-10-01', end: '2026-09-30', type: 'TTM'}}};
+    L.ppe_net = {series: ppeEnds.map(e => ({available: true, value: 100, period: {end: e}}))};   // PP&E / sales = 10%
+    return L;
+  };
+  const oe = ownerEarnings(withPpe(1200, 50), cfg);
+  // growth capex = 10% x (1200 - 1000) = 20; maintenance = 50 - 20 = 30; 100 + 30 - 30 = 100.
+  assert.equal(oe.capex_split.growth_capex, 20);
+  assert.equal(oe.capex_split.maintenance_capex, 30);
+  assert.equal(oe.value, 100);
+  assert.equal(oe.all_capex_value, 80);
+  // Sales fell: no growth capex, all capex is upkeep.
+  const fell = ownerEarnings(withPpe(900, 50), cfg);
+  assert.equal(fell.capex_split.growth_capex, 0); assert.equal(fell.value, 80); assert.match(fell.capex_split.case, /did not rise/);
+  // Growth estimate above all capex: upkeep is zero, never negative.
+  const big = ownerEarnings(withPpe(1200, 10), cfg);
+  assert.equal(big.capex_split.maintenance_capex, 0); assert.equal(big.value, 130); assert.match(big.capex_split.case, /upkeep is zero/);
+  // PP&E filed for too few years: all capex, with the reason.
+  const few = ownerEarnings(withPpe(1200, 50, ends.slice(-2)), cfg);
+  assert.equal(few.value, 80); assert.equal(few.capex_split.available, false); assert.match(few.capex_split.reason, /2 of the last 5/);
+});
+
 test('value range: 10 years fading from company growth to the long-run rate, then the long-run rate forever', () => {
   const r = run();
   assert.equal(r.growth.value, 8);

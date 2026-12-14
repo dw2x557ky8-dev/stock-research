@@ -244,9 +244,13 @@ check unavailable with its reason.
   fiscal years; gross margin within 5 percentage points from lowest to highest of the last 5 fiscal
   years; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
   all three pass, not durable when any fails, otherwise not determined.
-- **Owner earnings** (TTM): net income + depreciation and amortization - all capital spending. The
-  plan's "maintenance capex = depreciation" would make this equal net income, so every dollar of
-  capex is counted as upkeep instead (conservative; the choice is in the config).
+- **Owner earnings** (TTM, `VAL-4.2`, 2026-12-14): net income + depreciation and amortization -
+  maintenance capital spending (Greenwald). Growth capex = average of net PP&E / revenue over the
+  last 5 fiscal year ends (at least 3 needed) x the rise in revenue from the prior twelve months to
+  the trailing twelve months; maintenance = all capex - growth capex. Sales flat or down: growth
+  capex is zero. Growth estimate above all capex: maintenance is zero (never negative). PP&E not
+  filed for enough years: all capex counted as upkeep (the `VAL-4` reading), with the reason. The
+  page shows each step and the all-capex figure for comparison. PP&E is line `ppe_net` (`FM-5`).
 - **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
 - **Value range** (`VAL-4.1`, 2026-12-14; replaced `VAL-4`'s 4.5% cap, which is the dashboard's
   nominal spending test, not a growth forecast): two stages. For 10 years owner earnings grow at a
