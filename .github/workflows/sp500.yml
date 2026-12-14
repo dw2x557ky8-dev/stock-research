@@ -1,4 +1,5 @@
 name: S&P 500 batch
+# Registered by a push of this file.
 # Nightly after the US close, before the research build (23:45 UTC) reads it: S&P 500 and
 # Fama-French sector P/E (VAL-3) from the SPY holdings, SEC frames and Finnhub quotes.
 on:

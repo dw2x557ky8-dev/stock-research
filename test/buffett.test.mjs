@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buffettChecks, durability, ownerEarnings} from '../lib/buffett.mjs';
+
+const cfg = JSON.parse(fs.readFileSync(new URL('../config/val4.json', import.meta.url)));
+const macro = {available: true, provenance: {snapshot_id: 's', sha256: 'h'}, snapshot: {series: [
+  {id: 'A-R1.10y', name: '10-year Treasury', unit: 'percent', value: 4, reference: '2026-12-11', available: true, observation_id: 'o1'},
+  {id: 'B-G1.ngdp-4q', name: 'Nominal GDP', unit: 'percent', value: 6, reference: '2026Q3', available: true, observation_id: 'o2'}]}};
+
+const fy = (end, value) => ({available: true, value, period: {type: 'FY', end}});
+const ends = ['2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31', '2025-12-31'];
+const ttm = value => ({available: true, value, period: {end: '2026-09-30'}});
+function lines({gm = [40, 41, 42, 41, 40], ni = 100, da = 30, capex = 20} = {}) {
+  return {revenue: {series: ends.map(e => fy(e, 1000))}, gross_profit: {series: ends.map((e, i) => fy(e, gm[i] * 10))},
+    net_income: {ttm: ttm(ni)}, depreciation: {ttm: ttm(da)}, capex: {ttm: ttm(capex)}};
+}
+function part1({roic = [15, 16, 14, 18, 20], debt = 200, fcf = 100, cagr = 8} = {}) {
+  return {metrics: [{id: 'roic', annual: ends.map((e, i) => fy(e, roic[i]))}, {id: 'debt', latest: ttm(debt)},
+    {id: 'free_cash_flow', latest: ttm(fcf)}, {id: 'revenue', cagr5: {available: true, value: cagr, period: {end: ends[4]}}}]};
+}
+const run = (o = {}) => buffettChecks({statements: {lines: lines(o)}, part1: part1(o), macro,
+  valuation: {market_cap: {available: true, value: (o.price ?? 10) * 100}}, price: {available: true, close: o.price ?? 10, date: '2026-12-11'}}, cfg);
+
+test('durability passes only when ROIC, gross margin range and debt all pass', () => {
+  assert.equal(durability(lines(), part1(), cfg).state, 'durable');
+  assert.equal(durability(lines(), part1({roic: [15, 10, 9, 18, 20]}), cfg).checks.roic.pass, false);
+  assert.equal(durability(lines({gm: [30, 41, 42, 41, 40]}), part1(), cfg).state, 'not durable');
+  const d = durability(lines(), part1({debt: 500, fcf: 100}), cfg);
+  assert.equal(d.checks.debt.value, 5);
+  assert.equal(d.state, 'not durable');
+  const neg = durability(lines(), part1({fcf: -1}), cfg).checks.debt;
+  assert.equal(neg.pass, false);
+  assert.equal(neg.value, undefined);
+  assert.match(neg.note, /not positive/);
+});
+
+test('a missing check leaves durability undetermined unless another check fails', () => {
+  const short = part1({roic: [15, 16, 10, 18, 20]});
+  short.metrics[0].annual[0] = {available: false, reason: 'x'};
+  short.metrics[0].annual[1] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), short, cfg).state, 'durability not determined');
+  assert.equal(durability(lines({gm: [30, 41, 42, 41, 40]}), short, cfg).state, 'not durable');
+  const three = part1({roic: [15, 16, 10, 18, 20]});
+  three.metrics[0].annual[0] = {available: false, reason: 'x'};
+  three.metrics[0].annual[1] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), three, cfg).checks.roic.available, false);
+  const settledPass = part1();
+  settledPass.metrics[0].annual[0] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), settledPass, cfg).checks.roic.pass, true);
+  const settledFail = part1({roic: [5, 6, 14, 18, 20]});
+  settledFail.metrics[0].annual[4] = {available: false, reason: 'x'};
+  assert.equal(durability(lines(), settledFail, cfg).checks.roic.pass, false);
+});
+
+test('owner earnings are net income plus depreciation minus all capex', () => {
+  assert.equal(ownerEarnings(lines()).value, 110);
+  assert.match(ownerEarnings({...lines(), depreciation: {ttm: {available: false, reason: 'not filed'}}}).reason, /depreciation/);
+});
+
+test('value range uses growth capped at 4.5% and 10y plus 4 to 6 points', () => {
+  const r = run();
+  assert.equal(r.growth.value, 4.5);
+  assert.equal(r.growth.capped, true);
+  assert.equal(r.owner_earnings_yield.value, 11);
+  assert.equal(r.owner_earnings_yield.vs_10y.value, 7);
+  const v = r.value_range;
+  assert.equal(v.middle.discount_rate, 9);
+  assert.equal(v.middle.equity_value, Math.round(110 * 1.045 / (0.09 - 0.045)));
+  assert.ok(v.low.per_share < v.middle.per_share && v.middle.per_share < v.high.per_share);
+  assert.equal(v.margin_of_safety_price, Number((v.middle.per_share * 0.75).toFixed(2)));
+});
+
+test('verdict words follow the fixed rules', () => {
+  const mid = run().value_range;
+  assert.equal(run({price: 1}).verdict.word, 'quality at a discount');
+  assert.equal(run({price: mid.high.per_share - 0.01}).verdict.word, 'quality, fairly priced');
+  assert.equal(run({price: mid.high.per_share + 1}).verdict.word, 'quality, but expensive');
+  assert.equal(run({price: 1, debt: 900}).verdict.word, 'at a discount, not durable');
+  assert.equal(run({ni: -100}).verdict.word, 'cannot be valued');
+  const noHist = buffettChecks({statements: {lines: lines()}, part1: {metrics: part1().metrics.slice(0, 3)}, macro,
+    valuation: {market_cap: {available: true, value: 1000}}, price: {available: true, close: 10, date: 'd'}}, cfg);
+  assert.equal(noHist.verdict.word, 'not enough history');
+});
+
+test('the model refuses a discount rate too close to growth', () => {
+  const lowRates = structuredClone(macro);
+  lowRates.snapshot.series[0].value = -1;
+  const r = buffettChecks({statements: {lines: lines()}, part1: part1(), macro: lowRates,
+    valuation: {market_cap: {available: true, value: 1000}}, price: {available: true, close: 10, date: 'd'}}, cfg);
+  assert.match(r.value_range.reason, /breaks down/);
+});

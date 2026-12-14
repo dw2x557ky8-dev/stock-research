@@ -149,3 +149,13 @@ details.older summary:hover { color: var(--amber); }
 .facts > div { padding: 8px 0; line-height: 1.5; }
 blockquote.quote10k { margin: 8px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--series-1); color: var(--text); max-width: 80ch; }
 blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }
+/* VAL-4 value range: band = low to high value, marks = middle, margin-of-safety and price */
+.card.verdict .value { font-size: 20px; }
+.vrange { position: relative; height: 26px; border-bottom: 1px solid var(--grid); }
+.vr-band { position: absolute; top: 6px; height: 14px; background: var(--band); border: 1px solid var(--series-1); }
+.vr-mark { position: absolute; top: 0; height: 26px; width: 0; border-left: 2px solid; }
+.vr-mark.mid { border-color: var(--series-1); } .vr-mark.mos { border-color: var(--good); border-left-style: dashed; } .vr-mark.price { border-color: var(--text); border-left-width: 3px; }
+.key { display: inline-block; width: 10px; height: 2px; margin: 0 6px 3px 0; vertical-align: middle; }
+.key.mid { background: var(--series-1); } .key.mos { background: var(--good); } .key.price { background: var(--text); height: 3px; }
+.card.verdict { margin-bottom: 14px; }
+table.checks4 td:first-child { max-width: 420px; }
