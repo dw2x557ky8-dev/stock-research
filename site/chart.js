@@ -75,7 +75,11 @@ function draw(id, spec, range) {
     const b = band.length ? near(band, p[0]) : undefined;
     if (b) lines.push(`${esc(spec.band.name)} ${esc(fmt(b[1]))} to ${esc(fmt(b[2]))}`);
     tip.style.display = 'block'; tip.innerHTML = lines.join('<br>');
-    tip.style.left = `${Math.max(0, Math.min(cx * rect.width / W + 10, rect.width - 200))}px`; tip.style.top = '8px';
+    // Keep the tooltip inside the chart: right of the cursor when it fits, else left of it, never
+    // past either edge (a tooltip past the edge widened the page on phones).
+    const px2 = cx * rect.width / W, tw = tip.offsetWidth;
+    const left = px2 + 10 + tw <= rect.width ? px2 + 10 : px2 - 10 - tw;
+    tip.style.left = `${Math.max(0, Math.min(left, rect.width - tw))}px`; tip.style.top = '8px';
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
 }
