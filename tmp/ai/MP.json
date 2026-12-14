@@ -1,0 +1,534 @@
+{
+ "method": "AI-1",
+ "accession": "0001801368-26-000008",
+ "prior_accession": "0001801368-25-000009",
+ "input_sha256": "eceb7986010c878cf4528ad0b27ef3375c1886bbc13a93659e256cfefbff52b5",
+ "generated_at": "2026-12-14T23:32:31.589Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 61,
+  "removed_paragraphs": 64
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 56475,
+  "output_tokens": 3301,
+  "cost_usd_equivalent": 0.5001684,
+  "duration_ms": 25645
+ },
+ "fields": [
+  {
+   "key": "business",
+   "title": "What it does",
+   "items": [
+    {
+     "text": "MP Materials is the largest producer of rare earth materials in the Western Hemisphere. It owns the Mountain Pass mine and processing site in California and a magnet factory in Fort Worth, Texas. The business is split into two segments, Materials and Magnetics.",
+     "cites": [
+      {
+       "id": "B1",
+       "quote": "is the largest producer of rare earth materials in the Western Hemisphere"
+      }
+     ]
+    },
+    {
+     "text": "The company earns most of its money by selling refined rare earth products, mainly neodymium-praseodymium (NdPr) oxide and metal, which go into the permanent magnets used in electric vehicles, robots, electronics and defense systems.",
+     "cites": [
+      {
+       "id": "B2",
+       "quote": "generates revenue primarily from sales of neodymium-praseodymium (“NdPr”) oxide and metal"
+      },
+      {
+       "id": "B9",
+       "quote": "NdPr is primarily used in NdFeB permanent magnets"
+      }
+     ]
+    },
+    {
+     "text": "The company's stated goal is to rebuild the full rare earth magnet supply chain inside the United States, from mining the ore to making finished magnets.",
+     "cites": [
+      {
+       "id": "B7",
+       "quote": "restore the full rare earth magnetics supply chain to the United States of America"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "products",
+   "title": "Products and services",
+   "items": [
+    {
+     "text": "Materials segment: Mountain Pass mines and crushes the ore, then refines it into separated products such as NdPr oxide, cerium and lanthanum products, and SEG+, a mixed heavy rare earth product.",
+     "cites": [
+      {
+       "id": "B20",
+       "quote": "the Company produces NdPr oxide and other separated rare earth products, including cerium and lanthanum products"
+      }
+     ]
+    },
+    {
+     "text": "Magnetics segment: the Independence plant in Texas turns NdPr oxide into metal, alloy flake and finished NdFeB magnets. It began selling magnet precursor products to GM in early 2025 and started making magnets in December 2025.",
+     "cites": [
+      {
+       "id": "B3",
+       "quote": "began generating revenue from sales of magnetic precursor products to General Motors Company"
+      },
+      {
+       "id": "B1",
+       "quote": "commenced the manufacturing of neodymium-iron-boron (“NdFeB”) permanent magnets in December 2025"
+      }
+     ]
+    },
+    {
+     "text": "Planned growth: a heavy rare earth refining facility at Mountain Pass (start-up expected in 2026), expansion of Independence to 3,000 metric tons of magnets a year, and a second plant, the 10X Facility, adding about 7,000 tons a year.",
+     "cites": [
+      {
+       "id": "B26",
+       "quote": "with commissioning expected in 2026"
+      },
+      {
+       "id": "B31",
+       "quote": "expand to an estimated 10,000 MTs per year"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "customers",
+   "title": "Customers",
+   "items": [
+    {
+     "text": "Separated rare earth products are sold mainly to buyers in Japan, South Korea and the rest of Asia. Sumitomo is the exclusive distributor of its NdPr oxide and metal to Japanese customers through the end of 2030.",
+     "cites": [
+      {
+       "id": "B2",
+       "quote": "primarily sold to customers in Japan, South Korea, and broader Asia"
+      },
+      {
+       "id": "B62",
+       "quote": "Sumitomo serves as the exclusive distributor of the NdPr oxide and NdPr metal"
+      }
+     ]
+    },
+    {
+     "text": "Magnet customers include GM (the first, foundational customer), Apple (under a long-term supply agreement) and the U.S. Department of War. The company expects the Department of War may become its largest magnet customer.",
+     "cites": [
+      {
+       "id": "B64",
+       "quote": "to GM as its foundational customer"
+      },
+      {
+       "id": "B65",
+       "quote": "definitive, long-term supply agreement with Apple"
+      },
+      {
+       "id": "R33",
+       "quote": "we anticipate that the DoW may become our largest customer of magnets"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "Mountain Pass is the only rare earth mining and processing site of scale in North America, and its ore body is one of the world's largest and highest-grade rare earth resources.",
+     "cites": [
+      {
+       "id": "B1",
+       "quote": "the only rare earth mining and processing site of scale in North America"
+      },
+      {
+       "id": "B33",
+       "quote": "one of the world’s largest and highest-grade rare earth resources"
+      }
+     ]
+    },
+    {
+     "text": "The company describes itself as a low-cost producer. It points to a roasting step that removes low-value cerium early, mining and processing all on one site, and a location close to an interstate highway, a railhead and major ports.",
+     "cites": [
+      {
+       "id": "B25",
+       "quote": "The roasting step that oxidizes the rare earth concentrate in a rotary kiln is crucial to ensuring cost-competitiveness"
+      },
+      {
+       "id": "B41",
+       "quote": "the self-contained nature of its operations, with mining, milling, separations, and finishing all on one site"
+      }
+     ]
+    },
+    {
+     "text": "Its partnership with the Department of War sets a minimum NdPr price of $110 per kilogram and guarantees that the 10X Facility will earn at least $140 million of EBITDA (a measure of operating earnings).",
+     "cites": [
+      {
+       "id": "R26",
+       "quote": "provides a price floor of $110 per kilogram"
+      },
+      {
+       "id": "B5",
+       "quote": "guaranteed that the 10X Facility will generate at least $140 million of EBITDA"
+      }
+     ]
+    },
+    {
+     "text": "The company protects its technology with trade secrets, confidentiality agreements, patents and trademarks.",
+     "cites": [
+      {
+       "id": "B68",
+       "quote": "relies on a combination of trade secret protection, nondisclosure and licensing agreements, patents and trademarks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "The company depends heavily on the Department of War deal. The deal uses Defense Production Act powers in an unusual way and needs future funding from Congress, so it could be challenged, changed or left short of money.",
+     "cites": [
+      {
+       "id": "R32",
+       "quote": "given the unconventional use of DPA Title III authority"
+      },
+      {
+       "id": "R33",
+       "quote": "we may be heavily reliant upon the continued availability of funding provided by the DoW"
+      }
+     ]
+    },
+    {
+     "text": "The deal comes with conditions. The company must build certain facilities, and it cannot sell to restricted buyers or sell more than 14.9% of its common stock to certain foreign investors. Breaking these terms could let the government end the agreements.",
+     "cites": [
+      {
+       "id": "R38",
+       "quote": "knowingly issuing more than 14.9% of the common stock to person(s) from foreign jurisdictions"
+      },
+      {
+       "id": "R39",
+       "quote": "termination of one or more of the DoW Transaction Agreements"
+      }
+     ]
+    },
+    {
+     "text": "Mountain Pass is the company's only mine and processing site, so damage there or equipment failure could stall production. Chinese competitors dominate the industry and may produce at lower cost.",
+     "cites": [
+      {
+       "id": "R55",
+       "quote": "Our only rare earth mining and processing facility at this time is Mountain Pass"
+      },
+      {
+       "id": "R43",
+       "quote": "Production of REE and magnet products is dominated by our Chinese competitors"
+      }
+     ]
+    },
+    {
+     "text": "Building magnet plants in parallel may run into delays, equipment shortages or hiring problems, which could stop the company from meeting its supply deals with the Department of War, Apple and GM.",
+     "cites": [
+      {
+       "id": "R70",
+       "quote": "Design, engineering or construction delays may impair our ability to perform under our long-term agreements"
+      }
+     ]
+    },
+    {
+     "text": "Prices for rare earths and magnet materials can swing widely. The company also faces costs from environmental contamination at the old Mountain Pass site.",
+     "cites": [
+      {
+       "id": "R27",
+       "quote": "our business and financial results remain susceptible to the fluctuations in the demand for"
+      },
+      {
+       "id": "R115",
+       "quote": "contamination is known to exist around the facility"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "New this year: in July 2025 the company signed a public-private partnership with the Department of War. It covers a price floor, a guaranteed buyer for magnets from a new 10X plant, and preferred stock and a warrant that could dilute existing shareholders.",
+     "cites": [
+      {
+       "id": "B4",
+       "quote": "establishing a transformational public-private partnership with the DoW"
+      },
+      {
+       "id": "R142",
+       "quote": "collectively represented 15% of the Company’s issued and outstanding common stock prior to the DoW Transactions"
+      }
+     ]
+    },
+    {
+     "text": "The company stopped all sales to China in July 2025. Last year it relied on Shenghe to buy most of its concentrate, and the related Shenghe and China-policy risk factors have been removed.",
+     "cites": [
+      {
+       "id": "B61",
+       "quote": "the Company ceased all sales of its products to China"
+      },
+      {
+       "id": "X21",
+       "quote": "We currently rely on Shenghe to purchase the vast majority of our rare earth concentrate product"
+      }
+     ]
+    },
+    {
+     "text": "Apple was added as a new long-term magnet customer. The deal includes building a magnet recycling line at Mountain Pass.",
+     "cites": [
+      {
+       "id": "B65",
+       "quote": "long-term supply agreement with Apple for the development, manufacture, and supply of magnets"
+      }
+     ]
+    },
+    {
+     "text": "Magnet output plans grew. Last year Independence was planned at about 1,000 tons of magnets a year; it is now set to reach 3,000 tons, and magnet production began in December 2025.",
+     "cites": [
+      {
+       "id": "X7",
+       "quote": "approximately 1,000 MTs of finished rare earth magnets per year"
+      },
+      {
+       "id": "B28",
+       "quote": "expand capacity of the Independence Facility to a projected 3,000 MTs of magnets annually"
+      }
+     ]
+    },
+    {
+     "text": "A new credit agreement brings new debt rules. The company must keep at least $500 million in cash until it meets a set earnings test or reaches mid-2027.",
+     "cites": [
+      {
+       "id": "R162",
+       "quote": "must maintain unrestricted cash and cash equivalents of at least $500.0 million"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [],
+ "passages": [
+  {
+   "id": "B1",
+   "section": "1",
+   "text": "MP Materials Corp., including its subsidiaries (the “Company,” “MP Materials,” “we,” “our,” and “us”), is the largest producer of rare earth materials in the Western Hemisphere. Headquartered in Las Vegas, Nevada, the Company owns and operates the Mountain Pass Rare Earth Mine and Processing Facility (“Mountain Pass”) located near Mountain Pass, San Bernardino County, California, the only rare earth mining and processing site of scale in North America. Additionally, the Company owns and operates a rare earth metal, alloy and magnet manufacturing facility in Fort Worth, Texas (“Independence” or the “Independence Facility”), where the Company produces and sells magnetic precursor products and commenced the manufacturing of neodymium-iron-boron (“NdFeB”) permanent magnets in December 2025. The Company’s operations are organized into two reportable segments: Materials and Magnetics."
+  },
+  {
+   "id": "B2",
+   "section": "1",
+   "text": "The Materials segment represents the upstream and midstream operations of the Company, which primarily consist of Mountain Pass, a fully integrated mining and refining facility producing refined rare earth oxides and related products. The Materials segment generates revenue primarily from sales of neodymium-praseodymium (“NdPr”) oxide and metal, primarily sold to customers in Japan, South Korea, and broader Asia. The Materials segment historically generated the majority of its revenue from sales of rare earth concentrate primarily to a distributor that, in turn, typically sold that product to refiners in China."
+  },
+  {
+   "id": "B3",
+   "section": "1",
+   "new": true,
+   "text": "The Magnetics segment represents the downstream magnet manufacturing and related operations of the Company, which currently consist of the Independence Facility, a fully integrated metal, alloy, and magnet manufacturing plant. The Magnetics segment began generating revenue from sales of magnetic precursor products to General Motors Company (NYSE: GM) (“GM”) in the U.S. in the first quarter of 2025."
+  },
+  {
+   "id": "B4",
+   "section": "1",
+   "new": true,
+   "text": "On July 9, 2025, the Company entered into definitive agreements with the United States Department of War (the “DoW”), formerly known as the Department of Defense, (collectively, the “DoW Transaction Agreements”) establishing a transformational public-private partnership with the DoW to accelerate the build-out of an end-to-end U.S. rare earth magnet supply chain and reduce foreign dependency (the “DoW Transactions”). This partnership is further described in Note 3, “Public-Private Partnership with U.S. Department of War,” in the notes to the Consolidated Financial Statements, which includes certain defined terms related to the DoW Transaction Agreements."
+  },
+  {
+   "id": "B5",
+   "section": "1",
+   "new": true,
+   "text": "In connection with the DoW Transactions, the Company will expand its Independence Facility, construct a second domestic magnet manufacturing facility (the “10X Facility”) and extend its heavy rare earth elements (“HREE”) refining capability at Mountain Pass. Additionally, as outlined in the DoW Offtake Agreement, the DoW has guaranteed that the 10X Facility will generate at least $140 million of EBITDA (as defined in the DoW Offtake Agreement, and subject to annual escalation) and has the right to purchase all of the magnets produced at the 10X Facility (which may instead be commercially syndicated). Separately, the Company entered into an NdPr price floor protection agreement with the DoW (the “Price Protection Agreement” or “PPA”) for the Company’s NdPr products produced at Mountain Pass that are sold or produced and stockpiled starting in the fourth quarter of 2025."
+  },
+  {
+   "id": "B7",
+   "section": "1",
+   "text": "The Company’s mission is to maximize stockholder returns over the long-term by executing a disciplined business strategy to restore the full rare earth magnetics supply chain to the United States of America. The Company believes it will generate positive outcomes for U.S. national security and industry, the U.S. workforce, and the environment."
+  },
+  {
+   "id": "B9",
+   "section": "1",
+   "text": "By economic value, neodymium-praseodymium (previously defined as “NdPr,” also referred to as “PrNd” or “didymium”) is the largest segment of the REE market. NdPr is primarily used in NdFeB permanent magnets for electric machines such as EV traction motors, wind power generators, drones, robotics, electronics and a growing list of other applications. The rapid growth of these and other end-use markets is expected to drive substantial demand growth for NdPr and NdFeB magnets in the years ahead."
+  },
+  {
+   "id": "B20",
+   "section": "1",
+   "new": true,
+   "text": "Through its upstream operations, which comprise the first two of the process steps at Mountain Pass, the Company produces rare earth concentrate that was historically marketed to refiners primarily through a distribution arrangement. In 2023, the Company commenced midstream operations, consisting of the latter three primary process steps, to produce separated rare earth products that are marketed directly to end users and indirectly through distributors, with revenue generated primarily from the magnet supply chain. Through its midstream operations, the Company produces NdPr oxide and other separated rare earth products, including cerium and lanthanum products, as well as SEG+, a mixed heavy rare earth product."
+  },
+  {
+   "id": "B25",
+   "section": "1",
+   "text": "The roasting step that oxidizes the rare earth concentrate in a rotary kiln is crucial to ensuring cost-competitiveness. One of the unique attributes of bastnaesite ore is the ability to convert the cerium in the mixed rare earth concentrate to tetravalent cerium that has a low propensity to dissolve, enabling cerium to be removed expediently along with other insoluble gangue elements without selective extraction. Removal of the lower-value cerium early in the Company’s separations process allows for a significant reduction in the mass of material to be separated and finished, thus reducing the energy, reagents, and wastewater required to produce the higher-value NdPr. Additionally, roasting facilitates a lower temperature leach that reduces maintenance costs and downtime."
+  },
+  {
+   "id": "B26",
+   "section": "1",
+   "text": "In February 2022, the Company was selected by the DoW Office of Industrial Base Analysis and Sustainment to design and build a facility for the processing and separation of HREE, which will be built at Mountain Pass and will be integrated into the rest of the Company’s facilities (the “HREE Facility”). The HREE Facility will establish, for the first time in many years, commercial-scale HREE processing in the U.S. in support of commercial and defense applications. The Company is currently advancing the construction of the HREE Facility, with commissioning expected in 2026. Initially, the HREE Facility is expected to primarily produce terbium and dysprosium products principally for use in the Magnetics segment. In addition, as part of its partnership with the DoW, the Company committed to further extend its HREE refining capability at Mountain Pass to include the production of samarium oxide."
+  },
+  {
+   "id": "B28",
+   "section": "1",
+   "new": true,
+   "text": "In February 2022, the Company commenced construction of the Independence Facility, the first fully-integrated rare earth metal, alloy and magnet manufacturing facility in the United States. Located in Fort Worth, Texas, the Independence Facility, which also serves as the business and engineering headquarters for the Company’s Magnetics segment, converts NdPr oxide produced at Mountain Pass into permanent magnets and its precursor products, with integrated capabilities to support magnet recycling. As part of its partnership with the DoW, the Company committed to expand capacity of the Independence Facility to a projected 3,000 MTs of magnets annually."
+  },
+  {
+   "id": "B31",
+   "section": "1",
+   "new": true,
+   "text": "Additionally, as part of its commitment to the DoW, the Company agreed to construct the 10X Facility, which will be the Company’s second domestic rare earth magnet manufacturing facility. The 10X Facility is expected to begin commissioning in 2028, and once completed and scaled, it will produce an estimated 7,000 MTs of magnets per year. When combined with the Independence Facility’s 3,000 MTs per year of magnets, the Company’s overall U.S. rare earth magnet production capacity will expand to an estimated 10,000 MTs per year, thus significantly scaling domestic output to serve both defense and commercial customers."
+  },
+  {
+   "id": "B33",
+   "section": "1",
+   "text": "More than 70 years of operations at Mountain Pass have demonstrated that the Company’s ore body is one of the world’s largest and highest-grade rare earth resources. The low-volume nature of rare earth mining coupled with the exceptional scale and quality of the ore body results in a resource with significant viability well into the future."
+  },
+  {
+   "id": "B41",
+   "section": "1",
+   "text": "Optimization of logistics is also central to maintaining a low-cost position relative to other global producers. Mountain Pass, located immediately adjacent to Interstate 15 and within a one-hour drive of a major railhead and a four-hour drive of the Ports of Los Angeles and Long Beach, offers transportation advantages that create meaningful cost efficiencies in securing incoming supplies and shipping its final products. The Company believes the self-contained nature of its operations, with mining, milling, separations, and finishing all on one site, creates additional cost advantages and operational risk mitigation. In addition, the Mountain Pass site includes a currently idle chlor-alkali facility that the Company has committed to recommissioning as part of its partnership with the DoW to produce key raw materials used in separations. Upon achieving the designed throughput of separated products, the Company’s integrated site will incur lower costs of packaging, handling and transportation as compared to competitors who lack co-located processing."
+  },
+  {
+   "id": "B61",
+   "section": "1",
+   "new": true,
+   "text": "Historically, the Company sold the vast majority of its rare earth concentrate to a single, principal distributor in China under the terms of the Shenghe Offtake Agreement (as defined in Note 21, “Related-Party Transactions,” in the notes to the Consolidated Financial Statements). In July 2025, to align with the terms of the DoW Transaction Agreements and in further support of its domestic supply chain objectives, the Company ceased all sales of its products to China."
+  },
+  {
+   "id": "B62",
+   "section": "1",
+   "text": "In February 2023, the Company entered into a distributorship agreement (the “Distribution Agreement”) with Sumitomo Corporation of Americas (“Sumitomo”), under which Sumitomo serves as the exclusive distributor of the NdPr oxide and NdPr metal produced by the Company to Japanese customers through the end of 2030."
+  },
+  {
+   "id": "B64",
+   "section": "1",
+   "text": "In April 2022, the Company entered into a long-term agreement to supply magnets and precursor products manufactured at the Independence Facility to GM as its foundational customer."
+  },
+  {
+   "id": "B65",
+   "section": "1",
+   "new": true,
+   "text": "In July 2025, the Company entered into a definitive, long-term supply agreement with Apple for the development, manufacture, and supply of magnets from the Independence Facility, as well as the development and installation of scaled recycling capabilities at Mountain Pass to produce the contained rare earths from post-industrial and post-consumer recycled rare earth feedstocks."
+  },
+  {
+   "id": "B68",
+   "section": "1",
+   "text": "The Company relies on a combination of trade secret protection, nondisclosure and licensing agreements, patents and trademarks to establish and protect its proprietary intellectual property rights. The Company utilizes patents, trade secret protection and nondisclosure agreements to protect its proprietary rare earth technology."
+  },
+  {
+   "id": "R26",
+   "section": "1A",
+   "new": true,
+   "text": "Because our revenue is, and will be for the foreseeable future, from the sale of rare earth products, changes in demand for, and the market price of (including taxes and other tariffs and fees imposed upon) REE and magnet materials could significantly affect our profitability. The Company’s arrangements with the DoW are intended to significantly mitigate the risks of commodity price fluctuations associated with NdPr on our results of operations. In particular, the Company entered into the Price Protection Agreement, which provides a price floor of $110 per kilogram (“kg”) for NdPr products stockpiled, sold to internal affiliates, or sold to third parties. If market prices fall below this threshold, the Company will receive a quarterly payment from the DoW to offset the shortfall. Conversely, once the 10X Facility reaches full production capacity, if the price of NdPr exceeds the threshold, the Company will remit a portion of the upside to the DoW, equal to 30% of the NdPr sales price in excess of $110 per kg. This arrangement allows the Company to sell NdPr at a more stable price, with limited exposure to price declines while retaining upside exposure. This moderates the Company’s exposure to the fluctuations in the NdPr commodity market which the Company has experienced in recent years."
+  },
+  {
+   "id": "R27",
+   "section": "1A",
+   "text": "However, while this DoW commitment provides a meaningful measure of certainty with respect to our medium- and longer-term NdPr-related cash flows, our business and financial results remain susceptible to the fluctuations in the demand for, and the realized prices of, REE and magnet materials, which may fluctuate and are affected by numerous factors beyond our control such as interest rates, exchange rates, taxes, inflation or deflation, changes in tariffs or trade restrictions, fluctuation in the relative value of the U.S. dollar against foreign currencies on the world market, shipping and other transportation and logistics costs, global and regional supply and demand for rare earth minerals and products, potential industry trends, such as competitor consolidation or other integration methodologies, and the political and economic conditions of countries that produce and procure REE and magnet materials. A change in the U.S. federal administration introduces uncertainty as to shifts in policies, tariffs, taxes, regulations, and priorities, all of which may have a detrimental impact on demand. Furthermore, supply side factors have a significant influence on price volatility for REE and magnet materials. Supply of REE and magnet materials is dominated by Chinese producers. The Chinese Central Government regulates production via quotas and environmental standards, and, to a lesser extent, regulation of imports, and has and may continue to change such production quotas, environmental standards, and import regulations. Over the past few years, there has been significant restructuring of the Chinese market in line with Chinese Central Government policy; however, periods of over-supply or speculative trading of REE and magnet materials can lead to significant fluctuations in the market price of such products."
+  },
+  {
+   "id": "R32",
+   "section": "1A",
+   "new": true,
+   "text": "In July 2025, following the execution of the DoW Transaction Agreements, we satisfied all of the initial conditions required thereunder, including the receipt by the Company of the proceeds from the sale of the Series A Preferred Stock. We have received assurances from the DoW that it has, pursuant to Title III of the Defense Production Act (“DPA”), 50 U.S.C. § 4531 et seq., as well as other authorities, all requisite authority to enter into the DoW Transaction Agreements and to consummate its obligations thereunder, including with respect to appropriation of the funds used to purchase the Series A Preferred Stock and to fund the Samarium Project Loan. However, given the unconventional use of DPA Title III authority, the need for the DoW to secure additional funds in the future in order to meet its obligations in these DoW Transaction Agreements, as well as the heightened sensitivity and complexity of contracting with a government entity, particularly in a high profile industry implicating national security, there can be no assurances that the authorization of and continued support for the DoW Transactions will not be modified, challenged or impaired in the future, which could have a material adverse effect on our business, results of operations and financial position and the price of our common stock. We believe there are multiple factors that may contribute to this uncertainty, including, but not limited to, the current and future interpretation of the DPA or other laws, and enactment of future federal and international laws, regulations, administrative actions and rulings, and interpretations and changes to interpretations thereof, whether by a court or within the legislative or executive branches of the federal government; our ability to comply with any conditions or other requirements imposed by such laws, regulations, actions and rulings, and changes thereto; a determination by the legislative, judicial, or executive branches of the federal government that any aspect of DoW Transaction Agreements was unauthorized, void, or voidable; future changes in federal administration and related executive and legislative priorities; the continued availability of Congressional appropriations and DoW funding; geopolitical developments; and the legal and strategic challenges associated with enforcing the obligations of and seeking performance from a government counterparty, especially in conjunction with the unique defenses and remedies available to the federal government. Furthermore, while the DoW is contractually bound under the DoW Transaction Agreements, no other agency, office or branch of the federal government has made any assurances or has any obligations under the DoW Transaction Agreements to actively support, accede to or refrain from challenging, investigating or otherwise impeding the commitments and obligations of the parties to the DoW Transaction Agreements, whether now or in the future. The DoW Transactions may also be challenged by other third parties and are subject to the risk of litigation, both the cost and result of which could materially adversely affect our business, prospects, financial condition and results of operations."
+  },
+  {
+   "id": "R33",
+   "section": "1A",
+   "new": true,
+   "text": "The DoW Transaction Agreements require the Company to make substantial investments in and commitments to specific aspects of our business, namely the expansion of our midstream separation capabilities and development of our 10X Facility. Furthermore, under the terms of the DoW Offtake Agreement, we anticipate that the DoW may become our largest customer of magnets and that the obligations of the DoW under the Price Protection Agreement and DoW Offtake Agreement may represent a significant source of our revenue. As such, we may be heavily reliant upon the continued availability of funding provided by the DoW (including its ability to secure sufficient funding from the legislative branch), as well as the DoW’s long-term pricing and offtake commitments in planning our operations and formulating our strategic plan. If, for any reason, contractually agreed to (but currently unavailable) funding is not timely appropriated by the legislative branch or otherwise becomes unavailable, reduced, restricted, or delayed, we may need to seek alternate financing arrangements, and there can be no assurance that we would be able to secure replacement financing on acceptable terms, at favorable pricing, in a timely manner or at all. If we are not successful in generating alternate financing from operations or in equity or debt capital raising transactions, we may need to reduce our costs, which measures could include selling or consolidating certain operations or assets, and delaying, canceling or scaling back our development projects. Further, historically, market prices for rare earth metals and their downstream products have been subject to a high degree of volatility. If the DoW were to fail to meet its obligations with respect to its pricing and offtake commitments, or to be delayed in doing so, our products may not be cost-optimized to compete in the market, and our profitability may be materially adversely impacted if we choose to offer our products at a reduced price. Additionally, because many of our products may be designed to satisfy DoW specifications and requirements, our products may not find customers in the commercial marketplace, and our profitability may be materially adversely impacted if we are unable to identify alternative sales channels. Failure by either or both of the Company and the DoW to perform its obligations under the Price Protection Agreement and the DoW Offtake Agreement would have a material adverse impact on our business, prospects, results of operations and financial position, and may result in increased volatility in and an adverse effect on the price of our common stock."
+  },
+  {
+   "id": "R38",
+   "section": "1A",
+   "new": true,
+   "text": "The DoW Transaction Agreements contain affirmative covenants requiring us to take certain actions and negative covenants restricting our ability to take certain actions. The affirmative covenants impose obligations on us with respect to, among other things, (i) constructing the 10X Facility, (ii) extending HREE refining capability at Mountain Pass to include the separation of samarium oxide, (iii) recommissioning the chlor-alkali facilities at Mountain Pass, and (iv) expanding capacity at the Independence Facility to a projected 3,000 MTs of magnets annually. The negative covenants in the DoW Transaction Agreements restrict us with respect to, among other things, (i) consummating certain fundamental events other than to person(s) from certain permitted jurisdictions, (ii) selling any equity or material assets of the Project Company (as such term is defined in the DoW Offtake Agreement), (iii) selling assets or products identified by the DoW as a priority to U.S. national security interests, (iv) knowingly issuing more than 14.9% of the common stock to person(s) from foreign jurisdictions other than certain permitted jurisdictions, (v) consummating certain fundamental events subject to the jurisdiction of the Committee on Foreign Investment in the United States (“CFIUS”) without obtaining CFIUS clearance prior to consummation or (vi) selling NdPr or magnets to any customer qualifying as a “Restricted Buyer” under the Price Protection Agreement or permitting any customer to resell NdPr or magnets to a Restricted Buyer (other than any NdPr or magnets that are included in another finished product sold by such customer)."
+  },
+  {
+   "id": "R39",
+   "section": "1A",
+   "new": true,
+   "text": "Compliance with the affirmative and negative covenants contained in the DoW Transaction Agreements could restrict our ability to take actions that management believes are important to our long-term strategy. If strategic transactions we wish to undertake are prohibited by the DoW Transaction Agreements, our ability to execute our long-term strategy could be materially adversely affected. A failure to comply with these covenants could give rise to an event of default under the applicable DoW Transaction Agreements. If any such event of default is not waived by the DoW, the DoW would have the right to exercise remedies, which may include, without limitation, termination of one or more of the DoW Transaction Agreements, acceleration of maturity of the Samarium Project Loan, and/or seeking damages. Any such remedies could materially adversely affect our business, results of operations and financial position, and could cause volatility in or otherwise adversely affect, the price of our common stock."
+  },
+  {
+   "id": "R43",
+   "section": "1A",
+   "text": "The rare earth mining and processing and magnet manufacturing industry is capital intensive with competitive market dynamics. Production of REE and magnet products is dominated by our Chinese competitors. These competitors may have greater financial resources, as well as other strategic advantages to operate, maintain, improve, and possibly expand their facilities. Additionally, our Chinese competitors have historically been able to produce at relatively low costs due to domestic economic and regulatory factors, including less stringent environmental and governmental regulations and lower labor and benefit costs. If we are not able to achieve consistent product quality at our anticipated costs of production, then any strategic advantages that our competitors may have over us, including, without limitation, lower labor, compliance, and production costs, could have a material adverse effect on our business."
+  },
+  {
+   "id": "R55",
+   "section": "1A",
+   "text": "Our only rare earth mining and processing facility at this time is Mountain Pass. Our continued growth is based on reaching anticipated production rates for the separation of REE in accordance with our expected timeframe. The deterioration or destruction of any part of Mountain Pass, or a failure of any necessary equipment to operate as designed, may significantly hinder our ability to reach or maintain anticipated production rates within the expected timeframe or at all. If we are unsuccessful in reaching and maintaining expected production rates for REE at Mountain Pass, including by failing to reach anticipated throughput, recoveries, uptimes, yields, product quality, or any combination thereof, within expected timeframes or at all, we may not be able to reach our full revenue potential or achieve our anticipated cost structure."
+  },
+  {
+   "id": "R70",
+   "section": "1A",
+   "new": true,
+   "text": "We have entered into customer agreements with the DoW, Apple, GM, and other strategic customers. Our ability to fulfill our obligations under these long-term agreements to supply magnets and magnet materials to the DoW, Apple and GM, as examples, as well as any other future customers, is subject to a number of risks and contingencies. We are currently continuing to ramp the production and sales of magnetic precursor products and commissioning our magnet manufacturing capabilities at our Independence Facility, the first scaled, fully integrated rare earth magnet manufacturing facility in the U.S. in several decades. Under the DoW Transaction Agreements, we are required to begin planning and constructing a second rare earth magnet manufacturing facility, the 10X Facility. Despite benefiting from a number of experienced engineers and other third parties in the design, engineering and construction of the Independence Facility and the 10X Facility, we will be required to make a number of judgments and assumptions on process design, equipment selection and design, and plant operations, that may or may not prove to be correct. Design, engineering or construction delays may impair our ability to perform under our long-term agreements with the DoW, Apple, GM, and others, as well as those made with any other future customers. We will also need to promptly assess the need for and to build out additional resources to support multiple novel construction projects in parallel. In addition, we need to procure the necessary equipment and materials to produce magnets and their precursor products, some of which may be difficult to obtain. There can be no assurance that such resources, equipment and materials will be procured on time or not be delayed due to both the finite time and resources of our management and employees to assess and respond to these increased demands, and to circumstances beyond our control."
+  },
+  {
+   "id": "R115",
+   "section": "1A",
+   "text": "Our operations use hazardous materials and generate hazardous waste and radioactive byproducts. While we maintain procedures for and conduct training on the handling and disposing of chemicals or other substances by our personnel, risks, including bodily injury and property damage, persist. Moreover, mining and processing of rare earths has occurred at Mountain Pass since 1952, and contamination is known to exist around the facility. We may be subject to claims under environmental laws, for toxic torts, natural resource damage and other liabilities, as well as for the investigation and remediation of soil, surface water, groundwater and other environmental media. Mountain Pass is subject to an order issued by the Lahontan Regional Water Quality Control Board, primarily related to contamination emanating from certain on-site impoundments active during prior periods of operation, pursuant to which we and previous owners have conducted various investigatory and remedial actions. These remedial activities include groundwater monitoring, extraction and treatment. We are still in the process of delineating the extent of groundwater contamination at and around Mountain Pass and cannot assure you that we will not incur material costs relating to the remediation of such contamination. In addition to claims arising out of our current or former properties, such claims may arise in connection with contaminated third-party sites at which we have disposed of waste. Under the federal Comprehensive Environmental Response, Compensation and Liability Act, and analogous state statutes, our liability for claims for contamination at our current or former properties, and at third-party sites at which we disposed of waste, may be"
+  },
+  {
+   "id": "R142",
+   "section": "1A",
+   "new": true,
+   "text": "The shares of common stock into which the shares of Series A Preferred Stock are initially convertible and for which the Warrant is initially exercisable collectively represented 15% of the Company’s issued and outstanding common stock prior to the DoW Transactions, without giving effect to the issuance of such shares. The Series A Preferred Stock and the Warrant are"
+  },
+  {
+   "id": "R162",
+   "section": "1A",
+   "new": true,
+   "text": "The Credit Agreement is subject to financial covenants that are tested at the end of each fiscal quarter. From the inception of the Credit Agreement until the earlier of the fiscal quarter in which Consolidated EBITDA (as calculated and defined in the Credit Agreement) of the Company equals or exceeds $400.0 million for the test period and the fiscal quarter ending June 30, 2027 (the “Covenant Trigger Event”), the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million. Following the Covenant Trigger Event, the Company is required to maintain a total leverage ratio of less than 4.00:1.00, or 4.50:1.00 for the fiscal quarter of and the three consecutive fiscal quarters following any material acquisition, and a cash interest coverage ratio greater than 3.0:1.0."
+  },
+  {
+   "id": "X7",
+   "section": "1",
+   "removed": true,
+   "text": "In February 2022, the Company commenced construction of the Independence Facility, the U.S.’s first fully-integrated rare earth metal, alloy and magnet manufacturing facility located in Fort Worth, Texas. Independence will convert NdPr oxide produced at Mountain Pass into permanent magnets and its precursor products, while incorporating magnet recycling capabilities. The Company expects Independence to be capable of producing approximately 1,000 MTs of finished rare earth magnets per year at its initial design capacity, with infrastructure to support future capacity expansion. The initial capacity would be sufficient to power more than 700,000 electric vehicle motors annually, in addition to enabling other key markets including robotics, semiconductor manufacturing, clean energy, electronics and defense technologies. The Independence Facility serves as the business and engineering headquarters for the Company’s Magnetics segment."
+  },
+  {
+   "id": "X21",
+   "section": "1A",
+   "removed": true,
+   "text": "•We currently rely on Shenghe to purchase the vast majority of our rare earth concentrate product on a “take-or-pay” basis and sell that product to end users in China; we cannot assure you that they will continue to honor their contractual obligations to purchase and sell our products, or that they will make optimum efforts to market and sell our products."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001801368-26-000008",
+  "filed": "2026-02-26",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+  "artifact_sha256": "d1123bb668191d6a924534ab0e932322bf8b493e459d0953965c3e2cb8085c68",
+  "retrieved_at": "2026-12-14T23:32:31.300Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001801368-25-000009",
+  "filed": "2025-02-28",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mp-20241231.htm",
+  "artifact_sha256": "7a73ea71ac63e9c6e4efa495996a9c07a100f8fc54807436f8f0764f378392b9",
+  "retrieved_at": "2026-12-14T23:32:31.452Z"
+ },
+ "seconds": 26
+}

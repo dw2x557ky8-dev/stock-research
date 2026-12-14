@@ -1,0 +1,523 @@
+{
+ "method": "AI-1",
+ "accession": "0001193125-26-323660",
+ "prior_accession": "0000950170-25-100235",
+ "input_sha256": "8ed00abb3500a27a4f1e2d2fbabbd1dde8188f92cc0de2e6ee8b4b0a67a898c8",
+ "generated_at": "2026-12-14T23:31:37.856Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 32,
+  "removed_paragraphs": 30
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 41597,
+  "output_tokens": 2856,
+  "cost_usd_equivalent": 0.37224440000000003,
+  "duration_ms": 22049
+ },
+ "fields": [
+  {
+   "key": "business",
+   "title": "What it does",
+   "items": [
+    {
+     "text": "Microsoft makes software, cloud services, AI tools and devices for people and businesses. It earns money from software licenses, cloud subscriptions and usage fees, device sales, and online advertising.",
+     "cites": [
+      {
+       "id": "B6",
+       "quote": "We also deliver relevant online advertising to a global audience."
+      },
+      {
+       "id": "B7",
+       "quote": "We also design and sell devices, including PCs, tablets, gaming and entertainment consoles"
+      }
+     ]
+    },
+    {
+     "text": "The company reports its results in three segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.",
+     "cites": [
+      {
+       "id": "B27",
+       "quote": "Productivity and Business Processes, Intelligent Cloud, and More Personal Computing"
+      }
+     ]
+    },
+    {
+     "text": "Cloud income comes largely from customers' usage. Azure revenue mainly depends on infrastructure and platform services billed by use. Microsoft 365 revenue grows with more users and higher revenue per user.",
+     "cites": [
+      {
+       "id": "B44",
+       "quote": "Azure revenue is mainly affected by infrastructure-as-a-service and platform-as-a-service consumption-based services."
+      },
+      {
+       "id": "B33",
+       "quote": "continued installed base growth and average revenue per user expansion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "products",
+   "title": "Products and services",
+   "items": [
+    {
+     "text": "Productivity and Business Processes: Microsoft 365 for businesses and consumers (Office, Teams, Microsoft 365 Copilot), LinkedIn, and Dynamics 365 business applications.",
+     "cites": [
+      {
+       "id": "B30",
+       "quote": "Microsoft 365 Commercial products and cloud services"
+      },
+      {
+       "id": "B32",
+       "quote": "Dynamics products and cloud services, including Dynamics 365"
+      }
+     ]
+    },
+    {
+     "text": "Intelligent Cloud: the Azure cloud and AI services, GitHub, healthcare AI services, server software such as SQL Server and Windows Server, and enterprise support services.",
+     "cites": [
+      {
+       "id": "B42",
+       "quote": "Azure and other cloud services, comprising cloud and AI consumption-based services, GitHub cloud services"
+      }
+     ]
+    },
+    {
+     "text": "More Personal Computing: Windows licenses sold to device makers, Surface devices, XBOX hardware, games and Game Pass subscriptions, and search advertising through Bing, Copilot and Edge.",
+     "cites": [
+      {
+       "id": "B56",
+       "quote": "Windows and Devices, including Windows OEM licensing"
+      },
+      {
+       "id": "B57",
+       "quote": "XBOX hardware and XBOX content and services"
+      },
+      {
+       "id": "B58",
+       "quote": "comprising Bing, Copilot, Microsoft News, Microsoft Edge, and third-party affiliates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "customers",
+   "title": "Customers",
+   "items": [
+    {
+     "text": "Microsoft sells directly to customers of all sizes, from large global companies and governments to small businesses. It also sells through a large network of partners.",
+     "cites": [
+      {
+       "id": "B82",
+       "quote": "Distribution occurs through a combination of direct and indirect channels."
+      }
+     ]
+    },
+    {
+     "text": "Device makers (OEMs) pre-install Windows on the devices they sell. Some products are also sold through online stores and digital marketplaces.",
+     "cites": [
+      {
+       "id": "B84",
+       "quote": "OEMs license and preinstall certain Microsoft software on devices that are sold to end customers."
+      }
+     ]
+    },
+    {
+     "text": "Governments are an important customer group. Microsoft gets substantial revenue from government contracts, and some of those contracts can be ended without cause.",
+     "cites": [
+      {
+       "id": "R76",
+       "quote": "We derive substantial revenue from government contracts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "Cloud scale: Microsoft says its large datacenters run at a lower cost per unit, use resources better by pooling demand, and lower maintenance costs.",
+     "cites": [
+      {
+       "id": "B9",
+       "quote": "Our cloud business benefits from three economies of scale"
+      }
+     ]
+    },
+    {
+     "text": "Azure's strengths, according to the company, are hybrid cloud (linking customers' own datacenters with Microsoft's cloud), global scale, and a broad range of security tools.",
+     "cites": [
+      {
+       "id": "B49",
+       "quote": "Azure’s competitive advantage includes enabling a hybrid cloud"
+      }
+     ]
+    },
+    {
+     "text": "Microsoft builds most of its products in-house, which it says gives tighter technical control. It protects its work with patents and other intellectual property rights.",
+     "cites": [
+      {
+       "id": "B78",
+       "quote": "We develop most of our products and services internally"
+      },
+      {
+       "id": "B80",
+       "quote": "We protect our intellectual property investments in a variety of ways."
+      }
+     ]
+    },
+    {
+     "text": "For AI, Microsoft offers supercomputing power, its own custom-built chips, and partnerships with chip makers.",
+     "cites": [
+      {
+       "id": "B45",
+       "quote": "custom-built silicon and strong partnerships with chip manufacturers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Microsoft is spending heavily and fast on AI datacenters before the revenue from them is fully established. That revenue may come later or be smaller than expected, and unused capacity could lead to write-downs.",
+     "cites": [
+      {
+       "id": "R16",
+       "quote": "are in advance of fully developed revenue streams"
+      },
+      {
+       "id": "R17",
+       "quote": "may lead to impairment of assets on our balance sheet"
+      }
+     ]
+    },
+    {
+     "text": "Building datacenters depends on power, land, permits, skilled workers and scarce components. Power limits, local opposition and supply shortages could slow expansion or raise costs.",
+     "cites": [
+      {
+       "id": "R53",
+       "quote": "could restrict our ability to develop or expand datacenter capacity"
+      },
+      {
+       "id": "R56",
+       "quote": "There are limited suppliers for certain critical device and datacenter components"
+      }
+     ]
+    },
+    {
+     "text": "Microsoft depends on AI partners such as OpenAI. Some of these partners also compete with it or are big Azure customers, and their buying or relationships could change.",
+     "cites": [
+      {
+       "id": "R19",
+       "quote": "many of these partners compete with us"
+      },
+      {
+       "id": "R30",
+       "quote": "we have a long-term strategic partnership with OpenAI"
+      }
+     ]
+    },
+    {
+     "text": "Cyberattacks are a major risk. A nation-state attacker previously accessed Microsoft email accounts and some source code, which hurt its reputation.",
+     "cites": [
+      {
+       "id": "R33",
+       "quote": "a nation-state associated threat actor used a password spray attack"
+      }
+     ]
+    },
+    {
+     "text": "The IRS is seeking $28.9 billion in additional tax, plus penalties and interest, mainly over how Microsoft priced deals between its own subsidiaries in 2004–2013.",
+     "cites": [
+      {
+       "id": "R78",
+       "quote": "the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "A new, detailed risk factor covers the cloud and AI investment strategy: heavy spending on an accelerated timeline, the need for access to capital, uncertain AI costs, and a possible drop in AI prices.",
+     "cites": [
+      {
+       "id": "R16",
+       "quote": "require substantial and increasing capital expenditures and continued access to capital"
+      },
+      {
+       "id": "R18",
+       "quote": "The cost structure for AI products and services is subject to significant uncertainty"
+      }
+     ]
+    },
+    {
+     "text": "New risk sections cover electric power limits, community and political opposition to datacenters, construction labor shortages, and reliance on third-party datacenter providers.",
+     "cites": [
+      {
+       "id": "R54",
+       "quote": "We also face community opposition, state and local moratoriums"
+      },
+      {
+       "id": "R60",
+       "quote": "we rely on third-party providers, including colocation facilities, leased datacenters"
+      }
+     ]
+    },
+    {
+     "text": "The long description of sales channels and licensing agreements has been dropped. That includes the named OEMs Dell, Hewlett-Packard and Lenovo. It is replaced by a shorter summary of direct and indirect sales.",
+     "cites": [
+      {
+       "id": "X9",
+       "quote": "including Dell, Hewlett-Packard, Lenovo"
+      },
+      {
+       "id": "B83",
+       "quote": "The indirect channel extends the reach of commercial offerings"
+      }
+     ]
+    },
+    {
+     "text": "New strategy points include helping customers with 'frontier' AI transformation and offering a unified intelligence layer for enterprise AI.",
+     "cites": [
+      {
+       "id": "B20",
+       "quote": "Helping customers drive frontier transformation by applying frontier AI capabilities"
+      },
+      {
+       "id": "B21",
+       "quote": "Providing a unified intelligence layer for enterprise AI"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [],
+ "passages": [
+  {
+   "id": "B6",
+   "section": "1",
+   "text": "We offer an array of services, including cloud-based solutions that provide customers with AI, software, services, platforms, and content, and we provide solution support and consulting services. We also deliver relevant online advertising to a global audience."
+  },
+  {
+   "id": "B7",
+   "section": "1",
+   "text": "Our products include operating systems, server applications, business solution applications, software development tools, desktop and server management tools, and video games. We also design and sell devices, including PCs, tablets, gaming and entertainment consoles, other intelligent devices, and related accessories."
+  },
+  {
+   "id": "B9",
+   "section": "1",
+   "text": "The Microsoft Cloud provides integration across the technology stack while offering openness, improving time to value, reducing costs, and increasing agility. Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi-tenancy locations that lower application maintenance labor costs."
+  },
+  {
+   "id": "B20",
+   "section": "1",
+   "new": true,
+   "text": "•Helping customers drive frontier transformation by applying frontier AI capabilities, engineering expertise, and trusted platforms to reinvent how their organizations operate, improve decision-making, create new value, and deliver measurable business outcomes from AI."
+  },
+  {
+   "id": "B21",
+   "section": "1",
+   "new": true,
+   "text": "•Providing a unified intelligence layer for enterprise AI to ground AI in a continuously evolving understanding of an organization’s data."
+  },
+  {
+   "id": "B27",
+   "section": "1",
+   "text": "We operate our business and report our financial performance using three segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing. Our segments provide management with a comprehensive financial view of our key businesses. The segments enable the alignment of strategies and objectives across the development, sales, marketing, and services organizations, and they provide a framework for timely and rational allocation of resources within businesses."
+  },
+  {
+   "id": "B30",
+   "section": "1",
+   "text": "•Microsoft 365 Commercial products and cloud services, including Microsoft 365 Commercial cloud, comprising Microsoft 365 Commercial, Enterprise Mobility + Security, the cloud portion of Windows Commercial, the per-user portion of Power BI, Exchange, SharePoint, Microsoft Teams, Microsoft 365 Security and Compliance, and Microsoft 365 Copilot; and Microsoft 365 Commercial products, comprising Windows Commercial on-premises and Office licensed on-premises."
+  },
+  {
+   "id": "B32",
+   "section": "1",
+   "text": "•Dynamics products and cloud services, including Dynamics 365, comprising a set of intelligent, cloud-based applications across ERP, CRM, Power Apps, and Power Automate; and on-premises ERP and CRM applications."
+  },
+  {
+   "id": "B33",
+   "section": "1",
+   "text": "Microsoft 365 Commercial is an AI-powered business and productivity solutions platform that brings together Office, Windows, Microsoft 365 Copilot, and Enterprise Mobility + Security to help organizations empower their employees. Growth depends on our ability to reach new users in new markets such as frontline workers, small and medium businesses, and growth markets, as well as add AI-enabled tools, features, and agentic scenarios to our core product and service offerings across communication, collaboration, analytics, security, compliance, and other AI business productivity categories. Microsoft 365 Commercial revenue is mainly affected by a combination of continued installed base growth and average revenue per user expansion, as well as the continued shift from Office licensed on-premises to Microsoft 365."
+  },
+  {
+   "id": "B42",
+   "section": "1",
+   "text": "•Server products and cloud services, including Azure and other cloud services, comprising cloud and AI consumption-based services, GitHub cloud services, Health and Life Sciences cloud services (formerly Nuance Healthcare cloud services), virtual desktop offerings, and other cloud services; and Server products, comprising SQL Server, Windows Server, Visual Studio, System Center, related Client Access Licenses (“CALs”), and other on-premises offerings."
+  },
+  {
+   "id": "B44",
+   "section": "1",
+   "text": "Azure is a comprehensive set of cloud services that offer developers, IT professionals, and enterprises freedom to build, deploy, and manage applications on any platform or device. Customers can use Azure through our global network of datacenters for computing, networking, storage, mobile and web application services, AI, and Internet of Things. Azure enables customers to devote more resources to development and use of applications that benefit their organizations, rather than managing on-premises hardware and software. Azure revenue is mainly affected by infrastructure-as-a-service and platform-as-a-service consumption-based services."
+  },
+  {
+   "id": "B45",
+   "section": "1",
+   "text": "Azure AI offerings provide a competitive advantage as companies seek ways to optimize and scale their business with AI. We offer supercomputing power for AI at scale to run large workloads, complemented by our rapidly expanding portfolio of AI cloud services (including the latest models) and hardware, which includes custom-built silicon and strong partnerships with chip manufacturers. Azure AI Foundry is a unified platform for developers to design, customize, and manage AI applications and agents."
+  },
+  {
+   "id": "B49",
+   "section": "1",
+   "text": "Azure faces diverse competition from cloud service providers and open-source offerings. Azure’s competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities. Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our Azure Security offerings include our cloud security solution and our security information and event management solution, which compete with providers in the cybersecurity and cloud security space. We believe our cloud’s global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition."
+  },
+  {
+   "id": "B56",
+   "section": "1",
+   "text": "•Windows and Devices, including Windows OEM licensing (Windows Pro and non-Pro licenses sold through the OEM channel) and Devices, comprising Surface and PC accessories."
+  },
+  {
+   "id": "B57",
+   "section": "1",
+   "text": "•XBOX (formerly Gaming), including XBOX hardware and XBOX content and services, comprising first- and third-party content (including games and in-game content), XBOX Game Pass and other subscriptions, XBOX Cloud Gaming, advertising, and other cloud services."
+  },
+  {
+   "id": "B58",
+   "section": "1",
+   "text": "•Search advertising (formerly Search and news advertising), comprising Bing, Copilot, Microsoft News, Microsoft Edge, and third-party affiliates."
+  },
+  {
+   "id": "B78",
+   "section": "1",
+   "text": "We develop most of our products and services internally which allows us to maintain competitive advantages that come from product differentiation and closer technical control over our products and services. It also gives us the freedom to decide which modifications and enhancements are most important and when they should be implemented. We strive to obtain information as early as possible about changing usage patterns and hardware advances that may affect software and hardware design. Before releasing new software platforms, and as we make significant modifications to existing platforms, we provide application vendors with a range of resources and guidelines for development, training, and testing."
+  },
+  {
+   "id": "B80",
+   "section": "1",
+   "text": "We protect our intellectual property investments in a variety of ways. We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections that apply to our software and hardware products, services, business plans, and branding. While we employ much of our internally-developed intellectual property in our products and services, we also engage in outbound licensing of specific patented technologies that are incorporated into licensees’ products. From time to time, we enter into broader cross-license agreements with other technology companies covering entire groups of patents. We may also purchase or license technology that we incorporate into our products and services. At times, we make select intellectual property broadly available at no or low cost to achieve a strategic objective, such as promoting industry standards, advancing interoperability, supporting societal and/or environmental efforts, or attracting and enabling our external development community. Our engagement with open-source software also causes us to license our intellectual property rights broadly in certain situations."
+  },
+  {
+   "id": "B82",
+   "section": "1",
+   "new": true,
+   "text": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses. Indirect sales activities serve customers through a broad network of partners that support the sale, deployment, and management of Microsoft products and services worldwide."
+  },
+  {
+   "id": "B83",
+   "section": "1",
+   "new": true,
+   "text": "The indirect channel extends the reach of commercial offerings and supports customers across industries, geographies, and organization sizes. Sales and distribution models continue to evolve to support cloud-based, subscription-based, and consumption-based offerings while maintaining multiple options through which customers may acquire and manage our products and services."
+  },
+  {
+   "id": "B84",
+   "section": "1",
+   "new": true,
+   "text": "OEMs license and preinstall certain Microsoft software on devices that are sold to end customers. In addition, certain products and services are available through online purchasing channels and digital marketplaces."
+  },
+  {
+   "id": "R16",
+   "section": "1A",
+   "new": true,
+   "text": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations. We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters, acquiring necessary components, and securing energy resources. These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams. The associated revenue may not be realized in the expected timeframes or at expected levels. Our capital and operational investments are complex and involve projects in multiple locations around the world that expose us to increased compliance risks and political challenges, among others. Our ability to fund these investments depends on our ability to generate sufficient cash flows and obtain financing on acceptable terms. Adverse changes in interest rates, credit markets, investor sentiment, our credit ratings, or other factors affecting capital availability could increase our cost of capital or limit our ability to execute our infrastructure strategy. The financial success of these investments depends on a number of uncertain factors, including customer demand for cloud-based and AI products and services and continued customer use of Azure to build, train, deploy, and run AI workloads, our ability to price and monetize those services at levels sufficient to recover our costs, competitive dynamics affecting pricing, and the pace of adoption of AI. Customers may reduce, delay, or shift AI workloads to competing platforms, on-premises or local deployments, or other alternatives. If adoption of our AI services develops more slowly than expected, or if customers do not continue to utilize Azure for AI workloads at anticipated levels, we may not realize the expected returns on our investments."
+  },
+  {
+   "id": "R17",
+   "section": "1A",
+   "new": true,
+   "text": "Demand for cloud-based and AI products and services is evolving and difficult to forecast. Overestimation of demand or misalignment of capacity investments may result in underutilization of infrastructure and may lead to impairment of assets on our balance sheet. Conversely, demand exceeding available capacity limits our ability to meet customer needs in a timely manner."
+  },
+  {
+   "id": "R18",
+   "section": "1A",
+   "new": true,
+   "text": "The cost structure for AI products and services is subject to significant uncertainty, including with respect to model training and inference costs, the availability and pricing of components, and energy costs. If these costs increase, remain elevated, or fail to decline, or if pricing for AI products and services declines as a result of competition, commoditization, or other market forces, our margins, financial condition, and results of operations could be adversely affected."
+  },
+  {
+   "id": "R19",
+   "section": "1A",
+   "new": true,
+   "text": "Our AI strategy also depends in part on strategic relationships with third parties that provide technologies, models, products, and services that enhance our offerings. These relationships may change over time, and many of these partners compete with us with respect to certain products and services. Changes in strategic priorities, contractual arrangements, our access to third-party technologies, or key commercial relationships could adversely affect the competitiveness of our AI products and services. In some cases, these parties are significant customers of Azure and other cloud services. The economic benefits we expect to derive from these relationships, including through commercial arrangements, technology access, and Azure consumption, may not be realized or sustained. As we manage infrastructure capacity constraints and evolving customer demand, we may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements. Strategic partners and other customers may likewise adjust their purchasing decisions, deployment strategies, workloads, or anticipated use of our products and services. As a result, expected consumption or anticipated demand may not materialize, may be delayed or reduced, or may decline over time. Any such developments could adversely affect our business, financial condition, and results of operations."
+  },
+  {
+   "id": "R30",
+   "section": "1A",
+   "text": "Acquisitions, joint ventures, and strategic alliances could have an adverse effect on our business. We expect to continue making acquisitions and entering into joint ventures and strategic alliances as part of our long-term business strategy. For example, in October 2023 we completed our acquisition of Activision Blizzard, Inc. Additionally, we have a long-term strategic partnership with OpenAI. Acquisitions and other transactions and arrangements involve significant challenges and risks, including that they do not advance our business strategy, that we get an unsatisfactory return on our investment, that they raise new compliance-related obligations and challenges, that we have difficulty integrating and retaining new employees, business systems, and technology, that they distract management from our other businesses, or that announced transactions may not be completed. If an arrangement fails to adequately anticipate changing circumstances and interests of a party, it may result in early termination or renegotiation of the arrangement. We also have limited ability to control or influence third parties with whom we have arrangements, which may impact our ability to realize the anticipated benefits. The success of these transactions and arrangements depend in part on our ability to leverage them to enhance our existing products and services or develop compelling new ones, as well as the acquired companies’ ability to meet our policies and processes in areas such as data governance, privacy, digital safety, responsible AI, and cybersecurity. It may take longer than expected to realize the full economic benefits from these transactions and arrangements, such as increased revenue or enhanced efficiencies, or the benefits may ultimately be smaller than we expected, which could cause an impairment of goodwill or intangibles. We have recorded, and may in the future be required to record, a significant charge in our consolidated financial statements during the period in which any impairment of our goodwill or amortizable intangible assets is determined, negatively affecting our results of operations. In addition, these transactions and arrangements have been and may be subject to legal and regulatory challenge. These events could adversely affect our business, operations, financial condition, and results of operations."
+  },
+  {
+   "id": "R33",
+   "section": "1A",
+   "text": "Commission on January 19, 2024 and amended on March 8, 2024, beginning in late November 2023, a nation-state associated threat actor used a password spray attack to compromise a legacy test account and, in turn, gain access to Microsoft email accounts. The threat actor used information it obtained to gain unauthorized access to some of our source code repositories and internal systems, and the threat actor could continue to utilize this and other information to attempt to gain access to our systems or otherwise adversely affect our business and results of operations. This incident has and may continue to result in harm to our reputation and customer relationships. Nation-state and state-sponsored actors can sustain malicious activities for extended periods and deploy significant resources to plan and carry out attacks. Nation-state attacks against us, our customers, suppliers, or partners have and may continue to intensify due to our transparency to our customers, other stakeholders, and the public about cyberattacks, and during elections or periods of intense diplomatic or armed conflict. Challenges or failures to update or apply security patches to all hardware and devices connected to our systems, including end-of-life and end-of-support equipment, have and may continue to result in unauthorized access to our systems and data in the future. Cyber incidents and attacks, individually or in the aggregate, could adversely affect our financial condition, results of operations, competitive position, and reputation, or expose us to legal or regulatory risk."
+  },
+  {
+   "id": "R53",
+   "section": "1A",
+   "new": true,
+   "text": "The availability, reliability, and cost of electrical power are critical to the operation and expansion of our datacenters. In many regions, electricity generation, transmission, and distribution infrastructure is experiencing increasing demand and capacity constraints. Limitations in power availability, delays in obtaining power connections, outages, shortages, increased energy costs, or requirements imposed by utilities, regulators, or other market participants could restrict our ability to develop or expand datacenter capacity. In addition, alternative energy sources and other emerging solutions may not be available in sufficient quantities, may not timely scale to meet our requirements, or may be available only at higher costs. If we are unable to secure adequate power resources on commercially reasonable terms, our ability to support customer demand and execute our growth strategy could be adversely affected."
+  },
+  {
+   "id": "R54",
+   "section": "1A",
+   "new": true,
+   "text": "Our ability to develop additional capacity is also subject to land availability, zoning restrictions, environmental reviews, permitting requirements, and other regulatory approvals. Changes in governmental policies, permitting processes, environmental regulations, sustainability requirements, building standards, energy regulations, or other factors beyond our control may delay projects, restrict development opportunities, impose additional compliance obligations, or increase costs. We also face community opposition, state and local moratoriums, and hyper-local dissent, as well as increasingly coordinated opposition to infrastructure development across jurisdictions, including through the involvement or influence of elected officials, policymakers, and advocacy groups. Our failure to navigate successfully any of these challenges may delay projects, restrict development opportunities, impose additional compliance obligations, or increase costs."
+  },
+  {
+   "id": "R56",
+   "section": "1A",
+   "new": true,
+   "text": "We may experience supply problems. There are limited suppliers for certain critical device and datacenter components, and those items are in short supply. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI products and services. Our competitors are also scaling their infrastructure and use some of the same suppliers and materials for hardware components as we do, which impacts price and availability. We depend on the timely availability of critical hardware, equipment, and components used to construct and operate datacenters and related infrastructure. We have experienced and may continue to experience supply constraints, including shortages of semiconductors, networking equipment, power systems, cooling equipment, and other key components. Expanding manufacturing or supply capacity for certain components may require significant investments and multi-year lead times. As components are delayed or become unavailable or more expensive, whether because of supplier capacity constraint, industry shortages, legal or regulatory changes that restrict supply sources, geopolitical tensions, trade restrictions, tariffs, transportation disruptions, supplier financial distress, natural disasters, public health events, instability in regions important to our or our suppliers’ supply chains, or other reasons, we may not obtain timely replacement supplies, or may be able to obtain supplies only by entering into long-term purchase commitments, price commitments, paying prices above prevailing market rates, or other arrangements on terms that are less favorable than prevailing market terms. Any delay or inability to obtain necessary equipment, hardware, or components on acceptable terms and timelines could delay infrastructure deployments, result in reduced sales, higher costs, or"
+  },
+  {
+   "id": "R60",
+   "section": "1A",
+   "new": true,
+   "text": "In addition to datacenters we own or operate, we rely on third-party providers, including colocation facilities, leased datacenters, and cloud infrastructure providers, to support portions of our operations. If any of these providers fail to meet our requirements, or experience service interruptions, operational failures, capacity constraints, physical damage, cybersecurity incidents, or other disruptions, our ability to provide services, maintain system performance, or meet customer expectations could be negatively impacted."
+  },
+  {
+   "id": "R76",
+   "section": "1A",
+   "text": "Our business with government customers may present additional uncertainties. We derive substantial revenue from government contracts. Government contracts and regulatory requirements can present risks and challenges not present in private commercial agreements. For instance, we are subject to government audits and investigations relating to these contracts, and we are required to provide assurance and attestations about our products and processes. If we do not satisfy contractual or regulatory requirements, we could be suspended or debarred as a governmental contractor, we could incur civil and criminal fines and penalties, and under certain circumstances contracts may be rescinded. Some agreements may allow a government to terminate without cause and provide for higher liability limits for certain losses. Some contracts may be subject to periodic funding approval, reductions, cancellations, or delays which could adversely impact public-sector demand for our products and services. These events could negatively impact our financial condition, results of operations, and reputation."
+  },
+  {
+   "id": "R78",
+   "section": "1A",
+   "text": "We are regularly under audit by tax authorities in different jurisdictions. Although we believe that our provision for income taxes and our tax estimates are reasonable, tax authorities may disagree with certain positions we have taken. In addition, economic and political pressures to increase tax revenue in various jurisdictions may make resolving tax disputes favorably more difficult. We are currently under IRS audit for prior tax years and have received Notices of Proposed Adjustment (“NOPAs”) from the IRS for the tax years 2004 to 2013. The primary issues in the NOPAs relate to intercompany transfer pricing. In the NOPAs, the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest. The final resolution of the proposed adjustments, and other audits or litigation, may differ from the amounts recorded in our consolidated financial statements and adversely affect our results of operations in the period or periods in which that determination is made."
+  },
+  {
+   "id": "X9",
+   "section": "1",
+   "removed": true,
+   "text": "There are two broad categories of OEMs. The largest category of OEMs are direct OEMs as our relationship with them is managed through a direct agreement between Microsoft and the OEM. We have distribution agreements covering one or more of our products with virtually all the multinational OEMs, including Dell, Hewlett-Packard, Lenovo, and with many regional and local OEMs. The second broad category of OEMs are system builders consisting of lower-volume PC manufacturers, which source Microsoft software for pre-installation and local redistribution primarily through the Microsoft distributor channel rather than through a direct agreement or relationship with Microsoft."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001193125-26-323660",
+  "filed": "2026-07-29",
+  "period_end": "2026-06-30",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+  "artifact_sha256": "e92b2a4cba1656421528207b4fcffd9c90e6db2508eed9249b18ea68ebf9b8a9",
+  "retrieved_at": "2026-12-14T23:31:37.325Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0000950170-25-100235",
+  "filed": "2025-07-30",
+  "period_end": "2025-06-30",
+  "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+  "artifact_sha256": "00e66f0474e6fc851f95dd28a8d9db117be3154477dcca2aeb2f554f588eb630",
+  "retrieved_at": "2026-12-14T23:31:37.666Z"
+ },
+ "seconds": 23
+}

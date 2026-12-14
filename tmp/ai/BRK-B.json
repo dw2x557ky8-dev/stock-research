@@ -1,0 +1,528 @@
+{
+ "method": "AI-1",
+ "accession": "0001193125-26-083899",
+ "prior_accession": "0000950170-25-025210",
+ "input_sha256": "84760af7a55795548ebfc0a65f47f79ea3bc04d8f4d91227ec22d81e6e502931",
+ "generated_at": "2026-12-14T23:32:02.231Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 9,
+  "removed_paragraphs": 5
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 50760,
+  "output_tokens": 3700,
+  "cost_usd_equivalent": 0.46242839999999996,
+  "duration_ms": 28306
+ },
+ "fields": [
+  {
+   "key": "business",
+   "title": "What it does",
+   "items": [
+    {
+     "text": "Berkshire is a holding company that owns many separate businesses. The most important are insurance, the BNSF freight railroad, and utilities and energy (BHE). It also owns many manufacturing, service and retail companies. Each business is run with a lot of independence, and the CEO decides how to invest the group's money.",
+     "cites": [
+      {
+       "id": "B1",
+       "quote": "holding company owning subsidiaries engaged in numerous diverse business activities"
+      },
+      {
+       "id": "B2",
+       "quote": "managed on an unusually decentralized basis"
+      }
+     ]
+    },
+    {
+     "text": "The railroad earns freight revenue under contracts or published prices. The U.S. utilities charge rates set by regulators, which are designed to let them recover reasonable costs and earn a fair return on their investments.",
+     "cites": [
+      {
+       "id": "B50",
+       "quote": "Freight revenues are covered by contractual agreements of varying durations or common carrier published prices"
+      },
+      {
+       "id": "B71",
+       "quote": "opportunity to earn a fair and reasonable return on its investments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "products",
+   "title": "Products and services",
+   "items": [
+    {
+     "text": "Insurance has three main groups. GEICO sells car insurance directly to individuals. BH Primary is a set of commercial and specialty insurers. The reinsurance group (NICO, General Re and TransRe) insures other insurers around the world.",
+     "cites": [
+      {
+       "id": "B21",
+       "quote": "(1) GEICO, (2) Berkshire Hathaway Primary Group and (3) Berkshire Hathaway Reinsurance Group"
+      }
+     ]
+    },
+    {
+     "text": "BNSF runs one of the largest freight rail systems in North America. It hauls consumer goods, industrial products, agricultural and energy products, and coal.",
+     "cites": [
+      {
+       "id": "B49",
+       "quote": "operates one of the largest freight rail transportation systems in North America"
+      },
+      {
+       "id": "B51",
+       "quote": "consumer products, industrial products, agricultural and energy products and coal"
+      }
+     ]
+    },
+    {
+     "text": "BHE owns four U.S. utilities serving about 5.4 million retail customers, plus natural gas pipelines and power networks in Great Britain and Canada. It also owns HomeServices, a real estate brokerage business.",
+     "cites": [
+      {
+       "id": "B59",
+       "quote": "four regulated U.S. utility companies (collectively, “U.S. utilities”) serving approximately 5.4 million retail customers"
+      }
+     ]
+    },
+    {
+     "text": "Manufacturing covers industrial products (such as PCC and Lubrizol), building products (such as Clayton, Shaw and Benjamin Moore) and consumer products (such as Forest River and Duracell). Services include NetJets and McLane, and retail includes the Pilot travel centers and car dealerships.",
+     "cites": [
+      {
+       "id": "B85",
+       "quote": "(1) industrial products, (2) building products and (3) consumer products"
+      },
+      {
+       "id": "B195",
+       "quote": "Pilot operates 675 travel center and 82 fuel-only retail locations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "customers",
+   "title": "Customers",
+   "items": [
+    {
+     "text": "GEICO sells car insurance to individuals in all 50 states, mainly online or by phone. Based on 2024 data, its market share was the third largest, at about 11.6%.",
+     "cites": [
+      {
+       "id": "B22",
+       "quote": "primarily through direct response methods"
+      },
+      {
+       "id": "B23",
+       "quote": "GEICO’s market share being the third largest at approximately 11.6%"
+      }
+     ]
+    },
+    {
+     "text": "Some businesses rely heavily on a few customers. At McLane, Walmart was about 17.2% of 2025 revenue, and 7-Eleven and Yum! Brands were about 13.3% each. A large part of the reinsurance group's NICO premiums comes from one deal with Insurance Australia Group (IAG).",
+     "cites": [
+      {
+       "id": "B177",
+       "quote": "Walmart (approximately 17.2% of revenues)"
+      },
+      {
+       "id": "B37",
+       "quote": "20% quota-share agreement with Insurance Australia Group Limited (“IAG”) that expires on December 31, 2029"
+      }
+     ]
+    },
+    {
+     "text": "PCC's key customers are aircraft makers Boeing and Airbus and jet engine makers GE Aerospace, Rolls Royce and Pratt & Whitney. Most of its sales come under long-term agreements.",
+     "cites": [
+      {
+       "id": "B90",
+       "quote": "aerospace original equipment manufacturers (“OEMs”) (Boeing and Airbus)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "Berkshire's insurers hold unusually large capital: about $333 billion in combined statutory surplus at the end of 2025. They carry AA+ (S&P) and A++ (A.M. Best) ratings, and the company says this capital strength sets them apart from competitors.",
+     "cites": [
+      {
+       "id": "B14",
+       "quote": "maintain capital strength at exceptionally high levels, which differentiates them from their competitors"
+      }
+     ]
+    },
+    {
+     "text": "GEICO credits its low-cost direct marketing and its focus on customer satisfaction for letting it offer competitive rates.",
+     "cites": [
+      {
+       "id": "B25",
+       "quote": "GEICO’s cost-efficient direct response marketing methods and emphasis on customer satisfaction"
+      }
+     ]
+    },
+    {
+     "text": "With limited exceptions, the U.S. utilities have the exclusive right to serve retail customers in their service areas.",
+     "cites": [
+      {
+       "id": "B71",
+       "quote": "the U.S. utilities have an exclusive right to serve retail customers within their service territories"
+      }
+     ]
+    },
+    {
+     "text": "Several subsidiaries hold leading market positions, such as Forest River with about 36% of the RV market and Duracell with an estimated 32% of the global alkaline battery market. PCC points to long customer relationships and technical expertise.",
+     "cites": [
+      {
+       "id": "B160",
+       "quote": "Forest River held a market share of approximately 36%"
+      },
+      {
+       "id": "B166",
+       "quote": "32% market share of the global alkaline battery market"
+      },
+      {
+       "id": "B92",
+       "quote": "long-standing customer relationships, technical expertise, state-of-the-art facilities"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Berkshire is willing to take on very large risks from a single disaster. It tries to avoid policies whose combined pre-tax losses from one catastrophe could exceed $15 billion. Unpaid property and casualty claims were estimated at $151.8 billion at the end of 2025, so even a small increase in that estimate could cut earnings significantly.",
+     "cites": [
+      {
+       "id": "R27",
+       "quote": "willing to assume more risk from a single event than any other insurer has knowingly assumed"
+      },
+      {
+       "id": "R29",
+       "quote": "a small percentage increase to those liabilities can result in a material reduction in reported earnings"
+      }
+     ]
+    },
+    {
+     "text": "Stock investments are concentrated in a few companies. A big drop in their value could reduce shareholders' equity and the insurers' capital, which could hurt their ratings and their ability to write new business.",
+     "cites": [
+      {
+       "id": "R14",
+       "quote": "A significant decline in the fair values of our larger investments in equity securities"
+      }
+     ]
+    },
+    {
+     "text": "The company depends on a few key people. Greg Abel succeeded Warren Buffett as CEO effective January 1, 2026, and is now responsible for major investment and capital decisions.",
+     "cites": [
+      {
+       "id": "R10",
+       "quote": "appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026"
+      }
+     ]
+    },
+    {
+     "text": "The utilities face heavy regulation, the risk that regulators will not let them recover costs through rates, and losses from wildfires and related lawsuits.",
+     "cites": [
+      {
+       "id": "R35",
+       "quote": "exposed to losses arising from wildfires and related litigation and judicial outcomes"
+      }
+     ]
+    },
+    {
+     "text": "BNSF earns significant revenue from hauling energy commodities, including coal, so policies that limit coal could hurt it. As a common carrier, it must also transport hazardous materials, and a spill could lead to large claims and cleanup costs.",
+     "cites": [
+      {
+       "id": "R33",
+       "quote": "Changes in government policies that limit, restrict or displace coal as a fuel source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "Berkshire bought OxyChem, Occidental's chemicals business, on January 2, 2026. Occidental kept OxyChem's legacy environmental liabilities. OxyChem says it is a top-three North American maker of PVC and chlor-alkali products.",
+     "cites": [
+      {
+       "id": "B128",
+       "quote": "Occidental retained OxyChem’s legacy environmental liabilities"
+      },
+      {
+       "id": "B129",
+       "quote": "top three North American manufacturer of polyvinyl chloride (PVC)"
+      }
+     ]
+    },
+    {
+     "text": "Berkshire acquired Bell Laboratories, a maker of rodent control products, on July 31, 2025.",
+     "cites": [
+      {
+       "id": "B127",
+       "quote": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025"
+      }
+     ]
+    },
+    {
+     "text": "New risk: mergers among major railroads, or service problems at ports and other railroads that connect with BNSF, could disrupt its operations.",
+     "cites": [
+      {
+       "id": "R34",
+       "quote": "including mergers among major rail carriers, may lead to operational disruptions"
+      }
+     ]
+    },
+    {
+     "text": "Last year's description of the stakes in Kraft Heinz (about 27%) and Occidental (about 28%) no longer appears. A new section describes the EPA's February 2026 repeal of its 2009 finding that greenhouse gases endanger health, which is expected to be challenged in court.",
+     "cites": [
+      {
+       "id": "X5",
+       "quote": "owned approximately 27% of the outstanding common stock of The Kraft Heinz Company"
+      },
+      {
+       "id": "B78",
+       "quote": "The EPA finalized the Endangerment Finding Rescission on February 11, 2026"
+      }
+     ]
+    },
+    {
+     "text": "Last year's details on Fruit of the Loom's past supply chain disruptions and reliance on a key supplier are gone. The new text says supplies are currently adequate but warns that losing supplier relationships could hurt production.",
+     "cites": [
+      {
+       "id": "X4",
+       "quote": "including one key supplier that provided much of FOL’s yarn spinning/raw material conversion services"
+      },
+      {
+       "id": "B163",
+       "quote": "If relationships with suppliers cannot be maintained"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "field": "business",
+   "text": "Insurance makes money in two ways. The first is underwriting profit: premiums collected minus claims and expenses. The second is investing \"float,\" which is policyholder money held until claims are paid. Float grew from about $138 billion at the end of 2020 to about $176 billion at the end of 2025. Much of it is invested in a small number of stocks.",
+   "reason": "longer than 60 words"
+  }
+ ],
+ "passages": [
+  {
+   "id": "B1",
+   "section": "1",
+   "text": "Berkshire Hathaway Inc. (“Berkshire,” “Company” or “Registrant”) is a holding company owning subsidiaries engaged in numerous diverse business activities. The most important of these are insurance businesses, conducted on both a primary basis and a reinsurance basis, a freight rail transportation business and a group of utility and energy generation and distribution businesses. Berkshire also owns and operates numerous other businesses engaged in a variety of manufacturing, services and retailing activities. Berkshire is domiciled in the state of Delaware, and its corporate headquarters is in Omaha, Nebraska."
+  },
+  {
+   "id": "B2",
+   "section": "1",
+   "text": "Berkshire’s operating subsidiaries are managed on an unusually decentralized basis. There are few centralized or integrated business functions. Berkshire’s Chief Executive Officer is ultimately responsible for significant capital allocation decisions and investment activities. Berkshire’s Chief Executive Officer is also ultimately responsible for evaluating the operating performance of the operating businesses."
+  },
+  {
+   "id": "B14",
+   "section": "1",
+   "text": "Berkshire’s insurance companies maintain capital strength at exceptionally high levels, which differentiates them from their competitors. The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025. Berkshire’s major insurance subsidiaries are rated AA+ by Standard & Poor’s and A++ (superior) by A.M. Best with respect to their financial condition and claims paying ability."
+  },
+  {
+   "id": "B21",
+   "section": "1",
+   "text": "Except for retroactive reinsurance and periodic payment annuity products, which generate significant amounts of up-front premiums along with estimated claims expected to be paid over long time periods (creating “float,” see the Investments of insurance businesses section), Berkshire expects to achieve an underwriting profit over time. Underwriting profit is defined as earned insurance premiums less incurred insurance losses and benefits, loss adjustment expenses and policy acquisition and other underwriting expenses. Underwriting profit does not include income earned from investments. Berkshire’s insurance underwriting operations include the following groups: (1) GEICO, (2) Berkshire Hathaway Primary Group and (3) Berkshire Hathaway Reinsurance Group. Additional information related to each of these groups follows."
+  },
+  {
+   "id": "B22",
+   "section": "1",
+   "text": "GEICO—GEICO is headquartered in Maryland. GEICO’s insurance subsidiaries include Government Employees Insurance Company and several other insurance entities. The GEICO insurance subsidiaries’ principal business is the sale of private passenger automobile insurance to individuals in all 50 states and the District of Columbia. GEICO subsidiaries also sell insurance for motorcycles, all-terrain vehicles, recreational vehicles, boats and commercial vehicles, primarily through direct response methods in which applications for insurance are submitted directly to the companies via the Internet or by telephone, and to a lesser extent, through insurance agencies. GEICO also operates an insurance agency that offers insurance written by third parties for individuals desiring insurance coverages that, for the most part, are not sold by GEICO insurance subsidiaries, such as homeowners, renters, condominium, life and identity protection insurance."
+  },
+  {
+   "id": "B23",
+   "section": "1",
+   "text": "GEICO competes for private passenger automobile insurance customers in the preferred, standard and non-standard risk markets with other companies that sell directly to the customer and with companies that use agency sales forces, including State Farm, Progressive, Allstate and USAA. According to the A.M. Best data for 2024 published in 2025, the five largest private passenger automobile insurers had a combined market share of approximately 63.6% based on written premiums, with GEICO’s market share being the third largest at approximately 11.6%."
+  },
+  {
+   "id": "B25",
+   "section": "1",
+   "text": "GEICO’s insurance policies are written on an admitted basis. State insurance departments stringently regulate private passenger auto insurance policies and rates. Competition for private passenger automobile insurance tends to focus on price and level of customer service provided. GEICO’s cost-efficient direct response marketing methods and emphasis on customer satisfaction enable it to offer competitive rates and value to its customers. GEICO primarily uses its own claims staff to manage and settle claims. GEICO’s name and other trademarks are considered material assets and are protected through appropriate registrations."
+  },
+  {
+   "id": "B37",
+   "section": "1",
+   "text": "The NICO Group offers traditional property and casualty reinsurance on both an excess-of-loss and a quota-share basis, catastrophe excess-of-loss treaty and facultative reinsurance, and primary insurance on an excess-of-loss basis for very large or unusual risks. A significant portion of the NICO Group’s annual reinsurance premium currently derives from a 20% quota-share agreement with Insurance Australia Group Limited (“IAG”) that expires on December 31, 2029. IAG is a multi-line insurer in Australia, New Zealand and other Asia-Pacific countries."
+  },
+  {
+   "id": "B49",
+   "section": "1",
+   "text": "Burlington Northern Santa Fe, LLC (“BNSF”) is based in Fort Worth, Texas, and through BNSF Railway Company (“BNSF Railway”) operates one of the largest freight rail transportation systems in North America. BNSF Railway had approximately 35,000 employees at the end of 2025, of whom approximately 30,000 were members of a labor union."
+  },
+  {
+   "id": "B50",
+   "section": "1",
+   "text": "In serving the Midwest, Pacific Northwest, Western, Southwestern and Southeastern regions and certain ports of the U.S., BNSF Railway transports a range of products and commodities derived from manufacturing, agricultural and natural resource industries. Freight revenues are covered by contractual agreements of varying durations or common carrier published prices or company quotations. BNSF’s financial performance is influenced by, among other things, general and industry economic conditions at the international, national and regional levels."
+  },
+  {
+   "id": "B51",
+   "section": "1",
+   "text": "BNSF Railway’s primary routes, including trackage rights, allow it to access major cities and certain ports in the western and southern U.S., as well as parts of Canada and Mexico. In addition to major cities and ports, BNSF Railway efficiently serves many smaller markets by working closely with approximately 200 shortline railroads. BNSF Railway has also entered into marketing agreements with other rail carriers, expanding the marketing reach for each railroad and its customers. Freight revenues are classified into the following categories: consumer products, industrial products, agricultural and energy products and coal. The volumes shipped and rates charged are affected by competition from other freight carriers within the transportation industry, and changes in the underlying supply and demand for such products."
+  },
+  {
+   "id": "B59",
+   "section": "1",
+   "text": "Berkshire Hathaway Energy Company (“BHE”) is a holding company headquartered in Iowa with investments in a diversified portfolio of locally managed and operated businesses, principally within the energy industry. BHE’s domestic regulated energy interests are comprised of four regulated U.S. utility companies (collectively, “U.S. utilities”) serving approximately 5.4 million retail customers and five U.S. interstate natural gas pipeline companies with approximately 20,900 miles of operated pipeline having a design capacity of approximately 21.6 billion cubic feet of natural gas per day. Other energy businesses include electric transmission and distribution operations in Great Britain and Canada, a diversified portfolio of mostly renewable independent power projects and investments, and a 75% interest in a liquefied natural gas export, import and storage facility. BHE also has an investment in a residential real estate brokerage firm in the U.S. and is a franchisor to a large network of residential real estate brokerages in the U.S. BHE employs approximately 24,000 people in connection with its various operations."
+  },
+  {
+   "id": "B71",
+   "section": "1",
+   "text": "With certain limited exceptions, the U.S. utilities have an exclusive right to serve retail customers within their service territories and, in turn, have an obligation to provide service to those customers. In some jurisdictions, certain classes of customers may choose to purchase all or a portion of their energy from alternative energy suppliers, and in some jurisdictions, retail customers can generate all or a portion of their own energy. Historically, state regulatory commissions have established retail electric and natural gas rates on a cost-of-service basis, which are designed to allow a utility the opportunity to recover what each state regulatory commission deems to be the utility’s reasonable costs of providing services, including the opportunity to earn a fair and reasonable return on its investments based on its cost of debt and equity. The retail electric rates of U.S. utilities are generally based on the cost of providing traditional bundled services, including generation, transmission and distribution services; however, rates are available for transmission-only and distribution-only services."
+  },
+  {
+   "id": "B78",
+   "section": "1",
+   "new": true,
+   "text": "In July 2025, the EPA proposed a rule that would repeal the EPA’s 2009 Endangerment Finding, a determination that greenhouse gas emissions qualify as air pollution that endangers human health or the environment. The EPA finalized the Endangerment Finding Rescission on February 11, 2026. The EPA said that Section 202(a) of the Clean Air Act does not allow the agency to enact emissions regulations for vehicles in a way that addresses climate change, so there is no legal basis to issue the endangerment finding and any resulting regulations. The EPA further argues that the Clean Air Act was never intended to allow for regulation of greenhouse gases because climate change is a global phenomenon. The final rule is expected to be challenged in the U.S. Court of Appeals for the District of Columbia Circuit and ultimately appealed to the U.S. Supreme Court for final adjudication. The legal process could take several years. The EPA has indicated it intends to address greenhouse gas rules for individual industry sectors in separate and subsequent actions."
+  },
+  {
+   "id": "B85",
+   "section": "1",
+   "text": "Berkshire’s numerous and diverse manufacturing subsidiaries are grouped into three categories: (1) industrial products, (2) building products and (3) consumer products. Berkshire’s industrial products businesses manufacture and distribute components for aerospace and power generation applications, specialty chemicals, metal cutting tools and a variety of other products primarily for industrial use. The building products group produces prefabricated and site-built residential homes, flooring products, insulation, roofing and engineered products, building and engineered components, paint and coatings and bricks and masonry products. The consumer products group manufactures and/or distributes recreational vehicles, batteries, apparel, footwear and other products. Information concerning the major activities of these three groups follows. Berkshire’s manufacturing businesses employed approximately 175,600 people at the end of 2025."
+  },
+  {
+   "id": "B90",
+   "section": "1",
+   "text": "PCC has several significant customers, including aerospace original equipment manufacturers (“OEMs”) (Boeing and Airbus) and aircraft engine manufacturer suppliers (GE Aerospace, Rolls Royce and Pratt & Whitney). The majority of PCC’s sales are from customer orders or demand schedules pursuant to long-term agreements. Contractual terms may provide for termination by the customer, subject to payment for work performed. PCC typically does not experience significant order cancellations, although periodically it receives requests for delays in delivery schedules."
+  },
+  {
+   "id": "B92",
+   "section": "1",
+   "text": "PCC is subject to substantial competition in each of its markets. Components and similar products may be produced by competitors, who use either the same types of manufacturing processes as PCC or other processes. Although PCC believes its manufacturing processes, technology and experience provide its customers with advantages, such as high quality, competitive prices and physical properties that often meet more stringent demands, alternative forms of manufacturing can be used to produce many of the same components and products. Nevertheless, PCC is a leading supplier in most of its principal markets. Several factors, including long-standing customer relationships, technical expertise, state-of-the-art facilities and dedicated employees, aid PCC in maintaining competitive advantages."
+  },
+  {
+   "id": "B127",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025. Bell Laboratories produces high quality rodenticides and other rodent control products for commercial, agricultural and retail markets and is headquartered in Windsor, Wisconsin."
+  },
+  {
+   "id": "B128",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026, pursuant to a definitive agreement as of October 1, 2025. Pursuant to the agreement, Occidental retained OxyChem’s legacy environmental liabilities. See Note 2 to the accompanying Consolidated Financial Statements. OxyChem is a leading producer of basic chemicals that support critical applications in water treatment, pharmaceuticals, healthcare, manufacturing, automotive, personal hygiene and construction and other industries. OxyChem is headquartered in Dallas, Texas and operates 21 manufacturing plants in the U.S. in ten states and two international sites in Canada and Chile. OxyChem has approximately 4,000 employees and contractors."
+  },
+  {
+   "id": "B129",
+   "section": "1",
+   "new": true,
+   "text": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC), chlor-alkali products and chlorinated organic chemicals. OxyChem concentrates on the chlorovinyl chain, beginning with the co-production of caustic soda and chlorine, which are marketed to external customers. In addition, chlorine, together with ethylene, is converted through a series of intermediate products into PVC. OxyChem is subject to federal, state, local and foreign government regulations, including environmental and worker safety regulations, and invests significant resources to ensure the safety of employees and the communities in which it operates and to maintain full compliance with environmental and governmental regulations."
+  },
+  {
+   "id": "B160",
+   "section": "1",
+   "text": "The RV industry is highly competitive. Competition is based primarily on price, design, quality and service. The industry has consolidated over the past several years and is concentrated in a few companies, the largest of which had a market share of approximately 39% based on industry data as of December 2025. Forest River held a market share of approximately 36% at that time. Forest River is subject to regulations of the National Traffic and Motor Vehicle Safety Act, the safety standards for recreational vehicles established by the U.S. Department of Transportation and similar laws and regulations issued by the Canadian government. Forest River is a member of the Recreational Vehicle Industry Association, a voluntary association of RV manufacturers which promotes safety standards for RVs. Forest River believes its products comply in all material respects with the standards that govern their products."
+  },
+  {
+   "id": "B163",
+   "section": "1",
+   "new": true,
+   "text": "U.S.-grown cotton fiber and manufactured polyester fiber are the main raw materials used in manufacturing FOL’s products. Currently, supplies are adequate. If relationships with suppliers cannot be maintained or delays occur in obtaining alternative sources of supply, production can be adversely affected, which can result in a corresponding adverse effect on results of operations. FOL’s markets are highly competitive, consisting of many domestic and foreign manufacturers and distributors. Competition is generally based upon product features, quality, customer service and price."
+  },
+  {
+   "id": "B166",
+   "section": "1",
+   "text": "The Duracell Company (“Duracell”), headquartered in Chicago, Illinois, is a leading manufacturer of high-performance alkaline and lithium coin batteries. Duracell manufactures batteries primarily in the U.S., as well as in Europe and China and provides a network of worldwide sales and distribution centers. Duracell sells its products to a diverse group of retailers and distributors across the globe. There are several competitors in the battery manufacturing market. Duracell estimates that it had a 32% market share of the global alkaline battery market in 2025. The availability of raw materials, which are primarily steel, zinc, manganese and nickel-based chemistries, is currently sufficient."
+  },
+  {
+   "id": "B177",
+   "section": "1",
+   "text": "McLane Company, Inc. (“McLane”) provides wholesale distribution services in all 50 states to customers that include convenience stores, discount retailers, wholesale clubs, drug stores, military bases, quick service restaurants and casual dining restaurants. McLane’s major customers during 2025 included Walmart (approximately 17.2% of revenues); 7-Eleven (approximately 13.3% of revenues); and Yum! Brands (approximately 13.3% of revenues). McLane’s business model is based on a high volume of sales, rapid inventory turnover and stringent expense controls. Operations are divided into three business units: retail distribution, restaurant distribution and beverage distribution."
+  },
+  {
+   "id": "B195",
+   "section": "1",
+   "text": "Pilot operates 675 travel center and 82 fuel-only retail locations across the U.S. and in five Canadian provinces, primarily under the names Pilot or Flying J, through 663 company-owned locations, as well as through 94 locations held in unconsolidated joint ventures. Pilot and subsidiaries also conduct wholesale fuel and fuel marketing businesses in the U.S. and sell diesel fuel at over 150 locations in the U.S. and Canada through various third-party arrangements in which Pilot procures and sells diesel fuel to consumers at locations owned by the third parties. Pilot also operates a water disposal business in the oil fields sector."
+  },
+  {
+   "id": "R10",
+   "section": "1A",
+   "text": "In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel."
+  },
+  {
+   "id": "R14",
+   "section": "1A",
+   "text": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings."
+  },
+  {
+   "id": "R27",
+   "section": "1A",
+   "text": "When properly paid for the risk assumed, we have been and will continue to be willing to assume more risk from a single event than any other insurer has knowingly assumed. Accordingly, we could incur a significant loss from a single catastrophe event resulting from a natural disaster or man-made catastrophes such as terrorism or cyber-attacks. We employ various disciplined underwriting practices intended to mitigate potential losses, attempt to consider all possible correlations and avoid writing groups of policies from which pre-tax losses from a single catastrophe event might aggregate in excess of $15 billion. However, despite our efforts, it is possible that losses could manifest in ways that we do not anticipate and that our risk mitigation strategies are not designed to address. Various provisions of our policies, negotiated to limit our risk, such as limitations or exclusions from coverage, may not be enforceable in the manner we intend, as it is possible that a court or regulatory authority could nullify or void an exclusion or limitation, or legislation could be enacted modifying or barring the use of these exclusions and limitations. Our tolerance for significant insurance losses may result in lower reported earnings in a future period."
+  },
+  {
+   "id": "R29",
+   "section": "1A",
+   "text": "As industry practices and legal, social and environmental conditions evolve, unexpected and unintended issues related to claims and coverage may emerge, including new or expanded theories of liability, increased frequency of litigation driven, in part, by the increasing trend of third-party litigation funding, and other social inflation trends such as juries awarding increasingly larger verdicts. These or other changes could impose new financial obligations on us by extending coverage beyond our underwriting intent and result in increased litigation costs and adverse judicial awards. In some instances, these changes may not become apparent until sometime after we have issued insurance or reinsurance contracts that are affected by the changes. As a result, the full extent of liability under our insurance or reinsurance contracts may not be known for many years after a contract is issued. Our estimated unpaid losses arising under contracts covering property and casualty insurance risks are large ($151.8 billion at December 31, 2025), and a small percentage increase to those liabilities can result in a material reduction in reported earnings."
+  },
+  {
+   "id": "R33",
+   "section": "1A",
+   "text": "BNSF derives significant revenues from the transportation of energy-related commodities, including coal. Changes in government policies that limit, restrict or displace coal as a fuel source in generating electricity, or limit or restrict other commodities that BNSF transports, could adversely affect revenues and earnings. As a common carrier, BNSF is also required to transport toxic inhalation hazard chemicals and other hazardous materials. The release of hazardous materials could expose BNSF to significant claims, losses, penalties and environmental remediation obligations. Changes in the regulation of the rail industry could negatively impact BNSF’s ability to determine prices for rail services and to make capital improvements to its rail network, resulting in an adverse effect on our results of operations, financial condition and/or liquidity."
+  },
+  {
+   "id": "R34",
+   "section": "1A",
+   "new": true,
+   "text": "The U.S. freight transportation infrastructure is integrated. BNSF’s operations may be negatively affected by service disruptions of other entities, such as ports, passenger trains, and other railroads, which interchange with BNSF Railway. A prolonged service disruption at any of these entities could have adverse consequences on BNSF. Significant consolidation or integration involving participants within the freight transportation industry, including mergers among major rail carriers, may lead to operational disruptions across the rail network and broader supply chain, which could negatively impact BNSF’s operating results, financial condition and liquidity."
+  },
+  {
+   "id": "R35",
+   "section": "1A",
+   "text": "Our utilities and energy businesses operated under BHE are highly regulated by numerous federal, state, local and foreign governmental authorities in the jurisdictions in which they operate. These laws and regulations are complex, dynamic and subject to new interpretations or change. Regulations affect almost every aspect of our utilities and energy businesses. Regulations broadly apply and may limit management’s ability to independently make and implement decisions regarding numerous matters including: acquiring businesses; constructing, acquiring, disposing or retiring of operating assets; operating and maintaining generating facilities and transmission and distribution system assets; complying with pipeline safety and integrity and environmental requirements; setting rates charged to customers; establishing capital structures and issuing debt; managing and reporting transactions between our domestic utilities and our other subsidiaries and affiliates; and paying dividends or similar distributions. Failure to comply with or reinterpretations of existing regulations and new legislation or regulations, such as those relating to air quality, climate change, emissions performance standards, water quality, coal ash disposal and other environmental matters, or changes in the nature of the regulatory process may have a significant adverse impact on our financial results. Furthermore, our regulated energy subsidiaries are exposed to losses arising from wildfires and related litigation and judicial outcomes. The energy rates charged by our regulated energy subsidiaries to customers are based on the costs of the business and require regulatory approval. To the extent costs are not recoverable through approved rates, the operating results and financial condition of these businesses can be negatively impacted, perhaps materially."
+  },
+  {
+   "id": "X4",
+   "section": "1",
+   "removed": true,
+   "text": "U.S.-grown cotton fiber and U.S.-manufactured polyester fiber are the main raw materials used in manufacturing FOL’s products. Historically, fibers were purchased from a limited number of third parties, including one key supplier that provided much of FOL’s yarn spinning/raw material conversion services. Supply chain disruptions in 2021 and 2022 caused FOL to utilize alternative sources for these raw materials/services. FOL has since engaged an additional supplier for a portion of FOL’s yarn spinning/raw material conversion services. FOL’s markets are highly competitive, consisting of many domestic and foreign manufacturers and distributors. Competition is generally based upon product features, quality, customer service and price."
+  },
+  {
+   "id": "X5",
+   "section": "1",
+   "removed": true,
+   "text": "As of December 31, 2024, Berkshire or a subsidiary owned approximately 27% of the outstanding common stock of The Kraft Heinz Company (“Kraft Heinz”) and 28% of the outstanding Occidental Petroleum Corporation (“Occidental”) common stock. Kraft Heinz manufactures and markets food and beverage products, including condiments and sauces, cheese and dairy, meals, meats, refreshment beverages, coffee and other grocery products. Occidental is an international energy company, including oil and natural gas exploration, development and production, and chemicals manufacturing businesses. Occidental’s midstream businesses purchase, market, gather, process, transport and store various oil, natural gas, carbon dioxide and other products. Information concerning these investments is included in Note 5 to Berkshire’s Consolidated Financial Statements."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001193125-26-083899",
+  "filed": "2026-03-02",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+  "artifact_sha256": "9fd8164469f82f8e2e76350cfb382f7aa788ded91b628d9576d433e75afdf6f3",
+  "retrieved_at": "2026-12-14T23:32:01.220Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0000950170-25-025210",
+  "filed": "2025-02-24",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm",
+  "artifact_sha256": "4621f2ad8c0940b8147962c1b301f2cf84b0fd49290a429bf71186090f6a2407",
+  "retrieved_at": "2026-12-14T23:32:02.005Z"
+ },
+ "seconds": 29
+}
