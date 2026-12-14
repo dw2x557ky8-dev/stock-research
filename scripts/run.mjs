@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Build the research site and research-snapshot/1.
 //
-//   node scripts/run.mjs [--add TICKER] [--out dist] [--cutoff ISO] [--fixture]
+//   node scripts/run.mjs [--add TICKER] [--out dist] [--cutoff ISO] [--fixture] [--sp500 DIR]
 //
 // --add resolves a ticker against the SEC list and adds it to config/coverage.json before building.
+// --sp500 reads the nightly S&P 500 batch files (sp500-latest.json, sp500-history.json) from DIR.
 // --fixture builds offline from test fixtures (synthetic company), for checking pages without keys.
 // Env: MACRO_SNAPSHOT_TOKEN, MACRO_REPO, TIINGO_API_KEY, SEC_USER_AGENT, FINNHUB_API_KEY.
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ import {buildCompany} from '../lib/company.mjs';
 import {buildSectors} from '../lib/sectors.mjs';
 import {loadSectorMap} from '../lib/sector-map.mjs';
 import {macroBackdrop} from '../lib/backdrop.mjs';
+import {loadSp500} from '../lib/market.mjs';
 import {buildResearchSnapshot, checkResearchSnapshot} from '../lib/research-snapshot.mjs';
 
 const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
@@ -39,6 +41,8 @@ const sec = url => getJson(url, {userAgent: env.SEC_USER_AGENT});
 async function main() {
   const macro = fixture ? loadMacroSnapshotFile(path.join(root, 'test/fixtures/macro-snapshot-2026-12-13.json'))
     : await loadMacroSnapshot({repo: env.MACRO_REPO ?? 'dw2x557ky8-dev/macro-dashboard', token: env.MACRO_SNAPSHOT_TOKEN});
+  const sp500 = loadSp500(opt('--sp500'), {cutoff});
+  log(sp500.available ? `S&P 500 batch ${sp500.latest.price_date}: P/E ${sp500.latest.index.value ?? sp500.latest.index.reason}` : `S&P 500 batch unavailable: ${sp500.reason}`);
   log(macro.available ? `Macro snapshot ${macro.provenance.asset} (${macro.provenance.sha256.slice(0, 12)})` : `Macro snapshot unavailable: ${macro.reason}`);
 
   const companies = [], failed = [];
@@ -48,7 +52,7 @@ async function main() {
     const rows = synthPrices();
     companies.push(buildCompany({ticker: 'XMPL', profile: {cik: '0000000001', name: 'Synthetic Example Corp (test data)', sic: 3571, sic_description: 'Electronic computers', exchanges: ['test'], tickers: ['XMPL'], source: {publisher: 'SEC', kind: 'fixture'}},
       companyFacts: facts, factsArtifact: {sha256: 'fixture', retrieved_at: cutoff}, priceRows: rows, priceArtifact: {url: 'fixture', retrieved_at: cutoff}, macro},
-      {fm, sectors, shareClasses, coverage, cutoff, part1}));
+      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500}));
   } else {
     tickers = (await sec(TICKERS_URL)).json;
     const add = opt('--add');
@@ -77,7 +81,7 @@ async function main() {
         catch (e) { priceReason = e.message; }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations}, {fm, sectors, shareClasses, coverage, cutoff, part1}));
+        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500}));
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.
         log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
@@ -103,9 +107,12 @@ async function main() {
   for (const c of companies) writeJson(path.join(out, `data/companies/${c.ticker}.json`), {generated_at: snap.generated_at, as_of: snap.as_of, ...c,
     backdrop: macroBackdrop(macro, {sector: c.sector?.id ? {...sectors.sectors.find(s => s.id === c.sector.id), version: sectors.version} : undefined, outlookModules: sectors.outlook_modules})});
   for (const s of sectorViews) writeJson(path.join(out, `data/sectors/${s.id}.json`), {generated_at: snap.generated_at, as_of: snap.as_of, ...s,
+    sp500: sp500.available ? {...(sp500.latest.sectors.find(x => x.id === s.id) ?? {available: false, reason: 'Not in the batch'}), price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of} : {available: false, reason: sp500.reason},
     companies: companies.filter(c => c.sector?.id === s.id).map(c => ({ticker: c.ticker, name: c.name, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, operating_margin: c.ratios.operating_margin, return_1y: c.returns['1y']}))});
   writeJson(path.join(out, 'data/index.json'), {generated_at: snap.generated_at, as_of: snap.as_of, lineage: snap.lineage,
     backdrop: macroBackdrop(macro, {outlookModules: sectors.outlook_modules}),
+    sp500: sp500.available ? {available: true, method: sp500.latest.method, formula: sp500.latest.formula, price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of, file_sha256: sp500.source.sha256,
+      index: sp500.latest.index, sectors: sp500.latest.sectors.map(x => ({id: x.id, ff: x.ff, code: x.code, name: x.name, available: x.available, value: x.value, reason: x.reason, coverage: x.coverage})), excluded: sp500.latest.excluded} : {available: false, reason: sp500.reason},
     companies: [...companies.map(c => ({ticker: c.ticker, name: c.name, sector: c.sector, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, return_1y: c.returns['1y']})),
       ...failed.map(f => ({ticker: f.ticker, available: false, reason: f.reason}))],
     sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members}))});

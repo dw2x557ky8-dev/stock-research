@@ -102,3 +102,4 @@ export async function coverShares(cik, submissions, {userAgent, fetch = globalTh
   return {available: true, classes, source: {publisher: 'SEC', kind: 'xbrl-instance', concept: 'dei:EntityCommonStockSharesOutstanding', form: filing.form, accession: filing.accession, filed: filing.filed, url,
     artifact_sha256: createHash('sha256').update(bytes).digest('hex'), retrieved_at: now().toISOString()}};
 }
+

@@ -1,5 +1,5 @@
 {
- "version": "FM-3",
+ "version": "FM-4",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -53,7 +53,9 @@
    "kind": "duration",
    "unit": "USD",
    "concepts": [
-    "us-gaap:NetIncomeLoss"
+    "us-gaap:NetIncomeLoss",
+    "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic",
+    "us-gaap:ProfitLoss"
    ]
   },
   "interest_expense": {
@@ -231,6 +233,7 @@
  },
  "changes": {
   "FM-2": "Quarters derived from year-to-date columns; values older than 200 days before the cutoff are not 'latest'; basic shares, temporary equity and total debt lines; EPS falls back to basic-and-diluted, then basic; gross profit derived as revenue - cost of revenue when not filed; balance sheet hidden only when assets do not equal total liabilities and equity.",
-  "FM-3": "Adds income_tax, interest_expense and buybacks for Part 1 (returns on capital, interest coverage, shareholder returns). Existing lines unchanged."
+  "FM-3": "Adds income_tax, interest_expense and buybacks for Part 1 (returns on capital, interest coverage, shareholder returns). Existing lines unchanged.",
+  "FM-4": "Net income falls back to net income available to common stockholders (basic), then to profit or loss including noncontrolling interests, for periods where NetIncomeLoss is not filed (many 2026 filings stopped tagging it: Mastercard, Caterpillar, Broadcom, American Tower). Quarters of 80 to 115 days (16-week retail quarters), half years of 165 to 200 days and nine months of 245 to 290 days."
  }
 }
