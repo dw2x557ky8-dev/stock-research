@@ -189,7 +189,7 @@ already filed by that day.
 
 ## 5c. Part 3 stage 1: against the S&P 500 and its sector (`VAL-3`)
 
-A nightly batch (`scripts/sp500.mjs`, workflow `sp500.yml`, 21:50 UTC on weekdays) computes the
+A nightly batch (`scripts/sp500.mjs`, the `sp500` job of `research.yml`, 21:50 UTC on weekdays; a separate `sp500.yml` was never registered by GitHub) computes the
 S&P 500 P/E and one P/E per Fama-French 12 group, and publishes them as assets of the release
 tagged `sp500-pe` (`sp500-latest.json`, `sp500-history.json` with one row per night, and a dated
 copy kept 400 days, each with a `.sha256`). The research build downloads the latest pair and
