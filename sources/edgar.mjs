@@ -130,10 +130,11 @@ export const documentUrl = (cik, filing) => `https://www.sec.gov/Archives/edgar/
 // list, so the first older page of the filing history is read when needed.
 export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date(), which = 0} = {}) {
   let list = annualReports(submissions);
-  const older = submissions?.filings?.files?.[0]?.name;
-  if (!list[which] && older && /^CIK\d+-submissions-\d+\.json$/.test(older)) {
-    const page = await getJson(`https://data.sec.gov/submissions/${older}`, {userAgent, fetch, now});
-    list = [...list, ...annualReports(submissions, page.json).filter(f => !list.some(x => x.accession === f.accession))];
+  // Older pages, newest first; at most 4 are read.
+  for (const f of (submissions?.filings?.files ?? []).slice(0, 4)) {
+    if (list[which] || !/^CIK\d+-submissions-\d+\.json$/.test(f?.name ?? '')) break;
+    const page = await getJson(`https://data.sec.gov/submissions/${f.name}`, {userAgent, fetch, now});
+    list = [...list, ...annualReports(submissions, page.json).filter(x => !list.some(y => y.accession === x.accession))];
   }
   const filing = list[which];
   if (!filing) return {available: false, reason: which ? 'No earlier 10-K among this registrant\'s recent SEC filings' : 'No 10-K among this registrant\'s recent SEC filings (foreign companies file a 20-F or 40-F instead)'};

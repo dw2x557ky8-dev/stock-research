@@ -15,5 +15,5 @@ jobs:
         with: {node-version: '24'}
       - env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: npm test && node scripts/ai-inputs.mjs JPM KO
-# run 3
+        run: npm test && node scripts/ai-inputs.mjs JPM
+# run 4
