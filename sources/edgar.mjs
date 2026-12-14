@@ -107,9 +107,11 @@ export async function coverShares(cik, submissions, {userAgent, fetch = globalTh
 
 // The latest annual report (10-K; 10-K/A only when no original is listed) and its main document.
 // The registrant's 10-Ks, newest first (a 10-K/A only stands in for a year with no original).
-export function annualReports(submissions) {
-  const r = submissions?.filings?.recent;
-  if (!r) return [];
+// `page` is one of the older filing lists the submissions file points to (filings.files); it has
+// the same columns as filings.recent.
+export function annualReports(submissions, page) {
+  const r = page ?? submissions?.filings?.recent;
+  if (!r?.form) return [];
   const out = [], amended = [];
   for (let i = 0; i < r.form.length; i++) {
     const f = {form: r.form[i], accession: r.accessionNumber[i], filed: r.filingDate[i], period: r.reportDate[i], primary: r.primaryDocument[i]};
@@ -123,11 +125,17 @@ export function annualReports(submissions) {
 export const latestAnnualReport = submissions => annualReports(submissions)[0];
 export const documentUrl = (cik, filing) => `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}/${filing.primary}`;
 
-// Fetch a 10-K's main HTML document, with its provenance.
-
-// which = 0 for the latest 10-K, 1 for the one before it.
+// Fetch a 10-K's main HTML document, with its provenance. which = 0 for the latest 10-K, 1 for
+// the one before it. Frequent filers (banks issuing notes) push older 10-Ks out of the recent
+// list, so the first older page of the filing history is read when needed.
 export async function annualReportHtml(cik, submissions, {userAgent, fetch = globalThis.fetch, now = () => new Date(), which = 0} = {}) {
-  const filing = annualReports(submissions)[which];
+  let list = annualReports(submissions);
+  const older = submissions?.filings?.files?.[0]?.name;
+  if (!list[which] && older && /^CIK\d+-submissions-\d+\.json$/.test(older)) {
+    const page = await getJson(`https://data.sec.gov/submissions/${older}`, {userAgent, fetch, now});
+    list = [...list, ...annualReports(submissions, page.json).filter(f => !list.some(x => x.accession === f.accession))];
+  }
+  const filing = list[which];
   if (!filing) return {available: false, reason: which ? 'No earlier 10-K among this registrant\'s recent SEC filings' : 'No 10-K among this registrant\'s recent SEC filings (foreign companies file a 20-F or 40-F instead)'};
   const url = documentUrl(cik, filing);
   const wait = last + MIN_GAP_MS - Date.now();
