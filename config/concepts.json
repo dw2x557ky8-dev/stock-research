@@ -1,212 +1,236 @@
 {
-  "version": "FM-2",
-  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
-  "lines": {
-    "revenue": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:Revenues",
-        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-        "us-gaap:SalesRevenueNet",
-        "us-gaap:RevenuesNetOfInterestExpense"
-      ]
-    },
-    "cost_of_revenue": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:CostOfRevenue",
-        "us-gaap:CostOfGoodsAndServicesSold"
-      ]
-    },
-    "gross_profit": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:GrossProfit"
-      ]
-    },
-    "operating_income": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:OperatingIncomeLoss"
-      ]
-    },
-    "pretax_income": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-        "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
-      ]
-    },
-    "net_income": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:NetIncomeLoss"
-      ]
-    },
-    "eps_diluted": {
-      "kind": "duration",
-      "unit": "USD/shares",
-      "concepts": [
-        "us-gaap:EarningsPerShareDiluted",
-        "us-gaap:EarningsPerShareBasicAndDiluted",
-        "us-gaap:EarningsPerShareBasic"
-      ]
-    },
-    "diluted_shares": {
-      "kind": "duration",
-      "unit": "shares",
-      "concepts": [
-        "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding"
-      ]
-    },
-    "basic_shares": {
-      "kind": "duration",
-      "unit": "shares",
-      "concepts": [
-        "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic"
-      ]
-    },
-    "depreciation": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:DepreciationDepletionAndAmortization",
-        "us-gaap:DepreciationAndAmortization",
-        "us-gaap:Depreciation"
-      ]
-    },
-    "operating_cash_flow": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:NetCashProvidedByUsedInOperatingActivities"
-      ]
-    },
-    "capex": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
-        "us-gaap:PaymentsToAcquireProductiveAssets"
-      ]
-    },
-    "dividends_paid": {
-      "kind": "duration",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:PaymentsOfDividends",
-        "us-gaap:PaymentsOfDividendsCommonStock"
-      ]
-    },
-    "total_assets": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:Assets"
-      ]
-    },
-    "total_liabilities": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:Liabilities"
-      ]
-    },
-    "liabilities_and_equity": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:LiabilitiesAndStockholdersEquity"
-      ]
-    },
-    "equity": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:StockholdersEquity"
-      ]
-    },
-    "equity_with_nci": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
-        "us-gaap:StockholdersEquity"
-      ]
-    },
-    "temporary_equity": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests",
-        "us-gaap:TemporaryEquityCarryingAmountAttributableToParent"
-      ]
-    },
-    "cash": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:CashAndCashEquivalentsAtCarryingValue",
-        "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
-      ]
-    },
-    "short_investments": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:ShortTermInvestments",
-        "us-gaap:MarketableSecuritiesCurrent",
-        "us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent"
-      ]
-    },
-    "debt_current": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:LongTermDebtCurrent",
-        "us-gaap:DebtCurrent"
-      ]
-    },
-    "commercial_paper": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:CommercialPaper"
-      ]
-    },
-    "debt_noncurrent": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:LongTermDebtNoncurrent"
-      ]
-    },
-    "debt_total": {
-      "kind": "instant",
-      "unit": "USD",
-      "concepts": [
-        "us-gaap:LongTermDebt",
-        "us-gaap:DebtAndCapitalLeaseObligations",
-        "us-gaap:NotesPayable"
-      ],
-      "note": "Used only when no current or noncurrent debt lines are filed (it already includes the current part)."
-    },
-    "shares_outstanding": {
-      "kind": "instant",
-      "unit": "shares",
-      "concepts": [
-        "dei:EntityCommonStockSharesOutstanding"
-      ],
-      "sum_classes": true
-    }
+ "version": "FM-3",
+ "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
+ "lines": {
+  "revenue": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:Revenues",
+    "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+    "us-gaap:SalesRevenueNet",
+    "us-gaap:RevenuesNetOfInterestExpense"
+   ]
   },
-  "changes": {
-    "FM-2": "Quarters derived from year-to-date columns; values older than 200 days before the cutoff are not 'latest'; basic shares, temporary equity and total debt lines; EPS falls back to basic-and-diluted, then basic; gross profit derived as revenue - cost of revenue when not filed; balance sheet hidden only when assets do not equal total liabilities and equity."
+  "cost_of_revenue": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:CostOfRevenue",
+    "us-gaap:CostOfGoodsAndServicesSold"
+   ]
+  },
+  "gross_profit": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:GrossProfit"
+   ]
+  },
+  "operating_income": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:OperatingIncomeLoss"
+   ]
+  },
+  "pretax_income": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+   ]
+  },
+  "income_tax": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:IncomeTaxExpenseBenefit"
+   ]
+  },
+  "net_income": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:NetIncomeLoss"
+   ]
+  },
+  "interest_expense": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:InterestExpense",
+    "us-gaap:InterestExpenseNonoperating",
+    "us-gaap:InterestExpenseDebt"
+   ]
+  },
+  "eps_diluted": {
+   "kind": "duration",
+   "unit": "USD/shares",
+   "concepts": [
+    "us-gaap:EarningsPerShareDiluted",
+    "us-gaap:EarningsPerShareBasicAndDiluted",
+    "us-gaap:EarningsPerShareBasic"
+   ]
+  },
+  "diluted_shares": {
+   "kind": "duration",
+   "unit": "shares",
+   "concepts": [
+    "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding"
+   ]
+  },
+  "basic_shares": {
+   "kind": "duration",
+   "unit": "shares",
+   "concepts": [
+    "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic"
+   ]
+  },
+  "depreciation": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:DepreciationDepletionAndAmortization",
+    "us-gaap:DepreciationAndAmortization",
+    "us-gaap:Depreciation"
+   ]
+  },
+  "operating_cash_flow": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+   ]
+  },
+  "capex": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+    "us-gaap:PaymentsToAcquireProductiveAssets"
+   ]
+  },
+  "dividends_paid": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:PaymentsOfDividends",
+    "us-gaap:PaymentsOfDividendsCommonStock"
+   ]
+  },
+  "buybacks": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:PaymentsForRepurchaseOfCommonStock"
+   ]
+  },
+  "total_assets": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:Assets"
+   ]
+  },
+  "total_liabilities": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:Liabilities"
+   ]
+  },
+  "liabilities_and_equity": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:LiabilitiesAndStockholdersEquity"
+   ]
+  },
+  "equity": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:StockholdersEquity"
+   ]
+  },
+  "equity_with_nci": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "us-gaap:StockholdersEquity"
+   ]
+  },
+  "temporary_equity": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests",
+    "us-gaap:TemporaryEquityCarryingAmountAttributableToParent"
+   ]
+  },
+  "cash": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+    "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+   ]
+  },
+  "short_investments": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:ShortTermInvestments",
+    "us-gaap:MarketableSecuritiesCurrent",
+    "us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent"
+   ]
+  },
+  "debt_current": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:LongTermDebtCurrent",
+    "us-gaap:DebtCurrent"
+   ]
+  },
+  "commercial_paper": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:CommercialPaper"
+   ]
+  },
+  "debt_noncurrent": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:LongTermDebtNoncurrent"
+   ]
+  },
+  "debt_total": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:LongTermDebt",
+    "us-gaap:DebtAndCapitalLeaseObligations",
+    "us-gaap:NotesPayable"
+   ],
+   "note": "Used only when no current or noncurrent debt lines are filed (it already includes the current part)."
+  },
+  "shares_outstanding": {
+   "kind": "instant",
+   "unit": "shares",
+   "concepts": [
+    "dei:EntityCommonStockSharesOutstanding"
+   ],
+   "sum_classes": true
   }
+ },
+ "changes": {
+  "FM-2": "Quarters derived from year-to-date columns; values older than 200 days before the cutoff are not 'latest'; basic shares, temporary equity and total debt lines; EPS falls back to basic-and-diluted, then basic; gross profit derived as revenue - cost of revenue when not filed; balance sheet hidden only when assets do not equal total liabilities and equity.",
+  "FM-3": "Adds income_tax, interest_expense and buybacks for Part 1 (returns on capital, interest coverage, shareholder returns). Existing lines unchanged."
+ }
 }

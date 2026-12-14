@@ -45,6 +45,7 @@ jobs:
           MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
           MACRO_REPO: dw2x557ky8-dev/macro-dashboard
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
         run: node scripts/run.mjs --out dist ${TICKER:+--add "$TICKER"}

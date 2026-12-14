@@ -108,7 +108,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`, now `FM-2`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, now `FM-3`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the
@@ -135,6 +135,34 @@ chart; plus sparklines for table rows.
    (`A-R1.10y`) read from the snapshot, with the series id and observation id cited. No price
    targets or forecasts in v1.
 6. **Data health**: what was rejected or is unavailable, and why.
+
+## 5a. Part 1: financial metrics (`P1-1`, trend rule `TR-1`)
+
+Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept map `FM-3` adds
+`income_tax`, `interest_expense` and `buybacks`.
+
+- **Window**: the last 20 fiscal quarters any main line reports. Fourth quarters come from the 10-K
+  (full year minus nine months) and are marked derived; cash-flow quarters come from year-to-date
+  differences. Per-share and average figures (diluted EPS, diluted shares) cannot be derived for a
+  fourth quarter, so that quarter is unavailable with the reason and the row shows the newest
+  quarter that has a value.
+- **Rows**, each a fact with inputs: revenue, operating income, diluted EPS (with 5-year growth from
+  fiscal years); gross, operating and net margin; operating cash flow, capex, free cash flow and
+  capex as % of revenue (trailing four quarters); cash, debt, debt/equity and interest coverage;
+  return on equity and on invested capital (each of the last 5 fiscal years, with the 5-year average
+  and range; ROIC = operating income x (1 - effective tax rate) over average debt + equity - cash,
+  unavailable when the tax rate is outside 0 to 50%); diluted share count (with 5-year change),
+  dividends and buybacks. Each shows its change from a year earlier (points for percentages).
+- **Tabs**: Basic (6 rows), Advanced (17) and All (19), as on the dashboard.
+- **TR-1**: rising or falling when the change from the same quarters a year earlier (latest 4,
+  at least 3 matched) is over 1 percentage point for percentages or over 5% for amounts and ratios,
+  and the least-squares slope over the 20 quarters points the same way; otherwise flat. Each call
+  opens its two averages and the slope. Colour follows a fixed "better" direction per row (rising
+  debt is red), never judgment.
+- **Analyst ratio**: Finnhub's monthly strong buy / buy / hold / sell / strong sell counts (free
+  tier, key in `FINNHUB_API_KEY`, sent as a header). Counts must be whole and non-negative, and the
+  latest month at most 75 days old. Shown with its source and month; never used in any value.
+- Filing data older than 5 years stays in the page under "All filed years" and "All filed quarters".
 
 ## 6. Sectors and their macro links
 
