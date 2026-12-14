@@ -10,11 +10,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Find CBO long-term projection data files
+      - name: CBO open data repository, long-term files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          UA="Mozilla/5.0 (X11; Linux x86_64) research-app"
-          for u in https://www.cbo.gov/topics/budget/long-term-budget-projections https://www.cbo.gov/data/budget-economic-data; do
-            echo "== $u"; curl -sSL -A "$UA" -o page.html -w "status %{http_code} size %{size_download}\n" "$u"
-            grep -oiE 'href="[^"]+"' page.html | grep -iE 'xlsx|publication/6|long-term' | sort -u | head -60
-          done
-# run 2
+          gh api "repos/US-CBO/cbo-data/git/trees/main?recursive=1" --jq '.tree[].path' > paths.txt
+          wc -l paths.txt; grep -iE 'long|ltbo|ltbudget' paths.txt | head -80
+          gh api repos/US-CBO/cbo-data/commits?per_page=1 --jq '.[0].sha + " " + .[0].commit.committer.date'
+# run 3
