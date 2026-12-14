@@ -35,7 +35,7 @@ function draw(id, spec, range) {
   const band = spec.band ? spec.band.points.filter(p => p[0] >= from) : [];
   const fmt = spec.format ?? (v => v.toLocaleString('en-US', {maximumFractionDigits: 2}));
   const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
-  const W = box.clientWidth || 800, H = 280, L = 8, R = 64, T = 12, B = 26;
+  const W = box.clientWidth || 800, H = 280, L = 8, R = 64, T = 12, B = 30;
   const all = [...series.flatMap(s => s.pts.map(p => p[1])), ...band.flatMap(p => [p[1], p[2]])];
   const dates = [...series.flatMap(s => s.pts.map(p => p[0])), ...band.map(p => p[0])].sort();
   if (!dates.length) { svg.innerHTML = ''; return; }
@@ -44,11 +44,10 @@ function draw(id, spec, range) {
   const X = d => L + (Date.parse(d) - x0) / Math.max(x1 - x0, 1) * (W - L - R);
   const Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
   const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
-  const years = [...new Set(dates.map(d => d.slice(0, 4)))], step = Math.ceil(years.length / 6);
   const path = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${W - R + 6}" y="${Y(v) + 4}">${esc(fmt(v))}</text>`).join('')
-    + (years.length < 2 ? '' : years.filter((_, i) => i % step === 0).map(y => { const t = `${y}-01-01`; return Date.parse(t) >= x0 ? `<text x="${X(t)}" y="${H - 7}" text-anchor="middle">${y}</text>` : ''; }).join(''))
+    + monthAxis(dates[0], dates.at(-1), X, H - B, W - L - R)
     + (band.length ? `<path d="${band.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join('')}${[...band].reverse().map(p => `L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}Z" fill="var(--band)"/>` : '')
     + series.map(s => s.pts.length ? `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.5 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>` : '').join('')
     + `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--text-2)" stroke-width="1" visibility="hidden"/>`
@@ -72,6 +71,27 @@ function draw(id, spec, range) {
     tip.style.left = `${Math.max(0, Math.min(cx * rect.width / W + 10, rect.width - 200))}px`; tip.style.top = '8px';
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// X axis: a tick at the start of every month, longer at each January. Labels: month names when
+// the range is short enough to fit them, otherwise years (thinned to fit).
+function monthAxis(first, last, X, y, width) {
+  const ticks = [];
+  for (let d = new Date(`${first.slice(0, 7)}-01T00:00:00Z`); d.toISOString().slice(0, 10) <= last; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    const iso = d.toISOString().slice(0, 10);
+    if (iso >= first) ticks.push({iso, m: d.getUTCMonth(), y: d.getUTCFullYear()});
+  }
+  const perLabel = 44;                                    // px a label needs
+  const monthEvery = [1, 2, 3, 6].find(k => ticks.length / k * perLabel <= width);
+  const years = ticks.filter(t => t.m === 0), yearEvery = Math.max(1, Math.ceil(years.length * perLabel / width));
+  const marks = ticks.map(t => `<line x1="${X(t.iso)}" x2="${X(t.iso)}" y1="${y}" y2="${y + (t.m === 0 ? 7 : 4)}" stroke="var(--text-2)" stroke-width="1"/>`).join('');
+  // Labels near the left edge start at their tick instead of centring on it, so they aren't cut off.
+  const label = (t, text, bold) => { const x = X(t.iso); return `<text x="${x}" y="${y + 18}" text-anchor="${x < X(first) + 18 ? 'start' : 'middle'}"${bold ? ' font-weight="700"' : ''}>${text}</text>`; };
+  const labels = monthEvery
+    ? ticks.filter(t => t.m % monthEvery === 0).map(t => label(t, t.m === 0 ? t.y : MONTHS[t.m], t.m === 0)).join('')
+    : years.filter((t, i) => i % yearEvery === 0).map(t => label(t, t.y)).join('');
+  return `<line x1="${X(first)}" x2="${X(last)}" y1="${y}" y2="${y}" stroke="var(--rule)"/>${marks}${labels}`;
 }
 
 // A small trend line for a table row. values: numbers in time order (at least 2).
