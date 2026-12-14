@@ -1,0 +1,2491 @@
+{
+ "schema": "macro-snapshot/1",
+ "generated_at": "2026-12-14T03:11:43.209Z",
+ "as_of": {
+  "cutoff": "2026-12-14T03:10:27.498Z",
+  "date": "2026-12-13",
+  "window": "latest",
+  "timezone": "America/New_York"
+ },
+ "lineage": {
+  "snapshot_id": "9c14ba75fa1b7a158214aa9a0b5911e2397d2f981a5a5d3c20ce77bd915fd36a",
+  "registry_hash": "ca60a49a4b6b007d1dc4a54638afc046f455542ff81152f855e27c6af23acd10",
+  "methodology_id": "9948cde29b0f9991722356b443cfb845ad950c7e020d468cf99cac02529236a5",
+  "history_sha256": "bbe3f9c5a73737d8249a7b63f39578dce0f79a2e51121406296252fe19925bea",
+  "outlook_sha256": "7cf34ba0edfbd32b2406f86ecfcd2aad8d028777c7c7ec981ff874d2bb5094d1",
+  "retained_sha256": "147a20dc3fc4acf9dfb9f3883b415753480acae3978187bfbae85ccc1f06d8b2"
+ },
+ "summary": {
+  "recession_risk": {
+   "available": true,
+   "rule_version": "BM-2:summary.recession-risk",
+   "label": "Low",
+   "tone": "good",
+   "signals_on": 0,
+   "signals_total": 3,
+   "explain": "0 of 3 recession alarms are on: jobs (Sahm rule), activity (CFNAI) and a statistical model (Chauvet-Piger).",
+   "signals": [
+    {
+     "id": "growth.cfnai",
+     "title": "Economic growth",
+     "on": false,
+     "label": "Below trend",
+     "tone": "neutral"
+    },
+    {
+     "id": "labor.sahm",
+     "title": "Recession alarm: jobs",
+     "on": false,
+     "label": "No signal",
+     "tone": "good"
+    },
+    {
+     "id": "growth.recession-probability",
+     "title": "Recession alarm: model",
+     "on": false,
+     "label": "Low",
+     "tone": "good"
+    }
+   ]
+  },
+  "nominal_spending": {
+   "available": true,
+   "rule_version": "NS-1",
+   "target": 4.5,
+   "label": "Above target",
+   "tone": "warn",
+   "value": 6.02,
+   "gap": 1.52,
+   "reference": "2026Q3",
+   "explain": "Nominal GDP grew 6.0% over the 4 quarters to Q3 2026, 1.5 points above the 4.5% target (real growth 2.3% plus prices 3.6%, against 2.5% plus 2%).",
+   "direction": {
+    "move": "up",
+    "label": "Speeding up",
+    "tone": "warn",
+    "change": 1.32,
+    "explain": "Over the 2 quarters to Q3 2026 nominal GDP grew at a 7.3% annual rate, against 6.0% over 4 quarters, moving away from the 4.5% target."
+   },
+   "path_gap": {
+    "base": "2019Q4",
+    "gap": 12,
+    "explain": "Nominal GDP is 12.0% above a path growing 4.5% a year from Q4 2019; it has grown 6.3% a year since then."
+   }
+  }
+ },
+ "modules": [
+  {
+   "id": "rates",
+   "name": "Rates",
+   "available": true,
+   "measure": {
+    "id": "scorecard.rates",
+    "kind": "scorecard",
+    "title": "Interest rates",
+    "rule_version": "SC-2:rates"
+   },
+   "status": {
+    "label": "Restrictive for growth",
+    "tone": "bad",
+    "value": -62.8,
+    "unit": "score (-100 to +100)",
+    "explain": "Its measures rank, on average, better than 19% of the last 20 years."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": -7.3,
+    "explain": "Score -7.3 points since 2026-09 (moves under 10 count as steady)."
+   }
+  },
+  {
+   "id": "fed",
+   "name": "Fed policy",
+   "available": true,
+   "measure": {
+    "id": "fed.stance",
+    "kind": "scorecard",
+    "title": "Fed policy",
+    "rule_version": "SC-2:fed.stance"
+   },
+   "status": {
+    "label": "Accommodative",
+    "tone": "warn",
+    "value": -0.81,
+    "explain": "The real policy rate is 0.81 pts below the neutral rate (r*)."
+   },
+   "direction": {
+    "move": "up",
+    "label": "Hiking",
+    "tone": "neutral",
+    "change": 0.5,
+    "explain": "Change in the fed funds target over the last 6 months: +0.50 pts."
+   }
+  },
+  {
+   "id": "growth",
+   "name": "Growth",
+   "available": true,
+   "measure": {
+    "id": "growth.cfnai",
+    "kind": "benchmark",
+    "title": "Economic growth",
+    "rule_version": "BM-2:growth.cfnai"
+   },
+   "status": {
+    "label": "Below trend",
+    "tone": "neutral",
+    "value": -0.05,
+    "unit": "standard deviations from trend",
+    "reference": "2026M10",
+    "explain": "Chicago Fed activity index -0.05 (0 is normal growth; below -0.70 has signaled recession)."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": -0.07,
+    "explain": "Change in the 3-month average over the last 3 readings: -0.07."
+   }
+  },
+  {
+   "id": "labor",
+   "name": "Labor",
+   "available": true,
+   "measure": {
+    "id": "scorecard.labor",
+    "kind": "scorecard",
+    "title": "Jobs",
+    "rule_version": "SC-2:labor"
+   },
+   "status": {
+    "label": "Healthy",
+    "tone": "good",
+    "value": 28,
+    "unit": "score (-100 to +100)",
+    "explain": "Its measures rank, on average, better than 64% of the last 20 years."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": 5.6,
+    "explain": "Score +5.6 points since 2026-09 (moves under 10 count as steady)."
+   }
+  },
+  {
+   "id": "inflation",
+   "name": "Inflation",
+   "available": true,
+   "measure": {
+    "id": "inflation.core-pce",
+    "kind": "benchmark",
+    "title": "Inflation",
+    "rule_version": "BM-2:inflation.core-pce"
+   },
+   "status": {
+    "label": "Above target",
+    "tone": "warn",
+    "value": 2.98,
+    "unit": "percent, annualized",
+    "reference": "2026M10",
+    "explain": "Core PCE prices rose at a 2.98% annual pace over 6 months (3.63% over 3). The Fed targets 2%."
+   },
+   "direction": {
+    "move": "up",
+    "label": "Heating up",
+    "tone": "bad",
+    "change": 0.65,
+    "explain": "3-month pace minus 6-month pace: +0.65 pts (moves under 0.25 count as steady)."
+   }
+  },
+  {
+   "id": "housing",
+   "name": "Housing",
+   "available": true,
+   "measure": {
+    "id": "scorecard.housing",
+    "kind": "scorecard",
+    "title": "Housing",
+    "rule_version": "SC-2:housing"
+   },
+   "status": {
+    "label": "Moderate",
+    "tone": "neutral",
+    "value": 4.3,
+    "unit": "score (-100 to +100)",
+    "explain": "Its measures rank, on average, better than 52% of the last 20 years."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": -1,
+    "explain": "Score -1 points since 2026-09 (moves under 10 count as steady)."
+   }
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer",
+   "available": true,
+   "measure": {
+    "id": "scorecard.consumer",
+    "kind": "scorecard",
+    "title": "Consumers",
+    "rule_version": "SC-2:consumer"
+   },
+   "status": {
+    "label": "Moderate",
+    "tone": "neutral",
+    "value": -6.4,
+    "unit": "score (-100 to +100)",
+    "explain": "Its measures rank, on average, better than 47% of the last 20 years."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": 5.3,
+    "explain": "Score +5.3 points since 2026-09 (moves under 10 count as steady)."
+   }
+  },
+  {
+   "id": "credit",
+   "name": "Credit",
+   "available": true,
+   "measure": {
+    "id": "scorecard.credit",
+    "kind": "scorecard",
+    "title": "Credit",
+    "rule_version": "SC-2:credit"
+   },
+   "status": {
+    "label": "Normal",
+    "tone": "neutral",
+    "value": -9.6,
+    "unit": "score (-100 to +100)",
+    "explain": "Its measures rank, on average, better than 45% of the last 20 years."
+   },
+   "direction": {
+    "move": "flat",
+    "label": "Steady",
+    "tone": "neutral",
+    "change": 0.8,
+    "explain": "Score +0.8 points since 2026-09 (moves under 10 count as steady)."
+   }
+  },
+  {
+   "id": "financial_conditions",
+   "name": "Financial conditions",
+   "available": true,
+   "measure": {
+    "id": "financial_conditions.nfci",
+    "kind": "benchmark",
+    "title": "Financial conditions",
+    "rule_version": "BM-2:financial_conditions.nfci"
+   },
+   "status": {
+    "label": "Looser than average",
+    "tone": "good",
+    "value": -0.42,
+    "unit": "standard deviations from average",
+    "reference": "2026-12-04",
+    "explain": "Chicago Fed NFCI -0.42 (0 is the average since 1971; below 0 means borrowing and markets are easier than usual)."
+   },
+   "direction": {
+    "move": "up",
+    "label": "Tightening",
+    "tone": "bad",
+    "change": 0.12,
+    "explain": "Change over the last 3 months: +0.12."
+   }
+  },
+  {
+   "id": "fiscal",
+   "name": "Fiscal",
+   "available": true,
+   "measure": {
+    "id": "fmg.fiscal",
+    "kind": "fmg",
+    "title": "Fiscal",
+    "rule_version": "FMG-1:fiscal"
+   },
+   "status": {
+    "label": "Pumping money in",
+    "tone": "good",
+    "value": 47.9,
+    "unit": "score (-100 to +100)",
+    "explain": "The federal deficit over the last 12 months is 6.58% of GDP, larger than 85% of months since September 1981."
+   },
+   "direction": {
+    "move": "up",
+    "label": "Loosening",
+    "tone": "neutral",
+    "change": 1.19,
+    "explain": "The 12-month deficit (3-month average) is 6.4% of GDP, up 1.2 points from 5.2% six months earlier, in the months to May 2026 (moves under 0.5 count as steady)."
+   }
+  },
+  {
+   "id": "fiscal_liquidity",
+   "name": "Liquidity",
+   "available": true,
+   "measure": {
+    "id": "liquidity.conditions",
+    "kind": "liquidity",
+    "title": "Liquidity",
+    "rule_version": "LQ-1"
+   },
+   "status": {
+    "label": "Normal",
+    "tone": "neutral",
+    "value": -0.28,
+    "unit": "score (-100 to +100)",
+    "explain": "Net liquidity $5.92T, up $23B in 13 weeks. Conditions index -0.28 (0 is normal for the last 10 years)."
+   },
+   "direction": {
+    "move": "down",
+    "label": "Tightening",
+    "tone": "bad",
+    "change": -0.28,
+    "explain": "Index -0.28 since the week of 2026-09-09 (moves under 0.25 count as steady)."
+   }
+  },
+  {
+   "id": "markets_cross_asset",
+   "name": "Markets",
+   "available": true,
+   "measure": {
+    "id": "fmg.markets",
+    "kind": "fmg",
+    "title": "Markets",
+    "rule_version": "FMG-1:markets"
+   },
+   "status": {
+    "label": "Neutral",
+    "tone": "neutral",
+    "value": -2.8,
+    "unit": "score (-100 to +100)",
+    "explain": "The S&P 500 is 2.8% below its 200-day average and 9.6% below its 52-week high."
+   },
+   "direction": {
+    "move": "up",
+    "label": "Volatility rising",
+    "tone": "bad",
+    "change": 23.7,
+    "explain": "VIX averaged 23.7 over the last 21 trading days against 19.2 over the 21 before, up 23.7% (moves under 15% count as steady)."
+   }
+  },
+  {
+   "id": "global_transmission",
+   "name": "Global",
+   "available": true,
+   "measure": {
+    "id": "fmg.global",
+    "kind": "fmg",
+    "title": "Global",
+    "rule_version": "FMG-1:global"
+   },
+   "status": {
+    "label": "Neutral",
+    "tone": "neutral",
+    "value": -0.5,
+    "unit": "score (-100 to +100)",
+    "reference": "2026M10",
+    "explain": "Leading indicators for the 11 largest economies outside the US moved −0.50 points over the 6 months to October 2026 (countries covering 100% of the weight)."
+   },
+   "direction": {
+    "move": "up",
+    "label": "US pulling ahead",
+    "tone": "neutral",
+    "change": 0.39,
+    "explain": "Over the 3 months to October 2026 the US leading indicator moved +0.14 points against −0.25 abroad (gaps under 0.3 count as keeping pace)."
+   }
+  }
+ ],
+ "outlook": [
+  {
+   "cell": "GD",
+   "question": "Is output still growing?",
+   "horizon": "3_6_months",
+   "state": "REQUIRED_EVIDENCE_BLOCKED",
+   "verdict": "Not available",
+   "tone": "neutral",
+   "headline": "Not enough data at this cutoff",
+   "detail": "B-G3.total-mom: not eligible at this cutoff (not_current_valid_evidence); B-G3.manufacturing-mom: not eligible at this cutoff (not_current_valid_evidence)"
+  },
+  {
+   "cell": "ID",
+   "question": "Is inflation heating up or cooling?",
+   "horizon": "3_6_months",
+   "state": "OBSERVED_CPI_RATE_EASING",
+   "verdict": "Supportive",
+   "tone": "good",
+   "headline": "Monthly inflation cooling",
+   "detail": "CPI rose −0.08% in Nov after +0.35% the month before (about −1.0% annualized)."
+  },
+  {
+   "cell": "CD",
+   "question": "Can income support spending?",
+   "horizon": "3_6_months",
+   "state": "OBSERVED_SPENDING_INCOME_OPPOSITION",
+   "verdict": "Supportive",
+   "tone": "good",
+   "headline": "Spending turning down, income growth picking up",
+   "detail": "Real spending −0.03% (3-mo avg +0.31%), real disposable income +0.51% (3-mo avg +0.06%) in Oct (m/m). Households are cutting back even as income grows."
+  },
+  {
+   "cell": "GR",
+   "question": "Is business investing?",
+   "horizon": "6_12_months",
+   "state": "OBSERVED_INVESTMENT_SUPPORT_WITH_DURABILITY_CONDITIONS",
+   "verdict": "Supportive",
+   "tone": "good",
+   "headline": "Business investment rising",
+   "detail": "Real business investment +3.8% in Q3 from the quarter before (not annualized)."
+  },
+  {
+   "cell": "IR",
+   "question": "Do households expect more inflation?",
+   "horizon": "6_12_months",
+   "state": "EXPECTATIONS_TEMPORAL_COMPARISON_BLOCKED",
+   "verdict": "Not available",
+   "tone": "neutral",
+   "headline": "Not enough data at this cutoff",
+   "detail": "C-I6.sce-1y: not eligible at this cutoff (not_current_valid_evidence)"
+  },
+  {
+   "cell": "CR",
+   "question": "Is real income holding up?",
+   "horizon": "6_12_months",
+   "state": "OBSERVED_REAL_INCOME_SUPPORT_CONDITIONAL",
+   "verdict": "Supportive",
+   "tone": "good",
+   "headline": "Real income growth picking up",
+   "detail": "Real disposable income +0.51% in Oct (m/m), against a 3-month average of +0.06%. Income is what sustains spending over the next year."
+  }
+ ],
+ "series": [
+  {
+   "id": "A-R1.3m",
+   "module": "rates",
+   "name": "3-month Treasury",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 4.37,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 4.36
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:15.249Z",
+   "observation_id": "4209110a697239017a1d28a7a8c26f69376ed8f009cdb1839f09dc9a2e90ac79"
+  },
+  {
+   "id": "A-R1.2y",
+   "module": "rates",
+   "name": "2-year Treasury",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 4.74,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 4.78
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:15.249Z",
+   "observation_id": "a81d5154a3a0de0c6e1f3470ddd24361a257e204c4f7b2fc3361bec854e437b7"
+  },
+  {
+   "id": "A-R1.10y",
+   "module": "rates",
+   "name": "10-year Treasury",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 4.88,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 4.93
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:15.249Z",
+   "observation_id": "ed74ed1ded0b122fac1f026119823767ffd919544403c4e50d9bc06fdbd77f85"
+  },
+  {
+   "id": "A-R1.30y",
+   "module": "rates",
+   "name": "30-year Treasury",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 5.26,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 5.3
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:15.249Z",
+   "observation_id": "be65eacfbd196d50f16626df49759d380988294374f8c55be524083dcc1fb2a8"
+  },
+  {
+   "id": "A-R2.10y-2y",
+   "module": "rates",
+   "name": "10y minus 2y",
+   "unit": "percentage_points",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 0.14,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 0.15
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-12T10:43:40.381Z",
+   "observation_id": "0adb0d0b281654303b681665252e3d1023f0e05845f4cfe2b2170a8913c6a1d8"
+  },
+  {
+   "id": "A-R2.10y-3m",
+   "module": "rates",
+   "name": "10y minus 3m",
+   "unit": "percentage_points",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 0.51,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 0.57
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-12T10:43:40.851Z",
+   "observation_id": "c5a36f997155a88df685ac583f4a878f236f05fcad26d8e468c2104c157deca8"
+  },
+  {
+   "id": "A-R3.10y",
+   "module": "rates",
+   "name": "10-year real yield (TIPS)",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 2.79,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 2.8
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:27.414Z",
+   "observation_id": "43d652ef334c40d7c9201c8cbd2046f3fe5eddc820bf1369002acf9e9e4939de"
+  },
+  {
+   "id": "A-R4.10y",
+   "module": "rates",
+   "name": "10-year breakeven proxy",
+   "unit": "percentage_points",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 2.09,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 2.13
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-12T10:43:42.867Z",
+   "observation_id": "0d0774c5d9307efadf98cce2a70c5f840ebb078fbf39c9405d7d1a2b6d530430"
+  },
+  {
+   "id": "A-R5.acm-10y",
+   "module": "rates",
+   "name": "10-year term premium (ACM)",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 0.596186,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 0.59483
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:41:35.359Z",
+   "observation_id": "6258ed0475d8d6c270f71bfc4465d8288298a304642b8e3ab5ee1d4ac31e17ea"
+  },
+  {
+   "id": "A-F1.upper",
+   "module": "fed",
+   "name": "Fed funds target, upper",
+   "unit": "percent",
+   "frequency": "irregular",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 4.25,
+   "previous": {
+    "reference": "2026-10-29",
+    "value": 4
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-14T03:03:05.840Z",
+   "observation_id": "84a5603a613f7459222d27c89333123f7713944f7d12b8724e92483cb1dc0da2"
+  },
+  {
+   "id": "A-F1.iorb",
+   "module": "fed",
+   "name": "Interest on reserves",
+   "unit": "percent",
+   "frequency": "irregular",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 4.15,
+   "previous": {
+    "reference": "2026-10-29",
+    "value": 3.9
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-14T03:03:05.840Z",
+   "observation_id": "0577e8928d13feec3a7ec8ed00bff255df8db92ff893af02dfe892b27e1d45aa"
+  },
+  {
+   "id": "A-F2.ex-post",
+   "module": "fed",
+   "name": "Real policy rate (ex-post)",
+   "unit": "percentage_points",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-13",
+   "date": "2026-12-13",
+   "value": 0.280411,
+   "previous": {
+    "reference": "2026-12-12",
+    "value": 0.280411
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:07.669Z",
+   "observation_id": "derived:bb16765956687ac153beb6a9744b9d62c02ac7c8c22c52022f232682a054b4b6"
+  },
+  {
+   "id": "A-F3.hlw",
+   "module": "fed",
+   "name": "Neutral rate r* (HLW)",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 1.093932,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 1.076172
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-12T10:41:41.499Z",
+   "observation_id": "664faa643c991659067040f1b23b1a023185e9b3ad73b35a3e77f5cba71742f0"
+  },
+  {
+   "id": "A-F5.effr-midpoint",
+   "module": "fed",
+   "name": "EFFR minus target midpoint",
+   "unit": "basis_points",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 1.5,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 1.5
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:15.953Z",
+   "observation_id": "08d4a449e44d579144b6d0dd6889768eabc838aa342eedcde5c7e8921ebd3131"
+  },
+  {
+   "id": "A-F5.sofr-iorb",
+   "module": "fed",
+   "name": "SOFR minus IORB",
+   "unit": "basis_points",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 0,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 1
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:17.677Z",
+   "observation_id": "866fe813de86de887aa65091cff68bdb21b01150f9c1b76a1f6407a2d720b05a"
+  },
+  {
+   "id": "B-G1.gdp",
+   "module": "growth",
+   "name": "Real GDP (chained 2017 $, annual rate)",
+   "unit": "USD_billions_chained_2017",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 24665.201,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 24408.011
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T19:29:21.566Z",
+   "observation_id": "eef4ec31c04c8c58d8fa3d5875ce0cac6e13cb6681bcfd5c3134f9aff8846ea6"
+  },
+  {
+   "id": "B-G1.gdp-saar",
+   "module": "growth",
+   "name": "Real GDP, q/q annualized",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 4.281933,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 2.220208
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-11T04:38:13.180Z",
+   "observation_id": "derived:b1d3cbf301e4c1e1edfb739c3e087cae478077e9134d73fab40101692b5c5213"
+  },
+  {
+   "id": "B-G1.gdp-qoq",
+   "module": "growth",
+   "name": "Real GDP, q/q",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 1.053711,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 0.55049
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T19:31:10.395Z",
+   "observation_id": "b75225b4c614b465105f4b5ccee1391200bda3460b809c98107f4b2fb564d69e"
+  },
+  {
+   "id": "B-G1.gdp-yoy",
+   "module": "growth",
+   "name": "Real GDP, y/y",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 2.290199,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 2.191575
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T19:31:11.967Z",
+   "observation_id": "e85e54c287562c5e1ff8d57209d1d19eeb9130f231a5174d5c2dae7c0b6a370c"
+  },
+  {
+   "id": "B-G1.ngdp-4q",
+   "module": "growth",
+   "name": "Nominal GDP growth, 4 qtrs (target 4.5%)",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 6.016,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 6.31
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "B-G1.ngdp-path-gap",
+   "module": "growth",
+   "name": "Nominal GDP vs 4.5% path",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 11.974,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 11.524
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "B-G1.gdi-qoq",
+   "module": "growth",
+   "name": "Real GDI, q/q",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 1.088258,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 0.559451
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T19:31:11.938Z",
+   "observation_id": "8adf7d1d5bd5424fada80d397faf97f4d6df89beea095f076f8862d6513d5dff"
+  },
+  {
+   "id": "B-G3.total-yoy",
+   "module": "growth",
+   "name": "Industrial production, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 2.149685,
+   "previous": {
+    "reference": "2026M09",
+    "value": 2.14207
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:29.799Z",
+   "observation_id": "d82b874a7ab8c5f92e1c436f40966428b3283ddbc326d898dd441efd7d7eb02b"
+  },
+  {
+   "id": "B-G3.utilization",
+   "module": "growth",
+   "name": "Capacity utilization",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 76.3633,
+   "previous": {
+    "reference": "2026M09",
+    "value": 76.7729
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:29.297Z",
+   "observation_id": "e43fa9d82ac180b5dd482fcbfea1c22139e2deba0a51847fd43a818087385fe1"
+  },
+  {
+   "id": "B-G4.orders",
+   "module": "growth",
+   "name": "Core capital goods orders",
+   "unit": "USD_millions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 89383,
+   "previous": {
+    "reference": "2026M09",
+    "value": 88343
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:39.572Z",
+   "observation_id": "686b6dca70840eabbea950216b8460263f3b62bc4c6fdb17c03827ef3ea5a652"
+  },
+  {
+   "id": "B-G5.activity",
+   "module": "growth",
+   "name": "Empire State activity",
+   "unit": "diffusion_index",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 6.3,
+   "previous": {
+    "reference": "2026M10",
+    "value": 20.9
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:37:57.157Z",
+   "observation_id": "08a7ab4833743d2c0d58185a14e9110e4d6c8674070d5e37a3744e7d99e392fe"
+  },
+  {
+   "id": "B-G5.future-activity",
+   "module": "growth",
+   "name": "Empire State 6-month outlook",
+   "unit": "diffusion_index",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 33.6,
+   "previous": {
+    "reference": "2026M10",
+    "value": 33
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:37:57.157Z",
+   "observation_id": "0996e69c7c45225c41b2e51683d93cacbdec5da9f6629954ee26557a8b68c42a"
+  },
+  {
+   "id": "B-L2.unemployment",
+   "module": "labor",
+   "name": "Unemployment rate",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-08",
+   "value": 4,
+   "previous": {
+    "reference": "2026M10",
+    "value": 4.1
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:18.711Z",
+   "observation_id": "2d129bae8b24e0853620c5fc82112d4036859367185976ad7d527b06a9c92fe4"
+  },
+  {
+   "id": "B-L1.total-change",
+   "module": "labor",
+   "name": "Nonfarm payrolls, change",
+   "unit": "jobs_thousands",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": -6,
+   "previous": {
+    "reference": "2026M10",
+    "value": 144
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:16.018Z",
+   "observation_id": "3b5cddc875afb36dc77d47e8992f64c930d8ddd43396d568905bfe3172ef7fe9"
+  },
+  {
+   "id": "B-L1.private-change",
+   "module": "labor",
+   "name": "Private payrolls, change",
+   "unit": "jobs_thousands",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 6,
+   "previous": {
+    "reference": "2026M10",
+    "value": 141
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:20.194Z",
+   "observation_id": "218419e1c777ac7dbc211f07d3be1f805327c7e6ed3a06b1ce8ce537048ac0d7"
+  },
+  {
+   "id": "B-L2.u6",
+   "module": "labor",
+   "name": "U-6 underemployment",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-08",
+   "value": 7.5,
+   "previous": {
+    "reference": "2026M10",
+    "value": 7.9
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:18.711Z",
+   "observation_id": "090130a6ffa113c759635dd85fe1c0f60e2af7f40bdf4065d7add6e406473e7d"
+  },
+  {
+   "id": "B-L2.participation",
+   "module": "labor",
+   "name": "Participation rate",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-08",
+   "value": 61.8,
+   "previous": {
+    "reference": "2026M10",
+    "value": 61.9
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:18.711Z",
+   "observation_id": "2b0a62f12dbd2e933bb2093a00cf2d2cfcf5ee80770b6df8ef7dd96fe48764f4"
+  },
+  {
+   "id": "B-L3.initial-4w",
+   "module": "labor",
+   "name": "Initial claims, 4-wk avg",
+   "unit": "persons",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-05",
+   "date": "2026-11-29",
+   "value": 191750,
+   "previous": {
+    "reference": "2026-11-28",
+    "value": 194000
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T14:01:07.319Z",
+   "observation_id": "8fe8c45016a8d73f10ba468b5fa79cb385f800c2e61dcbe352c39d7ba424dd43"
+  },
+  {
+   "id": "B-L3.insured-4w",
+   "module": "labor",
+   "name": "Continuing claims, 4-wk avg",
+   "unit": "persons",
+   "frequency": "weekly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-11-28",
+   "date": "2026-11-22",
+   "value": 1712750,
+   "previous": {
+    "reference": "2026-11-21",
+    "value": 1725250
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T14:01:07.319Z",
+   "observation_id": "9ad4fcbf4fbc0809e9751595a8cef784f01b3fe4f781300d6e89df4440d0cb8b"
+  },
+  {
+   "id": "B-L6.openings-rate",
+   "module": "labor",
+   "name": "Job openings rate",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 4.6,
+   "previous": {
+    "reference": "2026M09",
+    "value": 4.5
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:28.788Z",
+   "observation_id": "e5337d3407c0552fd9f7761e3bfe5c33556353e1948f7d63d21e9a72bc29dc23"
+  },
+  {
+   "id": "B-L5.quits-rate",
+   "module": "labor",
+   "name": "Quits rate",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 2.1,
+   "previous": {
+    "reference": "2026M09",
+    "value": 2.2
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:28.788Z",
+   "observation_id": "b0ca7bf354d199783e0fe7be81c069894d6869f712ba82ce1e9e5c338427f886"
+  },
+  {
+   "id": "B-L7.ahe-yoy",
+   "module": "labor",
+   "name": "Avg hourly earnings, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 2.972973,
+   "previous": {
+    "reference": "2026M10",
+    "value": 3.175034
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:20.577Z",
+   "observation_id": "dfdf2da081cab81ee0ac8fdac45fea7e05dfebadcad555e157e9b5293c454d80"
+  },
+  {
+   "id": "B-L7.eci-yoy",
+   "module": "labor",
+   "name": "Employment cost index, y/y",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 3.370149,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 3.383125
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:20.603Z",
+   "observation_id": "9aa31358a599b3518e4d6b36d235beb63e2fe8278af1a4c59d87873b791a2476"
+  },
+  {
+   "id": "C-I1.cpi-headline-yoy",
+   "module": "inflation",
+   "name": "CPI, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 3.732507,
+   "previous": {
+    "reference": "2026M09",
+    "value": 3.717251
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:16.090Z",
+   "observation_id": "ac779cdd3441aebbc8e2e117ca05d81fdc9784917c1775860c211ec7dc381be9"
+  },
+  {
+   "id": "C-I1.cpi-core-yoy",
+   "module": "inflation",
+   "name": "Core CPI, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 2.92681,
+   "previous": {
+    "reference": "2026M09",
+    "value": 2.565841
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:20.933Z",
+   "observation_id": "a730a849aaba5a8dabfe1f721d4e9d83a9959157d56d75fe86d270e254bb4b7d"
+  },
+  {
+   "id": "C-I1.pce-headline-yoy",
+   "module": "inflation",
+   "name": "PCE prices, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 3.844589,
+   "previous": {
+    "reference": "2026M09",
+    "value": 3.66925
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:25.248Z",
+   "observation_id": "2c7fd3dfeed1e35264d0a7b301f42135728c2c682b10b7071569b23ea21ed754"
+  },
+  {
+   "id": "C-I1.pce-core-yoy",
+   "module": "inflation",
+   "name": "Core PCE, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 3.261117,
+   "previous": {
+    "reference": "2026M09",
+    "value": 3.142429
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:35.272Z",
+   "observation_id": "1ce261eca16fac6daac98eef0416d8025182c9a8c45c7f7bc110648d317b9d36"
+  },
+  {
+   "id": "C-I1.cpi-core-mom",
+   "module": "inflation",
+   "name": "Core CPI, m/m",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 0.244778,
+   "previous": {
+    "reference": "2026M10",
+    "value": 0.296256
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-14T03:08:20.627Z",
+   "observation_id": "59bb0462c6566f8b21651a87abfa4c6c0fa817af2b08229b0b37045f9f86a306"
+  },
+  {
+   "id": "C-I3.median",
+   "module": "inflation",
+   "name": "Median CPI (ann.)",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 3.5,
+   "previous": {
+    "reference": "2026M10",
+    "value": 3.7
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T17:36:20.795Z",
+   "observation_id": "9fd925ccea7ccc55300667cdf522755ee82d3c782b3799f3a686457b127761a3"
+  },
+  {
+   "id": "C-I3.trim-pce-year",
+   "module": "inflation",
+   "name": "Trimmed-mean PCE, 12-mo",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 2.37,
+   "previous": {
+    "reference": "2026M09",
+    "value": 2.27
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:13.558Z",
+   "observation_id": "49ddb52d189a4c19d51441fd79c84d77d42dff239c3147d64c95fe6590d0fffb"
+  },
+  {
+   "id": "C-I5.ppi-final",
+   "module": "inflation",
+   "name": "PPI final demand",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 0.3,
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-09T21:13:06.789Z",
+   "observation_id": "eaefec46b2075b80071aa024089d832d8f55b7b6e75c8d03b08e47de699a5c43"
+  },
+  {
+   "id": "C-I6.sce-1y",
+   "module": "inflation",
+   "name": "1-yr inflation expectations (NY Fed)",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 3.489587,
+   "previous": {
+    "reference": "2026M10",
+    "value": 3.914411
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:47.818Z",
+   "observation_id": "1a7de78f466248b69d59dbf51ef4103c5c7bcd0aa36dcb1ccd5932ee4bb50efa"
+  },
+  {
+   "id": "C-I6.sce-3y",
+   "module": "inflation",
+   "name": "3-yr inflation expectations (NY Fed)",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 3.187809,
+   "previous": {
+    "reference": "2026M10",
+    "value": 3.288007
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:47.818Z",
+   "observation_id": "f20709ee4285f0d2c7ece7df1a54d9f1e5d698408bd3ed5c791f2a7441fb9878"
+  },
+  {
+   "id": "C-H2.pmms",
+   "module": "housing",
+   "name": "30-yr mortgage rate",
+   "unit": "percent",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-09",
+   "date": "2026-12-03",
+   "value": 7.23,
+   "previous": {
+    "reference": "2026-12-02",
+    "value": 7.21
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-11T02:42:33.200Z",
+   "observation_id": "522fc5edf0f103aa2c30c7cfa6a7f143516133783150ba503969e9162865a0bf"
+  },
+  {
+   "id": "C-H3.starts-total",
+   "module": "housing",
+   "name": "Housing starts",
+   "unit": "units_thousands",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 1309,
+   "previous": {
+    "reference": "2026M09",
+    "value": 1191
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:22.723Z",
+   "observation_id": "9ecafea07cf8fee721b4490dd58b04c7c3582831df4f637ce30f1c6286a50be7"
+  },
+  {
+   "id": "C-H3.permits-total",
+   "module": "housing",
+   "name": "Building permits",
+   "unit": "units_thousands",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 1297,
+   "previous": {
+    "reference": "2026M09",
+    "value": 1398
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:22.723Z",
+   "observation_id": "9b8c74006089926a6f8fab5be2cfe53c3b4b503b01e80424f77df78c8ee148a1"
+  },
+  {
+   "id": "C-H1.new-sales",
+   "module": "housing",
+   "name": "New home sales",
+   "unit": "homes_thousands",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 701,
+   "previous": {
+    "reference": "2026M09",
+    "value": 614
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:17.529Z",
+   "observation_id": "00d11aacee1c54dbf9453fe7021535a4866ddfa20a48a9923a26b839b6662b18"
+  },
+  {
+   "id": "C-H4.new-supply",
+   "module": "housing",
+   "name": "New home months supply",
+   "unit": "months",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 8,
+   "previous": {
+    "reference": "2026M09",
+    "value": 9.3
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:17.529Z",
+   "observation_id": "cf4b29bd4c413ba7507efc2662679ccb20b11e8cc0f82a07c32b52e9c8388968"
+  },
+  {
+   "id": "C-H5.fhfa",
+   "module": "housing",
+   "name": "FHFA house price index",
+   "unit": "index_Jan1991_100",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M09",
+   "date": "2026-09-01",
+   "value": 444.44,
+   "previous": {
+    "reference": "2026M08",
+    "value": 444.26
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:38:15.755Z",
+   "observation_id": "789f4e8bdb2e35f63e06d9748f66ed1bf5fb1f6d61024efe8bb1666c62ad9aa8"
+  },
+  {
+   "id": "C-H4.rental-vacancy",
+   "module": "housing",
+   "name": "Rental vacancy rate",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 7.6,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 7.3
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:38.294Z",
+   "observation_id": "f54e0fad32ccc84188daf247c4f2a5d847d383834befb42746b338e2f4cbc672"
+  },
+  {
+   "id": "C-C1.total-yoy",
+   "module": "consumer",
+   "name": "Real spending, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 2.50352,
+   "previous": {
+    "reference": "2026M09",
+    "value": 2.724974
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:25.467Z",
+   "observation_id": "e15d8ea82677ee51f749406926b318f3baa4ed8d9eac0370ea6765e8bb933499"
+  },
+  {
+   "id": "C-C1.total-mom",
+   "module": "consumer",
+   "name": "Real spending, m/m",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": -0.034212,
+   "previous": {
+    "reference": "2026M09",
+    "value": 0.112887
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:25.362Z",
+   "observation_id": "646c3d79667c225a25ebfb9d12621e204a8b9d7c3a261e9ff4774b3606427a33"
+  },
+  {
+   "id": "C-C1.retail-mom",
+   "module": "consumer",
+   "name": "Retail sales, m/m",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M09",
+   "date": "2026-09-01",
+   "value": 0.828492,
+   "previous": {
+    "reference": "2026M08",
+    "value": 1.450443
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:35.817Z",
+   "observation_id": "182f5cf20258131942445f4130e581822595ee41066f88a2d68126b92a597fe1"
+  },
+  {
+   "id": "C-C2.real-dpi-yoy",
+   "module": "consumer",
+   "name": "Real disposable income, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 1.606941,
+   "previous": {
+    "reference": "2026M09",
+    "value": 0.960642
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:38.611Z",
+   "observation_id": "ea4ea9ff5fe5e36c4a992cdf52b8752cdbe5b0ef9c03712c329b28f8bcc3b345"
+  },
+  {
+   "id": "C-C2.wages-yoy",
+   "module": "consumer",
+   "name": "Wages & salaries, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 4.075811,
+   "previous": {
+    "reference": "2026M09",
+    "value": 3.962735
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:39:39.078Z",
+   "observation_id": "296cfe61270486d75c8388e9a5b30a941e636405b356952b56f12005ee675f93"
+  },
+  {
+   "id": "C-C3.saving-rate",
+   "module": "consumer",
+   "name": "Personal saving rate",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 4.1,
+   "previous": {
+    "reference": "2026M09",
+    "value": 3.6
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T15:37:33.971Z",
+   "observation_id": "c65ac5a2d6c4cf2da987a9aab5c38aa48631663879ea8df66d79775b481d5f0f"
+  },
+  {
+   "id": "C-C5.spending",
+   "module": "consumer",
+   "name": "Expected spending growth",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 5.361924,
+   "previous": {
+    "reference": "2026M10",
+    "value": 5.285934
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:47.818Z",
+   "observation_id": "7e4c7f439ccb4224a2e6f2a50149d799f79012b59eb2b6070a47daa9c6759f53"
+  },
+  {
+   "id": "D-C6.hy",
+   "module": "credit",
+   "name": "High-yield spread (OAS)",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 3.76,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 3.65
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:42:29.763Z",
+   "observation_id": "68ab548a9ae7a16c8a2d3f3a091af6fddb4cce95cf336deb7e5f461c62b22b85"
+  },
+  {
+   "id": "D-C6.ig",
+   "module": "credit",
+   "name": "Investment-grade spread (OAS)",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 0.97,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 0.95
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:42:29.763Z",
+   "observation_id": "5476e0021e48ab02cc114b9fdf1069b634941038b5d961fed39d4b6781721e7b"
+  },
+  {
+   "id": "D-C1.bank-credit",
+   "module": "credit",
+   "name": "Bank credit",
+   "unit": "USD_billions",
+   "frequency": "weekly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-02",
+   "date": "2026-12-02",
+   "value": 20196.4,
+   "previous": {
+    "reference": "2026-11-25",
+    "value": 20204.1
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:54.427Z",
+   "observation_id": "db1a961ee621c9ad941fdb1d6843f8d417cd0bc18855eca228d199e80adce185"
+  },
+  {
+   "id": "D-C1.consumer-total",
+   "module": "credit",
+   "name": "Consumer credit",
+   "unit": "USD_billions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-10-31",
+   "date": "2026-10-31",
+   "value": 5224.4,
+   "previous": {
+    "reference": "2026-09-30",
+    "value": 5218.2
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:53.316Z",
+   "observation_id": "64d1065200bb8ab1f1d1111b0d6f3ef48c144b047176f105b055d4bd815dce03"
+  },
+  {
+   "id": "D-C2.ci-large",
+   "module": "credit",
+   "name": "C&I standards, large firms",
+   "unit": "net_percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q4",
+   "date": "2026-10-01",
+   "value": 1.7,
+   "previous": {
+    "reference": "2026Q3",
+    "value": 0
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:45.549Z",
+   "observation_id": "64090165ca17d8223318f5cb126cde2508b06939819f565bcb8abd19edb5dbd8"
+  },
+  {
+   "id": "D-C2.card",
+   "module": "credit",
+   "name": "Credit card standards",
+   "unit": "net_percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q4",
+   "date": "2026-10-01",
+   "value": 4,
+   "previous": {
+    "reference": "2026Q3",
+    "value": 6.7
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T15:38:45.549Z",
+   "observation_id": "1ac7099f899d7edb2284af1021a6cb3939d2d6a4a12aedc19fcc0b8a61948876"
+  },
+  {
+   "id": "D-C4.credit-card-delinquency",
+   "module": "credit",
+   "name": "Card delinquency rate",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-09-30",
+   "date": "2026-09-30",
+   "value": 2.83,
+   "previous": {
+    "reference": "2026-06-30",
+    "value": 2.85
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:51.781Z",
+   "observation_id": "0a027219715f528320686acddb4bbf381deff2cab0fad6cf6502fe42cb390009"
+  },
+  {
+   "id": "D-C4.mortgage-90",
+   "module": "credit",
+   "name": "Mortgages 90+ days late",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-09-30",
+   "date": "2026-09-30",
+   "value": 1.13,
+   "previous": {
+    "reference": "2026-06-30",
+    "value": 0.99
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-09T21:13:25.133Z",
+   "observation_id": "7add2a0f1d71cceec117dc33ff0b0a90625156b50898253d93ac275a9d42a952"
+  },
+  {
+   "id": "D-C5.total",
+   "module": "credit",
+   "name": "Household debt service ratio",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q2",
+   "date": "2026-04-01",
+   "value": 11.11,
+   "previous": {
+    "reference": "2026Q1",
+    "value": 11.16
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-14T03:03:49.042Z",
+   "observation_id": "187f19d72e53d94b0f265ab923f10fcd5f5f33c49344abc2d2fd8b682105c06f"
+  },
+  {
+   "id": "D-N1.nfci",
+   "module": "financial_conditions",
+   "name": "NFCI",
+   "unit": "standardized_index",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-04",
+   "date": "2026-11-28",
+   "value": -0.422,
+   "previous": {
+    "reference": "2026-11-27",
+    "value": -0.423
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:38:43.073Z",
+   "observation_id": "83f8425cc13221bcd42cb8edc06e38f16e7e78c2e8d1c2985e487cad59291820"
+  },
+  {
+   "id": "D-N1.anfci",
+   "module": "financial_conditions",
+   "name": "Adjusted NFCI",
+   "unit": "standardized_index",
+   "frequency": "weekly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-04",
+   "date": "2026-11-28",
+   "value": -0.455,
+   "previous": {
+    "reference": "2026-11-27",
+    "value": -0.456
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:38:43.073Z",
+   "observation_id": "ebd4e2d041185ada878d7184825d973b64eed596958e20a968bc42a006022cd3"
+  },
+  {
+   "id": "D-F5.deficit-12m-gdp",
+   "module": "fiscal",
+   "name": "Federal deficit, 12 months, % of GDP",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 6.579,
+   "previous": {
+    "reference": "2026M10",
+    "value": 6.55
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "D-F5.private-balance-gdp",
+   "module": "fiscal",
+   "name": "Private-sector surplus, 4 quarters, % of GDP",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q2",
+   "date": "2026-04-01",
+   "value": 4.18,
+   "previous": {
+    "reference": "2026Q1",
+    "value": 4.187
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "D-F5.interest-share",
+   "module": "fiscal",
+   "name": "Federal interest, % of revenue",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": true,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 21.795,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 21.161
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "D-F1.total-contribution",
+   "module": "fiscal",
+   "name": "Government, GDP contribution",
+   "unit": "percentage_points",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 0.97,
+   "previous": {
+    "reference": "2026Q2",
+    "value": -0.01
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-10T19:29:21.566Z",
+   "observation_id": "07ab8fc526fb17ce2c3807ef1ca7f3b23154f5df63ca78e379102da907ba4e57"
+  },
+  {
+   "id": "D-F2.receipts",
+   "module": "fiscal",
+   "name": "Federal receipts",
+   "unit": "USD_millions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 357099.467246,
+   "previous": {
+    "reference": "2026M10",
+    "value": 368940.118603
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T19:07:07.765Z",
+   "observation_id": "70306060084dbb1510b078c8350e36e4fdf1c0abf42fd6a436def9023a8b4e9b"
+  },
+  {
+   "id": "D-F2.outlays",
+   "module": "fiscal",
+   "name": "Federal outlays",
+   "unit": "USD_millions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 539677.165723,
+   "previous": {
+    "reference": "2026M10",
+    "value": 773003.66648
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T19:07:07.765Z",
+   "observation_id": "9a9c113820868f56e72cfdb164f6f0a0b5320851d67d86c1e08180c840124a91"
+  },
+  {
+   "id": "D-F4.gross-interest",
+   "module": "fiscal",
+   "name": "Interest on Treasury debt",
+   "unit": "USD_millions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 129743.755154,
+   "previous": {
+    "reference": "2026M10",
+    "value": 115461.243276
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-10T19:07:24.548Z",
+   "observation_id": "6d5c2c3939944a2ab74b131cb61b8ac0c4eb23eed9a7903340d8b8ed35b33c02"
+  },
+  {
+   "id": "D-F5.deficit-monthly",
+   "module": "fiscal",
+   "name": "Federal deficit, monthly",
+   "unit": "USD_millions",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": -182577.698477,
+   "previous": {
+    "reference": "2026M10",
+    "value": -404063.547878
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T11:38:00.976Z",
+   "observation_id": "b64144404a14f7f245a2efe601e44adff173751cb850cadf4fdf72166170f373"
+  },
+  {
+   "id": "D-L5.liquidity-index",
+   "module": "fiscal_liquidity",
+   "name": "Liquidity conditions index",
+   "unit": "standardized_index",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-09",
+   "date": "2026-12-09",
+   "value": -0.275,
+   "previous": {
+    "reference": "2026-12-02",
+    "value": -0.328
+   },
+   "seasonal_adjustment": "nsa"
+  },
+  {
+   "id": "D-L5.net-liquidity",
+   "module": "fiscal_liquidity",
+   "name": "US net liquidity",
+   "unit": "USD_millions",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-09",
+   "date": "2026-12-09",
+   "value": 5919801,
+   "previous": {
+    "reference": "2026-12-02",
+    "value": 5792232
+   },
+   "seasonal_adjustment": "nsa"
+  },
+  {
+   "id": "D-L1.assets",
+   "module": "fiscal_liquidity",
+   "name": "Fed total assets",
+   "unit": "USD_millions",
+   "frequency": "weekly",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-09",
+   "date": "2026-12-09",
+   "value": 6743107,
+   "previous": {
+    "reference": "2026-12-02",
+    "value": 6737773
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-14T03:03:26.283Z",
+   "observation_id": "34fc9c07946992418daf7490122d40971c167f8787d187c2442532187b72e104"
+  },
+  {
+   "id": "D-L1.reserves",
+   "module": "fiscal_liquidity",
+   "name": "Bank reserves",
+   "unit": "USD_millions",
+   "frequency": "weekly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-09",
+   "date": "2026-12-09",
+   "value": 3042910,
+   "previous": {
+    "reference": "2026-12-02",
+    "value": 2911233
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-14T03:03:26.283Z",
+   "observation_id": "7c8bace55ac9a3710721b91d3866da23cbd5c49a6bda0195e3529485057ad5ea"
+  },
+  {
+   "id": "D-L2.tga",
+   "module": "fiscal_liquidity",
+   "name": "Treasury General Account",
+   "unit": "USD_millions",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 805541,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 823025
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-11T21:18:34.792Z",
+   "observation_id": "abf1c1cfdc08a0be746ebc0ff1e9e55b433331c9acd84254550b1728e59a11c6"
+  },
+  {
+   "id": "D-L2.on-rrp",
+   "module": "fiscal_liquidity",
+   "name": "Overnight reverse repo",
+   "unit": "USD",
+   "frequency": "irregular",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 376000000,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 2645000000
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-11T18:21:27.155Z",
+   "observation_id": "6aceac4d7bb436c022082bd6e0b468ee09bb09ae7d9340f97500f08491db7838"
+  },
+  {
+   "id": "D-L4.effr",
+   "module": "fiscal_liquidity",
+   "name": "Effective fed funds rate",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 4.14,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 3.89
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:08:44.175Z",
+   "observation_id": "334d6ac6dfdb44965a35b320c8fc6f4de5647a9601e8050000e80f3b52741e90"
+  },
+  {
+   "id": "D-L4.sofr",
+   "module": "fiscal_liquidity",
+   "name": "SOFR",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 4.15,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 3.91
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:08:45.797Z",
+   "observation_id": "0edd493d39c41fa3ab7547fe3f217fc8eefdb6bed3e52edc65355650ba4e9667"
+  },
+  {
+   "id": "E-M3.sp500",
+   "module": "markets_cross_asset",
+   "name": "S&P 500",
+   "unit": "index_points",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 7066.17,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 7046.57
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:42:29.763Z",
+   "observation_id": "515db48d53563a1eb512d92c9a240b518737f165af1c389835963a56b7acc557"
+  },
+  {
+   "id": "E-M4.vix",
+   "module": "markets_cross_asset",
+   "name": "VIX",
+   "unit": "percent",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-10",
+   "date": "2026-12-10",
+   "value": 26.23,
+   "previous": {
+    "reference": "2026-12-09",
+    "value": 20.73
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-12T10:42:29.763Z",
+   "observation_id": "7b503364e7b32d2084e75c5f7583d1f4a99648a73079f333c2187aec9a1783a0"
+  },
+  {
+   "id": "E-G6.non-us-composite",
+   "module": "global_transmission",
+   "name": "Non-US leading indicator",
+   "unit": "index_trend_100",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 99.792,
+   "previous": {
+    "reference": "2026M09",
+    "value": 99.871
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G6.us-minus-non-us",
+   "module": "global_transmission",
+   "name": "US minus non-US leading indicator",
+   "unit": "index_points",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 1.165,
+   "previous": {
+    "reference": "2026M09",
+    "value": 1.06
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G6.cli-united-states",
+   "module": "global_transmission",
+   "name": "US leading indicator",
+   "unit": "index_trend_100",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 100.956547,
+   "previous": {
+    "reference": "2026M09",
+    "value": 100.931006
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-13T02:43:08.637Z",
+   "observation_id": "02f2160b6d38636ed9c16c273ad69001df3e6769fc0263ffd2973fb4c69e2af9"
+  },
+  {
+   "id": "E-G6.cli-china",
+   "module": "global_transmission",
+   "name": "China leading indicator",
+   "unit": "index_trend_100",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 97.130577,
+   "previous": {
+    "reference": "2026M09",
+    "value": 97.383521
+   },
+   "seasonal_adjustment": "sa",
+   "first_ingested_at": "2026-12-13T02:43:08.637Z",
+   "observation_id": "523de7c646f07b594ea499265fb3afbed0da2bb42b23d52fd8bf8958b3d25b01"
+  },
+  {
+   "id": "E-G7.foreign-gdp-yoy",
+   "module": "global_transmission",
+   "name": "Real GDP growth abroad, y/y",
+   "unit": "percent",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 1.244,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 1.12
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G7.us-minus-foreign-gdp",
+   "module": "global_transmission",
+   "name": "US minus foreign GDP growth",
+   "unit": "percentage_points",
+   "frequency": "quarterly",
+   "basic": false,
+   "available": true,
+   "reference": "2026Q3",
+   "date": "2026-07-01",
+   "value": 1.046,
+   "previous": {
+    "reference": "2026Q2",
+    "value": 1.071
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G7.copper",
+   "module": "global_transmission",
+   "name": "Copper price",
+   "unit": "USD_per_metric_ton",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 14507.973636,
+   "previous": {
+    "reference": "2026M09",
+    "value": 14473.055909
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:43:18.913Z",
+   "observation_id": "dbfc75a2a9dd036ab66b74913f00f5d68dcd5400998a1c6f3d1b784718a6ec8f"
+  },
+  {
+   "id": "E-G7.commodities",
+   "module": "global_transmission",
+   "name": "All commodities index",
+   "unit": "index_2016_100",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 224.909948,
+   "previous": {
+    "reference": "2026M09",
+    "value": 223.141434
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:43:18.913Z",
+   "observation_id": "bbc3c3119b409544fa23e4c477cbadbec45206027f1d549da1324d2c175c37eb"
+  },
+  {
+   "id": "E-G8.us-minus-germany-10y",
+   "module": "global_transmission",
+   "name": "US minus German 10-year yield",
+   "unit": "percentage_points",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 1.714,
+   "previous": {
+    "reference": "2026M09",
+    "value": 1.516
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G8.nikkei",
+   "module": "global_transmission",
+   "name": "Nikkei 225",
+   "unit": "index_points",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-11",
+   "date": "2026-12-11",
+   "value": 57564.61,
+   "previous": {
+    "reference": "2026-12-10",
+    "value": 59814.04
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:43:28.987Z",
+   "observation_id": "9c6ab58123a3794f94447f2d03641aa76e841deb7c402800f930d2f9aa0d6740"
+  },
+  {
+   "id": "E-G7.policy-uncertainty",
+   "module": "global_transmission",
+   "name": "Global policy uncertainty",
+   "unit": "index_1997_2015_100",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 308.144936,
+   "previous": {
+    "reference": "2026M10",
+    "value": 286.633145
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T02:43:23.590Z",
+   "observation_id": "e33f949d7ebe8edd913be872a5ec1250e5bc44eb70541d6017fbb3a1d85b2564"
+  },
+  {
+   "id": "E-G7.exports-partners-yoy",
+   "module": "global_transmission",
+   "name": "US exports to top partners, y/y",
+   "unit": "percent",
+   "frequency": "monthly",
+   "basic": false,
+   "available": true,
+   "reference": "2026M10",
+   "date": "2026-10-01",
+   "value": 14.674,
+   "previous": {
+    "reference": "2026M09",
+    "value": 13.138
+   },
+   "seasonal_adjustment": "sa"
+  },
+  {
+   "id": "E-G3.wti",
+   "module": "global_transmission",
+   "name": "WTI crude",
+   "unit": "USD_per_barrel",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-08",
+   "date": "2026-12-08",
+   "value": 84.21,
+   "previous": {
+    "reference": "2026-12-07",
+    "value": 83.58
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T11:36:36.640Z",
+   "observation_id": "f024bf06ab412acd5f921dcfce52e6a4fbb827f9a6c0741009cbcd267fed1f23"
+  },
+  {
+   "id": "E-G3.brent",
+   "module": "global_transmission",
+   "name": "Brent crude",
+   "unit": "USD_per_barrel",
+   "frequency": "daily",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-08",
+   "date": "2026-12-08",
+   "value": 101.36,
+   "previous": {
+    "reference": "2026-12-07",
+    "value": 95.19
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-11T17:17:51.862Z",
+   "observation_id": "13fd731c67b7be6c757d497bcb92cede2c20fe27ab8d63d0c7d85911140848f7"
+  },
+  {
+   "id": "E-G4.nominal",
+   "module": "global_transmission",
+   "name": "Broad dollar index",
+   "unit": "index_Jan2006_100",
+   "frequency": "daily",
+   "basic": true,
+   "available": true,
+   "reference": "2026-12-04",
+   "date": "2026-12-04",
+   "value": 124.5892,
+   "previous": {
+    "reference": "2026-12-03",
+    "value": 124.6154
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-13T14:11:07.906Z",
+   "observation_id": "a9bfccb4958e476e7a376185e6aebe8a1e8b1cc661b04b69e064ba57294930f3"
+  },
+  {
+   "id": "E-G2.gscpi",
+   "module": "global_transmission",
+   "name": "Supply chain pressure (GSCPI)",
+   "unit": "standardized_index",
+   "frequency": "monthly",
+   "basic": true,
+   "available": true,
+   "reference": "2026M11",
+   "date": "2026-11-01",
+   "value": 1.078671,
+   "previous": {
+    "reference": "2026M10",
+    "value": 1.242328
+   },
+   "seasonal_adjustment": "not_applicable",
+   "first_ingested_at": "2026-12-10T15:38:10.219Z",
+   "observation_id": "219fa9f6994b85395c60db7aa4fcdec2ada37dd0041eec2e17d33510766c60f7"
+  },
+  {
+   "id": "E-G3.inventory",
+   "module": "global_transmission",
+   "name": "US crude inventories",
+   "unit": "million_barrels",
+   "frequency": "weekly",
+   "basic": false,
+   "available": true,
+   "reference": "2026-12-04",
+   "date": "2026-12-04",
+   "value": 424.555,
+   "previous": {
+    "reference": "2026-11-27",
+    "value": 422.194
+   },
+   "seasonal_adjustment": "nsa",
+   "first_ingested_at": "2026-12-11T02:44:41.015Z",
+   "observation_id": "252f4ddb52edf0f26400b19001b813bb9fade55cd82ce78ed9d22c46040d2a01"
+  }
+ ]
+}
