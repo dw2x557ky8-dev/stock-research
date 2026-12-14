@@ -116,10 +116,17 @@ Rules:
 
 ## 5. Company page
 
-1. **Header**: name, ticker, CIK, sector (SIC and this app's sector), latest price and date, links to EDGAR.
-2. **Macro backdrop panel** (section 7).
-3. **Price history**: adjusted close, total return vs the S&P 500 from the
-   macro snapshot's last value (no separate index feed).
+Design: the macro dashboard's terminal look (near-black, monospace, amber section headings, green /
+amber / red for good / watch / bad, tiles with a tone bar), mobile first; on desktop, parts sit side
+by side. Charts use one framework (`site/chart.js`): time-series lines with optional dashed series
+and shaded band, 1Y / 5Y / 10Y tabs, a crosshair tooltip and a source-and-method footnote under every
+chart; plus sparklines for table rows.
+
+1. **Header**: ticker, name, price, day change, Fama-French sector (with SIC), latest 10-K/10-Q
+   filing date, links to EDGAR.
+2. **Price history** (`PX-1`): adjusted close with its 200-day average (mean of the last 200 daily
+   adjusted closes, computed in the build before downsampling), total returns.
+3. **Macro links**: the sector's linked modules (section 7).
 4. **Financials**: income statement, balance sheet, cash flow; annual and quarterly with TTM;
    margins, growth, leverage, share count. Each cell opens its fact (filing, concept, filed date).
 5. **Valuation** (`VAL-1`): market cap, EV, P/E, EV/EBIT, EV/sales, FCF yield, P/B, dividend yield,
@@ -169,7 +176,14 @@ Rules:
 
 ## 7. Macro backdrop panel
 
-One shared component, built only from the snapshot:
+**Ticker strip** (every page): one line at the top that scrolls slowly like a news ticker, showing
+every dashboard headline (`backdrop.strip`: module name, `status.label` in its tone, `direction.move`
+as ▲ ▼ ▶) and the snapshot's as-of time, which stays fixed. It pauses on hover, focus or tap;
+selecting it opens the full backdrop below it. With reduced motion turned on it does not scroll and
+can be swiped instead.
+
+**Panel**, one shared component, built only from the snapshot. On company and sector pages it shows
+only the sector's linked modules; the full version opens from the strip:
 
 - **Headlines**: recession risk and nominal spending vs 4.5% (`label`, `value`, `gap`, `direction`).
 - **Linked modules** for the page's sector: `status.label`, `tone`, `direction.label`, `explain`.
@@ -224,7 +238,7 @@ schema/        research-snapshot.schema.json, vendored macro-snapshot.schema.jso
 sources/       edgar.mjs, tiingo.mjs, macro.mjs   (acquire + validate, one per source)
 lib/           store, facts, valuation, sectors, provenance
 scripts/       run.mjs (acquire → compute → build), store-release.sh
-site/          static page templates (company, sector, index)
+site/          static pages (app.js, chart.js chart framework, styles.css terminal theme)
 test/          node --test, with small recorded fixtures (no network in tests)
 .github/workflows/daily.yml
 ```
