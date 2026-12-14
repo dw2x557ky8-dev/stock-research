@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Print the raw SEC company facts behind one line, next to what FM-2 built from them, to check a
+// Print the raw SEC company facts behind one line, next to what the concept map built from them, to check a
 // number against the filings.  node scripts/inspect.mjs TICKER LINE [since YYYY-MM-DD]
 // Env: SEC_USER_AGENT.
 import fs from 'node:fs';

@@ -123,3 +123,24 @@ code { color: var(--amber); }
   .top { padding-top: 12px; } main, .top { padding-left: 14px; padding-right: 14px; }
   .card .value { font-size: 16px; }
 }
+
+/* ---------- Part 1 ---------- */
+table.metrics tr.group td { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding-top: 14px; border-bottom-color: var(--rule); background: transparent; }
+.up { color: var(--text); } .down { color: var(--text); }
+.analyst { margin-top: 12px; max-width: 520px; }
+.analyst .bar { display: flex; height: 8px; margin: 8px 0 6px; background: var(--panel-2); }
+.analyst .bar i { display: block; height: 100%; }
+details.older { margin: 8px 0; }
+details.older summary { cursor: pointer; color: var(--text-2); font-size: 12px; }
+details.older summary:hover { color: var(--amber); }
+@media (max-width: 600px) {
+  table.metrics thead { display: none; }
+  table.metrics tr { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--border); padding: 6px 0; }
+  table.metrics td { border: 0; padding: 2px 4px; text-align: left; white-space: normal; }
+  table.metrics td:first-child { grid-column: 1 / -1; }
+  table.metrics td:nth-child(2) { font-weight: 700; }
+  table.metrics td:nth-child(3), table.metrics td:nth-child(5) { text-align: right; }
+  table.metrics td.spark { width: auto; min-width: 0; }
+  table.metrics td:last-child:empty { display: none; }
+  table.metrics tr.group { display: block; border: 0; }
+}

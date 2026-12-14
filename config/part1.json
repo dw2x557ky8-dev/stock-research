@@ -1,0 +1,257 @@
+{
+ "version": "P1-1",
+ "note": "Part 1 metrics (docs/ARCHITECTURE.md section 5a): which numbers, how each is built from the statements, the tab it appears on, and the fixed trend rule. A change to any of it is a new version.",
+ "quarters": 20,
+ "annual_years": 5,
+ "trend_rule": {
+  "version": "TR-1",
+  "compare": "average of the latest 4 quarters vs the same quarters a year earlier; a quarter missing in either year is left out of both",
+  "threshold_points": 1,
+  "threshold_relative_percent": 5,
+  "slope_window_quarters": 20,
+  "min_points": 8,
+  "min_pairs": 3,
+  "text": "Rising or falling when the change from the same quarters a year earlier (latest 4 quarters, at least 3 matched) is over 1 percentage point for margins and other percentages, or over 5% for amounts and ratios, AND the least-squares slope over the last 20 quarters points the same way; otherwise flat."
+ },
+ "tiers": [
+  "basic",
+  "advanced",
+  "all"
+ ],
+ "groups": {
+  "growth": "Growth",
+  "margins": "Margins",
+  "cash": "Cash and investment",
+  "balance": "Balance sheet",
+  "returns": "Returns",
+  "shareholders": "Shareholders"
+ },
+ "metrics": [
+  {
+   "id": "revenue",
+   "name": "Revenue",
+   "group": "growth",
+   "tier": "basic",
+   "build": {
+    "line": "revenue"
+   },
+   "show": "quarter",
+   "better": "up",
+   "cagr": "revenue"
+  },
+  {
+   "id": "operating_income",
+   "name": "Operating income",
+   "group": "growth",
+   "tier": "advanced",
+   "build": {
+    "line": "operating_income"
+   },
+   "show": "quarter",
+   "better": "up",
+   "cagr": "operating_income"
+  },
+  {
+   "id": "eps_diluted",
+   "name": "EPS (diluted)",
+   "group": "growth",
+   "tier": "basic",
+   "build": {
+    "line": "eps_diluted"
+   },
+   "show": "quarter",
+   "better": "up",
+   "cagr": "eps_diluted"
+  },
+  {
+   "id": "gross_margin",
+   "name": "Gross margin",
+   "group": "margins",
+   "tier": "advanced",
+   "build": {
+    "ratio": [
+     "gross_profit",
+     "revenue"
+    ],
+    "percent": true
+   },
+   "show": "quarter",
+   "better": "up"
+  },
+  {
+   "id": "operating_margin",
+   "name": "Operating margin",
+   "group": "margins",
+   "tier": "basic",
+   "build": {
+    "ratio": [
+     "operating_income",
+     "revenue"
+    ],
+    "percent": true
+   },
+   "show": "quarter",
+   "better": "up"
+  },
+  {
+   "id": "net_margin",
+   "name": "Net margin",
+   "group": "margins",
+   "tier": "advanced",
+   "build": {
+    "ratio": [
+     "net_income",
+     "revenue"
+    ],
+    "percent": true
+   },
+   "show": "quarter",
+   "better": "up"
+  },
+  {
+   "id": "operating_cash_flow",
+   "name": "Operating cash flow",
+   "group": "cash",
+   "tier": "advanced",
+   "build": {
+    "line": "operating_cash_flow"
+   },
+   "show": "ttm",
+   "better": "up"
+  },
+  {
+   "id": "capex",
+   "name": "Capital spending",
+   "group": "cash",
+   "tier": "advanced",
+   "build": {
+    "line": "capex"
+   },
+   "show": "ttm"
+  },
+  {
+   "id": "free_cash_flow",
+   "name": "Free cash flow",
+   "group": "cash",
+   "tier": "basic",
+   "build": {
+    "diff": [
+     "operating_cash_flow",
+     "capex"
+    ]
+   },
+   "show": "ttm",
+   "better": "up"
+  },
+  {
+   "id": "capex_to_revenue",
+   "name": "Capex as % of revenue",
+   "group": "cash",
+   "tier": "advanced",
+   "build": {
+    "ratio": [
+     "capex",
+     "revenue"
+    ],
+    "percent": true
+   },
+   "show": "ttm"
+  },
+  {
+   "id": "cash",
+   "name": "Cash",
+   "group": "balance",
+   "tier": "advanced",
+   "build": {
+    "instant": [
+     "cash"
+    ]
+   },
+   "show": "quarter"
+  },
+  {
+   "id": "debt",
+   "name": "Debt",
+   "group": "balance",
+   "tier": "advanced",
+   "build": {
+    "debt": true
+   },
+   "show": "quarter",
+   "better": "down"
+  },
+  {
+   "id": "debt_to_equity",
+   "name": "Debt / equity",
+   "group": "balance",
+   "tier": "basic",
+   "build": {
+    "debt_ratio": "equity"
+   },
+   "show": "quarter",
+   "better": "down"
+  },
+  {
+   "id": "interest_coverage",
+   "name": "Interest coverage",
+   "group": "balance",
+   "tier": "advanced",
+   "build": {
+    "ratio": [
+     "operating_income",
+     "interest_expense"
+    ]
+   },
+   "show": "ttm",
+   "better": "up"
+  },
+  {
+   "id": "roe",
+   "name": "Return on equity",
+   "group": "returns",
+   "tier": "advanced",
+   "annual": "roe",
+   "better": "up"
+  },
+  {
+   "id": "roic",
+   "name": "Return on invested capital",
+   "group": "returns",
+   "tier": "basic",
+   "annual": "roic",
+   "better": "up"
+  },
+  {
+   "id": "diluted_shares",
+   "name": "Diluted share count",
+   "group": "shareholders",
+   "tier": "advanced",
+   "build": {
+    "line": "diluted_shares"
+   },
+   "show": "quarter",
+   "better": "down",
+   "change5": "diluted_shares"
+  },
+  {
+   "id": "dividends_paid",
+   "name": "Dividends paid",
+   "group": "shareholders",
+   "tier": "all",
+   "build": {
+    "line": "dividends_paid"
+   },
+   "show": "ttm"
+  },
+  {
+   "id": "buybacks",
+   "name": "Buybacks",
+   "group": "shareholders",
+   "tier": "all",
+   "build": {
+    "line": "buybacks"
+   },
+   "show": "ttm"
+  }
+ ]
+}
