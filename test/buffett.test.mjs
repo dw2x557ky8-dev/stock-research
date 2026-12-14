@@ -77,6 +77,13 @@ test('value range: 10 years fading from company growth to the long-run rate, the
   assert.equal(v.margin_of_safety_price, Number((v.middle.per_share * 0.75).toFixed(2)));
   // A faster grower is worth more; the long-run rate is the same for everyone.
   assert.ok(run({cagr: 15}).value_range.middle.per_share > v.middle.per_share);
+  // Starting growth is capped at 15%: 60% history values the same as 15%.
+  const fast = run({cagr: 60});
+  assert.equal(fast.growth.value, 15);
+  assert.equal(fast.growth.company_value, 60);
+  assert.equal(fast.growth.capped, true);
+  assert.equal(r.growth.capped, false);
+  assert.equal(fast.value_range.middle.per_share, run({cagr: 15}).value_range.middle.per_share);
   assert.match(buffettChecks({statements: {lines: lines()}, part1: part1(), macro, valuation: {market_cap: {available: true, value: 1000}}, price: {available: true, close: 10, date: 'd'}}, cfg).value_range.reason, /long-run/i);
 });
 

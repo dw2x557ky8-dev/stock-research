@@ -250,7 +250,7 @@ check unavailable with its reason.
 - **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
 - **Value range** (`VAL-4.1`, 2026-12-14; replaced `VAL-4`'s 4.5% cap, which is the dashboard's
   nominal spending test, not a growth forecast): two stages. For 10 years owner earnings grow at a
-  rate that starts at the company's 5-year revenue growth (compound) and fades in a straight line
+  rate that starts at the company's 5-year revenue growth (compound), capped at 15% (Joshua, 2026-12-14), and fades in a straight line
   to the long-run rate by year 10; each year is discounted at r. After year 10 they grow at the
   long-run rate forever: year-10 owner earnings x (1 + long-run) / (r - long-run), discounted 10
   years. r = 10-year Treasury + 4, 5 or 6 points (high, middle and low value). Per share = equity

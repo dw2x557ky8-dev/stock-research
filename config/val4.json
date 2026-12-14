@@ -1,6 +1,6 @@
 {
  "version": "VAL-4.1",
- "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap.",
+ "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap; starting growth capped at 15% (Joshua, 2026-12-14).",
  "years": 5,
  "durability": {
   "roic_min_percent": 12,
@@ -21,8 +21,9 @@
   },
   "model": "sum of 10 years of owner earnings growing as above, each discounted at r, plus a final value of year-10 owner earnings x (1 + long-run rate) / (r - long-run rate), discounted 10 years",
   "min_spread_points": 1,
+  "start_growth_cap_percent": 15,
   "margin_of_safety_percent": 25,
-  "growth": "two stages: for 10 years, growth fades in a straight line from the company's 5-year revenue growth (compound, per year) to the long-run rate; after that, the long-run rate forever"
+  "growth": "two stages: for 10 years, growth fades in a straight line from the company's 5-year revenue growth (compound, per year, capped at 15%) to the long-run rate; after that, the long-run rate forever"
  },
  "verdict": {
   "text": "Price at or below the middle value less the margin of safety: at a discount. Above that but within the high value: fair. Above the high value: expensive. Durable when all three durability checks pass. Words: 'quality at a discount', 'quality, fairly priced', 'quality, but expensive'; for a company that fails a durability check the price word is followed by 'not durable'; when a check cannot be made, 'durability not determined'. 'Not enough history' when owner earnings, 5 years of revenue or the long-run rate are not available; 'cannot be valued' when owner earnings are zero or negative."
