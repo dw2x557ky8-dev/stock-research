@@ -28,6 +28,10 @@
     {
       "ticker": "ORCL",
       "added": "2026-12-14"
+    },
+    {
+      "ticker": "NVDA",
+      "added": "2026-12-14"
     }
   ]
 }
