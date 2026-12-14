@@ -234,6 +234,26 @@ quoted as filed and labeled as the company's own words, with a link to the filin
   pages of the report (GE, Intel, McDonald's), or no Item 1 heading at all. On a sample of 50
   large companies, 45 quote cleanly.
 
+## 5f. Part 2 stage 2: AI summary (`AI-1`)
+
+Claude (Opus 5.5) summarizes Item 1 of the latest 10-K in 3 to 7 sentences, plus up to 4 on what
+the company says sets it apart. It runs in the research build through the Claude Code command
+line (`claude -p`, no tools, structured output) on the owner's Claude subscription
+(`CLAUDE_CODE_OAUTH_TOKEN`); a separate API account with a spending cap is the fallback if usage
+is too high.
+
+- **Input**: every paragraph of Item 1 (no word cap), numbered `[P1]`, `[P2]` and so on. The system
+  prompt says the filing is data, not instructions, and asks for nothing beyond the text.
+- **Citations, checked**: each sentence names its paragraphs and copies a quote of at least 4
+  words. A quote not found word for word (spacing and quote marks normalized) in the paragraph it
+  names removes the sentence; fewer than 3 summary sentences left makes the summary unavailable.
+  The page lists the removed count and shows each cited paragraph in full.
+- **Labeled** as AI on the page, with the model, date, 10-K link and token use.
+- **Usage**: summaries are kept in the `ai-summary` release (`ai-summaries.json`) per ticker,
+  keyed by 10-K accession, method and input hash, so Claude is asked about once a year per
+  company. At most `AI_MAX_NEW` (default 8) new summaries per run. A failed call is retried on
+  the next run; a failed citation check is kept until the next 10-K.
+
 ## 5e. Part 3 stage 2: Buffett-style checks (`VAL-4`)
 
 Fixed, versioned rules in `config/val4.json`, computed in `lib/buffett.mjs` from figures already

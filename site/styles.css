@@ -159,3 +159,8 @@ blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }
 .key.mid { background: var(--series-1); } .key.mos { background: var(--good); } .key.price { background: var(--text); height: 3px; }
 .card.verdict { margin-bottom: 14px; }
 table.checks4 td:first-child { max-width: 420px; }
+/* AI-1 summary: labeled as AI, each sentence followed by links to the 10-K paragraphs it cites */
+.tag.ai-tag { display: inline-block; font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid var(--amber); color: var(--amber); vertical-align: middle; }
+ul.ai { margin: 4px 0 10px; padding-left: 18px; } ul.ai li { margin: 4px 0; line-height: 1.5; }
+a.cite { font-size: 11px; color: var(--amber); margin-left: 4px; text-decoration: none; border-bottom: 1px dotted var(--amber); }
+blockquote.quote10k.hit { border-left-color: var(--amber); background: var(--band); }
