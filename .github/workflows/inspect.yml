@@ -29,5 +29,5 @@ jobs:
           rm -rf tmp && mkdir tmp && cp -r dist tmp/dist
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tmp && git commit -m "Inspect output" && git push origin HEAD:claude/project-thread-3hd8ei
-# val4 run 1
+          git add -f tmp && git commit -m "Inspect output" && git push origin HEAD:claude/project-thread-3hd8ei
+# val4 run 2

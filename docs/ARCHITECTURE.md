@@ -234,6 +234,35 @@ quoted as filed and labeled as the company's own words, with a link to the filin
   pages of the report (GE, Intel, McDonald's), or no Item 1 heading at all. On a sample of 50
   large companies, 45 quote cleanly.
 
+## 5e. Part 3 stage 2: Buffett-style checks (`VAL-4`)
+
+Fixed, versioned rules in `config/val4.json`, computed in `lib/buffett.mjs` from figures already
+built and checked (statements, Part 1, `VAL-1`, the macro snapshot). Any missing input makes that
+check unavailable with its reason.
+
+- **Durability**, three checks: return on invested capital above 12% in at least 4 of the last 5
+  fiscal years; gross margin within 5 percentage points from lowest to highest of the last 5 fiscal
+  years; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
+  all three pass, not durable when any fails, otherwise not determined.
+- **Owner earnings** (TTM): net income + depreciation and amortization - all capital spending. The
+  plan's "maintenance capex = depreciation" would make this equal net income, so every dollar of
+  capex is counted as upkeep instead (conservative; the choice is in the config).
+- **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
+- **Value range**: owner earnings x (1 + g) / (r - g). g = the lower of 5-year revenue growth
+  (compound) and the 4.5% nominal spending target. r = 10-year Treasury + 4, 5 or 6 points (high,
+  middle and low value). Per share = equity value x price / market cap. Refused when r - g is under
+  1 point or owner earnings are not positive. Margin-of-safety mark = middle value less 25%. No
+  price targets.
+- **Verdict words**: at or below the margin-of-safety mark "at a discount", up to the high value
+  "fair", above it "expensive"; with durability: "quality at a discount", "quality, fairly priced",
+  "quality, but expensive", or the price word with "not durable" / "durability not determined".
+  "Not enough history" without owner earnings or 5 years of revenue; "cannot be valued" when
+  owner earnings are zero or negative.
+- **Macro tie-ins** in this stage: the discount rate (10y) and the growth cap (4.5%). Nominal GDP
+  growth is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
+  against nominal GDP) and balance-sheet rate exposure need history the snapshot does not carry
+  (it holds latest values only) and are a later step.
+
 
 
 - **Sectors** (`SM-2`): the Fama-French 12 industries. A company's sector comes only from the SIC
