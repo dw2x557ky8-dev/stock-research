@@ -305,6 +305,21 @@ function rangeBar(v) {
       <div class="card"><div class="label">Buy-below mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
       <div class="card"><div class="label">Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
 }
+// How owner earnings are built: each step with its figure, so the growth-spending estimate is visible.
+function oeSteps(oe) {
+  if (!oe?.available) return '';
+  const $ = v => val({available: true, value: v, unit: 'USD'}), get = n => oe.inputs.find(i => i.name.startsWith(n))?.value;
+  const s = oe.capex_split, rows = [['Net income', '', $(get('net income'))], ['+ Depreciation and amortization', 'non-cash cost added back', $(get('depreciation'))],
+    ['− All capital spending', '', $(get('capital spending'))]];
+  if (s.available) {
+    const ratio = (s.ratio * 100).toFixed(1), years = s.inputs.filter(i => i.name.startsWith('net PP&E')).length;
+    rows.push(['+ Spending to grow, left out', s.case === 'normal'
+      ? `${ratio}% (plant per dollar of sales, ${years}-year average) × ${$(s.sales_rise)} rise in sales`
+      : `${ratio}% plant per dollar of sales; ${esc(s.case)}`, $(s.growth_capex)]);
+  } else rows.push(['+ Spending to grow, left out', `not estimated: ${esc(s.reason)}`, $(0)]);
+  rows.push(['= Owner earnings', s.available ? `with all capital spending counted it would be ${$(oe.all_capex_value)}` : '', $(oe.value)]);
+  return `<div class="scroll"><table class="metrics oe-steps"><tbody>${rows.map(([a, b, c], i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><td>${a}${b ? `<div class="small muted">${b}</div>` : ''}</td><td class="num">${c}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function checksPart(k) {
   if (!k) return '';
   const d = k.durability, v = k.value_range, w = k.verdict, m = k.macro;
@@ -324,7 +339,8 @@ function checksPart(k) {
       ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
     <h3>Price vs. estimated worth</h3>
     <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
-    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after paying for all investment</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
+    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after the spending needed to keep the business as it is</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
+    <details class="oe-how"><summary class="small">How owner earnings are worked out</summary>${oeSteps(k.owner_earnings)}</details>
     ${v.available ? `<div style="margin-top:10px">${rangeBar(v)}</div>` : `<p class="muted">Value range: ${esc(v.reason)}</p>`}
     <p class="foot">${esc(k.method)}. Owner earnings: ${esc(k.owner_earnings_text)}. Value: ${esc(k.rules.model)}; ${esc(k.rules.discount)} (4 to 6 points); g = ${esc(k.rules.growth)}. Per-share values scale equity value by today's price over market cap. This is a range, not a price target. ${esc(k.rules.verdict)}</p>
     <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;

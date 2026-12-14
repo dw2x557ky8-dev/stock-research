@@ -1,6 +1,6 @@
 {
- "version": "VAL-4.1",
- "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap; starting growth capped at 15% (Joshua, 2026-12-14).",
+ "version": "VAL-4.2",
+ "note": "Part 3 stage 2: Buffett-style checks (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-4.1 (2026-12-14): two-stage growth replaces the 4.5% cap; starting growth capped at 15% (Joshua, 2026-12-14). VAL-4.2 (2026-12-14): owner earnings subtract maintenance capex only (Greenwald), not all capex (Joshua).",
  "years": 5,
  "durability": {
   "roic_min_percent": 12,
@@ -9,8 +9,9 @@
   "debt_max_years_of_fcf": 3
  },
  "owner_earnings": {
-  "formula": "net_income + depreciation_and_amortization - capex",
-  "text": "Net income plus depreciation and amortization, minus all capital spending (every dollar of capex counted as upkeep, the conservative reading), trailing twelve months"
+  "formula": "net_income + depreciation_and_amortization - maintenance_capex; maintenance_capex = capex - growth_capex; growth_capex = average(net PP&E / revenue, last 5 fiscal years) x rise in revenue over the trailing twelve months",
+  "ppe_years_needed": 3,
+  "text": "Net income plus depreciation and amortization, minus the capital spending needed to keep the business as it is (Greenwald's method: spending to grow is estimated as the plant the company usually needs per dollar of sales times this year's rise in sales, and left out), trailing twelve months. Sales flat or down: all capital spending counts as upkeep. Growth estimate above all capital spending: upkeep is zero. Plant not filed for 3 of 5 years: all capital spending counts as upkeep"
  },
  "value": {
   "discount": "10-year Treasury from the macro snapshot plus a fixed premium",

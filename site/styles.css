@@ -212,3 +212,9 @@ details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > sum
 .pz-ticks { position: relative; height: 16px; font-size: 10px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .pz-ticks span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; } .pz-ticks span.hide { display: none; }
 .pz-key { margin-top: 4px; } .sw.worth { display: inline-block; width: 14px; height: 8px; border: 1px solid var(--series-1); margin-right: 6px; vertical-align: middle; }
+
+/* Owner earnings steps (VAL-4.2) */
+.oe-how { margin-top: 8px; }
+.oe-how summary { cursor: pointer; color: var(--text-2); }
+table.oe-steps td.num { text-align: right; white-space: nowrap; }
+table.oe-steps tr.total td { border-top: 1px solid currentColor; font-weight: 600; }
