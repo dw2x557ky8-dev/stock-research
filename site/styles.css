@@ -201,3 +201,4 @@ td.spark { width: 150px; min-width: 150px; }
   table.checks4 tr { grid-template-columns: auto 1fr; gap: 0 10px; }
   table.metrics.checks4 td { text-align: left; }
 }
+details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > summary h2 { margin-bottom: 0; }
