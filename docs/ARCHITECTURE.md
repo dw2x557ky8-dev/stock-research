@@ -234,6 +234,35 @@ quoted as filed and labeled as the company's own words, with a link to the filin
   pages of the report (GE, Intel, McDonald's), or no Item 1 heading at all. On a sample of 50
   large companies, 45 quote cleanly.
 
+## 5f. Part 2 stage 2: Claude's summary (`AI-2`)
+
+Who the company is and what it does comes from the filed description (`DESC-1`, Item 1 quoted).
+Claude (Opus 5.5) adds a short, dense read in three fields: what sets it apart (up to 3 points),
+main risks (up to 4, from Item 1A) and what changed since last year's 10-K (up to 4). Each point
+aims for about 20 words. It runs in the research build through the Claude Code command line
+(`claude -p`, no tools, structured output) on the owner's Claude subscription
+(`CLAUDE_CODE_OAUTH_TOKEN`); a separate API account with a spending cap is the fallback if usage
+is too high. Code in `lib/summary.mjs`.
+
+- **Input**: every paragraph of Items 1 and 1A of the latest 10-K, numbered `B#` and `R#`, plus
+  the paragraphs of last year's Items 1 and 1A that no longer appear (`X#`). The code, not the
+  AI, marks paragraphs that are new since last year (`NEW`, by word overlap under 60%). The system
+  prompt says the filing is data, not instructions, and asks for nothing beyond the text.
+- **Citations, checked**: each point names its paragraphs and copies a quote of at least 4 words.
+  A point is dropped if a quote is not found word for word (spacing and quote marks normalized)
+  in the paragraph it names, if it cites a paragraph its field may not use ("what changed" may
+  cite only `NEW` and `X` paragraphs, risks only `R`), if it runs past 35 words, or if it reads as
+  advice or a verdict. The page lists dropped points with the reason and shows each cited
+  paragraph in full.
+- **Labeled** as AI on the page, with the model, date, both 10-K links and token use. No ratings
+  or valuation.
+- **Page**: Part 2 shows the company description and Claude's summary as two sections that open
+  and close separately (both start open).
+- **Usage**: about 33k to 56k tokens in and 1.5k out per company (12 s), measured 2026-12-15.
+  Summaries are kept in the `ai-summary` release (`ai-summaries.json`) per ticker, keyed by 10-K
+  accession and method, so Claude is asked about once a year per company. At most `AI_MAX_NEW`
+  (default 8) new summaries per run. A failed call is retried on the next run.
+
 ## 5e. Part 3 stage 2: Buffett-style checks (`VAL-4`)
 
 Fixed, versioned rules in `config/val4.json`, computed in `lib/buffett.mjs` from figures already

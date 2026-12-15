@@ -131,6 +131,12 @@ table.metrics tr.group td { color: var(--amber); font-size: 11px; text-transform
 .analyst .bar { display: flex; height: 8px; margin: 8px 0 6px; background: var(--panel-2); }
 .analyst .bar i { display: block; height: 100%; }
 details.older { margin: 8px 0; }
+details.sub { margin: 14px 0 6px; }
+details.sub > summary { list-style: none; cursor: pointer; }
+details.sub > summary::-webkit-details-marker { display: none; }
+details.sub > summary h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+details.sub > summary h3::before { content: "▾"; color: var(--amber); font-size: 11px; width: 10px; }
+details.sub:not([open]) > summary h3::before { content: "▸"; }
 details.older summary { cursor: pointer; color: var(--text-2); font-size: 12px; }
 details.older summary:hover { color: var(--amber); }
 @media (max-width: 600px) {
@@ -159,6 +165,12 @@ blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }
 .key.mid { background: var(--series-1); } .key.mos { background: var(--good); } .key.price { background: var(--text); height: 3px; }
 .card.verdict { margin-bottom: 14px; }
 table.checks4 td:first-child { max-width: 420px; }
+/* AI-1 summary: labeled as AI, each sentence followed by links to the 10-K paragraphs it cites */
+.tag.ai-tag { display: inline-block; font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid var(--amber); color: var(--amber); vertical-align: middle; }
+ul.ai { margin: 4px 0 10px; padding-left: 18px; } ul.ai li { margin: 4px 0; line-height: 1.5; }
+a.cite { font-size: 11px; color: var(--amber); margin-left: 4px; text-decoration: none; border-bottom: 1px dotted var(--amber); }
+blockquote.quote10k.hit { border-left-color: var(--amber); background: var(--band); }
+
 /* ---------- Design feedback 2026-12-14 ---------- */
 /* Parts 1 to 3 collapse; the title is the toggle. */
 details.part > summary { list-style: none; cursor: pointer; }
@@ -196,6 +208,8 @@ td.spark { width: 150px; min-width: 150px; }
   table.metrics.checks4 td { text-align: left; }
 }
 details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > summary h2 { margin-bottom: 0; }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
+.ai-field .label { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
 
 /* Price scale (replaces the floating marks): verdict zones, the worth range and a price pin. */
 .pscale { position: relative; padding: 26px 0 4px; margin: 6px 0 4px; }

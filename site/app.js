@@ -252,8 +252,38 @@ function part2(d) {
     ? `<blockquote class="quote10k">${i.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}${i.complete ? '' : '<p class="muted">[…]</p>'}</blockquote>
       <p class="foot">${esc(d.method)}: ${esc(i.label)}. ${esc(i.heading)}, ${filed}. Quoted: the first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words; the rest is in the filing.</p>`
     : `<p class="muted">10-K description: ${esc(i?.reason ?? 'not available')}${filed ? ` (${filed})` : ''}</p>`;
-  return `<div class="grid facts">${facts}</div><h3>In its own words</h3>${quote}`;
+  // Two sections that open and close on their own: the filed description, then Claude's short read.
+  const sub = (title, body) => `<details class="sub" open><summary><h3>${title}</h3></summary>${body}</details>`;
+  return `<div class="grid facts">${facts}</div>${sub('Company description <span class="muted small">(from the 10-K)</span>', quote)}${aiSummary(d.ai_summary, sub)}`;
 }
+
+// Part 2 stage 2 (AI-2): Claude's short read of the 10-K (edge, risks, changes); every item cites the filing
+// paragraphs it quotes, and the cited passages are shown below word for word.
+function aiSummary(a, sub) {
+  if (!a) return '';
+  const title = 'Claude\'s summary <span class="tag ai-tag">AI</span>';
+  if (!a.available) return sub(title, `<p class="muted small">${esc(a.reason)}</p>`);
+  const id = `ai${++factId}`;
+  const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${esc(c.id)}" title="${esc(`"${c.quote}"`)}">${esc(c.id)}</a>`).join('');
+  const field = f => `<div class="ai-field"><div class="label">${esc(f.title)}</div>${f.items.length
+    ? `<ul class="ai">${f.items.map(x => `<li>${esc(x.text)} ${cites(x)}</li>`).join('')}</ul>` : `<p class="muted small">${esc(f.note)}</p>`}</div>`;
+  const src = a.source, prior = a.prior_source, u = a.usage;
+  const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.form)} filed ${esc(s.filed)}</a>`;
+  const where = p => p.removed ? 'last year\'s 10-K, no longer in the latest' : `${p.section === '1A' ? 'Item 1A. Risk Factors' : 'Item 1. Business'}${p.new ? ', new this year' : ''}`;
+  return sub(title, `<div class="ai-grid">${a.fields.map(field).join('')}</div>
+    <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.passages.length})</summary>
+      ${a.passages.map(p => `<blockquote class="quote10k" data-p="${esc(p.id)}"><p><b>${esc(p.id)}</b> <span class="muted small">${esc(where(p))}</span><br>${esc(p.text)}</p></blockquote>`).join('')}</details>
+    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? link(src) : 'the 10-K'}${prior ? `, compared with ${link(prior)}` : ''}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} item${a.removed.length > 1 ? 's' : ''} dropped by the quote check: ${a.removed.map(r => `${esc(r.field)} (${esc(r.reason)})`).join('; ')}.` : ''}</p>`);
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('a.cite'); if (!c) return;
+  e.preventDefault();
+  const box = document.getElementById(c.dataset.ai); if (!box) return;
+  box.open = true;
+  const q = box.querySelector(`blockquote[data-p="${c.dataset.p}"]`);
+  box.querySelectorAll('blockquote').forEach(b => b.classList.toggle('hit', b === q));
+  q?.scrollIntoView({behavior: 'smooth', block: 'center'});
+});
 
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
@@ -408,7 +438,7 @@ async function company(t) {
       ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
       ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
-    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')})</span></h2></summary>${part2(c.part2)}</details>
+    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
     <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
     <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
     <h2>Data checks</h2>
