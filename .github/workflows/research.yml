@@ -1,28 +1,35 @@
 name: Research build
-run-name: ${{ inputs.ticker && format('lookup {0}', inputs.ticker) || 'daily build' }}
+run-name: ${{ (github.event.schedule == '50 21 * * 1-5' || inputs.sp500) && 'S&P 500 batch' || inputs.ticker && format('lookup {0}', inputs.ticker) || 'daily build' }}
 
 # Daily after the US close (18:45 New York in winter, 19:45 in summer), and on demand from the
 # site's lookup box (functions/api/lookup.js dispatches this workflow with a ticker).
+# The S&P 500 batch (VAL-3) runs here too, at 21:50 UTC: GitHub never registered a separate
+# sp500.yml, so its schedule lives in this already-registered workflow as a second job.
 on:
   schedule:
-    - cron: '45 23 * * 1-5'
+    - cron: '50 21 * * 1-5'   # S&P 500 batch
+    - cron: '45 23 * * 1-5'   # research build
   workflow_dispatch:
     inputs:
       ticker:
         description: Ticker to add and research (leave empty to rebuild the tracked list)
         type: string
         default: ''
-
-# One build at a time; a lookup waits for a running build rather than cancelling it.
-concurrency:
-  group: research-build
-  cancel-in-progress: false
+      sp500:
+        description: Run the S&P 500 batch instead of the build
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # commit the tracked list, publish research-snapshot release assets
 
 jobs:
   build:
+    if: github.event.schedule != '50 21 * * 1-5' && !inputs.sp500
+    # One build at a time; a lookup waits for a running build rather than cancelling it.
+    concurrency:
+      group: research-build
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -110,3 +117,36 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true
+
+  # Nightly after the US close, before the research build (23:45 UTC) reads it: S&P 500 and
+  # Fama-French sector P/E (VAL-3) from the SPY holdings, SEC company facts and Finnhub quotes.
+  sp500:
+    if: github.event.schedule == '50 21 * * 1-5' || inputs.sp500
+    concurrency:
+      group: sp500-batch
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test
+        run: npm test
+      - name: Last night's history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download sp500-pe -R "${{ github.repository }}" -p sp500-history.json -D prev || echo "No history yet; starting it tonight."
+      - name: Batch
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+        run: node scripts/sp500.mjs --out sp500 --history prev/sp500-history.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/publish-sp500.sh sp500
