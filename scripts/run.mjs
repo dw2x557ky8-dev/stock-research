@@ -79,7 +79,7 @@ async function main() {
   log(macro.available ? `Macro snapshot ${macro.provenance.asset} (${macro.provenance.sha256.slice(0, 12)})` : `Macro snapshot unavailable: ${macro.reason}`);
 
   const companies = [], failed = [];
-  let tickers = {};
+  let tickers = {}, lookupFailed;
   if (fixture) {
     const facts = readJson('test/fixtures/companyfacts-synthetic.json');
     const rows = synthPrices();
@@ -91,7 +91,7 @@ async function main() {
     const add = opt('--add');
     if (add) {
       const r = resolveCompany(tickers, add);
-      if (!r.available) { log(`Lookup "${add}": ${r.reason}`); writeJson(path.join(out, 'data/lookup-failed.json'), {query: add, ...r, at: new Date().toISOString()}); }
+      if (!r.available) { log(`Lookup "${add}": ${r.reason}`); lookupFailed = {query: add, reason: r.reason, at: new Date().toISOString()}; }
       else if (!coverage.companies.some(c => c.ticker === r.ticker)) {
         coverage.companies.push({ticker: r.ticker, added: new Date().toISOString().slice(0, 10)});
         fs.writeFileSync(coverageFile, JSON.stringify(coverage, null, 2) + '\n');
@@ -151,7 +151,8 @@ async function main() {
       index: sp500.latest.index, sectors: sp500.latest.sectors.map(x => ({id: x.id, ff: x.ff, code: x.code, name: x.name, available: x.available, value: x.value, reason: x.reason, coverage: x.coverage})), excluded: sp500.latest.excluded} : {available: false, reason: sp500.reason},
     companies: [...companies.map(c => ({ticker: c.ticker, name: c.name, sector: c.sector, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, return_1y: c.returns['1y']})),
       ...failed.map(f => ({ticker: f.ticker, available: false, reason: f.reason}))],
-    sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members}))});
+    sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members})),
+    ...(lookupFailed ? {lookup_failed: lookupFailed} : {})});
   if (!fixture) writeJson(path.join(out, 'ai-summaries.json'), aiCache);
   writeJson(path.join(out, 'data/tickers.json'), Object.values(tickers).map(t => [normalizeTicker(t.ticker), t.title]));
   log(`Built ${companies.length} companies (${failed.length} failed) into ${out}`);

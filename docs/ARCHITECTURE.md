@@ -58,6 +58,12 @@ A lookup box on every page takes a ticker or company name:
    ticker, the same way the dashboard's scheduler Worker starts its builds) and shows "building,
    about 2 to 3 minutes". The workflow runs the normal pipeline for that one company, adds it to the
    tracked list, and deploys the site; the waiting page then reloads into the company page.
+4. The work runs on GitHub Actions, so it finishes whether or not the page stays open. The page only
+   watches: `GET /api/lookup?ticker=` reads the run's state (queued, running, done, failed) from
+   GitHub, the page checks again as soon as it is shown, and a failed run gets a Try again button.
+   `POST` does not start a second run while one for the same ticker is queued or running (every run
+   re-reads all tracked companies' prices, so duplicates use up the free Tiingo allowance).
+   The site ships a `404.html` so a missing data file is a real 404, not the app page.
 
 Why not compute in the Worker directly: a large company's EDGAR facts file is several MB of JSON,
 which needs more CPU time than the free Workers plan allows, and it would mean a second copy of the
