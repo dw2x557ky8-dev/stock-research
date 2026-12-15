@@ -1,0 +1,298 @@
+{
+ "method": "AI-2",
+ "accession": "0001193125-26-083899",
+ "prior_accession": "0000950170-25-025210",
+ "input_sha256": "84760af7a55795548ebfc0a65f47f79ea3bc04d8f4d91227ec22d81e6e502931",
+ "generated_at": "2026-12-15T02:00:12.776Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 9,
+  "removed_paragraphs": 5
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 50109,
+  "output_tokens": 1584,
+  "cost_usd_equivalent": 0.41997819999999997,
+  "duration_ms": 12095
+ },
+ "fields": [
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "Insurers carry about $333 billion of statutory surplus and are rated AA+ by S&P and A++ by A.M. Best, which sets them apart from competitors.",
+     "cites": [
+      {
+       "id": "B14",
+       "quote": "maintain capital strength at exceptionally high levels, which differentiates them from their competitors"
+      },
+      {
+       "id": "B14",
+       "quote": "approximately $333 billion at December 31, 2025"
+      }
+     ]
+    },
+    {
+     "text": "Float grew from about $138 billion (2020) to about $176 billion (2025); portfolios hold far more equities than is customary for insurers.",
+     "cites": [
+      {
+       "id": "B48",
+       "quote": "float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025"
+      }
+     ]
+    },
+    {
+     "text": "Leading market shares: GEICO is third in auto at about 11.6%, Forest River holds about 36% of RVs, Duracell about 32% of global alkaline batteries.",
+     "cites": [
+      {
+       "id": "B23",
+       "quote": "GEICO’s market share being the third largest at approximately 11.6%"
+      },
+      {
+       "id": "B160",
+       "quote": "Forest River held a market share of approximately 36%"
+      },
+      {
+       "id": "B166",
+       "quote": "32% market share of the global alkaline battery market in 2025"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Equity holdings are concentrated in a few issuers; a sharp drop would cut shareholders' equity, insurer statutory surplus, ratings and capacity to write business.",
+     "cites": [
+      {
+       "id": "R14",
+       "quote": "concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers"
+      },
+      {
+       "id": "R15",
+       "quote": "adverse effect on our claims-paying ability ratings and our ability to write new insurance business"
+      }
+     ]
+    },
+    {
+     "text": "Berkshire accepts outsized catastrophe exposure, capping single-event pre-tax losses at $15 billion; $151.8 billion of P&C loss reserves face social inflation and litigation funding.",
+     "cites": [
+      {
+       "id": "R27",
+       "quote": "might aggregate in excess of $15 billion"
+      },
+      {
+       "id": "R29",
+       "quote": "($151.8 billion at December 31, 2025)"
+      }
+     ]
+    },
+    {
+     "text": "Leadership transition: Greg Abel became CEO on January 1, 2026, replacing Buffett, and is now responsible for major capital allocation decisions.",
+     "cites": [
+      {
+       "id": "R10",
+       "quote": "appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026"
+      }
+     ]
+    },
+    {
+     "text": "BHE faces wildfire losses and litigation and may not recover costs through rates; BNSF is exposed to declining coal volumes and hazardous-materials releases.",
+     "cites": [
+      {
+       "id": "R35",
+       "quote": "exposed to losses arising from wildfires and related litigation and judicial outcomes"
+      },
+      {
+       "id": "R33",
+       "quote": "limit, restrict or displace coal as a fuel source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "Acquired OxyChem on January 2, 2026, a top-three North American PVC and chlor-alkali maker. Occidental keeps the legacy environmental liabilities. Bell Laboratories was acquired in July 2025.",
+     "cites": [
+      {
+       "id": "B128",
+       "quote": "Occidental retained OxyChem’s legacy environmental liabilities"
+      },
+      {
+       "id": "B129",
+       "quote": "top three North American manufacturer of polyvinyl chloride (PVC)"
+      },
+      {
+       "id": "B127",
+       "quote": "Berkshire acquired Bell Laboratories, LLC"
+      }
+     ]
+    },
+    {
+     "text": "New BNSF risk: rail-industry consolidation, including mergers among major carriers, and service disruptions at interchange partners could hurt operations.",
+     "cites": [
+      {
+       "id": "R34",
+       "quote": "including mergers among major rail carriers, may lead to operational disruptions"
+      }
+     ]
+    },
+    {
+     "text": "The EPA finalized repeal of the 2009 greenhouse-gas Endangerment Finding on February 11, 2026; court challenges could take years.",
+     "cites": [
+      {
+       "id": "B78",
+       "quote": "The EPA finalized the Endangerment Finding Rescission on February 11, 2026"
+      }
+     ]
+    },
+    {
+     "text": "The filing no longer discloses the roughly 27% Kraft Heinz and 28% Occidental stakes as of 2024, and no longer names Alleghany as a separate insurance unit.",
+     "cites": [
+      {
+       "id": "X5",
+       "quote": "owned approximately 27% of the outstanding common stock of The Kraft Heinz Company"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [],
+ "passages": [
+  {
+   "id": "B14",
+   "section": "1",
+   "text": "Berkshire’s insurance companies maintain capital strength at exceptionally high levels, which differentiates them from their competitors. The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025. Berkshire’s major insurance subsidiaries are rated AA+ by Standard & Poor’s and A++ (superior) by A.M. Best with respect to their financial condition and claims paying ability."
+  },
+  {
+   "id": "B23",
+   "section": "1",
+   "text": "GEICO competes for private passenger automobile insurance customers in the preferred, standard and non-standard risk markets with other companies that sell directly to the customer and with companies that use agency sales forces, including State Farm, Progressive, Allstate and USAA. According to the A.M. Best data for 2024 published in 2025, the five largest private passenger automobile insurers had a combined market share of approximately 63.6% based on written premiums, with GEICO’s market share being the third largest at approximately 11.6%."
+  },
+  {
+   "id": "B48",
+   "section": "1",
+   "text": "Invested assets derive from shareholder capital as well as funds provided from policyholders through insurance and reinsurance businesses (“float”). Float represents the approximate net policyholder funds generated through underwriting activities that are held for investment. The major components of float are unpaid losses and loss adjustment expenses, life, annuity and health benefit insurance liabilities (excluding the effects of discount rate changes that are recorded in accumulated other comprehensive income), unearned insurance premiums and other insurance policyholder liabilities less premium and reinsurance receivables, deferred policy acquisition costs and deferred charges on assumed retroactive reinsurance contracts. On a consolidated basis, float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre-tax underwriting earnings (or loss) as a percentage of the average float balance."
+  },
+  {
+   "id": "B78",
+   "section": "1",
+   "new": true,
+   "text": "In July 2025, the EPA proposed a rule that would repeal the EPA’s 2009 Endangerment Finding, a determination that greenhouse gas emissions qualify as air pollution that endangers human health or the environment. The EPA finalized the Endangerment Finding Rescission on February 11, 2026. The EPA said that Section 202(a) of the Clean Air Act does not allow the agency to enact emissions regulations for vehicles in a way that addresses climate change, so there is no legal basis to issue the endangerment finding and any resulting regulations. The EPA further argues that the Clean Air Act was never intended to allow for regulation of greenhouse gases because climate change is a global phenomenon. The final rule is expected to be challenged in the U.S. Court of Appeals for the District of Columbia Circuit and ultimately appealed to the U.S. Supreme Court for final adjudication. The legal process could take several years. The EPA has indicated it intends to address greenhouse gas rules for individual industry sectors in separate and subsequent actions."
+  },
+  {
+   "id": "B127",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025. Bell Laboratories produces high quality rodenticides and other rodent control products for commercial, agricultural and retail markets and is headquartered in Windsor, Wisconsin."
+  },
+  {
+   "id": "B128",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026, pursuant to a definitive agreement as of October 1, 2025. Pursuant to the agreement, Occidental retained OxyChem’s legacy environmental liabilities. See Note 2 to the accompanying Consolidated Financial Statements. OxyChem is a leading producer of basic chemicals that support critical applications in water treatment, pharmaceuticals, healthcare, manufacturing, automotive, personal hygiene and construction and other industries. OxyChem is headquartered in Dallas, Texas and operates 21 manufacturing plants in the U.S. in ten states and two international sites in Canada and Chile. OxyChem has approximately 4,000 employees and contractors."
+  },
+  {
+   "id": "B129",
+   "section": "1",
+   "new": true,
+   "text": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC), chlor-alkali products and chlorinated organic chemicals. OxyChem concentrates on the chlorovinyl chain, beginning with the co-production of caustic soda and chlorine, which are marketed to external customers. In addition, chlorine, together with ethylene, is converted through a series of intermediate products into PVC. OxyChem is subject to federal, state, local and foreign government regulations, including environmental and worker safety regulations, and invests significant resources to ensure the safety of employees and the communities in which it operates and to maintain full compliance with environmental and governmental regulations."
+  },
+  {
+   "id": "B160",
+   "section": "1",
+   "text": "The RV industry is highly competitive. Competition is based primarily on price, design, quality and service. The industry has consolidated over the past several years and is concentrated in a few companies, the largest of which had a market share of approximately 39% based on industry data as of December 2025. Forest River held a market share of approximately 36% at that time. Forest River is subject to regulations of the National Traffic and Motor Vehicle Safety Act, the safety standards for recreational vehicles established by the U.S. Department of Transportation and similar laws and regulations issued by the Canadian government. Forest River is a member of the Recreational Vehicle Industry Association, a voluntary association of RV manufacturers which promotes safety standards for RVs. Forest River believes its products comply in all material respects with the standards that govern their products."
+  },
+  {
+   "id": "B166",
+   "section": "1",
+   "text": "The Duracell Company (“Duracell”), headquartered in Chicago, Illinois, is a leading manufacturer of high-performance alkaline and lithium coin batteries. Duracell manufactures batteries primarily in the U.S., as well as in Europe and China and provides a network of worldwide sales and distribution centers. Duracell sells its products to a diverse group of retailers and distributors across the globe. There are several competitors in the battery manufacturing market. Duracell estimates that it had a 32% market share of the global alkaline battery market in 2025. The availability of raw materials, which are primarily steel, zinc, manganese and nickel-based chemistries, is currently sufficient."
+  },
+  {
+   "id": "R10",
+   "section": "1A",
+   "text": "In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel."
+  },
+  {
+   "id": "R14",
+   "section": "1A",
+   "text": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings."
+  },
+  {
+   "id": "R15",
+   "section": "1A",
+   "text": "Since a large percentage of our equity securities are held by our insurance subsidiaries, significant decreases in the fair values of these investments will produce significant declines in the statutory surplus of our insurance subsidiaries. Our large statutory surplus is a competitive advantage, and a long-term material decline could have an adverse effect on our claims-paying ability ratings and our ability to write new insurance business, thus potentially reducing our future underwriting profits."
+  },
+  {
+   "id": "R27",
+   "section": "1A",
+   "text": "When properly paid for the risk assumed, we have been and will continue to be willing to assume more risk from a single event than any other insurer has knowingly assumed. Accordingly, we could incur a significant loss from a single catastrophe event resulting from a natural disaster or man-made catastrophes such as terrorism or cyber-attacks. We employ various disciplined underwriting practices intended to mitigate potential losses, attempt to consider all possible correlations and avoid writing groups of policies from which pre-tax losses from a single catastrophe event might aggregate in excess of $15 billion. However, despite our efforts, it is possible that losses could manifest in ways that we do not anticipate and that our risk mitigation strategies are not designed to address. Various provisions of our policies, negotiated to limit our risk, such as limitations or exclusions from coverage, may not be enforceable in the manner we intend, as it is possible that a court or regulatory authority could nullify or void an exclusion or limitation, or legislation could be enacted modifying or barring the use of these exclusions and limitations. Our tolerance for significant insurance losses may result in lower reported earnings in a future period."
+  },
+  {
+   "id": "R29",
+   "section": "1A",
+   "text": "As industry practices and legal, social and environmental conditions evolve, unexpected and unintended issues related to claims and coverage may emerge, including new or expanded theories of liability, increased frequency of litigation driven, in part, by the increasing trend of third-party litigation funding, and other social inflation trends such as juries awarding increasingly larger verdicts. These or other changes could impose new financial obligations on us by extending coverage beyond our underwriting intent and result in increased litigation costs and adverse judicial awards. In some instances, these changes may not become apparent until sometime after we have issued insurance or reinsurance contracts that are affected by the changes. As a result, the full extent of liability under our insurance or reinsurance contracts may not be known for many years after a contract is issued. Our estimated unpaid losses arising under contracts covering property and casualty insurance risks are large ($151.8 billion at December 31, 2025), and a small percentage increase to those liabilities can result in a material reduction in reported earnings."
+  },
+  {
+   "id": "R33",
+   "section": "1A",
+   "text": "BNSF derives significant revenues from the transportation of energy-related commodities, including coal. Changes in government policies that limit, restrict or displace coal as a fuel source in generating electricity, or limit or restrict other commodities that BNSF transports, could adversely affect revenues and earnings. As a common carrier, BNSF is also required to transport toxic inhalation hazard chemicals and other hazardous materials. The release of hazardous materials could expose BNSF to significant claims, losses, penalties and environmental remediation obligations. Changes in the regulation of the rail industry could negatively impact BNSF’s ability to determine prices for rail services and to make capital improvements to its rail network, resulting in an adverse effect on our results of operations, financial condition and/or liquidity."
+  },
+  {
+   "id": "R34",
+   "section": "1A",
+   "new": true,
+   "text": "The U.S. freight transportation infrastructure is integrated. BNSF’s operations may be negatively affected by service disruptions of other entities, such as ports, passenger trains, and other railroads, which interchange with BNSF Railway. A prolonged service disruption at any of these entities could have adverse consequences on BNSF. Significant consolidation or integration involving participants within the freight transportation industry, including mergers among major rail carriers, may lead to operational disruptions across the rail network and broader supply chain, which could negatively impact BNSF’s operating results, financial condition and liquidity."
+  },
+  {
+   "id": "R35",
+   "section": "1A",
+   "text": "Our utilities and energy businesses operated under BHE are highly regulated by numerous federal, state, local and foreign governmental authorities in the jurisdictions in which they operate. These laws and regulations are complex, dynamic and subject to new interpretations or change. Regulations affect almost every aspect of our utilities and energy businesses. Regulations broadly apply and may limit management’s ability to independently make and implement decisions regarding numerous matters including: acquiring businesses; constructing, acquiring, disposing or retiring of operating assets; operating and maintaining generating facilities and transmission and distribution system assets; complying with pipeline safety and integrity and environmental requirements; setting rates charged to customers; establishing capital structures and issuing debt; managing and reporting transactions between our domestic utilities and our other subsidiaries and affiliates; and paying dividends or similar distributions. Failure to comply with or reinterpretations of existing regulations and new legislation or regulations, such as those relating to air quality, climate change, emissions performance standards, water quality, coal ash disposal and other environmental matters, or changes in the nature of the regulatory process may have a significant adverse impact on our financial results. Furthermore, our regulated energy subsidiaries are exposed to losses arising from wildfires and related litigation and judicial outcomes. The energy rates charged by our regulated energy subsidiaries to customers are based on the costs of the business and require regulatory approval. To the extent costs are not recoverable through approved rates, the operating results and financial condition of these businesses can be negatively impacted, perhaps materially."
+  },
+  {
+   "id": "X5",
+   "section": "1",
+   "removed": true,
+   "text": "As of December 31, 2024, Berkshire or a subsidiary owned approximately 27% of the outstanding common stock of The Kraft Heinz Company (“Kraft Heinz”) and 28% of the outstanding Occidental Petroleum Corporation (“Occidental”) common stock. Kraft Heinz manufactures and markets food and beverage products, including condiments and sauces, cheese and dairy, meals, meats, refreshment beverages, coffee and other grocery products. Occidental is an international energy company, including oil and natural gas exploration, development and production, and chemicals manufacturing businesses. Occidental’s midstream businesses purchase, market, gather, process, transport and store various oil, natural gas, carbon dioxide and other products. Information concerning these investments is included in Note 5 to Berkshire’s Consolidated Financial Statements."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001193125-26-083899",
+  "filed": "2026-03-02",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+  "artifact_sha256": "a2b7b081e81fd44f6b16c647b020b46505e1f9ba7bc279a310cf27dae16f23ba",
+  "retrieved_at": "2026-12-15T02:00:12.259Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0000950170-25-025210",
+  "filed": "2025-02-24",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm",
+  "artifact_sha256": "93be14945e1f261c2ccaa3e481c871e4289dd16f8a4cedad980dc3d012061235",
+  "retrieved_at": "2026-12-15T02:00:12.515Z"
+ },
+ "seconds": 13
+}
