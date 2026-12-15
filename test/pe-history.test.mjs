@@ -57,7 +57,8 @@ test('no P/E today when today\'s trailing earnings are not positive', () => {
   const x = peHistory({...statements, lines: {...statements.lines, net_income: {series: loss}}}, {rows}, {ticker: 'X'});
   assert.equal(x.available, true);
   assert.equal(x.current.available, false);
-  assert.match(x.current.reason, /not positive/);
+  assert.match(x.current.reason, /a loss/);
+  assert.equal(x.current.loss, true);
 });
 
 test('a share count restated after a split keeps the restated filing as its split basis', () => {

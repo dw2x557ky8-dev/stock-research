@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildPart1, trendCall, quarterGrid} from '../lib/part1.mjs';
+import {buildPart1, trendCall, quarterGrid, changeFact} from '../lib/part1.mjs';
 import {analystRatio} from '../lib/analyst.mjs';
 
 const config = JSON.parse(fs.readFileSync(new URL('../config/part1.json', import.meta.url)));
@@ -72,7 +72,7 @@ test('cash-flow metrics show the trailing four quarters, compared with a year ea
   assert.equal(m('interest_coverage').latest.value, Number(([20, 21, 22, 23].reduce((a, i) => a + 200 * 1.03 ** i, 0) / 40).toFixed(4)));
 });
 
-test('TR-1 calls rising, flat, and flat when the slope disagrees', () => {
+test('TR-2 calls rising, flat, and flat when the slope disagrees', () => {
   assert.equal(m('revenue').trend.label, 'Rising');
   assert.equal(m('revenue').trend.tone, 'good');
   assert.equal(m('gross_margin').trend.label, 'Flat', '0.8 pts a year is within 1 pt');
@@ -87,7 +87,12 @@ test('TR-1 calls rising, flat, and flat when the slope disagrees', () => {
   assert.equal(trendCall(series.slice(-7), rule, {unit: 'USD'}).available, false);
   const gappy = series.map((f, i) => i % 4 === 3 ? {available: false, reason: 'Q4'} : f);
   assert.equal(trendCall(gappy, rule, {unit: 'USD'}).explain.includes('3 matched'), true);
-  assert.match(trendCall([...Array(8)].map((_, i) => q(i < 4 ? -5 : 5, i)), rule, {unit: 'USD'}).reason, /not positive/);
+  // TR-2: from a loss, the change is measured against the size of the loss.
+  const fromLoss = trendCall([...Array(8)].map((_, i) => q(i < 4 ? -10 : -5 + i, i)), rule, {unit: 'USD', better: 'up'});
+  assert.equal(fromLoss.label, 'Rising'); assert.equal(fromLoss.tone, 'good'); assert.equal(fromLoss.value, 105);
+  const deeper = trendCall([...Array(8)].map((_, i) => q(-10 - i * 2, i)), rule, {unit: 'USD', better: 'up'});
+  assert.equal(deeper.label, 'Falling'); assert.equal(deeper.tone, 'bad');
+  assert.match(trendCall([...Array(8)].map((_, i) => q(i < 4 ? 0 : 5, i)), rule, {unit: 'USD'}).reason, /zero/);
   const debt = trendCall([...Array(8)].map((_, i) => q(100 + i * 10, i)), rule, {unit: 'USD', better: 'down'});
   assert.equal(debt.label, 'Rising'); assert.equal(debt.tone, 'bad');
 });
@@ -131,4 +136,19 @@ test('P1-2: each quarterly metric carries every filed fiscal year, built the sam
   assert.equal(g.value, Number((fy('gross_profit') / fy('revenue') * 100).toFixed(2)));
   assert.equal(g.inputs.length, 2);
   assert.equal(p.metrics.find(m => m.id === 'roic').fiscal_years, undefined);
+});
+
+test('P1-3: a loss year still gets a year-ago change in dollars and a return on capital', () => {
+  const q = (v, end) => ({available: true, value: v, unit: 'USD', period: {end}});
+  const c = changeFact(q(-50, '2026-09-30'), q(-200, '2025-09-30'), 'free_cash_flow');
+  assert.equal(c.available, true); assert.equal(c.value, 150); assert.equal(c.unit, 'USD'); assert.equal(c.absolute, true);
+  assert.equal(changeFact(q(120, '2026-09-30'), q(100, '2025-09-30'), 'x').unit, 'percent');
+});
+
+test('P1-3: in a loss year return on invested capital uses operating income, untaxed', () => {
+  const lossLines = {...lines, operating_income: dur('operating_income', i => -50), pretax_income: dur('pretax_income', i => -60)};
+  const roic = buildPart1({lines: lossLines}, config).metrics.find(x => x.id === 'roic');
+  assert.equal(roic.latest.available, true);
+  assert.ok(roic.latest.value < 0);
+  assert.match(roic.latest.inputs[0].source.derived.formula, /tax rate is taken as 0/);
 });
