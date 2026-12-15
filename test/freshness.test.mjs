@@ -48,3 +48,15 @@ test('a company whose filings are all old is not flagged line by line', () => {
   const s = buildStatements(company(), fm, {cutoff: '2028-01-01T00:00:00Z'});
   assert.ok(!s.checks.some(k => k.id.startsWith('fresh:')));
 });
+
+test('a backup line is not flagged while a line it backs up is current', () => {
+  const c = company();
+  c.facts['us-gaap'].LongTermDebtNoncurrent = {units: {USD: [r(null, '2026-09-30', 900, '10-Q', '2026-10-25')]}};
+  c.facts['us-gaap'].LongTermDebt = {units: {USD: [r(null, '2024-12-31', 800, '10-K', '2025-02-01'), r(null, '2025-12-31', 850, '10-K', '2026-02-01')]}};
+  c.facts['us-gaap'].DebtInstrumentCarryingAmount = {units: {USD: [r(null, '2024-12-31', 800, '10-Q', '2025-02-01'), r(null, '2025-12-31', 850, '10-Q', '2026-02-01'), r(null, '2026-09-30', 900, '10-Q', '2026-10-25')]}};
+  const s = buildStatements(c, fm, {cutoff: '2026-12-15T00:00:00Z'});
+  assert.ok(!s.checks.some(k => k.id === 'fresh:debt_total'));
+  delete c.facts['us-gaap'].LongTermDebtNoncurrent;
+  const s2 = buildStatements(c, fm, {cutoff: '2026-12-15T00:00:00Z'});
+  assert.deepEqual(s2.checks.find(k => k.id === 'fresh:debt_total').candidates.map(k => k.concept), ['us-gaap:DebtInstrumentCarryingAmount']);
+});
