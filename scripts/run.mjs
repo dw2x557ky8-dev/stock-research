@@ -146,6 +146,10 @@ async function main() {
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.
         log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
+        // FR-1: a figure that stopped while the filings go on. A likely new tag is a GitHub warning
+        // annotation, so it shows on the run's page; the concept map needs the tag added.
+        for (const k of c.statements.checks.filter(k => k.id.startsWith('fresh:')))
+          console.log(`${k.candidates.length ? '::warning::' : ''}${r.ticker}: ${k.detail} (${k.warning})`);
       } catch (e) {
         failed.push({ticker, reason: e.message});
         log(`${ticker}: ${e.message}`);
