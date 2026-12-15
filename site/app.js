@@ -4,7 +4,13 @@ import {lineChart, sparkline, redrawIn} from './chart.js';
 
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const get = async url => { const r = await fetch(url, {cache: 'no-store'}); if (!r.ok) throw Error(`${r.status}`); return r.json(); };
+// A missing file is a 404. Cloudflare Pages answers a missing path with the app page itself
+// (status 200, HTML) when the site has no 404.html, so anything that is not JSON counts as missing.
+const get = async url => {
+  const r = await fetch(url, {cache: 'no-store'});
+  if (!r.ok || !/json/.test(r.headers.get('content-type') ?? '')) throw Object.assign(Error(r.ok ? 'not found' : `${r.status}`), {status: r.ok ? 404 : r.status});
+  return r.json();
+};
 const facts = new Map(); let factId = 0;
 
 // ---------- number formatting ----------
@@ -423,7 +429,7 @@ function latestFiling(lines) {
 async function company(t) {
   let c;
   try { c = await get(`data/companies/${encodeURIComponent(t)}.json`); }
-  catch { return lookupStart(t); }
+  catch (e) { if (e.status === 404) return lookupStart(t); throw e; }
   const v = c.valuation, s = c.summary, h = v.history;
   const spread = v.earnings_yield_spread;
   const day = dayChange(c);
@@ -483,28 +489,76 @@ document.getElementById('lookup').addEventListener('submit', async e => {
   location.hash = `#/company/${encodeURIComponent(hit ? hit[0] : s)}`;
 });
 
-async function lookupStart(t) {
+// The research runs on GitHub Actions (functions/api/lookup.js starts it), so it carries on when
+// this page is closed or the phone locks. The page only watches: it asks where the run stands,
+// checks again as soon as the page is visible, and offers Try again when a run fails.
+let watching;   // the newest lookup watcher; starting another stops the older one
+async function lookupStart(t, {retry = false} = {}) {
   const list = await tickers();
   const known = list.find(([x]) => x === t);
-  if (list.length && !known) { app.innerHTML = `<h1>${esc(t)}</h1><p>No SEC-registered company has that ticker. Try the company name in the box above.</p>`; return; }
-  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span class="muted">${esc(t)}</span></h1><p>Not researched yet. Gathering filings and prices now; this takes about 2 to 3 minutes the first time.</p><p class="muted small" id="lk">Starting…</p>`;
-  const status = m => { const el = document.getElementById('lk'); if (el) el.textContent = m; };
-  try {
-    const r = await fetch('api/lookup', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({ticker: t})});
-    const body = await r.json().catch(() => ({}));
-    if (!r.ok) { status(`Could not start: ${body.error ?? r.status}`); return; }
-  } catch (e) { status(`Could not start: ${e.message}`); return; }
-  const started = Date.now();
-  const poll = async () => {
-    if (!location.hash.endsWith(`/${encodeURIComponent(t)}`)) return;
-    const ok = await fetch(`data/companies/${encodeURIComponent(t)}.json`, {method: 'HEAD', cache: 'no-store'}).then(r => r.ok).catch(() => false);
-    if (ok) return route();
-    const min = Math.round((Date.now() - started) / 60000);
-    if (min >= 10) return status('Still not ready after 10 minutes. The run may have failed; check the Actions tab of the stock-research repository.');
-    status(`Building… ${min ? `${min} min` : 'under a minute'} so far.`);
-    setTimeout(poll, 15000);
+  if (list.length && !known) {
+    const near = list.filter(([x, n]) => x.startsWith(t) || x.startsWith(t.slice(0, -1)) && x.length === t.length).slice(0, 6);
+    app.innerHTML = `<h1>${esc(t)}</h1><p>No SEC-registered company has the ticker ${esc(t)}, so there is nothing to research. Check the spelling, or type the company name in the box above.</p>
+      ${near.length ? `<p>Close matches: ${near.map(([x, n]) => `<a href="#/company/${esc(x)}">${esc(x)}</a> <span class="muted">${esc(n)}</span>`).join(' · ')}</p>` : ''}`;
+    return;
+  }
+  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span class="muted">${esc(t)}</span></h1>
+    <p>Not researched yet. Gathering filings and prices on the server now; this takes about 2 to 3 minutes. You can close this page or lock your phone: the research keeps going, and the company is here when you come back.</p>
+    <p class="muted small" id="lk">Starting…</p><p id="lk-act"></p>`;
+  const me = {}, here = () => watching === me && location.hash.endsWith(`/${encodeURIComponent(t)}`);
+  const status = (m, {again = false, run} = {}) => {
+    if (!here()) return;
+    document.getElementById('lk').innerHTML = `${esc(m)}${run ? ` <a href="${esc(run)}" target="_blank" rel="noopener">Run log</a>` : ''}`;
+    const act = document.getElementById('lk-act');
+    act.innerHTML = again ? '<button type="button" class="btn">Try again</button>' : '';
+    if (again) act.querySelector('button').onclick = () => lookupStart(t, {retry: true});
   };
-  setTimeout(poll, 15000);
+  watching = me;
+  // Ask the server whether a lookup is already on its way (opened from another tab, or before the
+  // phone locked); start one only if not, or when Try again was pressed.
+  let since;
+  const ask = () => fetch(`api/lookup?ticker=${encodeURIComponent(t)}${since ? `&since=${since}` : ''}`, {cache: 'no-store'}).then(async r => ({ok: r.ok, ...(await r.json().catch(() => ({error: `answered ${r.status}`})))}));
+  try {
+    const s = retry ? {state: 'none'} : await ask();
+    if (s.state === 'queued' || s.state === 'running') since = Date.parse(s.created_at);
+    else {
+      const r = await fetch('api/lookup', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({ticker: t})});
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) return status(`Could not start the research: ${body.error ?? r.status}.`, {again: true});
+      since = body.since ?? Date.now();
+    }
+  } catch (e) { return status(`Could not reach the lookup service (${e.message}).`, {again: true}); }
+
+  let timer, busy = false;
+  const check = async () => {
+    clearTimeout(timer);
+    if (!here() || busy) return;
+    busy = true;
+    try {
+      const s = await ask();
+      if (!here()) return;
+      const min = Math.max(0, Math.round((Date.now() - since) / 60000)), took = min ? `${min} min so far` : 'under a minute so far';
+      if (!s.ok) return status(`Could not check on the research: ${s.error}.`, {again: true});
+      if (s.state === 'done') return finished(s.url);
+      if (s.state === 'failed') return status(`The research run ${s.conclusion === 'cancelled' ? 'was cancelled' : 'failed'}.`, {again: true, run: s.url});
+      if (s.state === 'starting' && Date.now() - since > 3 * 60e3) return status('The research run never started on GitHub.', {again: true});
+      status(s.state === 'queued' ? `Waiting for ${s.waiting_for ?? 'another build'} to finish first… ${took}.` : s.state === 'running' ? `Building… ${took}.` : 'Starting…', {run: s.url});
+      timer = setTimeout(check, 10000);
+    } catch (e) { status(`Could not check on the research (${e.message}).`, {again: true}); }
+    finally { busy = false; }
+  };
+  // The run finished and published the site: show the company, or say why it is not there.
+  const finished = async run => {
+    try { await get(`data/companies/${encodeURIComponent(t)}.json`); return route(); }
+    catch (e) { if (e.status !== 404) return status(`The research finished, but the page could not load (${e.message}).`, {again: true, run}); }
+    const ix = await get('data/index.json').catch(() => null);
+    const why = ix?.companies?.find(c => c.ticker === t && c.available === false)?.reason ?? (ix?.lookup_failed?.query === t ? ix.lookup_failed.reason : undefined);
+    status(why ? `The research finished, but ${t} could not be built: ${why}.` : `The research finished, but SEC has no company with the ticker ${t}.`, {again: true, run});
+  };
+  // Timers pause while the phone is locked; check at once when the page is shown again.
+  const onShow = () => { if (!here()) return document.removeEventListener('visibilitychange', onShow); if (!document.hidden) check(); };
+  document.addEventListener('visibilitychange', onShow);
+  timer = setTimeout(check, 5000);
 }
 
 // ---------- router ----------
@@ -515,7 +569,10 @@ async function route() {
     if (kind === 'company' && id) await company(id.toUpperCase());
     else if (kind === 'sector' && id) await sector(id);
     else await home();
-  } catch (e) { app.innerHTML = `<p>Could not load this page (${esc(e.message)}).</p>`; }
+  } catch (e) {
+    app.innerHTML = `<p>Could not load this page (${esc(e.message)}).</p><p><button type="button" class="btn" id="reload">Try again</button></p>`;
+    document.getElementById('reload').onclick = route;
+  }
   window.scrollTo(0, 0);
   backBtn.hidden = !standalone || !location.hash || location.hash === '#/';
 }
