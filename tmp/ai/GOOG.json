@@ -1,0 +1,529 @@
+{
+ "method": "AI-1",
+ "accession": "0001652044-26-000018",
+ "prior_accession": "0001652044-25-000014",
+ "input_sha256": "e316966d8513376ccf0ad63b950d2262cd854adaa7e3de6c60e44ab774af5adb",
+ "generated_at": "2026-12-15T01:00:03.708Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 39,
+  "removed_paragraphs": 51
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 41470,
+  "output_tokens": 2947,
+  "cost_usd_equivalent": 0.390692,
+  "duration_ms": 23224
+ },
+ "fields": [
+  {
+   "key": "business",
+   "title": "What it does",
+   "items": [
+    {
+     "text": "Alphabet is a group of businesses. The largest is Google, which it reports as two segments, Google Services and Google Cloud. All the non-Google businesses are grouped together as Other Bets. AI research is run centrally to support all of them.",
+     "cites": [
+      {
+       "id": "B2",
+       "quote": "Alphabet is a collection of businesses — the largest of which is Google."
+      }
+     ]
+    },
+    {
+     "text": "Most of its money comes from ads. More than 70% of 2025 revenue came from online advertising shown on Google Search, YouTube and partner sites.",
+     "cites": [
+      {
+       "id": "R3",
+       "quote": "We generated more than 70% of total revenues from online advertising in 2025."
+      },
+      {
+       "id": "B19",
+       "quote": "Google Services generates revenues primarily by delivering both performance and brand advertising"
+      }
+     ]
+    },
+    {
+     "text": "It also earns money from consumer subscriptions, Google Play app sales and devices. Google Cloud charges fees based on usage, plus subscriptions. Other Bets earn mainly from self-driving ride services and internet services.",
+     "cites": [
+      {
+       "id": "B26",
+       "quote": "generates revenues primarily from consumption-based fees and subscriptions"
+      },
+      {
+       "id": "B34",
+       "quote": "generated primarily from the sale of autonomous transportation and internet services"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "products",
+   "title": "Products and services",
+   "items": [
+    {
+     "text": "Google Services covers Search, YouTube, Android, Chrome, Gmail, Maps, Photos, Play, Gemini and the Pixel devices. It sells performance ads (built to get clicks) and brand ads (built to raise awareness).",
+     "cites": [
+      {
+       "id": "B14",
+       "quote": "Google Services' core products and platforms include ads, Android, Chrome, devices, Gmail"
+      }
+     ]
+    },
+    {
+     "text": "Subscriptions include YouTube TV, YouTube Music and Premium, NFL Sunday Ticket, and Google One. Google One gives access to its most capable Gemini models.",
+     "cites": [
+      {
+       "id": "B24",
+       "quote": "YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One"
+      }
+     ]
+    },
+    {
+     "text": "Google Cloud sells computing infrastructure built for AI, the Vertex AI platform for building AI apps, cybersecurity, data and analytics tools, Gemini Enterprise, and Gemini for Workspace.",
+     "cites": [
+      {
+       "id": "B28",
+       "quote": "helping customers build applications with more than 200 foundation models"
+      },
+      {
+       "id": "B31",
+       "quote": "empowers teams to discover, create, share, and run AI agents all in one secure platform"
+      }
+     ]
+    },
+    {
+     "text": "Other Bets includes Waymo, which runs paid self-driving taxi rides, and Isomorphic Labs, which uses AI to discover drugs. It also includes X, a lab working on early-stage breakthrough technologies.",
+     "cites": [
+      {
+       "id": "B11",
+       "quote": "providing fully autonomous, paid ride-hailing services to customers in multiple cities"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "customers",
+   "title": "Customers",
+   "items": [
+    {
+     "text": "Its customers include people who use its products, millions of advertisers, ad agencies and publishers. Nearly all of its large consumer products have hundreds of millions to billions of users.",
+     "cites": [
+      {
+       "id": "B18",
+       "quote": "help millions of companies grow their businesses"
+      },
+      {
+       "id": "B8",
+       "quote": "all 15 of our half-billion-user products — including seven with two billion users — use our Gemini models"
+      }
+     ]
+    },
+    {
+     "text": "Many advertisers, distributors and content partners can end their contracts at any time. About 52% of 2025 revenue came from outside the US.",
+     "cites": [
+      {
+       "id": "R3",
+       "quote": "can terminate their contracts with us at any time"
+      },
+      {
+       "id": "R42",
+       "quote": "International revenues accounted for approximately 52% of consolidated revenues in 2025"
+      }
+     ]
+    },
+    {
+     "text": "Cloud customers include businesses in financial services and healthcare, as well as public sector customers, which bring extra regulatory risk.",
+     "cites": [
+      {
+       "id": "R13",
+       "quote": "our business with financial services, healthcare, and public sector customers may present additional risks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "It calls its AI-ready infrastructure, including its own custom TPU chips such as Ironwood, a key differentiator. This infrastructure runs its own products and its cloud offerings.",
+     "cites": [
+      {
+       "id": "B6",
+       "quote": "our AI-optimized infrastructure — a key differentiator"
+      }
+     ]
+    },
+    {
+     "text": "It owns its frontier AI research and models, including Gemini 3, and builds them into products used by billions of people. It has invested more than $200 billion in research and development over the last five years.",
+     "cites": [
+      {
+       "id": "B7",
+       "quote": "Gemini 3, our most intelligent AI model yet"
+      },
+      {
+       "id": "B4",
+       "quote": "invested more than $200 billion in research and development in the last five years"
+      }
+     ]
+    },
+    {
+     "text": "It says its brand is one of the most recognized in the world, and that its strong brands help it enter new categories.",
+     "cites": [
+      {
+       "id": "B14",
+       "quote": "our brand one of the most recognized in the world"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Antitrust cases. A court ordered Search remedies, including sharing search data with competitors, and both sides are appealing. In the ad-tech case, the government has proposed remedies that could include structural changes to the business.",
+     "cites": [
+      {
+       "id": "R96",
+       "quote": "requires us to share certain search data with and offer syndication services to certain competitors"
+      },
+      {
+       "id": "R97",
+       "quote": "The DOJ's remedy proposal includes structural remedies that could harm our business."
+      }
+     ]
+    },
+    {
+     "text": "AI is changing how ads are delivered, and the company may not adapt well. Competitors could build AI that is better or cheaper.",
+     "cites": [
+      {
+       "id": "R4",
+       "quote": "AI is quickly reshaping the advertising industry"
+      },
+      {
+       "id": "R20",
+       "quote": "similar or superior to our technologies or more cost-effective"
+      }
+     ]
+    },
+    {
+     "text": "Limits on power, water, land and specialized AI chips could restrict its ability to train AI models and serve Cloud customers.",
+     "cites": [
+      {
+       "id": "R35",
+       "quote": "increasingly constrained by the availability of power, water, and land"
+      }
+     ]
+    },
+    {
+     "text": "Heavy spending on infrastructure, large leases and long-term contracts could squeeze profit margins and leave it with unused capacity if demand falls.",
+     "cites": [
+      {
+       "id": "R9",
+       "quote": "have excess capacity that we cannot easily redeploy"
+      },
+      {
+       "id": "R24",
+       "quote": "higher level of investment in technical infrastructure"
+      }
+     ]
+    },
+    {
+     "text": "Larry Page and Sergey Brin hold about 52.7% of the voting power, which limits other shareholders' influence.",
+     "cites": [
+      {
+       "id": "R124",
+       "quote": "represented approximately 52.7% of the voting power"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "Search antitrust case. Last year the court was still deciding remedies. Now a final judgment with remedies was entered in December 2025, and both sides have appealed. The Epic Games/Google Play antitrust discussion no longer appears.",
+     "cites": [
+      {
+       "id": "R96",
+       "quote": "in December 2025, entered a final judgment requiring remedies"
+      },
+      {
+       "id": "X43",
+       "quote": "a California jury delivered a verdict in Epic Games v. Google"
+      }
+     ]
+    },
+    {
+     "text": "New risk factors cover large leases with third-party operators, long-term commercial deals, limits on power and land, and access to debt financing.",
+     "cites": [
+      {
+       "id": "R9",
+       "quote": "we are entering into significant leasing arrangements with third party operators"
+      },
+      {
+       "id": "R50",
+       "quote": "Disruptions in our ability to access future financing or manage our indebtedness"
+      }
+     ]
+    },
+    {
+     "text": "Other Bets revenue is now described as coming mainly from self-driving rides. Last year it was described as coming from healthcare-related services. Waymo is also expanding into international markets.",
+     "cites": [
+      {
+       "id": "X21",
+       "quote": "generated primarily from the sale of healthcare-related services, and internet services"
+      },
+      {
+       "id": "B33",
+       "quote": "entering international markets, and further scaling operations"
+      }
+     ]
+    },
+    {
+     "text": "The detailed section on climate goals, including net-zero by 2030 and 24/7 carbon-free energy, no longer appears.",
+     "cites": [
+      {
+       "id": "X26",
+       "quote": "we set an ambitious goal to reach net-zero emissions"
+      }
+     ]
+    },
+    {
+     "text": "Headcount rose to 190,820 at the end of 2025, from 183,323 a year earlier. The AI section was updated from Gemini 2.0 to Gemini 3.",
+     "cites": [
+      {
+       "id": "B46",
+       "quote": "Alphabet had 190,820 employees"
+      },
+      {
+       "id": "X30",
+       "quote": "Alphabet had 183,323 employees"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [],
+ "passages": [
+  {
+   "id": "B2",
+   "section": "1",
+   "text": "Alphabet is a collection of businesses — the largest of which is Google. We report Google in two segments, Google Services and Google Cloud, and all non-Google businesses collectively as Other Bets. Supporting these businesses, we have centralized certain AI-related research and development focused on advanced research in AI and developing the frontier models that serve our businesses, which is reported in Alphabet-level activities. Alphabet's structure is about helping each of our businesses prosper through strong leaders and independence."
+  },
+  {
+   "id": "B4",
+   "section": "1",
+   "text": "We are focused on building an even more helpful Google for everyone, and we aspire to give everyone the tools they need to increase their knowledge, health, happiness, and success. Google Search helps people find information and make sense of the world in more natural and intuitive ways, with trillions of searches on Google every year. YouTube provides people with entertainment, information, and opportunities to learn something new and helps support the creator economy through the YouTube Partner Program. Google Cloud helps customers build for the future, improve productivity, reduce costs, and unlock new growth engines. We continually innovate and build new products and features to help our users, partners, customers, and communities and have invested more than $200 billion in research and development in the last five years in support of these efforts."
+  },
+  {
+   "id": "B6",
+   "section": "1",
+   "new": true,
+   "text": "At the foundation of our full-stack approach is our AI-optimized infrastructure — a key differentiator enabling us to power our own products, such as Search and YouTube, and support the services we provide to our Google Cloud customers. Our technical infrastructure allows us to use and offer our customers a range of AI accelerator options, including specialized Graphics Processing Units (GPUs) and our own custom-built Tensor Processing Units (TPUs), such as Ironwood, our seventh-generation TPU. We are focused on driving efficiencies in our data centers, allowing us to leverage our technical infrastructure to deliver our products and services at an increasing scale while simultaneously enabling world-class research and model development."
+  },
+  {
+   "id": "B7",
+   "section": "1",
+   "new": true,
+   "text": "Over the last decade, our research teams have pushed the boundaries of AI forward, which is displayed through Gemini 3, our most intelligent AI model yet. Designed to deliver advanced multimodal understanding, Gemini 3 represents our most capable iteration of agentic and generative coding technologies. Gemini 3 integrates enhanced reasoning capabilities to support visualizations and interactive user experiences across our product ecosystem, including Search and the Gemini app."
+  },
+  {
+   "id": "B8",
+   "section": "1",
+   "new": true,
+   "text": "As technology continues to improve rapidly, we are focused on bringing our latest AI advances to our products and platforms. We continue to help our users access information and knowledge, express themselves, and get things done by embedding the power of generative AI and Gemini into our products and platforms. Today, all 15 of our half-billion-user products — including seven with two billion users — use our Gemini models. For our Google Cloud customers, our offerings are helping organizations stay at the forefront of innovation with solutions such as Gemini Enterprise and Gemini for Google Workspace."
+  },
+  {
+   "id": "B11",
+   "section": "1",
+   "new": true,
+   "text": "Our early investments in AI started out as moonshots but are now incorporated into our core products and central to future developments. In Other Bets, our fully autonomous driving technology company, Waymo, is now providing fully autonomous, paid ride-hailing services to customers in multiple cities. Isomorphic Labs is reimagining the drug discovery process from first principles, applying AI to accelerate the development of new medicines. We continue to look toward the future and to invest for the long term, most notably for the application of AI to our products and services, as well as other frontier technologies such as quantum computing."
+  },
+  {
+   "id": "B14",
+   "section": "1",
+   "text": "We have always been committed to building helpful products that can improve the lives of millions of people worldwide. Our product innovations are what make our services widely used, and our brand one of the most recognized in the world. Google Services' core products and platforms include ads, Android, Chrome, devices, Gmail, Google Drive, Google Gemini, Google Maps, Google Photos, Google Play, Search, and YouTube, with broad and growing adoption by users around the world."
+  },
+  {
+   "id": "B18",
+   "section": "1",
+   "text": "We have built world-class advertising technologies for advertisers, agencies, and publishers to power their digital marketing businesses. Our advertising solutions help millions of companies grow their businesses through our wide range of products across devices and formats, and we aim to ensure positive user experiences by serving the right ads at the right time and by building deep partnerships with brands and agencies. AI has been foundational to our advertising business for more than a decade. Products like Demand Gen, Performance Max, and Product Studio use the full power of our AI to help advertisers find untapped and incremental conversion opportunities."
+  },
+  {
+   "id": "B19",
+   "section": "1",
+   "text": "Google Services generates revenues primarily by delivering both performance and brand advertising that appears on Google Search & other properties, YouTube, and Google Network partners' properties (\"Google Network properties\"). We continue to invest in both performance and brand advertising and seek to improve the measurability of advertising so advertisers understand the effectiveness of their campaigns."
+  },
+  {
+   "id": "B24",
+   "section": "1",
+   "text": "•consumer subscriptions, which primarily include revenues from YouTube services, such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One, which offers access to our most capable Gemini models;"
+  },
+  {
+   "id": "B26",
+   "section": "1",
+   "text": "Through our Google Cloud Platform and Google Workspace offerings, Google Cloud generates revenues primarily from consumption-based fees and subscriptions for infrastructure, platform, applications, and other cloud services. Customers use Google Cloud in multiple ways such as:"
+  },
+  {
+   "id": "B28",
+   "section": "1",
+   "new": true,
+   "text": "•Developer Platform: delivers a fully managed AI development platform, through Vertex AI, for accessing, tuning, augmenting, and deploying custom models and agents, helping customers build applications with more than 200 foundation models, including our Gemini family, third-party, and open models."
+  },
+  {
+   "id": "B31",
+   "section": "1",
+   "new": true,
+   "text": "◦Gemini Enterprise: empowers teams to discover, create, share, and run AI agents all in one secure platform, bringing the best of Google AI to employees through an intuitive chat interface, helping to automate workflows and drive smarter business outcomes."
+  },
+  {
+   "id": "B33",
+   "section": "1",
+   "new": true,
+   "text": "Across Alphabet, we are also using technology to try to solve big problems that affect a wide variety of industries, including transportation and health technology. Alphabet’s investment in the portfolio of Other Bets includes businesses that are at various stages of development, ranging from those in the research and development phase, such as X, our moonshot factory focused on developing breakthrough technologies, to those that are scaling commercialization, such as Waymo, which is expanding to more cities domestically, entering international markets, and further scaling operations."
+  },
+  {
+   "id": "B34",
+   "section": "1",
+   "new": true,
+   "text": "Other Bets operate as independent companies and some of them have their own boards with independent members and outside investors. While these early-stage businesses naturally come with considerable uncertainty, some of them are already generating revenue and making important strides in their industries. Revenues from Other Bets are generated primarily from the sale of autonomous transportation and internet services."
+  },
+  {
+   "id": "B46",
+   "section": "1",
+   "new": true,
+   "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees."
+  },
+  {
+   "id": "R3",
+   "section": "1A",
+   "text": "We generated more than 70% of total revenues from online advertising in 2025. Many of our advertisers, companies that distribute our products and services, digital publishers, and content providers can terminate their contracts with us at any time. These partners may not continue to do business with us if we do not create more value (such as increased numbers of users or customers, new sales leads, increased brand awareness, or more effective monetization) than their available alternatives."
+  },
+  {
+   "id": "R4",
+   "section": "1A",
+   "new": true,
+   "text": "We believe AI is quickly reshaping the advertising industry, including how ads are delivered online, and we and our competitors are constantly adjusting to meet this shift and provide new and evolving advertising formats. There is no assurance that we will adapt effectively and competitively to meet this shift, and that such advertising formats, strategies, and offerings will be successful."
+  },
+  {
+   "id": "R9",
+   "section": "1A",
+   "new": true,
+   "text": "To meet the compute capacity demands of AI training and inference, as well as traditional cloud computing services, we are entering into significant leasing arrangements with third party operators, which may increase costs and operational complexity. We also have a number of large, long-duration commercial agreements, which could increase our liabilities and obligations in the event of nonperformance by us, our counterparties, or vendors. In such nonperformance or an industry downturn, we may incur additional liabilities, have excess capacity that we cannot easily redeploy, and not receive payments from our counterparties or customers."
+  },
+  {
+   "id": "R13",
+   "section": "1A",
+   "text": "Within Google Cloud, we devote significant resources to develop and deploy our enterprise-ready cloud services, including Google Cloud Platform and Google Workspace, and we are advancing our AI platforms and models to support these tools and technologies, including the development of our custom TPUs and how we deliver them to our customers. We are incurring significant and increasing costs and new liabilities, including contingent liabilities, to build and maintain infrastructure to support cloud computing services, invest in cybersecurity, and hire talent. Meanwhile, our competitors are rapidly developing and deploying cloud-based services and capacity. Pricing and delivery models, which are subject to increasing regulatory scrutiny and requirements, are competitive and constantly evolving, and we may therefore not achieve our business objectives. Further, our business with financial services, healthcare, and public sector customers may present additional risks, including regulatory compliance risks. For instance, we may be subject to government audits and cost reviews, and any failure to comply or any deficiencies found may expose us to legal, financial, and reputational risks. Evolving laws and regulations may require us to make new capital investments, build new products, and seek partners to deliver localized services in other countries, and we may not be able to meet sovereign operating requirements."
+  },
+  {
+   "id": "R20",
+   "section": "1A",
+   "new": true,
+   "text": "AI products and technologies that are similar or superior to our technologies or more cost-effective to develop or deploy. Other companies may also have (or in the future may obtain) patents or other proprietary rights that would prevent, limit, or interfere with our ability to make, use, or sell our own AI products and services."
+  },
+  {
+   "id": "R24",
+   "section": "1A",
+   "new": true,
+   "text": "We may experience downward pressure on our operating margin resulting from a variety of factors. These include increasing costs for many aspects of our business resulting from a higher level of investment in technical infrastructure, increasing regulations, and increasing competition. Certain of our costs and expenses are relatively fixed and may not correlate to changes in revenue, and we may also not be able to continue to drive efficiencies at the rate we have in the past. We may also face margin compression from an increase in the mix of lower-margin products and services, in particular from the continued expansion of our business into new fields, including products and services such as Google Cloud, our devices, and consumer subscription products, as well as significant investments in Other Bets. For instance, margins on our devices have had, and may continue to have, an adverse effect on our consolidated margins due to pricing pressures and higher cost of sales. Due to these factors and the evolving nature of our business, our historical revenue growth rate and historical operating margin may not be indicative of our future performance. For additional information, see Trends in Our Business and Financial Effect and Revenues and Monetization Metrics in Part II, Item 7 of this Annual Report on Form 10-K."
+  },
+  {
+   "id": "R35",
+   "section": "1A",
+   "new": true,
+   "text": "Our ability to scale our technical infrastructure is increasingly constrained by the availability of power, water, and land. For example, energy supply is constrained globally due to the significant increase in demand for and limited availability of energy to power AI compute. Securing this capacity involves entering into complex, long-lead-time arrangements. Additionally, manufacturing and supply of servers and network equipment for our technical infrastructure, particularly for specialized AI chips, is limited to a small number of qualified suppliers. Extended or unforeseen disruptions at these suppliers could impact our ability to meet customer demand. Failure to secure sufficient capacity in a timely manner would limit our ability to train models and serve Cloud customers."
+  },
+  {
+   "id": "R42",
+   "section": "1A",
+   "text": "Our international operations are significant to our revenues and net income, and we plan to continue growing internationally. International revenues accounted for approximately 52% of consolidated revenues in 2025. In addition to risks described elsewhere in this section, our international operations expose us to other risks, including:"
+  },
+  {
+   "id": "R50",
+   "section": "1A",
+   "new": true,
+   "text": "Disruptions in our ability to access future financing or manage our indebtedness could adversely affect our ability to execute our strategy and harm our financial condition."
+  },
+  {
+   "id": "R96",
+   "section": "1A",
+   "new": true,
+   "text": "For example, the DOJ and a number of state Attorneys General filed a lawsuit concerning our Search and Search advertising practices and our compliance with US antitrust laws. In August 2024, the US District Court for the District of Columbia ruled against Google, and in December 2025, entered a final judgment requiring remedies, which, among other things, imposes restrictions on how we distribute our services and requires us to share certain search data with and offer syndication services to certain competitors. In January 2026, we appealed the final judgment and moved to pause implementation of certain remedies. In February 2026, the DOJ and state Attorneys General also appealed."
+  },
+  {
+   "id": "R97",
+   "section": "1A",
+   "new": true,
+   "text": "Furthermore, in December 2020, a number of state Attorneys General, led by the Texas Attorney General, filed a lawsuit in the US District Court for the Eastern District of Texas concerning our advertising technology and our compliance with US antitrust laws and other laws. In January 2023, the DOJ and a number of state Attorneys General sued in the Eastern District of Virginia alleging similar antitrust violations relating to our advertising technology. In April 2025, the presiding judge issued a mixed decision in the DOJ case against us, ruling that neither our advertiser tools nor the DoubleClick and AdMeld acquisitions were anticompetitive, but that our publisher tools unfairly excluded rivals. A separate proceeding to determine remedies, the range of which varies widely, took place in September 2025 with the parties presenting differing remedy proposals. The DOJ's remedy proposal includes structural remedies that could harm our business. Closing arguments were held in November 2025, and we are awaiting a final judgment. After that judgment, we plan to appeal the adverse portion of the April 2025 decision and potentially aspects of the remedies decision. A trial in the state Attorneys General case in the Eastern District of Texas will take place after a decision on remedies is issued in the DOJ advertising technology case, and could result in remedies that could harm our business, reputation, financial condition, and operating results."
+  },
+  {
+   "id": "R124",
+   "section": "1A",
+   "text": "outstanding Class B stock, which represented approximately 52.7% of the voting power of our outstanding common stock. Through their stock ownership, Larry and Sergey have significant influence over all matters requiring stockholder approval, including the election of directors and significant corporate transactions, such as a merger or other sale of our company or our assets, for the foreseeable future. In addition, because our Class C stock carries no voting rights (except as required by applicable law), the issuance of the Class C stock, including in future stock-based acquisition transactions and to fund employee equity incentive programs, could continue Larry and Sergey's current relative voting power and their ability to elect all of our directors and to determine the outcome of most matters submitted to a vote of our stockholders. The share repurchases made pursuant to our repurchase program may also affect Larry and Sergey's relative voting power. This concentrated control limits or severely restricts other stockholders' ability to influence corporate matters and we may take actions that some of our stockholders do not view as beneficial, which could reduce the market price of our Class A stock and our Class C stock."
+  },
+  {
+   "id": "X21",
+   "section": "1",
+   "removed": true,
+   "text": "Across Alphabet, we are also using technology to try to solve big problems that affect a wide variety of industries, including transportation and health technology. Alphabet’s investment in the portfolio of Other Bets includes businesses that are at various stages of development, ranging from those in the R&D phase to those that are in the beginning stages of commercialization. Our goal is for them to become thriving, successful businesses. Other Bets operate as independent companies and some of them have their own boards with independent members and outside investors. While these early-stage businesses naturally come with considerable uncertainty, some of them are already generating revenue and making important strides in their industries. Revenues from Other Bets are generated primarily from the sale of healthcare-related services, and internet services."
+  },
+  {
+   "id": "X26",
+   "section": "1",
+   "removed": true,
+   "text": "In 2021, we set an ambitious goal to reach net-zero emissions across all of our operations and value chain by 2030. To make progress toward this effort, we aim to reduce 50% of our combined Scope 1, Scope 2 (market-based), and Scope 3 absolute emissions (compared to our 2019 base year) by 2030, and we plan to invest in nature-based and technology-based carbon removal solutions to neutralize our remaining emissions."
+  },
+  {
+   "id": "X30",
+   "section": "1",
+   "removed": true,
+   "text": "As of December 31, 2024, Alphabet had 183,323 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to all employees. Supporting healthy and open dialogue is central to how we work, and we communicate information about the company through multiple internal channels to our employees."
+  },
+  {
+   "id": "X43",
+   "section": "1A",
+   "removed": true,
+   "text": "Also, in December 2023, a California jury delivered a verdict in Epic Games v. Google finding that Google violated antitrust laws relating to Google Play's business. The presiding judge issued a remedies decision in October 2024 that ordered a variety of alterations to our business models and operations and contractual agreements for Android and Google Play. We are appealing the verdict, but if we are unsuccessful, we could face significant expenses to implement the remedies, and such costs and alterations could harm our business, reputation, financial condition, and operating results."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001652044-26-000018",
+  "filed": "2026-02-05",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+  "artifact_sha256": "be790a2677c3bfc0547424a4faf34f690f1c17f258abebba7155315dc1c374d4",
+  "retrieved_at": "2026-12-15T01:00:03.520Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001652044-25-000014",
+  "filed": "2025-02-05",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+  "artifact_sha256": "1c0295c3bc079a5172fa06a1d99bbbda4b8725dc837efc649cf7567d6ac9595e",
+  "retrieved_at": "2026-12-15T01:00:03.584Z"
+ },
+ "seconds": 24
+}
