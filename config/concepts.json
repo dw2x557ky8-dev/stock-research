@@ -1,5 +1,5 @@
 {
- "version": "FM-6",
+ "version": "FM-7",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -121,7 +121,8 @@
    "unit": "USD",
    "concepts": [
     "us-gaap:PaymentsOfDividends",
-    "us-gaap:PaymentsOfDividendsCommonStock"
+    "us-gaap:PaymentsOfDividendsCommonStock",
+    "us-gaap:PaymentsOfOrdinaryDividends"
    ]
   },
   "buybacks": {
@@ -212,7 +213,8 @@
    "kind": "instant",
    "unit": "USD",
    "concepts": [
-    "us-gaap:CommercialPaper"
+    "us-gaap:CommercialPaper",
+    "us-gaap:ShortTermBorrowings"
    ]
   },
   "debt_noncurrent": {
@@ -230,7 +232,8 @@
     "us-gaap:DebtAndCapitalLeaseObligations",
     "us-gaap:NotesPayable"
    ],
-   "note": "Used only when no current or noncurrent debt lines are filed (it already includes the current part)."
+   "note": "Used only when no current or noncurrent debt lines are filed (it already includes the current part).",
+   "backup_for": ["debt_current", "commercial_paper", "debt_noncurrent"]
   },
   "shares_outstanding": {
    "kind": "instant",
@@ -246,6 +249,7 @@
   "FM-3": "Adds income_tax, interest_expense and buybacks for Part 1 (returns on capital, interest coverage, shareholder returns). Existing lines unchanged.",
   "FM-4": "Net income falls back to net income available to common stockholders (basic), then to profit or loss including noncontrolling interests, for periods where NetIncomeLoss is not filed (many 2026 filings stopped tagging it: Mastercard, Caterpillar, Broadcom, American Tower). Quarters of 80 to 115 days (16-week retail quarters), half years of 165 to 200 days and nine months of 245 to 290 days.",
   "FM-5": "Adds ppe_net (net property, plant and equipment) for VAL-4.2 maintenance capex. Existing lines unchanged.",
-  "FM-6": "Revenue falls back to revenue from contracts with customers including assessed tax (Jacobs has filed revenue only under it since 2018). Depreciation falls back to depreciation, amortization and accretion (Lockheed's 10-Qs from 2026 tag their cash-flow D&A line only with it; its 10-K tags both with equal values). Each is tried last, so periods already covered keep their concept."
+  "FM-6": "Revenue falls back to revenue from contracts with customers including assessed tax (Jacobs has filed revenue only under it since 2018). Depreciation falls back to depreciation, amortization and accretion (Lockheed's 10-Qs from 2026 tag their cash-flow D&A line only with it; its 10-K tags both with equal values). Each is tried last, so periods already covered keep their concept.",
+  "FM-7": "Dividends paid fall back to payments of ordinary dividends (Alphabet's cash flow statement from Q2 2026). Commercial paper falls back to short-term borrowings (Walmart reports its commercial paper inside short-term borrowings). debt_total names the lines it backs up (backup_for), so the freshness check (FR-1) does not flag it while those lines are current. Each new concept is tried last."
  }
 }

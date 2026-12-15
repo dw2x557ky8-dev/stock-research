@@ -121,7 +121,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-6`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-7`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - **Freshness check** (`FR-1`, `lib/freshness.mjs`): companies sometimes move a figure to a new
@@ -130,7 +130,8 @@ Rules:
   reason names the tags that carry the same nonzero value for at least two of its periods and have
   later values. A likely new tag is a warning annotation on the build run. The check never uses a
   candidate's values: adding the tag to the concept map is a reviewed change. Lines filed only once
-  a year with no candidate are not flagged.
+  a year with no candidate are not flagged, nor is a backup line (`backup_for`, such as
+  `debt_total`) while a line it backs up is current.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the
   reason, and the rejection is stored for review. Never `null`, never silently dropped.
 
