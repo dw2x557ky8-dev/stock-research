@@ -1,6 +1,6 @@
 {
- "version": "P1-1",
- "note": "Part 1 metrics (docs/ARCHITECTURE.md section 5a): which numbers, how each is built from the statements, the tab it appears on, and the fixed trend rule. A change to any of it is a new version.",
+ "version": "P1-2",
+ "note": "Part 1 metrics (docs/ARCHITECTURE.md section 5a): which numbers, how each is built from the statements, the tab it appears on, and the fixed trend rule. A change to any of it is a new version. P1-2 (2026-12-14): each quarterly metric also carries its value for every filed fiscal year, built the same way from the 10-K figures; adds net income (the filed-figures tables now live inside each metric).",
  "quarters": 20,
  "annual_years": 5,
  "trend_rule": {
@@ -50,6 +50,18 @@
    "show": "quarter",
    "better": "up",
    "cagr": "operating_income"
+  },
+  {
+   "id": "net_income",
+   "name": "Net income",
+   "group": "growth",
+   "tier": "advanced",
+   "build": {
+    "line": "net_income"
+   },
+   "show": "quarter",
+   "better": "up",
+   "cagr": "net_income"
   },
   {
    "id": "eps_diluted",

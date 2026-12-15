@@ -89,10 +89,10 @@ td.spark { width: 110px; min-width: 110px; padding: 4px 10px; }
 ul.checks { padding-left: 18px; }
 
 /* ---------- charts (site/chart.js) ---------- */
-.chart { position: relative; border: 1px solid var(--border); background: var(--panel); padding: 6px 4px 0; }
+.chart { position: relative; border: 1px solid var(--border); background: var(--panel); padding: 6px 4px 0; overflow: hidden; }
 .chart svg { display: block; width: 100%; height: 280px; }
 .chart text { font-family: var(--mono); font-size: 11px; fill: var(--text-2); }
-.chart .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--rule); padding: 4px 8px; font-size: 12px; white-space: nowrap; display: none; }
+.chart .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--rule); padding: 4px 8px; font-size: 12px; white-space: nowrap; display: none; max-width: calc(100% - 2px); }
 .chart-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 6px 0; }
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); }
 .legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
@@ -131,6 +131,12 @@ table.metrics tr.group td { color: var(--amber); font-size: 11px; text-transform
 .analyst .bar { display: flex; height: 8px; margin: 8px 0 6px; background: var(--panel-2); }
 .analyst .bar i { display: block; height: 100%; }
 details.older { margin: 8px 0; }
+details.sub { margin: 14px 0 6px; }
+details.sub > summary { list-style: none; cursor: pointer; }
+details.sub > summary::-webkit-details-marker { display: none; }
+details.sub > summary h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+details.sub > summary h3::before { content: "▾"; color: var(--amber); font-size: 11px; width: 10px; }
+details.sub:not([open]) > summary h3::before { content: "▸"; }
 details.older summary { cursor: pointer; color: var(--text-2); font-size: 12px; }
 details.older summary:hover { color: var(--amber); }
 @media (max-width: 600px) {
@@ -220,3 +226,59 @@ details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > sum
 .pz-ticks { position: relative; height: 16px; font-size: 10px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .pz-ticks span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; } .pz-ticks span.hide { display: none; }
 .pz-key { margin-top: 4px; } .sw.worth { display: inline-block; width: 14px; height: 8px; border: 1px solid var(--series-1); margin-right: 6px; vertical-align: middle; }
+
+/* Owner earnings steps (VAL-4.2) */
+.oe-how { margin-top: 8px; }
+.oe-how summary { cursor: pointer; color: var(--text-2); }
+table.oe-steps td.num { text-align: right; white-space: nowrap; }
+table.oe-steps tr.total td { border-top: 1px solid currentColor; font-weight: 600; }
+
+/* Valuation and return tiles: three to a row on wide screens, so nine tiles fill three rows */
+@media (min-width: 601px) { .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Part 1: a metric's name opens its filed figures */
+button.m-open { all: unset; cursor: pointer; color: var(--text); }
+button.m-open:hover, button.m-open:focus-visible { color: var(--amber); }
+button.m-open .caret { display: inline-block; width: 1.2em; color: var(--text-2); }
+tr.m-detail > td { background: var(--panel); padding: 10px 12px 14px; }
+.m-body .m-mode { margin-bottom: 8px; }
+table.m-figs { width: auto; min-width: 280px; }
+table.m-figs .num { text-align: right; }
+@media (max-width: 600px) {
+  table.metrics table.m-figs { min-width: 0; width: 100%; }
+  table.metrics table.m-figs thead { display: table-header-group; }
+  table.metrics table.m-figs tr { display: table-row; padding: 0; }
+  table.metrics table.m-figs td, table.metrics table.m-figs th { display: table-cell; padding: 4px 6px; border-bottom: 1px solid var(--border); font-weight: 400; }
+  table.metrics table.m-figs td.num { text-align: right; }
+}
+
+/* A closed metric detail stays closed even where rows are laid out as grids (phones) */
+tr.m-detail[hidden] { display: none !important; }
+tr.m-row { cursor: pointer; }
+/* iOS zooms into a text box whose font is under 16px; touch screens get 16px so tapping the lookup box doesn't zoom */
+@media (pointer: coarse) { .lookup input { font-size: 16px; } }
+
+/* ---------- Home Screen web app (iPhone) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+/* The status bar is translucent over the page: the strip starts below the notch, and content keeps
+   clear of the rounded corners and the home indicator in landscape and at the bottom. */
+.strip { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+main, .top, footer { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
+@media (max-width: 600px) { main, .top, footer { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); } }
+/* No browser back button when opened from the Home Screen, so the page shows its own. */
+.back { all: unset; cursor: pointer; color: var(--amber); margin-right: 10px; padding: 4px 6px 4px 0; }
+@media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
+@media (max-width: 600px) { .back:not([hidden]) ~ .brand + span { display: none; } }
+/* all: unset above also unsets the hidden attribute's display: none */
+.back[hidden] { display: none !important; }
+/* Home page company list on phones: one block per company, sector under the name, four figures in a row */
+@media (max-width: 600px) {
+  table.companies thead { display: none; }
+  table.companies tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.companies td { border: 0; padding: 0; white-space: normal; text-align: left; }
+  table.companies td:first-child, table.companies td.sec { grid-column: 1 / -1; }
+  table.companies td.sec { font-size: 12px; }
+  table.companies td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+  table.companies td[colspan] { grid-column: 1 / -1; }
+}

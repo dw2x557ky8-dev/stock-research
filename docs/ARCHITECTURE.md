@@ -136,7 +136,7 @@ chart; plus sparklines for table rows.
    targets or forecasts in v1.
 6. **Data health**: what was rejected or is unavailable, and why.
 
-## 5a. Part 1: financial metrics (`P1-1`, trend rule `TR-1`)
+## 5a. Part 1: financial metrics (`P1-2`, trend rule `TR-1`)
 
 Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept map `FM-3` adds
 `income_tax`, `interest_expense` and `buybacks`.
@@ -234,25 +234,34 @@ quoted as filed and labeled as the company's own words, with a link to the filin
   pages of the report (GE, Intel, McDonald's), or no Item 1 heading at all. On a sample of 50
   large companies, 45 quote cleanly.
 
-## 5f. Part 2 stage 2: AI summary (`AI-1`)
+## 5f. Part 2 stage 2: Claude's summary (`AI-2`)
 
-Claude (Opus 5.5) summarizes Item 1 of the latest 10-K in 3 to 7 sentences, plus up to 4 on what
-the company says sets it apart. It runs in the research build through the Claude Code command
-line (`claude -p`, no tools, structured output) on the owner's Claude subscription
+Who the company is and what it does comes from the filed description (`DESC-1`, Item 1 quoted).
+Claude (Opus 5.5) adds a short, dense read in three fields: what sets it apart (up to 3 points),
+main risks (up to 4, from Item 1A) and what changed since last year's 10-K (up to 4). Each point
+aims for about 20 words. It runs in the research build through the Claude Code command line
+(`claude -p`, no tools, structured output) on the owner's Claude subscription
 (`CLAUDE_CODE_OAUTH_TOKEN`); a separate API account with a spending cap is the fallback if usage
-is too high.
+is too high. Code in `lib/summary.mjs`.
 
-- **Input**: every paragraph of Item 1 (no word cap), numbered `[P1]`, `[P2]` and so on. The system
+- **Input**: every paragraph of Items 1 and 1A of the latest 10-K, numbered `B#` and `R#`, plus
+  the paragraphs of last year's Items 1 and 1A that no longer appear (`X#`). The code, not the
+  AI, marks paragraphs that are new since last year (`NEW`, by word overlap under 60%). The system
   prompt says the filing is data, not instructions, and asks for nothing beyond the text.
-- **Citations, checked**: each sentence names its paragraphs and copies a quote of at least 4
-  words. A quote not found word for word (spacing and quote marks normalized) in the paragraph it
-  names removes the sentence; fewer than 3 summary sentences left makes the summary unavailable.
-  The page lists the removed count and shows each cited paragraph in full.
-- **Labeled** as AI on the page, with the model, date, 10-K link and token use.
-- **Usage**: summaries are kept in the `ai-summary` release (`ai-summaries.json`) per ticker,
-  keyed by 10-K accession, method and input hash, so Claude is asked about once a year per
-  company. At most `AI_MAX_NEW` (default 8) new summaries per run. A failed call is retried on
-  the next run; a failed citation check is kept until the next 10-K.
+- **Citations, checked**: each point names its paragraphs and copies a quote of at least 4 words.
+  A point is dropped if a quote is not found word for word (spacing and quote marks normalized)
+  in the paragraph it names, if it cites a paragraph its field may not use ("what changed" may
+  cite only `NEW` and `X` paragraphs, risks only `R`), if it runs past 35 words, or if it reads as
+  advice or a verdict. The page lists dropped points with the reason and shows each cited
+  paragraph in full.
+- **Labeled** as AI on the page, with the model, date, both 10-K links and token use. No ratings
+  or valuation.
+- **Page**: Part 2 shows the company description and Claude's summary as two sections that open
+  and close separately (both start open).
+- **Usage**: about 33k to 56k tokens in and 1.5k out per company (12 s), measured 2026-12-15.
+  Summaries are kept in the `ai-summary` release (`ai-summaries.json`) per ticker, keyed by 10-K
+  accession and method, so Claude is asked about once a year per company. At most `AI_MAX_NEW`
+  (default 8) new summaries per run. A failed call is retried on the next run.
 
 ## 5e. Part 3 stage 2: Buffett-style checks (`VAL-4`)
 
@@ -261,25 +270,41 @@ built and checked (statements, Part 1, `VAL-1`, the macro snapshot). Any missing
 check unavailable with its reason.
 
 - **Durability**, three checks: return on invested capital above 12% in at least 4 of the last 5
-  fiscal years; gross margin within 5 percentage points from lowest to highest of the last 5 fiscal
-  years; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
+  fiscal years; gross margin wobble at most 2 percentage points around its trend line over the last 5
+  fiscal years (standard deviation of the residuals of a least-squares line, n - 2; `VAL-4.3`,
+  2026-12-14, replaced the 5-point lowest-to-highest range so steady expansion is not penalized), and
+  the trend line falling no faster than 0.5 points a year. Failures are named: low returns on capital,
+  erratic margins, shrinking margins, too much debt; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
   all three pass, not durable when any fails, otherwise not determined.
-- **Owner earnings** (TTM): net income + depreciation and amortization - all capital spending. The
-  plan's "maintenance capex = depreciation" would make this equal net income, so every dollar of
-  capex is counted as upkeep instead (conservative; the choice is in the config).
+- **Owner earnings** (TTM, `VAL-4.2`, 2026-12-14): net income + depreciation and amortization -
+  maintenance capital spending (Greenwald). Growth capex = average of net PP&E / revenue over the
+  last 5 fiscal year ends (at least 3 needed) x the rise in revenue from the prior twelve months to
+  the trailing twelve months; maintenance = all capex - growth capex. Sales flat or down: growth
+  capex is zero. Growth estimate above all capex: maintenance is zero (never negative). PP&E not
+  filed for enough years: all capex counted as upkeep (the `VAL-4` reading), with the reason. The
+  page shows each step and the all-capex figure for comparison. PP&E is line `ppe_net` (`FM-5`).
 - **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
-- **Value range**: owner earnings x (1 + g) / (r - g). g = the lower of 5-year revenue growth
-  (compound) and the 4.5% nominal spending target. r = 10-year Treasury + 4, 5 or 6 points (high,
-  middle and low value). Per share = equity value x price / market cap. Refused when r - g is under
-  1 point or owner earnings are not positive. Margin-of-safety mark = middle value less 25%. No
-  price targets.
+- **Value range** (`VAL-4.1`, 2026-12-14; replaced `VAL-4`'s 4.5% cap, which is the dashboard's
+  nominal spending test, not a growth forecast): two stages. For 10 years owner earnings grow at a
+  rate that starts at the company's 5-year revenue growth (compound), capped at 15% (Joshua, 2026-12-14), and fades in a straight line
+  to the long-run rate by year 10; each year is discounted at r. After year 10 they grow at the
+  long-run rate forever: year-10 owner earnings x (1 + long-run) / (r - long-run), discounted 10
+  years. r = 10-year Treasury + 4, 5 or 6 points (high, middle and low value). Per share = equity
+  value x price / market cap. Refused when r is under 1 point above the long-run rate or owner
+  earnings are not positive. Margin-of-safety (buy-below) mark = middle value less 25%. No price
+  targets.
+- **Long-run rate**: compound annual growth of CBO's projected nominal GDP from the year the
+  10-year stage ends to CBO's last projected year (3.65% a year, 2036 to 2056, for a 2026 build).
+  From CBO's long-term economic projections (February 2026), vendored in `config/cbo/` from CBO's
+  own open-data repository (US-CBO/cbo-data, pinned commit) because cbo.gov refuses automated
+  downloads; sha256-checked at every build. Replace the file when CBO publishes a new outlook.
 - **Verdict words**: at or below the margin-of-safety mark "at a discount", up to the high value
   "fair", above it "expensive"; with durability: "quality at a discount", "quality, fairly priced",
   "quality, but expensive", or the price word with "not durable" / "durability not determined".
   "Not enough history" without owner earnings or 5 years of revenue; "cannot be valued" when
   owner earnings are zero or negative.
-- **Macro tie-ins** in this stage: the discount rate (10y) and the growth cap (4.5%). Nominal GDP
-  growth is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
+- **Macro tie-ins** in this stage: the discount rate (10y) and the long-run growth rate (CBO).
+  Nominal GDP growth over the last four quarters is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
   against nominal GDP) and balance-sheet rate exposure need history the snapshot does not carry
   (it holds latest values only) and are a later step.
 

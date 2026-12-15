@@ -140,10 +140,10 @@ async function home() {
   const ix = await get('data/index.json');
   const rows = ix.companies.map(c => c.available === false
     ? `<tr><td>${esc(c.ticker)}</td><td colspan="5" class="muted">${esc(c.reason)}</td></tr>`
-    : `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a>` : '<span class="muted">n/a</span>'}</td>
-       <td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.return_1y)}</td></tr>`).join('');
+    : `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td class="sec">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a>` : '<span class="muted">n/a</span>'}</td>
+       <td data-label="Price">${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td data-label="Mkt cap">${val(c.market_cap)}</td><td data-label="P/E">${val(c.pe_ttm)}</td><td data-label="1y">${val(c.return_1y)}</td></tr>`).join('');
   app.innerHTML = `<p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Select any number to see where it came from; select the strip at the top for the full macro backdrop.</p>
-    <h2>Tracked companies</h2><div class="scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h2>Tracked companies</h2><div class="scroll"><table class="companies"><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${sp500Table(ix.sp500)}
     <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="label">FF${esc(s.ff)} ${esc(s.code)}</div><div style="font-weight:700">${esc(s.name)}</div><div class="small muted">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
 }
@@ -159,17 +159,6 @@ function sp500Table(sp) {
     ${sp.excluded.length ? `<details class="small"><summary>Left out: ${sp.excluded.length} members, ${esc(sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2))}% of the weight</summary><ul>${sp.excluded.map(x => `<li>${esc(x.ticker)} (${esc(x.weight)}%): ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
-const LINE_NAMES = {revenue: 'Revenue', gross_profit: 'Gross profit', operating_income: 'Operating income', net_income: 'Net income', eps_diluted: 'Diluted EPS', operating_cash_flow: 'Operating cash flow', capex: 'Capital spending', dividends_paid: 'Dividends paid'};
-function statementTable(lines, type, {all = false} = {}) {
-  const periods = [...new Set(Object.keys(LINE_NAMES).flatMap(k => lines[k].series.filter(f => f.period.type === type).map(f => f.period.end)))].sort().slice(all ? 0 : type === 'FY' ? -5 : -8);
-  if (!periods.length) return `<p class="muted">No ${type === 'FY' ? 'annual' : 'quarterly'} figures filed.</p>`;
-  const head = `<tr><th></th><th>Trend</th>${periods.map(p => `<th>${type === 'FY' ? 'FY ' : ''}${esc(p)}</th>`).join('')}${type === 'FY' ? '<th>TTM</th>' : ''}</tr>`;
-  const body = Object.entries(LINE_NAMES).map(([k, name]) => {
-    const cells = periods.map(p => lines[k].series.find(x => x.period.type === type && x.period.end === p));
-    return `<tr><td>${name}</td><td class="spark">${sparkline(cells.map(f => f?.value), {label: `${name} trend`, format: v => short(v, cells.find(f => f?.unit)?.unit)})}</td>${cells.map(f => `<td>${f ? val(f) : '<span class="muted">·</span>'}</td>`).join('')}${type === 'FY' ? `<td>${val(lines[k].ttm)}</td>` : ''}</tr>`;
-  }).join('');
-  return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
-}
 const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
 
 // ---------- Part 1: financial metrics (P1-1, trend rule TR-1) ----------
@@ -184,13 +173,47 @@ function part1Rows(p, tier) {
   return Object.entries(p.groups).map(([g, gname]) => {
     const ms = shown.filter(m => m.group === g); if (!ms.length) return '';
     return `<tr class="group"><td colspan="6">${esc(gname)}</td></tr>` + ms.map(m => {
-      const spark = m.annual ? m.annual.map(f => f.available ? f.value : undefined) : m.series.map(f => f.available ? f.value : undefined);
+      // Row charts show the last 5 fiscal years (Joshua, 2026-12-14); the quarterly view is in the metric's details.
+      const spark = (m.annual ?? (m.fiscal_years ?? m.series).slice(m.fiscal_years ? -5 : 0)).map(f => f.available ? f.value : undefined);
       const when = m.latest.available ? (m.latest.period?.type === 'TTM' ? 'TTM' : m.annual ? `FY ${m.latest.period.end.slice(0, 4)}` : esc(m.latest.period?.end ?? '')) : '';
       const extra = m.cagr5 ? `5y growth ${val(m.cagr5)}` : m.change5 ? `5y change ${val(m.change5)}` : m.average ? `5y avg ${val(m.average)}${m.average.available ? ` <span class="muted">(${m.average.min.toFixed(1)}% to ${m.average.max.toFixed(1)}%)</span>` : ''}` : '';
       const tr = m.trend.available ? `<span class="tone ${esc(m.trend.tone)}">${val(m.trend, esc(m.trend.label))}${arrow(m.trend.move)}</span>` : `<span class="na" title="${esc(m.trend.reason)}">${m.annual ? 'see 5y avg' : 'n/a'}</span>`;
-      return `<tr><td>${esc(m.name)} <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr>`;
+      return `<tr class="m-row"><td><button type="button" class="m-open" data-m="${esc(m.id)}" aria-expanded="false"><span class="caret">▸</span>${esc(m.name)}</button> <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual || m.fiscal_years ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr><tr class="m-detail" data-m="${esc(m.id)}" hidden><td colspan="6"></td></tr>`;
     }).join('');
   }).join('');
+}
+// One metric's filed figures, opened from its Part 1 row: a chart and the values, annual or quarterly.
+const fmtPeriod = f => f.period.type === 'FY' ? `FY ${f.period.end}` : f.period.type === 'I' ? f.period.end : `Quarter ending ${f.period.end}`;
+function metricDetail(m, mode) {
+  const annualOnly = !m.series, list = annualOnly ? m.annual : mode === 'annual' ? m.fiscal_years ?? [] : m.series;
+  const unit = (list.find(f => f.available) ?? {}).unit;
+  const pts = list.filter(f => f.available).map(f => [f.period.end, f.value]);
+  const tabs = annualOnly ? '<span class="small muted">Annual only: returns on capital use fiscal-year figures</span>'
+    : `<div class="tabs m-mode">${['annual', 'quarterly'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${k === 'annual' ? 'Annual' : 'Quarterly'}</button>`).join('')}</div>`;
+  const keep = annualOnly ? list.length : mode === 'annual' ? 5 : 8, recent = list.slice(-keep), older = list.slice(0, -keep);
+  const rows = fs => [...fs].reverse().map(f => `<tr><td>${esc(fmtPeriod(f))}</td><td class="num">${val(f)}</td></tr>`).join('');
+  const chart = pts.length >= 2 ? lineChart({label: `${m.name}, ${mode}`, series: [{name: m.name, points: pts, gapDays: mode === 'annual' || annualOnly ? 400 : 100}],
+    ...(mode === 'annual' && !annualOnly && pts.length > 5 ? {ranges: [{id: '5y', label: '5Y', years: 5}, {id: 'all', label: 'All'}], range: '5y'} : {}),
+    format: v => short(v, unit), footnote: `${esc(m.name)}, ${annualOnly || mode === 'annual' ? 'each filed fiscal year' : 'each quarter (fourth quarters = full year minus nine months)'} · SEC 10-K and 10-Q filings · select a value for its source`})
+    : `<p class="muted small">Not enough ${mode} values for a chart.</p>`;
+  return `<div class="m-body">${tabs}${chart}
+    <div class="scroll"><table class="m-figs"><thead><tr><th>Period</th><th class="num">${esc(m.name)}</th></tr></thead><tbody>${rows(recent)}</tbody></table></div>
+    ${older.length ? `<details class="older"><summary class="small">${mode === 'annual' ? `Older years (${older.length}; trend calls use only the last 5)` : `Older quarters (${older.length})`}</summary><table class="m-figs"><tbody>${rows(older)}</tbody></table></details>` : ''}</div>`;
+}
+function wireMetricRows(tbody, p) {
+  const byId = Object.fromEntries(p.metrics.map(m => [m.id, m]));
+  tbody.onclick = e => {
+    // The name, or anywhere on the row except a number (which opens its source), opens and closes the details.
+    const open = e.target.closest('.m-open') ?? (!e.target.closest('.src, a, .na') ? e.target.closest('tr.m-row')?.querySelector('.m-open') : null), tab = e.target.closest('.m-mode button');
+    if (open) {
+      const row = tbody.querySelector(`tr.m-detail[data-m="${open.dataset.m}"]`), show = row.hidden;
+      row.hidden = !show; open.setAttribute('aria-expanded', show); open.querySelector('.caret').textContent = show ? '▾' : '▸';
+      if (show && !row.dataset.mode) { row.dataset.mode = 'annual'; row.firstElementChild.innerHTML = metricDetail(byId[open.dataset.m], 'annual'); }
+    } else if (tab) {
+      const row = tab.closest('tr.m-detail'); row.dataset.mode = tab.dataset.mode;
+      row.firstElementChild.innerHTML = metricDetail(byId[row.dataset.m], tab.dataset.mode);
+    }
+  };
 }
 function analystBlock(a) {
   if (!a?.available) return `<p class="small muted">Analyst ratings: ${esc(a?.reason ?? 'not available')}</p>`;
@@ -204,12 +227,13 @@ function part1(p) {
   if (!p) return '<p class="muted">Part 1 is not in this build.</p>';
   const counts = Object.fromEntries(Object.keys(TIER_RANK).map(t => [t, p.metrics.filter(m => TIER_RANK[m.tier] <= TIER_RANK[t]).length]));
   const id = `p1${++factId}`;
-  setTimeout(() => { const tabs = document.getElementById(`${id}-t`); if (!tabs) return;
+  setTimeout(() => { const tabs = document.getElementById(`${id}-t`); if (!tabs) return; wireMetricRows(document.getElementById(`${id}-b`), p);
     tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
       document.getElementById(`${id}-b`).innerHTML = part1Rows(p, b.dataset.t); }; });
   const q = p.quarters;
   return `<div class="tabs" id="${id}-t" style="margin-bottom:8px">${Object.keys(TIER_RANK).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === 'basic'}">${t[0].toUpperCase() + t.slice(1)} ${counts[t]}</button>`).join('')}</div>
-    <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>${q.length} quarters</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
+    <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>5 fiscal years</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
+    <p class="small muted" style="margin:6px 0 0">Select a metric's name to see its filed figures, annual or quarterly.</p>
     <p class="foot">SEC 10-Q and 10-K filings, ${esc(q[0]?.end ?? '')} to ${esc(q.at(-1)?.end ?? '')}; fourth quarters derived as full year minus nine months · ${esc(p.method)} · trend rule ${esc(p.trend_rule.version)}: ${esc(p.trend_rule.text)}</p>
     ${analystBlock(p.analyst)}`;
 }
@@ -228,14 +252,17 @@ function part2(d) {
     ? `<blockquote class="quote10k">${i.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}${i.complete ? '' : '<p class="muted">[…]</p>'}</blockquote>
       <p class="foot">${esc(d.method)}: ${esc(i.label)}. ${esc(i.heading)}, ${filed}. Quoted: the first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words; the rest is in the filing.</p>`
     : `<p class="muted">10-K description: ${esc(i?.reason ?? 'not available')}${filed ? ` (${filed})` : ''}</p>`;
-  return `<div class="grid facts">${facts}</div>${aiSummary(d.ai_summary)}<h3>In its own words</h3>${quote}`;
+  // Two sections that open and close on their own: the filed description, then Claude's short read.
+  const sub = (title, body) => `<details class="sub" open><summary><h3>${title}</h3></summary>${body}</details>`;
+  return `<div class="grid facts">${facts}</div>${sub('Company description <span class="muted small">(from the 10-K)</span>', quote)}${aiSummary(d.ai_summary, sub)}`;
 }
 
 // Part 2 stage 2 (AI-2): Claude's short read of the 10-K (edge, risks, changes); every item cites the filing
 // paragraphs it quotes, and the cited passages are shown below word for word.
-function aiSummary(a) {
+function aiSummary(a, sub) {
   if (!a) return '';
-  if (!a.available) return `<h3>AI summary</h3><p class="muted small">${esc(a.reason)}</p>`;
+  const title = 'Claude\'s summary <span class="tag ai-tag">AI</span>';
+  if (!a.available) return sub(title, `<p class="muted small">${esc(a.reason)}</p>`);
   const id = `ai${++factId}`;
   const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${esc(c.id)}" title="${esc(`"${c.quote}"`)}">${esc(c.id)}</a>`).join('');
   const field = f => `<div class="ai-field"><div class="label">${esc(f.title)}</div>${f.items.length
@@ -243,11 +270,10 @@ function aiSummary(a) {
   const src = a.source, prior = a.prior_source, u = a.usage;
   const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.form)} filed ${esc(s.filed)}</a>`;
   const where = p => p.removed ? 'last year\'s 10-K, no longer in the latest' : `${p.section === '1A' ? 'Item 1A. Risk Factors' : 'Item 1. Business'}${p.new ? ', new this year' : ''}`;
-  return `<h3>AI summary <span class="tag ai-tag">AI</span></h3>
-    <div class="ai-grid">${a.fields.map(field).join('')}</div>
+  return sub(title, `<div class="ai-grid">${a.fields.map(field).join('')}</div>
     <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.passages.length})</summary>
       ${a.passages.map(p => `<blockquote class="quote10k" data-p="${esc(p.id)}"><p><b>${esc(p.id)}</b> <span class="muted small">${esc(where(p))}</span><br>${esc(p.text)}</p></blockquote>`).join('')}</details>
-    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? link(src) : 'the 10-K'}${prior ? `, compared with ${link(prior)}` : ''}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} item${a.removed.length > 1 ? 's' : ''} dropped by the quote check: ${a.removed.map(r => `${esc(r.field)} (${esc(r.reason)})`).join('; ')}.` : ''}</p>`;
+    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? link(src) : 'the 10-K'}${prior ? `, compared with ${link(prior)}` : ''}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} item${a.removed.length > 1 ? 's' : ''} dropped by the quote check: ${a.removed.map(r => `${esc(r.field)} (${esc(r.reason)})`).join('; ')}.` : ''}</p>`);
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('a.cite'); if (!c) return;
@@ -310,11 +336,11 @@ const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'
 function checkRow(name, c) {
   if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good' : 'bad'} nowrap">${c.pass ? '✓ pass' : '✗ fail'}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
-  const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: 'VAL-4'}, inputs: v.inputs});
-  const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: 'VAL-4'}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
+  const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
+  const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: v.calculation.method}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
   // A price scale split into the three verdict zones (at a discount / fair / expensive), with the
   // estimated worth range drawn over it and a pin at today's price.
   const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100));
@@ -333,6 +359,21 @@ function rangeBar(v) {
       <div class="card"><div class="label">Buy-below mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
       <div class="card"><div class="label">Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
 }
+// How owner earnings are built: each step with its figure, so the growth-spending estimate is visible.
+function oeSteps(oe) {
+  if (!oe?.available) return '';
+  const $ = v => val({available: true, value: v, unit: 'USD'}), get = n => oe.inputs.find(i => i.name.startsWith(n))?.value;
+  const s = oe.capex_split, rows = [['Net income', '', $(get('net income'))], ['+ Depreciation and amortization', 'non-cash cost added back', $(get('depreciation'))],
+    ['− All capital spending', '', $(get('capital spending'))]];
+  if (s.available) {
+    const ratio = (s.ratio * 100).toFixed(1), years = s.inputs.filter(i => i.name.startsWith('net PP&E')).length;
+    rows.push(['+ Spending to grow, left out', s.case === 'normal'
+      ? `${ratio}% (plant per dollar of sales, ${years}-year average) × ${$(s.sales_rise)} rise in sales`
+      : `${ratio}% plant per dollar of sales; ${esc(s.case)}`, $(s.growth_capex)]);
+  } else rows.push(['+ Spending to grow, left out', `not estimated: ${esc(s.reason)}`, $(0)]);
+  rows.push(['= Owner earnings', s.available ? `with all capital spending counted it would be ${$(oe.all_capex_value)}` : '', $(oe.value)]);
+  return `<div class="scroll"><table class="metrics oe-steps"><tbody>${rows.map(([a, b, c], i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><td>${a}${b ? `<div class="small muted">${b}</div>` : ''}</td><td class="num">${c}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function checksPart(k) {
   if (!k) return '';
   const d = k.durability, v = k.value_range, w = k.verdict, m = k.macro;
@@ -342,17 +383,18 @@ function checksPart(k) {
   const g = k.growth;
   const macroLine = [
     m.ten_year.available ? `discount rate starts from the 10-year Treasury, ${val({...m.ten_year, unit: 'percent'})} on ${esc(m.ten_year.period.end)}` : `10-year Treasury: ${esc(m.ten_year.reason)}`,
-    `growth is capped at ${esc(m.growth_cap.value)}%, ${esc(m.growth_cap.source)}`,
+    m.long_run?.available ? `after 10 years the cash grows at CBO's long-run nominal GDP growth, ${val(m.long_run)} a year (${esc(m.long_run.period.start)} to ${esc(m.long_run.period.end)}, ${esc(m.long_run.source.vintage)})` : `long-run growth: ${esc(m.long_run?.reason ?? 'not loaded')}`,
     m.nominal_gdp_now.available ? `nominal GDP grew ${val({...m.nominal_gdp_now, unit: 'percent'})} over the four quarters to ${esc(m.nominal_gdp_now.period.end)} (shown for context, not used)` : '',
   ].filter(Boolean).join('; ');
   return `<h3>Buffett-style checks <span class="muted small">(stage 2, ${esc(k.method)})</span></h3>
     <div class="card verdict ${esc(tn)}"><div class="label">Verdict, from fixed rules</div><div class="value">${tone(tn, w.word)}</div><div class="small muted">${esc(w.reason ?? `Price is ${w.price_word}; ${w.durability}.`)}</div></div>
     <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
     <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
-      ${checkRow('Return on invested capital', d.checks.roic)}${checkRow('Gross margin steadiness', d.checks.margins)}${checkRow('Debt against free cash flow', d.checks.debt)}</tbody></table></div>
+      ${checkRow('Returns on capital', d.checks.roic)}${checkRow('Gross margin trend', d.checks.margins)}${checkRow('Debt load', d.checks.debt)}</tbody></table></div>
     <h3>Price vs. estimated worth</h3>
     <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
-    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after paying for all investment</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">how fast the cash is assumed to grow: ${g.capped ? `5-year sales growth ${g.inputs[0].value}%, held to the 4.5% cap` : 'the 5-year sales growth, under the 4.5% cap'}</div>` : '')}</div>
+    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after the spending needed to keep the business as it is</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
+    <details class="oe-how"><summary class="small">How owner earnings are worked out</summary>${oeSteps(k.owner_earnings)}</details>
     ${v.available ? `<div style="margin-top:10px">${rangeBar(v)}</div>` : `<p class="muted">Value range: ${esc(v.reason)}</p>`}
     <p class="foot">${esc(k.method)}. Owner earnings: ${esc(k.owner_earnings_text)}. Value: ${esc(k.rules.model)}; ${esc(k.rules.discount)} (4 to 6 points); g = ${esc(k.rules.growth)}. Per-share values scale equity value by today's price over market cap. This is a range, not a price target. ${esc(k.rules.verdict)}</p>
     <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;
@@ -390,27 +432,21 @@ async function company(t) {
       · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
       · ${filing ? `latest filing <a href="${esc(filing.url)}" target="_blank" rel="noopener">${esc(filing.form)} ${esc(filing.filed)}</a>` : 'no filing found'}</p>
     <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
-    <div class="grid" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
-    <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
-    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, VAL-4)</span></h2></summary>${part3(c.part3)}</details>
-    <h2>Macro links</h2>${backdrop(c.backdrop)}
+    <div class="grid g3" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
     <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
-    <div class="grid">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
+    <div class="grid g3">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
       ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
       ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
-    <h2>Filed figures <span class="muted small">(${esc(c.statements.method)}, from SEC filings)</span></h2>
-    <h3>Annual, last 5 years</h3>${statementTable(c.statements.lines, 'FY')}
-    <details class="older"><summary>All filed years (older data is kept for review; trend calls use only the last 5 years)</summary>${statementTable(c.statements.lines, 'FY', {all: true})}</details>
-    <h3 style="margin-top:18px">Quarterly, last 8 quarters</h3>${statementTable(c.statements.lines, 'Q')}
-    <details class="older"><summary>All filed quarters</summary>${statementTable(c.statements.lines, 'Q', {all: true})}</details>
+    <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
+    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
+    <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
     <h2>Data checks</h2>
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
       <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
       ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
-  // The three parts start open on wide screens and closed on phones; tap a part's title to open it.
-  const phone = matchMedia('(max-width: 600px)').matches;
-  app.querySelectorAll('details[data-part]').forEach(d => { d.open = !phone; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
+  // Parts 1 to 3 start open; the macro links start closed (Joshua, 2026-12-14).
+  app.querySelectorAll('details[data-part]').forEach(d => { d.open = d.dataset.part !== 'macro'; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
 }
 
 async function sector(id) {
@@ -479,8 +515,19 @@ async function route() {
     else await home();
   } catch (e) { app.innerHTML = `<p>Could not load this page (${esc(e.message)}).</p>`; }
   window.scrollTo(0, 0);
+  backBtn.hidden = !standalone || !location.hash || location.hash === '#/';
 }
 window.addEventListener('hashchange', route);
+// Opened from the Home Screen there is no browser back button or pull-to-refresh: show a Back
+// button on inner pages, and reload on return after an hour away so the daily data is fresh.
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const backBtn = document.getElementById('back');
+backBtn.onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (standalone && hiddenAt && Date.now() - hiddenAt > 3600e3) location.reload();
+});
 // "/" jumps to the search box, as on the dashboard.
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); q.focus(); } });
 get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});

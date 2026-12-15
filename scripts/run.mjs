@@ -24,6 +24,7 @@ import {macroBackdrop} from '../lib/backdrop.mjs';
 import {loadSp500} from '../lib/market.mjs';
 import {htmlToBlocks, extractItem} from '../lib/business.mjs';
 import {summarize, METHOD as AI_METHOD} from '../lib/summary.mjs';
+import {loadLongRun} from '../lib/longrun.mjs';
 import {buildResearchSnapshot, checkResearchSnapshot} from '../lib/research-snapshot.mjs';
 
 const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
@@ -38,6 +39,7 @@ const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); 
 const log = (...m) => console.error(...m);
 
 const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json'), part1 = readJson('config/part1.json'), val4 = readJson('config/val4.json');
+const longRun = loadLongRun(root, val4.long_run, new Date(cutoff).getUTCFullYear());
 const coverageFile = path.join(root, 'config/coverage.json');
 const coverage = JSON.parse(fs.readFileSync(coverageFile, 'utf8'));
 const env = process.env;
@@ -83,7 +85,7 @@ async function main() {
     const rows = synthPrices();
     companies.push(buildCompany({ticker: 'XMPL', profile: {cik: '0000000001', name: 'Synthetic Example Corp (test data)', sic: 3571, sic_description: 'Electronic computers', exchanges: ['test'], tickers: ['XMPL'], source: {publisher: 'SEC', kind: 'fixture'}},
       companyFacts: facts, factsArtifact: {sha256: 'fixture', retrieved_at: cutoff}, priceRows: rows, priceArtifact: {url: 'fixture', retrieved_at: cutoff}, macro},
-      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4}));
+      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, longRun}));
   } else {
     tickers = (await sec(TICKERS_URL)).json;
     const add = opt('--add');
@@ -114,7 +116,7 @@ async function main() {
         catch (e) { priceReason = e.message; }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4}));
+        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, longRun}));
         companies.at(-1).part2.ai_summary = await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.

@@ -121,3 +121,14 @@ test('analyst ratio: latest month before the cutoff, strictly checked', () => {
   assert.match(analystRatio(rec([]), {ticker: 'X'}).reason, /no analyst/);
   assert.match(analystRatio({available: false, reason: 'No Finnhub API key configured (FINNHUB_API_KEY)'}).reason, /FINNHUB_API_KEY/);
 });
+
+test('P1-2: each quarterly metric carries every filed fiscal year, built the same way', () => {
+  const rev = p.metrics.find(m => m.id === 'revenue'), gm = p.metrics.find(m => m.id === 'gross_margin');
+  assert.equal(rev.fiscal_years.length, 6);
+  assert.equal(rev.fiscal_years[5].period.end, '2025-12-31');
+  assert.equal(rev.fiscal_years[5].value, lines.revenue.series.find(f => f.period.type === 'FY' && f.period.end === '2025-12-31').value);
+  const g = gm.fiscal_years[5], fy = k => lines[k].series.find(f => f.period.type === 'FY' && f.period.end === '2025-12-31').value;
+  assert.equal(g.value, Number((fy('gross_profit') / fy('revenue') * 100).toFixed(2)));
+  assert.equal(g.inputs.length, 2);
+  assert.equal(p.metrics.find(m => m.id === 'roic').fiscal_years, undefined);
+});

@@ -32,6 +32,42 @@
     {
       "ticker": "NVDA",
       "added": "2026-12-14"
+    },
+    {
+      "ticker": "ADBE",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "AMZN",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "MU",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "WMT",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "COST",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "CMG",
+      "added": "2026-12-14"
+    },
+    {
+      "ticker": "LEN",
+      "added": "2026-12-15"
+    },
+    {
+      "ticker": "DH",
+      "added": "2026-12-15"
+    },
+    {
+      "ticker": "DHI",
+      "added": "2026-12-15"
     }
   ]
 }
