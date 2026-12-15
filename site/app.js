@@ -231,7 +231,7 @@ function part2(d) {
   return `<div class="grid facts">${facts}</div>${aiSummary(d.ai_summary)}<h3>In its own words</h3>${quote}`;
 }
 
-// Part 2 stage 2 (AI-1): Claude's summary of the 10-K in fixed fields; every item cites the filing
+// Part 2 stage 2 (AI-2): Claude's short read of the 10-K (edge, risks, changes); every item cites the filing
 // paragraphs it quotes, and the cited passages are shown below word for word.
 function aiSummary(a) {
   if (!a) return '';

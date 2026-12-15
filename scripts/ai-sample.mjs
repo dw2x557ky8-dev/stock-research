@@ -1,4 +1,4 @@
-// Temporary: write real AI summaries (AI-1) for a few tickers to tmp/ai/ for review before any PR.
+// Temporary: write real AI summaries (AI-2) for a few tickers to tmp/ai/ for review before any PR.
 import fs from 'node:fs';
 import {getJson, TICKERS_URL, submissionsUrl, resolveCompany, annualReportHtml} from '../sources/edgar.mjs';
 import {htmlToBlocks, extractItem} from '../lib/business.mjs';

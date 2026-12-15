@@ -43,7 +43,7 @@ const coverage = JSON.parse(fs.readFileSync(coverageFile, 'utf8'));
 const env = process.env;
 const sec = url => getJson(url, {userAgent: env.SEC_USER_AGENT});
 
-// AI summaries (AI-1), kept per ticker and 10-K so Claude is asked once per new 10-K.
+// AI summaries (AI-2), kept per ticker and 10-K so Claude is asked once per new 10-K.
 const aiFile = opt('--summaries') ? path.join(path.resolve(opt('--summaries')), 'ai-summaries.json') : undefined;
 const aiCache = aiFile && fs.existsSync(aiFile) ? JSON.parse(fs.readFileSync(aiFile, 'utf8')) : {format: 'ai-summaries/1', companies: {}};
 let aiBudget = Number(env.AI_MAX_NEW ?? 8);

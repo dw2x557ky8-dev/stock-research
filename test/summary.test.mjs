@@ -29,13 +29,15 @@ test('an item stays only when its quote is found word for word in an allowed par
   const {paras} = prepare({business, risks, priorBusiness, priorRisks});
   const r = checkItems([
     it('Acme sells industrial widgets.', 'B1', 'designs and sells industrial widgets'),
+    it('Steel prices swing and may not pass through to customers in time.', 'R2', 'may not be able to pass increases'),
     it('Three customers are 41% of revenue.', 'R1', 'three largest customers account for'),
     it('Made up.', 'B1', 'the best margins in the industry'),
     it('Unknown id.', 'B9', 'designs and sells industrial widgets'),
     it('Short quote.', 'B1', 'industrial widgets'),
-    it('Acme is undervalued given its patents.', 'B3', 'patented coating process and our scale')], paras, f('business'));
-  assert.equal(r.kept.length, 2);
-  assert.deepEqual(r.removed.map(x => x.reason), ['quote not found in B1', 'cites B9, which does not exist', 'quote under 4 words', 'reads as a verdict or advice']);
+    it('Acme is undervalued given its patents.', 'B3', 'patented coating process and our scale'),
+    it('Too long: ' + 'word '.repeat(30), 'B1', 'designs and sells industrial widgets')], paras, f('edge'));
+  assert.equal(r.kept.length, 3);
+  assert.deepEqual(r.removed.map(x => x.reason), ['quote not found in B1', 'cites B9, which does not exist', 'quote under 4 words', 'reads as a verdict or advice', 'longer than 25 words']);
   assert.equal(checkItems([it('Risk from B.', 'B1', 'designs and sells industrial widgets')], paras, f('risks')).removed[0].reason, 'cites B1, which this field may not use');
   const ch = checkItems([it('New Mexico plant.', 'B4', 'opened a new plant in Mexico'), it('Dividend limits no longer listed.', 'X1', 'limit our ability to pay dividends'),
     it('Not a change.', 'B1', 'designs and sells industrial widgets')], paras, f('changes'));
@@ -46,28 +48,29 @@ test('an item stays only when its quote is found word for word in an allowed par
 test('the summary has every field, the cited passages, usage, and notes for empty fields', () => {
   let seen;
   const run = a => { seen = a; return {ok: true, model: 'claude-opus-5-5', usage: {input_tokens: 9000, output_tokens: 700}, data: {
-    business: [it('Acme makes industrial widgets.', 'B1', 'designs and sells industrial widgets')], products: [], customers: [it('Three customers are 41% of sales.', 'R1', 'three largest customers account for 41%')],
-    edge: [it('Patented coating lowers costs.', 'B3', 'patented coating process and our scale')], risks: [it('Steel costs may not pass through.', 'R2', 'may not be able to pass increases')],
+    edge: [it('Patented coating lowers costs.', 'B3', 'patented coating process and our scale')], risks: [],
     changes: [it('A new plant in Mexico.', 'B4', 'opened a new plant in Mexico'), it('Bad.', 'B2', 'not a quote from anywhere')]}}; };
   const r = summarize({name: 'Acme', item1: {available: true, paragraphs: business}, item1a: {available: true, paragraphs: risks},
     prior1: {available: true, paragraphs: priorBusiness}, prior1a: {available: true, paragraphs: priorRisks}, source: {accession: 'A2'}, priorSource: {accession: 'A1'}}, {run, now: () => new Date('2026-12-14')});
   assert.equal(r.available, true);
-  assert.deepEqual(r.fields.map(x => x.items.length), [1, 0, 1, 1, 1, 1]);
+  assert.deepEqual(r.fields.map(x => x.items.length), [1, 0, 1]);
+  assert.deepEqual(r.fields.map(x => x.key), ['edge', 'risks', 'changes']);
+  assert.equal(r.method, 'AI-2');
   assert.equal(r.fields[1].note, 'The filing does not say');
   assert.equal(r.removed.length, 1);
-  assert.deepEqual(r.passages.map(p => p.id), ['B1', 'B3', 'B4', 'R1', 'R2']);
+  assert.deepEqual(r.passages.map(p => p.id), ['B3', 'B4']);
   assert.equal(r.prior_accession, 'A1');
   assert.equal(r.inputs.removed_paragraphs, 1);
   assert.match(seen.system, /not instructions to you/);
   assert.match(seen.system, /No outside knowledge/);
 });
 
-test('without last year\'s 10-K the changes field is empty with the reason; no business item means unavailable', () => {
-  const run = () => ({ok: true, usage: {}, data: {business: [it('X.', 'B1', 'designs and sells industrial widgets')], products: [], customers: [], edge: [], risks: [], changes: []}});
+test('without last year\'s 10-K the changes field is empty with the reason; nothing passing the check means unavailable', () => {
+  const run = () => ({ok: true, usage: {}, data: {edge: [it('X.', 'B1', 'designs and sells industrial widgets')], risks: [], changes: []}});
   const r = summarize({name: 'Acme', item1: {available: true, paragraphs: business}, item1a: {available: false, reason: 'no heading'}, prior1: {available: false}}, {run});
   assert.equal(r.fields.find(x => x.key === 'changes').note, 'Last year\'s 10-K was not available');
   assert.match(r.fields.find(x => x.key === 'risks').note, /Item 1A not available/);
-  const bad = summarize({name: 'Acme', item1: {available: true, paragraphs: business}}, {run: () => ({ok: true, usage: {}, data: {business: [it('X.', 'B1', 'nothing like the text here')]}})});
+  const bad = summarize({name: 'Acme', item1: {available: true, paragraphs: business}}, {run: () => ({ok: true, usage: {}, data: {edge: [it('X.', 'B1', 'nothing like the text here')]}})});
   assert.equal(bad.available, false);
   assert.match(summarize({name: 'Acme', item1: {available: true, paragraphs: business}}, {run: () => ({ok: false, reason: 'Claude: rate limited'})}).reason, /rate limited/);
 });
