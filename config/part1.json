@@ -1,17 +1,18 @@
 {
- "version": "P1-2",
- "note": "Part 1 metrics (docs/ARCHITECTURE.md section 5a): which numbers, how each is built from the statements, the tab it appears on, and the fixed trend rule. A change to any of it is a new version. P1-2 (2026-12-14): each quarterly metric also carries its value for every filed fiscal year, built the same way from the 10-K figures; adds net income (the filed-figures tables now live inside each metric).",
+ "version": "P1-3",
+ "note": "Part 1 metrics (docs/ARCHITECTURE.md section 5a): which numbers, how each is built from the statements, the tab it appears on, and the fixed trend rule. A change to any of it is a new version. P1-2 (2026-12-14): each quarterly metric also carries its value for every filed fiscal year, built the same way from the 10-K figures; adds net income (the filed-figures tables now live inside each metric). P1-3 (2026-12-15): when the value a year earlier is a loss or zero, the year-ago change is shown in the metric's own unit (dollars, $ per share, ×) instead of n/a; in a loss year return on invested capital uses operating income as NOPAT (no tax on a loss) instead of n/a.",
  "quarters": 20,
  "annual_years": 5,
  "trend_rule": {
-  "version": "TR-1",
+  "version": "TR-2",
+  "note": "TR-2 (2026-12-15): amounts are compared with the size of the earlier average, (recent - earlier) / |earlier|, so a shrinking loss counts as rising and a growing loss as falling; TR-1 gave no call when the earlier average was a loss.",
   "compare": "average of the latest 4 quarters vs the same quarters a year earlier; a quarter missing in either year is left out of both",
   "threshold_points": 1,
   "threshold_relative_percent": 5,
   "slope_window_quarters": 20,
   "min_points": 8,
   "min_pairs": 3,
-  "text": "Rising or falling when the change from the same quarters a year earlier (latest 4 quarters, at least 3 matched) is over 1 percentage point for margins and other percentages, or over 5% for amounts and ratios, AND the least-squares slope over the last 20 quarters points the same way; otherwise flat."
+  "text": "Rising or falling when the change from the same quarters a year earlier (latest 4 quarters, at least 3 matched) is over 1 percentage point for margins and other percentages, or over 5% for amounts and ratios (measured against the size of the earlier figure, so a shrinking loss counts as rising), AND the least-squares slope over the last 20 quarters points the same way; otherwise flat."
  },
  "tiers": [
   "basic",

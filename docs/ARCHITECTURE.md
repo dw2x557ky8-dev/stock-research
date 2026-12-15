@@ -136,7 +136,7 @@ chart; plus sparklines for table rows.
    targets or forecasts in v1.
 6. **Data health**: what was rejected or is unavailable, and why.
 
-## 5a. Part 1: financial metrics (`P1-2`, trend rule `TR-1`)
+## 5a. Part 1: financial metrics (`P1-3`, trend rule `TR-2`)
 
 Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept map `FM-3` adds
 `income_tax`, `interest_expense` and `buybacks`.
@@ -151,11 +151,18 @@ Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept m
   capex as % of revenue (trailing four quarters); cash, debt, debt/equity and interest coverage;
   return on equity and on invested capital (each of the last 5 fiscal years, with the 5-year average
   and range; ROIC = operating income x (1 - effective tax rate) over average debt + equity - cash,
-  unavailable when the tax rate is outside 0 to 50%); diluted share count (with 5-year change),
-  dividends and buybacks. Each shows its change from a year earlier (points for percentages).
+  unavailable when the tax rate is outside 0 to 50%; in a year with a pretax loss the tax rate is
+  taken as 0, so NOPAT is operating income); diluted share count (with 5-year change), dividends and
+  buybacks. Each shows its change from a year earlier: points for percentages, percent for amounts
+  and ratios, and, when the value a year earlier was a loss or zero, the change in the row's own unit
+  (such as +$45.0M or +$0.12), since a percentage of a loss means nothing (`P1-3`). Five-year growth
+  stays unavailable when either end is a loss, with that reason. P/E and EV/EBIT on a loss show
+  "Loss" rather than n/a.
 - **Tabs**: Basic (6 rows), Advanced (17) and All (19), as on the dashboard.
-- **TR-1**: rising or falling when the change from the same quarters a year earlier (latest 4,
-  at least 3 matched) is over 1 percentage point for percentages or over 5% for amounts and ratios,
+- **TR-2**: rising or falling when the change from the same quarters a year earlier (latest 4,
+  at least 3 matched) is over 1 percentage point for percentages or over 5% for amounts and ratios
+  (for amounts measured against the size of the earlier average, (recent - earlier) / |earlier|, so
+  a shrinking loss counts as rising; TR-1 gave no call from a loss),
   and the least-squares slope over the 20 quarters points the same way; otherwise flat. Each call
   opens its two averages and the slope. Colour follows a fixed "better" direction per row (rising
   debt is red), never judgment.

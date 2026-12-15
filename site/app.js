@@ -41,7 +41,7 @@ function short(v, unit) {
 }
 // A fact as clickable text, or "n/a" with its reason. Never a bare blank.
 function val(f, text) {
-  if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">n/a</span>`;
+  if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">${f?.loss ? 'Loss' : 'n/a'}</span>`;
   const id = ++factId; facts.set(id, f);
   return `<span class="src" data-fact="${id}" title="Where this number came from">${text ?? fmt(f)}</span>`;
 }
@@ -161,12 +161,14 @@ function sp500Table(sp) {
 
 const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
 
-// ---------- Part 1: financial metrics (P1-1, trend rule TR-1) ----------
+// ---------- Part 1: financial metrics (P1-3, trend rule TR-2) ----------
 const TIER_RANK = {basic: 0, advanced: 1, all: 2};
 function changeText(f) {
   if (!f?.available) return val(f);
   const up = f.value > 0, down = f.value < 0;
-  return `<span class="${up ? 'up' : down ? 'down' : ''}">${arrow(up ? 'up' : down ? 'down' : 'flat')} ${val(f, `${f.value >= 0 ? '+' : ''}${f.value.toFixed(f.unit === 'percentage points' ? 2 : 1)}${f.unit === 'percentage points' ? ' pts' : '%'}`)}</span>`;
+  // P1-3: from a loss, the change is in the metric's own unit ($, $ per share, ×), not percent.
+  const text = f.absolute ? `${f.value >= 0 ? '+' : ''}${fmt(f)}` : `${f.value >= 0 ? '+' : ''}${f.value.toFixed(f.unit === 'percentage points' ? 2 : 1)}${f.unit === 'percentage points' ? ' pts' : '%'}`;
+  return `<span class="${up ? 'up' : down ? 'down' : ''}">${arrow(up ? 'up' : down ? 'down' : 'flat')} ${val(f, text)}</span>`;
 }
 function part1Rows(p, tier) {
   const shown = p.metrics.filter(m => TIER_RANK[m.tier] <= TIER_RANK[tier]);
