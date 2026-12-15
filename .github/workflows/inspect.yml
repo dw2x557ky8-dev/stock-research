@@ -1,0 +1,31 @@
+name: Inspect (temporary)
+on:
+  push:
+    branches: [claude/project-thread-qwkf60]
+    paths: [.github/workflows/inspect.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Save raw SEC company facts and submissions for LMT and J
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          mkdir -p tmp
+          UA=$(echo "$SEC_USER_AGENT" | tr '\n' ' ')
+          curl -sf -A "$UA" https://data.sec.gov/api/xbrl/companyfacts/CIK0000936468.json -o tmp/LMT-facts.json
+          curl -sf -A "$UA" https://data.sec.gov/submissions/CIK0000936468.json -o tmp/LMT-subs.json
+          sleep 1
+          curl -sf -A "$UA" https://data.sec.gov/api/xbrl/companyfacts/CIK0000052988.json -o tmp/J-facts.json
+          curl -sf -A "$UA" https://data.sec.gov/submissions/CIK0000052988.json -o tmp/J-subs.json
+          ls -la tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp && git commit -m "Inspect output" && git push origin HEAD:claude/project-thread-qwkf60
+# run 1
