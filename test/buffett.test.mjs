@@ -63,6 +63,23 @@ test('a missing check leaves durability undetermined unless another check fails'
   assert.equal(durability(lines(), settledFail, cfg).checks.roic.pass, false);
 });
 
+test('the ROIC check always gives the average over the measured years', () => {
+  const pass = durability(lines(), part1(), cfg).checks.roic;
+  assert.equal(pass.pass, true);
+  assert.equal(pass.average_percent, 16.6);
+  assert.equal(pass.average_years, 5);
+  const fail = durability(lines(), part1({roic: [15, 10, 9, 18, 20]}), cfg).checks.roic;
+  assert.equal(fail.pass, false);
+  assert.equal(fail.average_percent, 14.4);
+  const three = part1({roic: [15, 16, 10, 18, 20]});
+  three.metrics[0].annual[0] = {available: false, reason: 'x'};
+  three.metrics[0].annual[1] = {available: false, reason: 'x'};
+  const undecided = durability(lines(), three, cfg).checks.roic;
+  assert.equal(undecided.available, false);
+  assert.equal(undecided.average_percent, 16);
+  assert.equal(undecided.average_years, 3);
+});
+
 test('owner earnings are net income plus depreciation minus all capex', () => {
   assert.equal(ownerEarnings(lines()).value, 110);
   assert.match(ownerEarnings({...lines(), depreciation: {ttm: {available: false, reason: 'not filed'}}}).reason, /depreciation/);

@@ -341,10 +341,16 @@ function marketPart(m, own) {
 
 // Buffett-style checks (VAL-4): durability, owner earnings, value range and fixed verdict words.
 const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'};
+// The average return on capital over the years measured, shown whatever the check's result.
+function avgLine(c) {
+  if (c.average_percent == null) return '';
+  const yrs = c.average_years === 1 ? `in FY ${c.average_to.slice(0, 4)}` : `over ${c.average_years} years, FY ${c.average_from.slice(0, 4)} to ${c.average_to.slice(0, 4)}`;
+  return `<div class="small">averaged <b class="${c.average_percent > 0 ? '' : 'bad'}">${c.average_percent.toLocaleString('en-US', {maximumFractionDigits: 1})}%</b> a year ${yrs}</div>`;
+}
 function checkRow(name, c) {
-  if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}</td></tr>`;
+  if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}${avgLine(c)}</td></tr>`;
   const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
+  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
   const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
