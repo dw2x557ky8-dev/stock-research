@@ -95,6 +95,21 @@ test('quarters come from year-to-date columns, and old values are not shown as l
   assert.match(old.lines.cash.latest.reason, /more than 200 days before the cutoff/);
 });
 
+test('a company that changes concepts keeps its newer periods (Lockheed D&A, Jacobs revenue)', () => {
+  const r = (start, end, val, form, filed) => ({start, end, val, accn: `0000000003-${filed.slice(2, 4)}-${filed.slice(5, 7)}${filed.slice(8)}`, fy: null, fp: null, form, filed});
+  const f = {cik: 3, entityName: 'Switcher', facts: {'us-gaap': {
+    DepreciationAndAmortization: {units: {USD: [r('2025-01-01', '2025-12-31', 1687, '10-K', '2026-01-29')]}},
+    DepreciationAmortizationAndAccretionNet: {units: {USD: [r('2025-01-01', '2025-12-31', 1687, '10-K', '2026-01-29'),
+      r('2026-01-01', '2026-03-29', 398, '10-Q', '2026-04-23'), r('2026-01-01', '2026-06-28', 798, '10-Q', '2026-07-23')]}},
+    Revenues: {units: {USD: [r('2017-01-01', '2017-12-31', 900, '10-K', '2018-02-01')]}},
+    RevenueFromContractWithCustomerIncludingAssessedTax: {units: {USD: [r('2025-01-01', '2025-12-31', 1200, '10-K', '2026-02-01')]}}}}};
+  const da = lineSeries(f, 'depreciation', fm.lines.depreciation, {cutoff: '2026-12-15T00:00:00Z'});
+  assert.equal(da.find(x => x.period.type === 'FY').source.concept, 'us-gaap:DepreciationAndAmortization', 'the earlier concept keeps the periods it covers');
+  assert.equal(da.find(x => x.period.type === 'H').value, 798);
+  const rev = lineSeries(f, 'revenue', fm.lines.revenue, {cutoff: '2026-12-15T00:00:00Z'});
+  assert.deepEqual(rev.map(x => [x.period.end, x.value]), [['2017-12-31', 900], ['2025-12-31', 1200]]);
+});
+
 test('gross profit is derived where only revenue and cost of revenue are filed', () => {
   const g = structuredClone(facts);
   g.facts['us-gaap'].CostOfRevenue = {units: {USD: [{start: '2025-01-01', end: '2025-12-31', val: 600, accn: '0000000001-25-000012', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20'}]}};
