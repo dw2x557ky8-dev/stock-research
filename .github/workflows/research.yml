@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download sp500-pe -R "${{ github.repository }}" -p sp500-latest.json -p sp500-history.json -D sp500 || echo "No S&P 500 batch yet; the comparison shows as unavailable."
 
-      # AI summaries (AI-1): Claude Code on the owner's Claude subscription. Earlier summaries come
+      # AI summaries (AI-2): Claude Code on the owner's Claude subscription. Earlier summaries come
       # back from the ai-summary release, so Claude is asked only when a company files a new 10-K.
       - name: Claude command line and earlier AI summaries
         env:
@@ -83,7 +83,7 @@ jobs:
         run: |
           if ! gh api "repos/$GH_REPO/releases/tags/ai-summary" > /dev/null 2>&1; then
             gh release create ai-summary -R "$GH_REPO" --prerelease --latest=false --target main \
-              --title "AI summaries (automatic)" --notes "Claude's summaries of each company's 10-K Item 1 (AI-1), kept per 10-K. Written by the research build."
+              --title "AI summaries (automatic)" --notes "Claude's summaries of each company's 10-K (AI-2), kept per 10-K. Written by the research build."
           fi
           gh release upload ai-summary -R "$GH_REPO" --clobber dist/ai-summaries.json
 
