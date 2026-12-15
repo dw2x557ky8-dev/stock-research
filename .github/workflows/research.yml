@@ -52,15 +52,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download sp500-pe -R "${{ github.repository }}" -p sp500-latest.json -p sp500-history.json -D sp500 || echo "No S&P 500 batch yet; the comparison shows as unavailable."
 
+      # AI summaries (AI-2): Claude Code on the owner's Claude subscription. Earlier summaries come
+      # back from the ai-summary release, so Claude is asked only when a company files a new 10-K.
+      - name: Claude command line and earlier AI summaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.346
+          gh release download ai-summary -R "${{ github.repository }}" -p ai-summaries.json -D ai || echo "No AI summaries yet."
+
       - name: Build
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
           MACRO_REPO: dw2x557ky8-dev/macro-dashboard
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
-        run: node scripts/run.mjs --out dist --sp500 sp500 ${TICKER:+--add "$TICKER"}
+        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai ${TICKER:+--add "$TICKER"}
 
       - name: Save the tracked list
         if: inputs.ticker != ''
@@ -71,6 +81,18 @@ jobs:
             git commit -m "Track ${{ inputs.ticker }} (lookup)" config/coverage.json
             git push origin HEAD:main
           fi
+
+      - name: Save AI summaries
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh api "repos/$GH_REPO/releases/tags/ai-summary" > /dev/null 2>&1; then
+            gh release create ai-summary -R "$GH_REPO" --prerelease --latest=false --target main \
+              --title "AI summaries (automatic)" --notes "Claude's summaries of each company's 10-K (AI-2), kept per 10-K. Written by the research build."
+          fi
+          gh release upload ai-summary -R "$GH_REPO" --clobber dist/ai-summaries.json
 
       - name: Publish research snapshot
         continue-on-error: true

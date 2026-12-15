@@ -136,3 +136,26 @@ test('SEC requests need a contact User-Agent and record a hash', async () => {
   assert.equal(r.artifact.sha256.length, 64);
   assert.equal(profileOf(r.json, r.artifact).sic, 3571);
 });
+
+test('10-Ks are listed newest first, and the one before the latest can be fetched for comparison', async () => {
+  const {annualReports, annualReportHtml} = await import('../sources/edgar.mjs');
+  const sub = {filings: {recent: {form: ['10-Q', '10-K', '10-K/A', '10-K'], accessionNumber: ['q', '0002-26-1', '0002-25-9', '0001-25-1'],
+    filingDate: ['2026-11-01', '2026-02-01', '2025-06-01', '2025-02-01'], reportDate: ['2026-09-30', '2025-12-31', '2024-12-31', '2024-12-31'], primaryDocument: ['q.htm', 'a.htm', 'b.htm', 'c.htm']}}};
+  assert.deepEqual(annualReports(sub).map(f => f.accession), ['0002-26-1', '0001-25-1']);
+  const seen = [];
+  const fetch = async url => { seen.push(url); return {ok: true, arrayBuffer: async () => Buffer.from('<p>x</p>')}; };
+  const prior = await annualReportHtml('123', sub, {fetch, which: 1, userAgent: 'test'});
+  assert.equal(prior.source.accession, '0001-25-1');
+  assert.match(seen[0], /data\/123\/0001251\/c\.htm$/);
+  assert.match((await annualReportHtml('123', sub, {fetch, which: 2})).reason, /No earlier 10-K/);
+});
+
+test('an older 10-K pushed out of the recent list is found on the first older page', async () => {
+  const {annualReportHtml} = await import('../sources/edgar.mjs');
+  const sub = {filings: {recent: {form: ['10-K', '424B2'], accessionNumber: ['0002-26-1', 'n'], filingDate: ['2026-02-13', '2026-01-02'], reportDate: ['2025-12-31', ''], primaryDocument: ['a.htm', 'n.htm']},
+    files: [{name: 'CIK0000000123-submissions-001.json', filingFrom: '2025-12-01', filingTo: '2026-01-01'}, {name: 'CIK0000000123-submissions-002.json', filingFrom: '2025-01-01', filingTo: '2025-03-01'}]}};
+  const older = {form: ['10-K'], accessionNumber: ['0001-25-1'], filingDate: ['2025-02-14'], reportDate: ['2024-12-31'], primaryDocument: ['b.htm']};
+  const fetch = async url => /submissions-002/.test(url) ? {ok: true, arrayBuffer: async () => Buffer.from(JSON.stringify(older))} : {ok: true, arrayBuffer: async () => Buffer.from('<p>x</p>')};
+  const prior = await annualReportHtml('123', sub, {fetch, which: 1, userAgent: 'test test@example.com'});
+  assert.equal(prior.source.accession, '0001-25-1');
+});
