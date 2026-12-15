@@ -64,6 +64,13 @@ A lookup box on every page takes a ticker or company name:
    `POST` does not start a second run while one for the same ticker is queued or running (every run
    re-reads all tracked companies' prices, so duplicates use up the free Tiingo allowance).
    The site ships a `404.html` so a missing data file is a real 404, not the app page.
+5. A lookup researches only the new company (2026-12-15). Every build saves its companies to the
+   Actions cache (`--cache-out`; not a release, since the repository is public and the cache holds
+   Tiingo price history); a lookup restores it (`--reuse`) and keeps each reused company's own build
+   time and data cutoff, so the index's cutoff is the oldest one. The numbers publish first; the new
+   company's AI summary follows in a second pass (`--ai-later`, then `--ai-only`) and a second
+   publish, and the waiting page opens the company as soon as its file is up. Lookups do not
+   publish the research snapshot; the nightly full build does.
 
 Why not compute in the Worker directly: a large company's EDGAR facts file is several MB of JSON,
 which needs more CPU time than the free Workers plan allows, and it would mean a second copy of the

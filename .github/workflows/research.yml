@@ -61,6 +61,17 @@ jobs:
           npm install -g @anthropic-ai/claude-code@2.1.346
           gh release download ai-summary -R "${{ github.repository }}" -p ai-summaries.json -D ai || echo "No AI summaries yet."
 
+      # A lookup researches only the new company; the others come from the last build, kept in the
+      # Actions cache (private to this repository's workflows; the repo is public, and the cache holds
+      # Tiingo price history, which must not be republished). Every build saves a fresh copy.
+      - name: Last build's companies
+        if: inputs.ticker != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: research-companies-none
+          restore-keys: research-companies-
+
       - name: Build
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -70,7 +81,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
-        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai ${TICKER:+--add "$TICKER"}
+        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --cache-out cache-out/companies-latest.json ${TICKER:+--add "$TICKER" --reuse cache --ai-later}
 
       - name: Save the tracked list
         if: inputs.ticker != ''
@@ -95,18 +106,24 @@ jobs:
           gh release upload ai-summary -R "$GH_REPO" --clobber dist/ai-summaries.json
 
       - name: Publish research snapshot
+        if: inputs.ticker == ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: scripts/publish-release.sh dist
 
+      # Checks with one API call (about a second) instead of downloading wrangler every run.
       - name: Create Pages project if missing
         if: env.HAS_CLOUDFLARE == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch=main || echo "Project exists or could not be created; deploy will report it."
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$CF_PAGES_PROJECT")
+          if [ "$code" = 404 ]; then npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch=main
+          else echo "Pages project check answered $code; not creating."; fi
 
       # Private site: Cloudflare Pages behind Cloudflare Access. Deploying from the repo root
       # includes functions/ (the lookup endpoint).
@@ -117,6 +134,49 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true
+
+      - name: Save this build's companies
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache-out
+          key: research-companies-${{ github.run_id }}-${{ github.run_attempt }}-a
+
+      # A lookup publishes the numbers first; the new company's AI summary (about 20 seconds of
+      # Claude) follows in this second, smaller pass and a second publish.
+      - name: AI summary for the new company
+        id: ai_pass
+        if: inputs.ticker != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TICKER: ${{ inputs.ticker }}
+        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --reuse cache-out --ai-only "$TICKER" --cache-out cache-out/companies-latest.json
+
+      - name: Save AI summaries (second pass)
+        if: steps.ai_pass.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload ai-summary -R "${{ github.repository }}" --clobber dist/ai-summaries.json
+
+      - name: Publish private site (with the AI summary)
+        if: steps.ai_pass.outcome == 'success' && env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true
+
+      - name: Save this build's companies (with the AI summary)
+        if: steps.ai_pass.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache-out
+          key: research-companies-${{ github.run_id }}-${{ github.run_attempt }}-b
 
   # Nightly after the US close, before the research build (23:45 UTC) reads it: S&P 500 and
   # Fama-French sector P/E (VAL-3) from the SPY holdings, SEC company facts and Finnhub quotes.

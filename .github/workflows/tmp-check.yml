@@ -1,0 +1,38 @@
+name: tmp lookup check (remove before PR)
+on:
+  push:
+    branches: [claude/project-thread-pptoi0]
+    paths: [.github/workflows/tmp-check.yml]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Full build with cache
+        env:
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: time node scripts/run.mjs --out dist --cache-out cache/companies-latest.json && ls -la cache
+      - name: Lookup with reuse
+        env:
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          time node scripts/run.mjs --out dist --cache-out cache-out/companies-latest.json --add KO --reuse cache --ai-later
+          node -e 'const f=require("fs");for(const t of ["AAPL","KO"]){const c=JSON.parse(f.readFileSync(`dist/data/companies/${t}.json`));console.log(t,c.generated_at,c.as_of.cutoff,c.price.close,JSON.stringify(c.part2.ai_summary).slice(0,120))};const i=JSON.parse(f.readFileSync("dist/data/index.json"));console.log("index",i.as_of.cutoff,JSON.stringify(i.reused),i.companies.length)'
+      - name: AI-only pass (no Claude token here)
+        env:
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          time node scripts/run.mjs --out dist --reuse cache-out --ai-only KO --cache-out cache-out/companies-latest.json
+          node -e 'const f=require("fs");const c=JSON.parse(f.readFileSync("dist/data/companies/KO.json"));console.log("KO",c.generated_at,c.price.close,JSON.stringify(c.part2.ai_summary).slice(0,120))'

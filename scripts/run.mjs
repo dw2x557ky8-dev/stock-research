@@ -8,6 +8,12 @@
 // --summaries reads earlier AI summaries (ai-summaries.json) from DIR; new ones are written to <out>/ai-summaries.json.
 //   Claude is asked only for a company whose 10-K or method changed, at most AI_MAX_NEW (default 8) per run,
 //   and only when CLAUDE_CODE_OAUTH_TOKEN is set.
+// --reuse DIR reads the last build's companies (companies-latest.json, written by --cache-out) and
+//   researches only tracked companies missing from it: a lookup then fetches one company, not all.
+//   Reused companies keep their own build time and data cutoff.
+// --cache-out FILE writes this build's companies for the next --reuse.
+// --ai-later leaves the --add company's AI summary for a second pass, so its numbers publish first.
+// --ai-only TICKER (with --reuse) writes only that company's AI summary into the reused build.
 // --fixture builds offline from test fixtures (synthetic company), for checking pages without keys.
 // Env: MACRO_SNAPSHOT_TOKEN, MACRO_REPO, TIINGO_API_KEY, SEC_USER_AGENT, FINNHUB_API_KEY, CLAUDE_CODE_OAUTH_TOKEN.
 import fs from 'node:fs';
@@ -80,6 +86,15 @@ async function main() {
 
   const companies = [], failed = [];
   let tickers = {}, lookupFailed;
+  // Last build's companies, by ticker, with when each was built (--reuse).
+  const reuseFile = opt('--reuse') ? path.join(path.resolve(opt('--reuse')), 'companies-latest.json') : undefined;
+  const reused = new Map(), built = new Map();
+  if (reuseFile && fs.existsSync(reuseFile)) {
+    const cache = JSON.parse(fs.readFileSync(reuseFile, 'utf8'));
+    if (cache.format === 'research-cache/1') for (const c of cache.companies) reused.set(c.company.ticker, c);
+    log(`Reusing ${reused.size} companies from the build of ${cache.generated_at}`);
+  } else if (reuseFile) log('No earlier build to reuse; researching every company');
+  const aiOnly = opt('--ai-only')?.toUpperCase(), aiLater = args.includes('--ai-later') ? opt('--add')?.toUpperCase() : undefined;
   if (fixture) {
     const facts = readJson('test/fixtures/companyfacts-synthetic.json');
     const rows = synthPrices();
@@ -100,9 +115,17 @@ async function main() {
     }
     for (const {ticker} of coverage.companies) {
       try {
+        const again = reused.get(ticker);
+        if (again && ticker !== aiOnly) { companies.push(again.company); built.set(ticker, again.built); continue; }
         const r = resolveCompany(tickers, ticker);
         if (!r.available) { failed.push({ticker, reason: r.reason}); continue; }
         const sub = await sec(submissionsUrl(r.cik));
+        if (again) {   // --ai-only: everything but the AI summary comes from the first pass
+          let annual;
+          try { annual = await annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { annual = {available: false, reason: e.message}; }
+          again.company.part2.ai_summary = await aiSummary(r.ticker, again.company.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
+          companies.push(again.company); built.set(ticker, again.built); continue;
+        }
         const profile = profileOf(sub.json, sub.artifact);
         let companyFacts, factsArtifact;
         try { ({json: companyFacts, artifact: factsArtifact} = await sec(companyFactsUrl(r.cik))); }
@@ -117,7 +140,9 @@ async function main() {
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
         companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, longRun}));
-        companies.at(-1).part2.ai_summary = await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
+        companies.at(-1).part2.ai_summary = r.ticker === aiLater && !aiCache.companies[r.ticker]
+          ? {available: false, pending: true, reason: 'Being written now; reload this page in about a minute'}
+          : await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
         const c = companies.at(-1), L = c.statements.lines, fy = k => L[k].series.filter(f => f.available && f.period.type === 'FY').slice(-2).map(f => `${f.period.end}=${f.value}${f.source ? '' : '*'}`).join(' ');
         // One line per company in the job log, so a run can be checked against the 10-K without the site.
         log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
@@ -140,12 +165,16 @@ async function main() {
   for (const f of fs.readdirSync(path.join(root, 'site'))) fs.copyFileSync(path.join(root, 'site', f), path.join(out, f));
   writeJson(path.join(out, 'research-snapshot.json'), snap);
   if (macro.available) fs.writeFileSync(path.join(out, 'macro-snapshot.json'), macro.bytes);   // the exact macro file behind this build
-  for (const c of companies) writeJson(path.join(out, `data/companies/${c.ticker}.json`), {generated_at: snap.generated_at, as_of: snap.as_of, ...c,
+  const stamp = {generated_at: snap.generated_at, as_of: snap.as_of};
+  for (const c of companies) writeJson(path.join(out, `data/companies/${c.ticker}.json`), {...(built.get(c.ticker) ?? stamp), ...c,
     backdrop: macroBackdrop(macro, {sector: c.sector?.id ? {...sectors.sectors.find(s => s.id === c.sector.id), version: sectors.version} : undefined, outlookModules: sectors.outlook_modules})});
   for (const s of sectorViews) writeJson(path.join(out, `data/sectors/${s.id}.json`), {generated_at: snap.generated_at, as_of: snap.as_of, ...s,
     sp500: sp500.available ? {...(sp500.latest.sectors.find(x => x.id === s.id) ?? {available: false, reason: 'Not in the batch'}), price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of} : {available: false, reason: sp500.reason},
     companies: companies.filter(c => c.sector?.id === s.id).map(c => ({ticker: c.ticker, name: c.name, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, operating_margin: c.ratios.operating_margin, return_1y: c.returns['1y']}))});
-  writeJson(path.join(out, 'data/index.json'), {generated_at: snap.generated_at, as_of: snap.as_of, lineage: snap.lineage,
+  // With reused companies, the site's data cutoff is the oldest company's.
+  const oldest = [...built.values()].reduce((o, b) => b.as_of.cutoff < o.cutoff ? b.as_of : o, snap.as_of);
+  writeJson(path.join(out, 'data/index.json'), {generated_at: snap.generated_at, as_of: oldest, lineage: snap.lineage,
+    ...(built.size ? {reused: {companies: built.size, note: 'A lookup researches only the new company; the others come from an earlier build and keep its date'}} : {}),
     backdrop: macroBackdrop(macro, {outlookModules: sectors.outlook_modules}),
     sp500: sp500.available ? {available: true, method: sp500.latest.method, formula: sp500.latest.formula, price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of, file_sha256: sp500.source.sha256,
       index: sp500.latest.index, sectors: sp500.latest.sectors.map(x => ({id: x.id, ff: x.ff, code: x.code, name: x.name, available: x.available, value: x.value, reason: x.reason, coverage: x.coverage})), excluded: sp500.latest.excluded} : {available: false, reason: sp500.reason},
@@ -154,6 +183,8 @@ async function main() {
     sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members})),
     ...(lookupFailed ? {lookup_failed: lookupFailed} : {})});
   if (!fixture) writeJson(path.join(out, 'ai-summaries.json'), aiCache);
+  if (opt('--cache-out')) writeJson(path.resolve(opt('--cache-out')), {format: 'research-cache/1', generated_at: snap.generated_at,
+    companies: companies.map(c => ({built: built.get(c.ticker) ?? stamp, company: c}))});
   writeJson(path.join(out, 'data/tickers.json'), Object.values(tickers).map(t => [normalizeTicker(t.ticker), t.title]));
   log(`Built ${companies.length} companies (${failed.length} failed) into ${out}`);
 }

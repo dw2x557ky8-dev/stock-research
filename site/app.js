@@ -509,7 +509,7 @@ async function lookupStart(t, {retry = false} = {}) {
     return;
   }
   app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span class="muted">${esc(t)}</span></h1>
-    <p>Not researched yet. Gathering filings and prices on the server now; this takes about 2 to 3 minutes. You can close this page or lock your phone: the research keeps going, and the company is here when you come back.</p>
+    <p>Not researched yet. Gathering filings and prices on the server now; this takes about a minute. You can close this page or lock your phone: the research keeps going, and the company is here when you come back.</p>
     <p class="muted small" id="lk">Starting…</p><p id="lk-act"></p>`;
   const me = {}, here = () => watching === me && location.hash.endsWith(`/${encodeURIComponent(t)}`);
   const status = (m, {again = false, run} = {}) => {
@@ -546,6 +546,8 @@ async function lookupStart(t, {retry = false} = {}) {
       const min = Math.max(0, Math.round((Date.now() - since) / 60000)), took = min ? `${min} min so far` : 'under a minute so far';
       if (!s.ok) return status(`Could not check on the research: ${s.error}.`, {again: true});
       if (s.state === 'done') return finished(s.url);
+      // A lookup publishes the numbers before the AI summary; show the company as soon as it is up.
+      if (s.state === 'running' && await get(`data/companies/${encodeURIComponent(t)}.json`).then(() => true, () => false)) return here() && route();
       if (s.state === 'failed') return status(`The research run ${s.conclusion === 'cancelled' ? 'was cancelled' : 'failed'}.`, {again: true, run: s.url});
       if (s.state === 'starting' && Date.now() - since > 3 * 60e3) return status('The research run never started on GitHub.', {again: true});
       status(s.state === 'queued' ? `Waiting for ${s.waiting_for ?? 'another build'} to finish first… ${took}.` : s.state === 'running' ? `Building… ${took}.` : 'Starting…', {run: s.url});
