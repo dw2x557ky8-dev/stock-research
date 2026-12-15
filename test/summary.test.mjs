@@ -35,9 +35,9 @@ test('an item stays only when its quote is found word for word in an allowed par
     it('Unknown id.', 'B9', 'designs and sells industrial widgets'),
     it('Short quote.', 'B1', 'industrial widgets'),
     it('Acme is undervalued given its patents.', 'B3', 'patented coating process and our scale'),
-    it('Too long: ' + 'word '.repeat(30), 'B1', 'designs and sells industrial widgets')], paras, f('edge'));
+    it('Too long: ' + 'word '.repeat(40), 'B1', 'designs and sells industrial widgets')], paras, f('edge'));
   assert.equal(r.kept.length, 3);
-  assert.deepEqual(r.removed.map(x => x.reason), ['quote not found in B1', 'cites B9, which does not exist', 'quote under 4 words', 'reads as a verdict or advice', 'longer than 25 words']);
+  assert.deepEqual(r.removed.map(x => x.reason), ['quote not found in B1', 'cites B9, which does not exist', 'quote under 4 words', 'reads as a verdict or advice', 'longer than 35 words']);
   assert.equal(checkItems([it('Risk from B.', 'B1', 'designs and sells industrial widgets')], paras, f('risks')).removed[0].reason, 'cites B1, which this field may not use');
   const ch = checkItems([it('New Mexico plant.', 'B4', 'opened a new plant in Mexico'), it('Dividend limits no longer listed.', 'X1', 'limit our ability to pay dividends'),
     it('Not a change.', 'B1', 'designs and sells industrial widgets')], paras, f('changes'));

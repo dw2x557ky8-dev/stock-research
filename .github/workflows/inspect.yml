@@ -23,4 +23,4 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -f tmp/ai && git commit -m "AI sample output" && git push
-# ai sample run 4 (AI-2 concise)
+# ai sample run 5 (AI-2, 20-word target, 35 max)
