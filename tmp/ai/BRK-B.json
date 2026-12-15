@@ -1,0 +1,232 @@
+{
+ "method": "AI-2",
+ "accession": "0001193125-26-083899",
+ "prior_accession": "0000950170-25-025210",
+ "input_sha256": "84760af7a55795548ebfc0a65f47f79ea3bc04d8f4d91227ec22d81e6e502931",
+ "generated_at": "2026-12-15T01:58:19.993Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 9,
+  "removed_paragraphs": 5
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 50101,
+  "output_tokens": 1554,
+  "cost_usd_equivalent": 0.4193766,
+  "duration_ms": 12007
+ },
+ "fields": [
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "U.S. insurers hold about $333 billion of combined statutory surplus; major insurers rated AA+ by S&P and A++ by A.M. Best.",
+     "cites": [
+      {
+       "id": "B14",
+       "quote": "combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion"
+      }
+     ]
+    },
+    {
+     "text": "Insurance float grew from about $138 billion in 2020 to about $176 billion at end-2025, funding a portfolio heavy in equities.",
+     "cites": [
+      {
+       "id": "B48",
+       "quote": "float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Equity holdings are concentrated in a few issuers. A sharp drop would cut shareholders' equity and insurer statutory surplus, threatening ratings and new business.",
+     "cites": [
+      {
+       "id": "R14",
+       "quote": "concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers"
+      },
+      {
+       "id": "R15",
+       "quote": "a long-term material decline could have an adverse effect on our claims-paying ability ratings"
+      }
+     ]
+    },
+    {
+     "text": "Greg Abel became CEO on January 1, 2026, succeeding Buffett, and now makes the major capital allocation and investment decisions.",
+     "cites": [
+      {
+       "id": "R10",
+       "quote": "appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "Bought OxyChem on January 2, 2026, a top-three North American maker of PVC and chlor-alkali products; Occidental keeps its legacy environmental liabilities.",
+     "cites": [
+      {
+       "id": "B128",
+       "quote": "Occidental retained OxyChem’s legacy environmental liabilities"
+      },
+      {
+       "id": "B129",
+       "quote": "top three North American manufacturer of polyvinyl chloride (PVC)"
+      }
+     ]
+    },
+    {
+     "text": "New risk factor: mergers among major rail carriers could disrupt the rail network and hurt BNSF's results.",
+     "cites": [
+      {
+       "id": "R34",
+       "quote": "including mergers among major rail carriers, may lead to operational disruptions across the rail network"
+      }
+     ]
+    },
+    {
+     "text": "Section listing the roughly 27% Kraft Heinz and 28% Occidental stakes was dropped; Bell Laboratories was acquired on July 31, 2025.",
+     "cites": [
+      {
+       "id": "X5",
+       "quote": "owned approximately 27% of the outstanding common stock of The Kraft Heinz Company"
+      },
+      {
+       "id": "B127",
+       "quote": "Berkshire acquired Bell Laboratories, LLC"
+      }
+     ]
+    },
+    {
+     "text": "EPA rescinded its 2009 greenhouse-gas Endangerment Finding on February 11, 2026; court challenges could take years and affect BHE's emissions rules.",
+     "cites": [
+      {
+       "id": "B78",
+       "quote": "The EPA finalized the Endangerment Finding Rescission on February 11, 2026"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "field": "edge",
+   "text": "Top-tier share in key niches: GEICO is No. 3 in U.S. auto insurance at 11.6%, Forest River has about 36% of RVs, Duracell 32% of global alkaline batteries.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "risks",
+   "text": "Berkshire will take more single-event risk than other insurers. It caps any one catastrophe at about $15 billion of pre-tax losses, against $151.8 billion of unpaid P&C losses exposed to social inflation.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "risks",
+   "text": "BHE's regulated utilities face wildfire losses and litigation, plus costs regulators may not let them recover. BNSF is exposed to declining coal and to hazmat releases.",
+   "reason": "longer than 25 words"
+  }
+ ],
+ "passages": [
+  {
+   "id": "B14",
+   "section": "1",
+   "text": "Berkshire’s insurance companies maintain capital strength at exceptionally high levels, which differentiates them from their competitors. The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025. Berkshire’s major insurance subsidiaries are rated AA+ by Standard & Poor’s and A++ (superior) by A.M. Best with respect to their financial condition and claims paying ability."
+  },
+  {
+   "id": "B48",
+   "section": "1",
+   "text": "Invested assets derive from shareholder capital as well as funds provided from policyholders through insurance and reinsurance businesses (“float”). Float represents the approximate net policyholder funds generated through underwriting activities that are held for investment. The major components of float are unpaid losses and loss adjustment expenses, life, annuity and health benefit insurance liabilities (excluding the effects of discount rate changes that are recorded in accumulated other comprehensive income), unearned insurance premiums and other insurance policyholder liabilities less premium and reinsurance receivables, deferred policy acquisition costs and deferred charges on assumed retroactive reinsurance contracts. On a consolidated basis, float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre-tax underwriting earnings (or loss) as a percentage of the average float balance."
+  },
+  {
+   "id": "B78",
+   "section": "1",
+   "new": true,
+   "text": "In July 2025, the EPA proposed a rule that would repeal the EPA’s 2009 Endangerment Finding, a determination that greenhouse gas emissions qualify as air pollution that endangers human health or the environment. The EPA finalized the Endangerment Finding Rescission on February 11, 2026. The EPA said that Section 202(a) of the Clean Air Act does not allow the agency to enact emissions regulations for vehicles in a way that addresses climate change, so there is no legal basis to issue the endangerment finding and any resulting regulations. The EPA further argues that the Clean Air Act was never intended to allow for regulation of greenhouse gases because climate change is a global phenomenon. The final rule is expected to be challenged in the U.S. Court of Appeals for the District of Columbia Circuit and ultimately appealed to the U.S. Supreme Court for final adjudication. The legal process could take several years. The EPA has indicated it intends to address greenhouse gas rules for individual industry sectors in separate and subsequent actions."
+  },
+  {
+   "id": "B127",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025. Bell Laboratories produces high quality rodenticides and other rodent control products for commercial, agricultural and retail markets and is headquartered in Windsor, Wisconsin."
+  },
+  {
+   "id": "B128",
+   "section": "1",
+   "new": true,
+   "text": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026, pursuant to a definitive agreement as of October 1, 2025. Pursuant to the agreement, Occidental retained OxyChem’s legacy environmental liabilities. See Note 2 to the accompanying Consolidated Financial Statements. OxyChem is a leading producer of basic chemicals that support critical applications in water treatment, pharmaceuticals, healthcare, manufacturing, automotive, personal hygiene and construction and other industries. OxyChem is headquartered in Dallas, Texas and operates 21 manufacturing plants in the U.S. in ten states and two international sites in Canada and Chile. OxyChem has approximately 4,000 employees and contractors."
+  },
+  {
+   "id": "B129",
+   "section": "1",
+   "new": true,
+   "text": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC), chlor-alkali products and chlorinated organic chemicals. OxyChem concentrates on the chlorovinyl chain, beginning with the co-production of caustic soda and chlorine, which are marketed to external customers. In addition, chlorine, together with ethylene, is converted through a series of intermediate products into PVC. OxyChem is subject to federal, state, local and foreign government regulations, including environmental and worker safety regulations, and invests significant resources to ensure the safety of employees and the communities in which it operates and to maintain full compliance with environmental and governmental regulations."
+  },
+  {
+   "id": "R10",
+   "section": "1A",
+   "text": "In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel."
+  },
+  {
+   "id": "R14",
+   "section": "1A",
+   "text": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings."
+  },
+  {
+   "id": "R15",
+   "section": "1A",
+   "text": "Since a large percentage of our equity securities are held by our insurance subsidiaries, significant decreases in the fair values of these investments will produce significant declines in the statutory surplus of our insurance subsidiaries. Our large statutory surplus is a competitive advantage, and a long-term material decline could have an adverse effect on our claims-paying ability ratings and our ability to write new insurance business, thus potentially reducing our future underwriting profits."
+  },
+  {
+   "id": "R34",
+   "section": "1A",
+   "new": true,
+   "text": "The U.S. freight transportation infrastructure is integrated. BNSF’s operations may be negatively affected by service disruptions of other entities, such as ports, passenger trains, and other railroads, which interchange with BNSF Railway. A prolonged service disruption at any of these entities could have adverse consequences on BNSF. Significant consolidation or integration involving participants within the freight transportation industry, including mergers among major rail carriers, may lead to operational disruptions across the rail network and broader supply chain, which could negatively impact BNSF’s operating results, financial condition and liquidity."
+  },
+  {
+   "id": "X5",
+   "section": "1",
+   "removed": true,
+   "text": "As of December 31, 2024, Berkshire or a subsidiary owned approximately 27% of the outstanding common stock of The Kraft Heinz Company (“Kraft Heinz”) and 28% of the outstanding Occidental Petroleum Corporation (“Occidental”) common stock. Kraft Heinz manufactures and markets food and beverage products, including condiments and sauces, cheese and dairy, meals, meats, refreshment beverages, coffee and other grocery products. Occidental is an international energy company, including oil and natural gas exploration, development and production, and chemicals manufacturing businesses. Occidental’s midstream businesses purchase, market, gather, process, transport and store various oil, natural gas, carbon dioxide and other products. Information concerning these investments is included in Note 5 to Berkshire’s Consolidated Financial Statements."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001193125-26-083899",
+  "filed": "2026-03-02",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+  "artifact_sha256": "a2b7b081e81fd44f6b16c647b020b46505e1f9ba7bc279a310cf27dae16f23ba",
+  "retrieved_at": "2026-12-15T01:58:19.279Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0000950170-25-025210",
+  "filed": "2025-02-24",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm",
+  "artifact_sha256": "93be14945e1f261c2ccaa3e481c871e4289dd16f8a4cedad980dc3d012061235",
+  "retrieved_at": "2026-12-15T01:58:19.778Z"
+ },
+ "seconds": 13
+}

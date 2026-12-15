@@ -1,0 +1,205 @@
+{
+ "method": "AI-2",
+ "accession": "0001801368-26-000008",
+ "prior_accession": "0001801368-25-000009",
+ "input_sha256": "eceb7986010c878cf4528ad0b27ef3375c1886bbc13a93659e256cfefbff52b5",
+ "generated_at": "2026-12-15T01:58:33.431Z",
+ "inputs": {
+  "item1": true,
+  "item1a": true,
+  "prior": true,
+  "new_paragraphs": 61,
+  "removed_paragraphs": 64
+ },
+ "available": true,
+ "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 55816,
+  "output_tokens": 1794,
+  "cost_usd_equivalent": 0.4698966,
+  "duration_ms": 14144
+ },
+ "fields": [
+  {
+   "key": "edge",
+   "title": "What sets it apart",
+   "items": [
+    {
+     "text": "Mountain Pass is the only scaled rare earth mining and processing site in North America; the ore body is among the world's largest and highest-grade.",
+     "cites": [
+      {
+       "id": "B1",
+       "quote": "the only rare earth mining and processing site of scale in North America"
+      },
+      {
+       "id": "B33",
+       "quote": "one of the world’s largest and highest-grade rare earth resources"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risks",
+   "title": "Main risks",
+   "items": [
+    {
+     "text": "Dilution: DoW preferred stock and warrant convert into shares equal to 15% of pre-deal common. Credit Agreement requires $500M minimum cash until the covenant trigger.",
+     "cites": [
+      {
+       "id": "R142",
+       "quote": "collectively represented 15% of the Company’s issued and outstanding common stock prior to the DoW Transactions"
+      },
+      {
+       "id": "R162",
+       "quote": "the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "changes",
+   "title": "What changed since last year's 10-K",
+   "items": [
+    {
+     "text": "Stopped all sales to China in July 2025. Reliance on Shenghe take-or-pay offtake and the VREX investment risk are no longer described.",
+     "cites": [
+      {
+       "id": "B61",
+       "quote": "the Company ceased all sales of its products to China"
+      },
+      {
+       "id": "X32",
+       "quote": "We currently rely on Shenghe to purchase the vast majority of our rare earth concentrate product"
+      }
+     ]
+    },
+    {
+     "text": "New Credit Agreement covenants and new DoW tax/accounting judgment risk; the share-repurchase risk factor was dropped.",
+     "cites": [
+      {
+       "id": "R76",
+       "quote": "may not be able to anticipate either these changes or the impact thereof"
+      },
+      {
+       "id": "X59",
+       "quote": "bringing the total authorized amount to $600.0 million"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "field": "edge",
+   "text": "Cost edge: roasting removes cerium early, which cuts the material to separate; mining through finishing happens on one site next to I-15 and near LA/Long Beach ports.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "edge",
+   "text": "DoW deal sets a $110/kg NdPr price floor, guarantees at least $140M EBITDA at the 10X Facility, and adds long-term magnet contracts with GM and Apple.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "risks",
+   "text": "Heavy reliance on DoW funding and offtake. The deal uses DPA Title III in an unconventional way, needs future Congressional appropriations, and gives limited recourse against the government.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "risks",
+   "text": "DoW covenants require building the 10X Facility, samarium separation, the chlor-alkali restart and 3,000 MT at Independence. They also cap foreign ownership at 14.9% and bar Restricted Buyers.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "risks",
+   "text": "Execution risk: magnet output for DoW, Apple and GM depends on parallel builds at Independence and 10X with unproven process judgments. Mountain Pass is the only mine.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "changes",
+   "text": "July 2025 DoW partnership is new: price floor, 10X Facility (7,000 MT, commissioning expected 2028) and total magnet capacity of 10,000 MT, up from the prior 1,000 MT initial design for Independence.",
+   "reason": "longer than 25 words"
+  },
+  {
+   "field": "changes",
+   "text": "Magnet manufacturing began December 2025. Magnetics segment started selling precursor products to GM in Q1 2025, and the Apple supply deal plus recycling line were added.",
+   "reason": "longer than 25 words"
+  }
+ ],
+ "passages": [
+  {
+   "id": "B1",
+   "section": "1",
+   "text": "MP Materials Corp., including its subsidiaries (the “Company,” “MP Materials,” “we,” “our,” and “us”), is the largest producer of rare earth materials in the Western Hemisphere. Headquartered in Las Vegas, Nevada, the Company owns and operates the Mountain Pass Rare Earth Mine and Processing Facility (“Mountain Pass”) located near Mountain Pass, San Bernardino County, California, the only rare earth mining and processing site of scale in North America. Additionally, the Company owns and operates a rare earth metal, alloy and magnet manufacturing facility in Fort Worth, Texas (“Independence” or the “Independence Facility”), where the Company produces and sells magnetic precursor products and commenced the manufacturing of neodymium-iron-boron (“NdFeB”) permanent magnets in December 2025. The Company’s operations are organized into two reportable segments: Materials and Magnetics."
+  },
+  {
+   "id": "B33",
+   "section": "1",
+   "text": "More than 70 years of operations at Mountain Pass have demonstrated that the Company’s ore body is one of the world’s largest and highest-grade rare earth resources. The low-volume nature of rare earth mining coupled with the exceptional scale and quality of the ore body results in a resource with significant viability well into the future."
+  },
+  {
+   "id": "B61",
+   "section": "1",
+   "new": true,
+   "text": "Historically, the Company sold the vast majority of its rare earth concentrate to a single, principal distributor in China under the terms of the Shenghe Offtake Agreement (as defined in Note 21, “Related-Party Transactions,” in the notes to the Consolidated Financial Statements). In July 2025, to align with the terms of the DoW Transaction Agreements and in further support of its domestic supply chain objectives, the Company ceased all sales of its products to China."
+  },
+  {
+   "id": "R76",
+   "section": "1A",
+   "new": true,
+   "text": "Given both the novelty and complexity of the DoW Transactions, no assurance can be provided that the Company’s conclusions of the financial, tax and accounting implications of its commitments and obligations under the DoW Transaction Agreements will not require adjustment or amendment over time due to changes in tax law or regulations, accounting practices and requirements and unforeseen developments in the course of providing services and receiving cash flows relating to the DoW Transactions, particularly with respect to the DoW Offtake Agreement and the Price Protection Agreement, including with respect to the timing and characterization of payments received from the DoW, among other considerations. The DoW Transaction Agreements are also highly integrated, and certain of the obligations under each DoW Transaction Agreement are contingent upon or impacted by the terms and obligations of the others. If one or more of the DoW Transaction Agreements, or one or more elements of the DoW Transactions, were to be altered, amended or terminated, management would need to assess the financial, tax and accounting implications of such changes, which could be significant, together with any related remedies available to the Company and the present condition of its business and operations. We are unable to predict and may not be able to anticipate either these changes or the impact thereof, which may have a material and adverse impact on our business and financial position, including, but not limited to, material changes to our financial outlook, recharacterizations or restatements of our financials or adjustments to previously provided estimates or guidance."
+  },
+  {
+   "id": "R142",
+   "section": "1A",
+   "new": true,
+   "text": "The shares of common stock into which the shares of Series A Preferred Stock are initially convertible and for which the Warrant is initially exercisable collectively represented 15% of the Company’s issued and outstanding common stock prior to the DoW Transactions, without giving effect to the issuance of such shares. The Series A Preferred Stock and the Warrant are"
+  },
+  {
+   "id": "R162",
+   "section": "1A",
+   "new": true,
+   "text": "The Credit Agreement is subject to financial covenants that are tested at the end of each fiscal quarter. From the inception of the Credit Agreement until the earlier of the fiscal quarter in which Consolidated EBITDA (as calculated and defined in the Credit Agreement) of the Company equals or exceeds $400.0 million for the test period and the fiscal quarter ending June 30, 2027 (the “Covenant Trigger Event”), the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million. Following the Covenant Trigger Event, the Company is required to maintain a total leverage ratio of less than 4.00:1.00, or 4.50:1.00 for the fiscal quarter of and the three consecutive fiscal quarters following any material acquisition, and a cash interest coverage ratio greater than 3.0:1.0."
+  },
+  {
+   "id": "X32",
+   "section": "1A",
+   "removed": true,
+   "text": "We currently rely on Shenghe to purchase the vast majority of our rare earth concentrate product on a “take-or-pay” basis and sell that product to end users in China; we cannot assure you that they will continue to honor their contractual obligations to purchase and sell our products, or that they will make optimum efforts to market and sell our products."
+  },
+  {
+   "id": "X59",
+   "section": "1A",
+   "removed": true,
+   "text": "On August 30, 2024, our Board of Directors approved a $300.0 million increase to the Company’s existing share repurchase program, bringing the total authorized amount to $600.0 million. The share repurchase program was also extended and is now effective until August 30, 2026. Our repurchase program does not obligate us to repurchase any specific dollar amount or to acquire any specific number of shares. Our share repurchase program could affect the price of our common stock and increase volatility, reduce our cash available for operations and may be suspended or terminated at any time. During the year ended December 31, 2024, we paid $225.1 million to repurchase 15.2 million shares of our common stock under the program. We cannot guarantee that we will repurchase additional shares under the program or conduct future share repurchase programs, and we cannot guarantee that any such programs will result in long-term increases to shareholder value. As of December 31, 2024, $375.0 million was available for additional share repurchases under the share repurchase program."
+  }
+ ],
+ "source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001801368-26-000008",
+  "filed": "2026-02-26",
+  "period_end": "2025-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+  "artifact_sha256": "494cb82588310f896cc8c0cbd597c066b5d3de3b9be3ee06a47f10539732a301",
+  "retrieved_at": "2026-12-15T01:58:33.058Z"
+ },
+ "prior_source": {
+  "publisher": "SEC",
+  "kind": "10-K",
+  "section": "Item 1. Business",
+  "form": "10-K",
+  "accession": "0001801368-25-000009",
+  "filed": "2025-02-28",
+  "period_end": "2024-12-31",
+  "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mp-20241231.htm",
+  "artifact_sha256": "e1ddfd4c317002721a583177d8fa006fb57a8b52a4ca59e4ab21c8d7403d4c4b",
+  "retrieved_at": "2026-12-15T01:58:33.303Z"
+ },
+ "seconds": 15
+}
