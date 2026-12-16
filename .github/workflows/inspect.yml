@@ -1,0 +1,25 @@
+name: Inspect (temporary)
+run-name: "Temporary: fetch ULTA SEC data"
+on:
+  push:
+    branches: [claude/project-thread-4rxnzs]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          UA=$(echo "$SEC_USER_AGENT" | tr '\n' ' ')
+          mkdir -p tmp
+          curl -sf -A "$UA" https://data.sec.gov/api/xbrl/companyfacts/CIK0001403568.json -o tmp/ulta-facts.json
+          curl -sf -A "$UA" https://data.sec.gov/submissions/CIK0001403568.json -o tmp/ulta-subs.json
+          ACC=$(python3 -c "import json;r=json.load(open('tmp/ulta-subs.json'))['filings']['recent'];i=r['form'].index('10-K');print(r['accessionNumber'][i].replace('-',''),r['primaryDocument'][i])")
+          set -- $ACC
+          sleep 1; curl -sf -A "$UA" "https://www.sec.gov/Archives/edgar/data/1403568/$1/$2" -o tmp/ulta-10k.htm || true
+          ls -la tmp
+          git config user.name ci; git config user.email ci@example.com
+          git add -f tmp && git commit -m "Temporary: ULTA SEC data" && git push
