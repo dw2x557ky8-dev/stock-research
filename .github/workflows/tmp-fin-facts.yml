@@ -14,11 +14,13 @@ jobs:
           UA: ${{ secrets.SEC_USER_AGENT }}
         run: |
           mkdir out
-          for cik in 0001067983 0000019617 0000080661; do
-            curl -sf -A "$UA" "https://data.sec.gov/api/xbrl/companyfacts/CIK$cik.json" -o "out/facts-$cik.json"
-            curl -sf -A "$UA" "https://data.sec.gov/submissions/CIK$cik.json" -o "out/sub-$cik.json"
-            sleep 1
-          done
+          node -e '
+            const fs = require("fs"), H = {"User-Agent": process.env.UA, "Accept-Encoding": "gzip, deflate"};
+            (async () => { for (const cik of ["0001067983", "0000019617", "0000080661"]) {
+              for (const [k, u] of [["facts", `https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`], ["sub", `https://data.sec.gov/submissions/CIK${cik}.json`]]) {
+                const r = await fetch(u, {headers: H}); console.log(u, r.status);
+                fs.writeFileSync(`out/${k}-${cik}.json`, Buffer.from(await r.arrayBuffer()));
+                await new Promise(z => setTimeout(z, 500)); } } })();'
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
