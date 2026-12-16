@@ -1,0 +1,2 @@
+https://xbrl.fasb.org/us-gaap/2026/us-gaap-2026.zip -> 200
+https://xbrl.fasb.org/us-gaap/2025/us-gaap-2025.zip -> 200
