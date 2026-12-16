@@ -296,7 +296,7 @@ document.addEventListener('click', e => {
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
   const h = p3?.own_pe;
-  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}${checksPart(p3?.checks)}`;
+  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}${checksPart(p3?.checks)}${financePart(p3?.finance)}`;
   const cap = Math.round(h.p75.value * 3), capped = h.chart.some(p => p[1] > cap);
   const chart = lineChart({
     label: 'P/E over the last 5 years against its own median and middle half',
@@ -309,7 +309,7 @@ function part3(p3) {
   return `<h3>Against its own history</h3>
     <div class="grid">${card('P/E now', h.current)}${card('5-year median', h.median)}<div class="card"><div class="label">Middle half of 5 years</div><div class="value">${val(h.p25, `${h.p25.value.toFixed(1)}×`)}–${val(h.p75, `${h.p75.value.toFixed(1)}×`)}</div><div class="small muted">25th to 75th percentile</div></div>${card('Cheaper than today on', h.rank, '<div class="small muted">of the last 5 years\' trading days</div>')}</div>
     <div style="margin-top:10px">${chart}</div>
-    ${marketPart(p3.market, h)}${checksPart(p3.checks)}`;
+    ${marketPart(p3.market, h)}${checksPart(p3.checks)}${financePart(p3.finance)}`;
 }
 
 // Against the S&P 500 and the company's Fama-French sector (VAL-3).
@@ -414,6 +414,26 @@ function checksPart(k) {
     <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;
 }
 
+// Finance companies (FIN-1): no Buffett-style checks; book value, return on equity and price to book.
+function financePart(f) {
+  if (!f) return '';
+  const years = (f.book_value_growth.series ?? []).map(b => b.end), roeBy = new Map((f.roe_average.series ?? []).map(r => [r.end, r]));
+  const bvBy = new Map((f.book_value_growth.series ?? []).map(b => [b.end, b]));
+  const ends = [...new Set([...years, ...roeBy.keys()])].sort();
+  const table = ends.length ? `<div class="scroll"><table class="metrics fin"><thead><tr><th>Fiscal year</th><th>Book value per share</th><th>Return on equity</th></tr></thead><tbody>
+      ${ends.map(e => `<tr><td>FY ${esc(e.slice(0, 4))} <span class="muted small">to ${esc(e)}</span></td><td class="num" data-label="Book value / share">${val(bvBy.get(e))}</td><td class="num" data-label="Return on equity">${val(roeBy.get(e))}</td></tr>`).join('')}</tbody></table></div>` : '';
+  const avg = f.roe_average.available ? `<div class="small muted">plain average over ${f.roe_average.years} fiscal years, FY ${esc(f.roe_average.from.slice(0, 4))} to ${esc(f.roe_average.to.slice(0, 4))}</div>` : '';
+  return `<h3>Finance company <span class="muted small">(${esc(f.method)})</span></h3>
+    <div class="card verdict neutral"><div class="label">Durability, worth and verdict</div><div class="value">${tone('neutral', 'not covered')}</div><div class="small muted">${esc(f.reason)}</div></div>
+    <div class="grid" style="margin-top:10px">${card('Book value per share', f.book_value_per_share, '<div class="small muted">common equity per share, latest balance sheet</div>')}
+      ${card('Book value growth', f.book_value_growth, f.book_value_growth.available ? `<div class="small muted">per share, a year, FY ${esc(f.book_value_growth.period.start.slice(0, 4))} to ${esc(f.book_value_growth.period.end.slice(0, 4))}</div>` : '')}
+      ${card('Price / book', f.price_to_book, '<div class="small muted">market value over common equity</div>')}
+      ${card('Return on equity (TTM)', f.roe_ttm, '<div class="small muted">last 12 months\' net income over latest common equity</div>')}
+      ${card('Return on equity, average', f.roe_average, avg)}</div>
+    ${table ? `<div style="margin-top:10px">${table}</div>` : ''}
+    <p class="foot">${esc(f.method)}. Common equity is shareholders' equity less preferred stock. Return on equity for a year is net income over the average of opening and closing common equity (net income still includes any preferred dividends); book value per share at a year end is common equity over that year's weighted average diluted shares (or net income over diluted EPS where no share count is filed). Price / book here uses common equity, so it can differ from the Valuation section's figure. ${esc(f.gains_note)}</p>`;
+}
+
 // Day change from the last two daily closes in the build's price data (raw close, so a split day
 // shows its split; the dialog names both inputs).
 function dayChange(c) {
@@ -453,7 +473,7 @@ async function company(t) {
       ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
     <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.finance?.method ?? c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
     <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
     <h2>Data checks</h2>
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
