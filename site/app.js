@@ -420,8 +420,8 @@ function financePart(f) {
   const years = (f.book_value_growth.series ?? []).map(b => b.end), roeBy = new Map((f.roe_average.series ?? []).map(r => [r.end, r]));
   const bvBy = new Map((f.book_value_growth.series ?? []).map(b => [b.end, b]));
   const ends = [...new Set([...years, ...roeBy.keys()])].sort();
-  const table = ends.length ? `<div class="scroll"><table class="metrics"><thead><tr><th>Fiscal year</th><th>Book value per share</th><th>Return on equity</th></tr></thead><tbody>
-      ${ends.map(e => `<tr><td>FY ${esc(e.slice(0, 4))} <span class="muted small">to ${esc(e)}</span></td><td class="num">${val(bvBy.get(e))}</td><td class="num">${val(roeBy.get(e))}</td></tr>`).join('')}</tbody></table></div>` : '';
+  const table = ends.length ? `<div class="scroll"><table class="metrics fin"><thead><tr><th>Fiscal year</th><th>Book value per share</th><th>Return on equity</th></tr></thead><tbody>
+      ${ends.map(e => `<tr><td>FY ${esc(e.slice(0, 4))} <span class="muted small">to ${esc(e)}</span></td><td class="num" data-label="Book value / share">${val(bvBy.get(e))}</td><td class="num" data-label="Return on equity">${val(roeBy.get(e))}</td></tr>`).join('')}</tbody></table></div>` : '';
   const avg = f.roe_average.available ? `<div class="small muted">plain average over ${f.roe_average.years} fiscal years, FY ${esc(f.roe_average.from.slice(0, 4))} to ${esc(f.roe_average.to.slice(0, 4))}</div>` : '';
   return `<h3>Finance company <span class="muted small">(${esc(f.method)})</span></h3>
     <div class="card verdict neutral"><div class="label">Durability, worth and verdict</div><div class="value">${tone('neutral', 'not covered')}</div><div class="small muted">${esc(f.reason)}</div></div>

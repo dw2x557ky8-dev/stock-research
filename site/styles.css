@@ -284,3 +284,5 @@ footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
 }
 .btn { padding: 7px 14px; border: 1px solid var(--amber); background: transparent; color: var(--amber); font: inherit; text-transform: uppercase; cursor: pointer; }
 .btn:hover { background: var(--amber); color: #111; }
+/* Finance panel yearly table on phones: label each figure, since the header row is hidden */
+@media (max-width: 600px) { table.fin td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; text-align: inherit; } }
