@@ -1,5 +1,5 @@
 {
- "version": "FM-9",
+ "version": "FM-11",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -266,6 +266,14 @@
     "dei:EntityCommonStockSharesOutstanding"
    ],
    "sum_classes": true
+  },
+  "preferred_stock": {
+   "kind": "instant",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:PreferredStockValue"
+   ],
+   "note": "Preferred stock on the balance sheet, subtracted from equity for the finance panel's book value per share and return on equity (FIN-1)."
   }
  },
  "changes": {
@@ -276,6 +284,7 @@
   "FM-6": "Revenue falls back to revenue from contracts with customers including assessed tax (Jacobs has filed revenue only under it since 2018). Depreciation falls back to depreciation, amortization and accretion (Lockheed's 10-Qs from 2026 tag their cash-flow D&A line only with it; its 10-K tags both with equal values). Each is tried last, so periods already covered keep their concept.",
   "FM-7": "Dividends paid fall back to payments of ordinary dividends (Alphabet's cash flow statement from Q2 2026). Commercial paper falls back to short-term borrowings (Walmart reports its commercial paper inside short-term borrowings). debt_total names the lines it backs up (backup_for), so the freshness check (FR-1) does not flag it while those lines are current. Each new concept is tried last.",
   "FM-8": "Commercial paper (short-term borrowings) falls back to the amount drawn on a line of credit (Ulta tags its revolving credit balance, $0 at most year ends, only as LineOfCredit; without it no debt was filed at those dates and return on invested capital could not be computed). Tried last; changes no other tracked company.",
-  "FM-9": "Adds operating lease liabilities (lease_current, lease_noncurrent, lease_total) for return on invested capital (P1-4). Existing lines unchanged."
+  "FM-9": "Adds operating lease liabilities (lease_current, lease_noncurrent, lease_total) for return on invested capital (P1-4). Existing lines unchanged.",
+  "FM-11": "Adds preferred_stock (us-gaap:PreferredStockValue, approved by Joshua 2026-12-16) for common equity in the finance panel (FIN-1). Existing lines unchanged. FM-10 is the interest_net change in a separate pull request."
  }
 }

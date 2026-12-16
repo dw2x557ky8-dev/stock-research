@@ -425,13 +425,13 @@ function financePart(f) {
   const avg = f.roe_average.available ? `<div class="small muted">plain average over ${f.roe_average.years} fiscal years, FY ${esc(f.roe_average.from.slice(0, 4))} to ${esc(f.roe_average.to.slice(0, 4))}</div>` : '';
   return `<h3>Finance company <span class="muted small">(${esc(f.method)})</span></h3>
     <div class="card verdict neutral"><div class="label">Durability, worth and verdict</div><div class="value">${tone('neutral', 'not covered')}</div><div class="small muted">${esc(f.reason)}</div></div>
-    <div class="grid" style="margin-top:10px">${card('Book value per share', f.book_value_per_share, '<div class="small muted">shareholders\' equity per share, latest balance sheet</div>')}
+    <div class="grid" style="margin-top:10px">${card('Book value per share', f.book_value_per_share, '<div class="small muted">common equity per share, latest balance sheet</div>')}
       ${card('Book value growth', f.book_value_growth, f.book_value_growth.available ? `<div class="small muted">per share, a year, FY ${esc(f.book_value_growth.period.start.slice(0, 4))} to ${esc(f.book_value_growth.period.end.slice(0, 4))}</div>` : '')}
-      ${card('Price / book', f.price_to_book, '<div class="small muted">market value over shareholders\' equity</div>')}
+      ${card('Price / book', f.price_to_book, '<div class="small muted">market value over common equity</div>')}
       ${card('Return on equity (TTM)', f.roe_ttm, '<div class="small muted">last 12 months\' net income over latest equity</div>')}
       ${card('Return on equity, average', f.roe_average, avg)}</div>
     ${table ? `<div style="margin-top:10px">${table}</div>` : ''}
-    <p class="foot">${esc(f.method)}. Return on equity for a year is net income over the average of opening and closing equity; book value per share at a year end is equity over that year's weighted average diluted shares (or net income over diluted EPS where no share count is filed). ${esc(f.gains_note)}</p>`;
+    <p class="foot">${esc(f.method)}. Common equity is shareholders' equity less preferred stock. Return on equity for a year is net income over the average of opening and closing common equity (net income still includes any preferred dividends); book value per share at a year end is common equity over that year's weighted average diluted shares (or net income over diluted EPS where no share count is filed). Price / book here uses common equity, so it can differ from the Valuation section's figure. ${esc(f.gains_note)}</p>`;
 }
 
 // Day change from the last two daily closes in the build's price data (raw close, so a split day

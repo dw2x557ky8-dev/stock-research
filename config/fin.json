@@ -1,6 +1,6 @@
 {
  "version": "FIN-1",
- "note": "Finance companies (Joshua, 2026-12-16): a company whose SIC code puts it in Fama-French 12 group 11 (Money: banks, insurers, brokers, REITs, Berkshire) gets no durability checks, worth range or verdict, because return on invested capital, gross margin, debt and owner earnings do not mean the same thing when money is the product. In their place a small panel of figures every such company files: book value per share, return on equity and price to book. Descriptive only, no pass or fail. A change to any of it is a new version.",
+ "note": "Finance companies (Joshua, 2026-12-16): a company whose SIC code puts it in Fama-French 12 group 11 (Money: banks, insurers, brokers, REITs, Berkshire) gets no durability checks, worth range or verdict, because return on invested capital, gross margin, debt and owner earnings do not mean the same thing when money is the product. In their place a small panel of figures every such company files: book value per share, return on equity and price to book, on common equity (equity less preferred stock, tag approved by Joshua 2026-12-16). Descriptive only, no pass or fail. A change to any of it is a new version.",
  "sector_id": "money",
  "years": 5,
  "not_covered": "The durability checks, worth range and verdict are not given for finance companies (banks, insurers, brokers, REITs and holding companies like Berkshire). They rest on return on invested capital, gross margin, debt and capital spending, which do not mean the same thing when money is the product.",

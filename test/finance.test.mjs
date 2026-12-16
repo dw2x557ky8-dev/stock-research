@@ -37,7 +37,7 @@ test('return on equity uses average equity; book value per share and its growth'
   assert.equal(p.book_value_per_share.value, 16);   // 1600 / 100 shares
   // 11.00 (FY2021) to 15.00 (FY2025) over 4 years.
   assert.equal(p.book_value_growth.value, r2(((15 / 11) ** (1 / 4) - 1) * 100));
-  assert.equal(p.price_to_book.value, 2);
+  assert.equal(p.price_to_book.value, 2);   // 3200 / 1600, no preferred stock filed
 });
 
 test('Berkshire: shares implied from EPS and converted to BRK-B units', () => {
@@ -53,6 +53,19 @@ test('missing equity makes the figure unavailable with a reason', () => {
   assert.equal(p.roe_average.available, false);
   assert.equal(p.book_value_per_share.available, false);
   assert.equal(p.book_value_growth.available, false);
+});
+
+test('preferred stock comes out of equity; filed but missing at a date is unavailable', () => {
+  const L = lines(); L.preferred_stock = {series: years.map(y => inst(`${y}-12-31`, 100))};
+  L.equity.latest = inst('2025-12-31', 1500);
+  const p = financePanel({statements: {cik: '1', lines: L}, valuation, ticker: 'X', shareClasses}, cfg);
+  assert.equal(p.book_value_per_share.value, 14);   // (1500 - 100) / 100
+  assert.equal(p.roe_average.series[0].value, r2(115 / 950 * 100));
+  assert.equal(p.price_to_book.value, Number((3200 / 1400).toFixed(4)));
+  L.preferred_stock.series = L.preferred_stock.series.slice(0, 3);
+  const q = financePanel({statements: {cik: '1', lines: L}, valuation, ticker: 'X', shareClasses}, cfg);
+  assert.equal(q.roe_average.series.at(-1).available, false);
+  assert.match(q.roe_average.series.at(-1).reason, /Preferred stock not filed/);
 });
 
 const r2 = v => Number(v.toFixed(2));
