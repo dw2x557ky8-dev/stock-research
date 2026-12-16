@@ -39,7 +39,7 @@ for (const t of coverage) {
     try {
       const idx = JSON.parse(await getText(`${base}/index.json`));
       for (const it of idx.directory.item) {
-        if (!/_(cal|pre|def|lab)\.xml$/.test(it.name) && !(/_htm\.xml$/.test(it.name) && rec.form === '10-K')) continue;
+        if (!/_(cal|pre|def|lab)\.xml$/.test(it.name) && !(/_htm\.xml$/.test(it.name) && rec.form === '10-K' && i === picks.find(j => f.form[j] === '10-K'))) continue;
         fs.writeFileSync(`${dir}/${accn}__${it.name}`, await getText(`${base}/${it.name}`));
         rec.files.push(it.name);
       }
