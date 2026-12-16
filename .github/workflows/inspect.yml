@@ -1,5 +1,5 @@
 name: Inspect (temporary)
-run-name: "Temporary: META and MU lease tags"
+run-name: "Temporary: Micron 10-K lease text"
 on:
   push:
     branches: [claude/roic-leases-1797430396]

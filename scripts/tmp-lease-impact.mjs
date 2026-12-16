@@ -1,13 +1,12 @@
-// Temporary: every lease-liability concept META and MU file near the dates that came out unavailable.
-import {getJson, TICKERS_URL, companyFactsUrl, resolveCompany} from '../sources/edgar.mjs';
+// Temporary: what Micron's latest 10-K says about operating lease liabilities.
+import {getJson} from '../sources/edgar.mjs';
 const ua = process.env.SEC_USER_AGENT.replace(/\s+/g, ' ').trim();
-const tickers = (await getJson(TICKERS_URL, {userAgent: ua})).json;
-for (const [ticker, dates] of [['META', ['2020-12-31', '2021-12-31']], ['MU', ['2025-08-28', '2026-09-03', '2026-05-28']]]) {
-  const r = resolveCompany(tickers, ticker);
-  const facts = (await getJson(companyFactsUrl(r.cik), {userAgent: ua})).json;
-  for (const [ns, cs] of Object.entries(facts.facts)) for (const [c, v] of Object.entries(cs)) {
-    if (!/Lease.*Liabilit|LeaseLiabilit/i.test(c) || /Payment|Payments|Due|Undiscounted|Discount|Rate|Term|Cost|Expense|RightOfUse/i.test(c)) continue;
-    const rows = (v.units.USD ?? []).filter(x => dates.includes(x.end) || x.end > '2026-01-01');
-    for (const x of rows) console.log(`ROW|${ticker}|${ns}:${c}|${x.end}|${x.val}|${x.form}|${x.fy}${x.fp}|${x.filed}`);
-  }
-}
+const subs = (await getJson('https://data.sec.gov/submissions/CIK0000723125.json', {userAgent: ua})).json.filings.recent;
+const i = subs.form.indexOf('10-K'), acc = subs.accessionNumber[i].replace(/-/g, ''), doc = subs.primaryDocument[i];
+console.log('ROW|10-K', subs.filingDate[i], doc);
+const r = await fetch(`https://www.sec.gov/Archives/edgar/data/723125/${acc}/${doc}`, {headers: {'user-agent': ua}});
+const t = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/&#160;|&nbsp;/g, ' ').replace(/&#\d+;/g, ' ').replace(/\s+/g, ' ');
+for (const m of t.matchAll(/operating lease liabilit/gi)) console.log('ROW|...' + t.slice(Math.max(0, m.index - 250), m.index + 250));
+const x = await fetch(`https://www.sec.gov/Archives/edgar/data/723125/${acc}/${doc.replace('.htm', '_htm.xml')}`, {headers: {'user-agent': ua}});
+const xml = await x.text();
+for (const m of xml.matchAll(/<([\w-]+:\w*Lease\w*Liabilit\w*)[^>]*contextRef="([^"]+)"[^>]*>([^<]*)</g)) console.log('ROW|xbrl', m[1], m[2], m[3]);
