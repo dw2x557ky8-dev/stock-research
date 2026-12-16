@@ -14,12 +14,15 @@
 // --cache-out FILE writes this build's companies for the next --reuse.
 // --ai-later leaves the --add company's AI summary for a second pass, so its numbers publish first.
 // --ai-only TICKER (with --reuse) writes only that company's AI summary into the reused build.
+// --layouts DIR keeps filing layouts (FC-1: statement roles and calculation arcs) by accession; a filing
+//   never changes, so each is fetched from SEC once and read from DIR afterwards.
 // --fixture builds offline from test fixtures (synthetic company), for checking pages without keys.
 // Env: MACRO_SNAPSHOT_TOKEN, MACRO_REPO, TIINGO_API_KEY, SEC_USER_AGENT, FINNHUB_API_KEY, CLAUDE_CODE_OAUTH_TOKEN.
 import fs from 'node:fs';
 import path from 'node:path';
 import {loadMacroSnapshot, loadMacroSnapshotFile} from '../sources/macro.mjs';
-import {getJson, TICKERS_URL, submissionsUrl, companyFactsUrl, resolveCompany, normalizeTicker, profileOf, coverShares, annualReportHtml} from '../sources/edgar.mjs';
+import {getJson, TICKERS_URL, submissionsUrl, companyFactsUrl, resolveCompany, normalizeTicker, profileOf, coverShares, annualReportHtml, filingLayout} from '../sources/edgar.mjs';
+import {layoutNeeds} from '../lib/filing-calc.mjs';
 import {getPrices} from '../sources/tiingo.mjs';
 import {getRecommendations} from '../sources/finnhub.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
@@ -75,6 +78,23 @@ async function aiSummary(ticker, name, annual, fetchPrior) {
   log(`${ticker}: AI summary ${r.available ? 'written' : `failed: ${r.reason}`}${r.usage ? ` (${r.usage.input_tokens} in, ${r.usage.output_tokens} out tokens; ${r.removed?.length ?? 0} items dropped)` : ''}`);
   if (r.available || r.usage) aiCache.companies[ticker] = r;   // a failed quote check is kept; a failed call is retried next run
   return r;
+}
+
+// FC-1: layouts of the filings that could fill a gap, from the --layouts folder or SEC.
+const layoutDir = opt('--layouts') ? path.resolve(opt('--layouts')) : undefined;
+async function layoutsFor(cik, companyFacts) {
+  const out = [];
+  for (const need of layoutNeeds(companyFacts, fm, {cutoff})) {
+    const file = layoutDir && path.join(layoutDir, `${need.accession}.json`);
+    let layout = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
+    if (layout?.format !== 'filing-layout/1') {
+      try { layout = await filingLayout(cik, need, {userAgent: env.SEC_USER_AGENT}); }
+      catch (e) { log(`  layout ${need.accession}: ${e.message}`); continue; }
+      if (file) writeJson(file, layout);
+    }
+    out.push({...layout, lines: need.lines});
+  }
+  return out;
 }
 
 async function main() {
@@ -134,12 +154,13 @@ async function main() {
         try { cover = await coverShares(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { cover = {available: false, reason: e.message}; }
         let annual;
         try { annual = await annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { annual = {available: false, reason: e.message}; }
+        const layouts = companyFacts ? await layoutsFor(r.cik, companyFacts) : [];
         let priceRows = [], priceArtifact, priceReason;
         try { const p = await getPrices(r.ticker, {apiKey: env.TIINGO_API_KEY}); priceRows = p.rows; priceArtifact = p.artifact; priceReason = p.reason; }
         catch (e) { priceReason = e.message; }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, fin, longRun}));
+        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual, layouts}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, fin, longRun}));
         companies.at(-1).part2.ai_summary = r.ticker === aiLater && !aiCache.companies[r.ticker]
           ? {available: false, pending: true, reason: 'Being written now; reload this page in about a minute'}
           : await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
@@ -148,6 +169,8 @@ async function main() {
         log(`${r.ticker}: ok | revenue FY ${fy('revenue')} (${L.revenue.series.at(-1)?.source?.concept ?? 'derived'}) | net income FY ${fy('net_income')} | shares ${c.valuation.market_cap.inputs?.[1]?.value ?? c.valuation.market_cap.reason} (${c.valuation.market_cap.inputs?.[1]?.calculation?.formula?.slice(0, 60) ?? c.valuation.market_cap.inputs?.[1]?.note?.slice(0, 40) ?? 'filed'}) | cover ${cover.available ? cover.classes.map(k => `${k.member}=${k.value}@${k.date}`).join(',') : cover.reason} | checks ${c.statements.checks.map(k => (k.ok ? '+' : '-') + k.id).join(' ')}`);
         // FR-1: a figure that stopped while the filings go on. A likely new tag is a GitHub warning
         // annotation, so it shows on the run's page; the concept map needs the tag added.
+        for (const k of c.statements.checks.filter(k => k.id.startsWith('rebuild:'))) console.log(`::warning::${r.ticker}: ${k.detail}`);
+        if (layouts.length) log(`${r.ticker}: ${layouts.length} filing layouts read for rebuilds (FC-1)`);
         for (const k of c.statements.checks.filter(k => k.id.startsWith('fresh:')))
           console.log(`${k.candidates.length ? '::warning::' : ''}${r.ticker}: ${k.detail} (${k.warning})`);
       } catch (e) {

@@ -121,7 +121,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-9`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-10`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - **Freshness check** (`FR-1`, `lib/freshness.mjs`): companies sometimes move a figure to a new
@@ -132,6 +132,21 @@ Rules:
   candidate's values: adding the tag to the concept map is a reviewed change. Lines filed only once
   a year with no candidate are not flagged, nor is a backup line (`backup_for`, such as
   `debt_total`) while a line it backs up is current.
+- **Rebuilt from the filing's own arithmetic** (`FC-1`, `lib/filing-calc.mjs`): some companies
+  leave out a line the app needs (TJX and D.R. Horton file no operating income, Oracle no pretax
+  total, Adobe tags its long-term debt only as `LongTermDebt`). For the recent 10-Ks and 10-Qs with
+  such a gap, the build reads the filing's statement list (`FilingSummary.xml`) and calculation
+  linkbase (how its lines add up) from EDGAR, kept per accession in the Actions cache. A missing
+  value is rebuilt only from relationships the filing declares and only from filed values:
+  operating income = the parts of pretax income that the US-GAAP taxonomy places under operating
+  income, kept only if all parts add up to the filed pretax income (within 0.5%); pretax income =
+  domestic + foreign where the filing adds them together, kept only if it equals net income + tax;
+  noncurrent debt = approved debt tags that a classified balance sheet adds into liabilities
+  outside current liabilities. A company tag the taxonomy cannot place, or parts that do not tie,
+  leave the figure blank with a `rebuild:<line>` data check and a build warning. The taxonomy's
+  calculation tree is vendored as `config/taxonomy/us-gaap-2026-calc.json`, generated from FASB's
+  zip by `scripts/taxonomy-calc.mjs` with the zip's SHA-256 recorded. The taxonomy is never used to
+  pick a new tag for a line: that stays a reviewed change to the concept map.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the
   reason, and the rejection is stored for review. Never `null`, never silently dropped.
 
@@ -157,7 +172,7 @@ chart; plus sparklines for table rows.
    targets or forecasts in v1.
 6. **Data health**: what was rejected or is unavailable, and why.
 
-## 5a. Part 1: financial metrics (`P1-4`, trend rule `TR-2`)
+## 5a. Part 1: financial metrics (`P1-5`, trend rule `TR-2`)
 
 Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept map `FM-3` adds
 `income_tax`, `interest_expense` and `buybacks`.
@@ -173,7 +188,8 @@ Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept m
   return on equity and on invested capital (each of the last 5 fiscal years, with the 5-year average
   and range; ROIC = operating income x (1 - effective tax rate) over average debt + operating lease liabilities +
   equity - cash (`P1-4`; leases count as 0 for a company that never files them; NOPAT is not adjusted for
-  lease interest), unavailable when the tax rate is outside 0 to 50%; in a year with a pretax loss the tax rate is
+  lease interest; `P1-5`: operating income not filed is rebuilt as pretax income less net interest
+  income, else plus interest expense, else pretax alone; pretax not filed is net income + income tax), unavailable when the tax rate is outside 0 to 50%; in a year with a pretax loss the tax rate is
   taken as 0, so NOPAT is operating income); diluted share count (with 5-year change), dividends and
   buybacks. Each shows its change from a year earlier: points for percentages, percent for amounts
   and ratios, and, when the value a year earlier was a loss or zero, the change in the row's own unit
