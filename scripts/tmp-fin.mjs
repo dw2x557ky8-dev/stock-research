@@ -26,3 +26,11 @@ for (const f of fs.readdirSync(dir).filter(f => f.startsWith('facts-'))) {
   const pr = st.lines.preferred_stock.series.filter(x => x.available);
   console.log('PREF', f, facts.entityName, pr.length ? `${pr.at(-1).period.end} ${pr.at(-1).value}` : 'none', st.checks.filter(c => !c.ok).map(c => c.id).join(' '));
 }
+for (const cik of ['0000019617', '0000070858', '0000072971']) {
+  const facts = JSON.parse(fs.readFileSync(`${dir}/facts-${cik}.json`, 'utf8'));
+  for (const [ns, tags] of Object.entries(facts.facts)) for (const [tag, v] of Object.entries(tags)) {
+    if (!/^Preferred|StockholdersEquity$/.test(tag)) continue;
+    for (const [unit, rows] of Object.entries(v.units)) { if (unit !== 'USD') continue; const l = rows.filter(r => !r.start).at(-1);
+      if (l) console.log('PTAG', cik, `${ns}:${tag}`, l.end, l.val, l.form, rows.length); }
+  }
+}
