@@ -1,5 +1,5 @@
 name: Inspect (temporary)
-run-name: "Temporary: lease ROIC impact on tracked companies"
+run-name: "Temporary: META and MU lease tags"
 on:
   push:
     branches: [claude/roic-leases-1797430396]
@@ -10,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: {ref: main, path: base}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - env:
