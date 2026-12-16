@@ -1,0 +1,44 @@
+# TEMPORARY (taxonomy trial, stage 0): fetch SEC and FASB files the cloud workspace cannot reach.
+# Remove before any pull request.
+name: Taxonomy trial fetch
+on:
+  push:
+    branches: ['claude/taxonomy-trial-*']
+    paths: ['.github/workflows/tx-fetch.yml', 'scripts/tx-fetch.mjs']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: US-GAAP taxonomy
+        run: |
+          mkdir -p tmp/tx/taxonomy
+          for y in 2026 2025; do
+            for u in https://xbrl.fasb.org/us-gaap/$y/us-gaap-$y.zip https://xbrl.fasb.org/us-gaap/$y/us-gaap-$y-01-31.zip; do
+              code=$(curl -sSL -A "stock-research taxonomy trial" -o tmp/tx/taxonomy/us-gaap-$y.zip -w '%{http_code}' "$u" || true)
+              echo "$u -> $code" | tee -a tmp/tx/taxonomy/log.txt
+              [ "$code" = 200 ] && break
+            done
+            [ "$code" = 200 ] || rm -f tmp/tx/taxonomy/us-gaap-$y.zip
+          done
+          curl -sSL -A "stock-research taxonomy trial" "https://xbrl.fasb.org/us-gaap/2026/" | head -c 4000 > tmp/tx/taxonomy/dir-2026.html || true
+          ls -la tmp/tx/taxonomy
+      - name: Filings
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/tx-fetch.mjs
+      - name: Commit
+        run: |
+          cd tmp/tx && tar czf ../tx-filings.tgz --exclude=taxonomy . && cd ../..
+          ls -la tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp/tx-filings.tgz tmp/tx/taxonomy tmp/tx/log.txt
+          git commit -m "Taxonomy trial: fetched files (temporary)"
+          git push
