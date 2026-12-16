@@ -133,6 +133,26 @@ test('P1-4: invested capital includes operating lease liabilities', () => {
   assert.match(r.reason, /invested capital/);
 });
 
+test('P1-5: operating income and pretax income rebuilt for ROIC when not filed', () => {
+  const noFY = l => ({...l, series: l.series.filter(f => f.period.type !== 'FY')});
+  const roicOf = extra => buildPart1({lines: {...lines, ...extra}}, config).metrics.find(x => x.id === 'roic').latest;
+  const filed = roicOf({});
+  const pre = 1000 * [20, 21, 22, 23].reduce((a, i) => a + 1.03 ** i, 0) * 0.19, oiFiled = 1000 * [20, 21, 22, 23].reduce((a, i) => a + 1.03 ** i, 0) * 0.2;
+  const nopatOf = r => r.inputs[0].value;
+  // No operating income: pretax - net interest income, else pretax + interest expense (40 a year), else pretax.
+  const withNet = roicOf({operating_income: noFY(lines.operating_income), interest_net: dur('interest_net', () => -5)});
+  assert.ok(Math.abs(nopatOf(withNet) / (1 - 0.04 / 0.19) - (pre + 20)) < 1e-6);
+  const withGross = roicOf({operating_income: noFY(lines.operating_income)});
+  assert.ok(Math.abs(nopatOf(withGross) / (1 - 0.04 / 0.19) - (pre + 40)) < 1e-6);
+  const bare = roicOf({operating_income: noFY(lines.operating_income), interest_expense: noFY(lines.interest_expense)});
+  assert.ok(Math.abs(nopatOf(bare) / (1 - 0.04 / 0.19) - pre) < 1e-6);
+  assert.ok(Math.abs(nopatOf(filed) / (1 - 0.04 / 0.19) - oiFiled) < 1e-6, 'filed operating income is used when present');
+  // No pretax income: net income + income tax.
+  const noPre = roicOf({pretax_income: noFY(lines.pretax_income)});
+  const ni = 150 * [20, 21, 22, 23].reduce((a, i) => a + 1.03 ** i, 0), tax = 40 * [20, 21, 22, 23].reduce((a, i) => a + 1.03 ** i, 0);
+  assert.ok(Math.abs(nopatOf(noPre) - oiFiled * (1 - tax / (ni + tax))) < 1e-6);
+});
+
 const rec = rows => ({available: true, rows, artifact: {url: 'https://finnhub.io/api/v1/stock/recommendation?symbol=X', sha256: 'abc', retrieved_at: '2026-12-14T00:00:00Z'}});
 test('analyst ratio: latest month before the cutoff, strictly checked', () => {
   const a = analystRatio(rec([{period: '2026-12-01', strongBuy: 10, buy: 20, hold: 15, sell: 3, strongSell: 2, symbol: 'X'}, {period: '2026-11-01', strongBuy: 9, buy: 20, hold: 16, sell: 3, strongSell: 2}]), {ticker: 'X', cutoff: '2026-12-14T00:00:00Z'});

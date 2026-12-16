@@ -174,3 +174,14 @@ test('an older 10-K pushed out of the recent list is found on the first older pa
   const prior = await annualReportHtml('123', sub, {fetch, which: 1, userAgent: 'test test@example.com'});
   assert.equal(prior.source.accession, '0001-25-1');
 });
+
+test('FM-10: a year-long column in a 10-Q is a trailing twelve months, not a fiscal year', () => {
+  const row = (start, end, val, form, fp, filed) => ({start, end, val, form, fp, filed, accn: `0000000001-${filed}`, fy: 2026});
+  const f = {cik: 1, facts: {'us-gaap': {NetIncomeLoss: {units: {USD: [
+    row('2025-01-01', '2025-12-31', 100, '10-K', 'FY', '2026-02-01'),
+    row('2025-04-01', '2026-03-31', 120, '10-Q', 'Q1', '2026-04-30'),
+    row('2026-01-01', '2026-03-31', 30, '10-Q', 'Q1', '2026-04-30')]}}}}};
+  const s = lineSeries(f, 'net_income', fm.lines.net_income, {cutoff: '2026-06-01T00:00:00Z'});
+  assert.deepEqual(s.filter(x => x.period.type === 'FY').map(x => x.period.end), ['2025-12-31']);
+  assert.equal(s.find(x => x.period.type === 'Q').value, 30);
+});

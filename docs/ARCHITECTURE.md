@@ -121,7 +121,7 @@ Rules:
   overlap ambiguously.
 - **Price checks**: no non-positive prices, flag daily moves over 40% unless a split or a filing
   explains them, adjusted vs raw consistent with the split factors.
-- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-9`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
+- **Concept mapping** is a small, versioned table (`FM-1`, then `FM-2`, `FM-3`, now `FM-10`: see `config/concepts.json` for what changed) from statement lines to ordered lists of
   XBRL concepts (for example revenue: `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax`, …).
   Which concept was used is recorded on the fact.
 - **Freshness check** (`FR-1`, `lib/freshness.mjs`): companies sometimes move a figure to a new
@@ -157,7 +157,7 @@ chart; plus sparklines for table rows.
    targets or forecasts in v1.
 6. **Data health**: what was rejected or is unavailable, and why.
 
-## 5a. Part 1: financial metrics (`P1-4`, trend rule `TR-2`)
+## 5a. Part 1: financial metrics (`P1-5`, trend rule `TR-2`)
 
 Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept map `FM-3` adds
 `income_tax`, `interest_expense` and `buybacks`.
@@ -173,7 +173,8 @@ Config: `config/part1.json`; code: `lib/part1.mjs`, `lib/analyst.mjs`. Concept m
   return on equity and on invested capital (each of the last 5 fiscal years, with the 5-year average
   and range; ROIC = operating income x (1 - effective tax rate) over average debt + operating lease liabilities +
   equity - cash (`P1-4`; leases count as 0 for a company that never files them; NOPAT is not adjusted for
-  lease interest), unavailable when the tax rate is outside 0 to 50%; in a year with a pretax loss the tax rate is
+  lease interest; `P1-5`: operating income not filed is rebuilt as pretax income less net interest
+  income, else plus interest expense, else pretax alone; pretax not filed is net income + income tax), unavailable when the tax rate is outside 0 to 50%; in a year with a pretax loss the tax rate is
   taken as 0, so NOPAT is operating income); diluted share count (with 5-year change), dividends and
   buybacks. Each shows its change from a year earlier: points for percentages, percent for amounts
   and ratios, and, when the value a year earlier was a loss or zero, the change in the row's own unit
