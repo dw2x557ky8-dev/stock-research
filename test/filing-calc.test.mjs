@@ -78,7 +78,7 @@ test('a company tag the taxonomy cannot place blocks the rebuild, with the reaso
   cf.facts['us-gaap'][PRE].units.USD = [fy(7330)];
   const r = rebuildFromLayouts(cf, fm, [layout(calc)], {cutoff, tax});
   assert.equal(r.facts.operating_income.length, 0);
-  assert.match(r.problems.operating_income[0], /rtl:OtherIncomeAndLosses, which the US-GAAP taxonomy does not place/);
+  assert.match(r.problems.operating_income[0].detail, /rtl:OtherIncomeAndLosses, which the US-GAAP taxonomy does not place/);
 });
 
 test('parts that do not add up to the filed pretax income are not used', () => {
@@ -87,6 +87,8 @@ test('parts that do not add up to the filed pretax income are not used', () => {
   assert.equal(s.lines.operating_income.series.length, 0);
   const k = s.checks.find(k => k.id === 'rebuild:operating_income');
   assert.match(k.detail, /add to 7320, not the filed pretax income 7500/);
+  // The page explains the blank where it is, in plain words.
+  assert.match(s.lines.operating_income.ttm.reason, /could not be rebuilt from the company's own figures: in its 10-K filed 2026-03-20, its income statement lines do not add up to the pretax income it filed/);
 });
 
 test('pretax income from the domestic and foreign parts the filing adds together, tied to net income + tax', () => {
