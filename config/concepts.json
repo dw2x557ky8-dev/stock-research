@@ -1,5 +1,5 @@
 {
- "version": "FM-9",
+ "version": "FM-10",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -58,6 +58,16 @@
     "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic",
     "us-gaap:ProfitLoss"
    ]
+  },
+  "interest_net": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:InterestIncomeExpenseNonoperatingNet",
+    "us-gaap:InterestRevenueExpenseNet",
+    "us-gaap:InterestIncomeExpenseNet"
+   ],
+   "note": "Net interest income (positive) or expense (negative). Used only to rebuild operating income for return on invested capital when operating income is not filed (P1-5)."
   },
   "interest_expense": {
    "kind": "duration",
@@ -276,6 +286,7 @@
   "FM-6": "Revenue falls back to revenue from contracts with customers including assessed tax (Jacobs has filed revenue only under it since 2018). Depreciation falls back to depreciation, amortization and accretion (Lockheed's 10-Qs from 2026 tag their cash-flow D&A line only with it; its 10-K tags both with equal values). Each is tried last, so periods already covered keep their concept.",
   "FM-7": "Dividends paid fall back to payments of ordinary dividends (Alphabet's cash flow statement from Q2 2026). Commercial paper falls back to short-term borrowings (Walmart reports its commercial paper inside short-term borrowings). debt_total names the lines it backs up (backup_for), so the freshness check (FR-1) does not flag it while those lines are current. Each new concept is tried last.",
   "FM-8": "Commercial paper (short-term borrowings) falls back to the amount drawn on a line of credit (Ulta tags its revolving credit balance, $0 at most year ends, only as LineOfCredit; without it no debt was filed at those dates and return on invested capital could not be computed). Tried last; changes no other tracked company.",
-  "FM-9": "Adds operating lease liabilities (lease_current, lease_noncurrent, lease_total) for return on invested capital (P1-4). Existing lines unchanged."
+  "FM-9": "Adds operating lease liabilities (lease_current, lease_noncurrent, lease_total) for return on invested capital (P1-4). Existing lines unchanged.",
+  "FM-10": "Adds interest_net (net interest income or expense) for P1-5. Fiscal years come only from annual reports: a year-long column in a 10-Q is a trailing twelve months (Amazon), not a fiscal year. Existing lines unchanged."
  }
 }
