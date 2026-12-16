@@ -3,7 +3,7 @@ name: Temporary finance facts fetch
 on:
   push:
     branches: [claude/project-thread-cfnwdz]
-    paths: [.github/workflows/tmp-fin-facts.yml]
+    paths: [.github/workflows/tmp-fin-facts.yml, scripts/tmp-fin.mjs, lib/finance.mjs]
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,9 @@ jobs:
                 fs.writeFileSync(`out/${k}-${cik}.json`, Buffer.from(await r.arrayBuffer()));
                 await new Promise(z => setTimeout(z, 500)); } } })();'
           ls -la out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: fin-facts
-          path: out
-          retention-days: 1
+          path: repo
+      - env:
+          UA: ${{ secrets.SEC_USER_AGENT }}
+        run: node repo/scripts/tmp-fin.mjs "$PWD/out" BRK-B:0001067983:554.25 JPM:0000019617 PGR:0000080661
