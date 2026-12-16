@@ -132,6 +132,21 @@ Rules:
   candidate's values: adding the tag to the concept map is a reviewed change. Lines filed only once
   a year with no candidate are not flagged, nor is a backup line (`backup_for`, such as
   `debt_total`) while a line it backs up is current.
+- **Rebuilt from the filing's own arithmetic** (`FC-1`, `lib/filing-calc.mjs`): some companies
+  leave out a line the app needs (TJX and D.R. Horton file no operating income, Oracle no pretax
+  total, Adobe tags its long-term debt only as `LongTermDebt`). For the recent 10-Ks and 10-Qs with
+  such a gap, the build reads the filing's statement list (`FilingSummary.xml`) and calculation
+  linkbase (how its lines add up) from EDGAR, kept per accession in the Actions cache. A missing
+  value is rebuilt only from relationships the filing declares and only from filed values:
+  operating income = the parts of pretax income that the US-GAAP taxonomy places under operating
+  income, kept only if all parts add up to the filed pretax income (within 0.5%); pretax income =
+  domestic + foreign where the filing adds them together, kept only if it equals net income + tax;
+  noncurrent debt = approved debt tags that a classified balance sheet adds into liabilities
+  outside current liabilities. A company tag the taxonomy cannot place, or parts that do not tie,
+  leave the figure blank with a `rebuild:<line>` data check and a build warning. The taxonomy's
+  calculation tree is vendored as `config/taxonomy/us-gaap-2026-calc.json`, generated from FASB's
+  zip by `scripts/taxonomy-calc.mjs` with the zip's SHA-256 recorded. The taxonomy is never used to
+  pick a new tag for a line: that stays a reviewed change to the concept map.
 - A value that fails a check is **not shown as a number**: it is `available: false` with the
   reason, and the rejection is stored for review. Never `null`, never silently dropped.
 

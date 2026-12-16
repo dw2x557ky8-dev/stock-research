@@ -72,6 +72,15 @@ jobs:
           key: research-companies-none
           restore-keys: research-companies-
 
+      # FC-1: filing layouts (statement roles and calculation arcs) never change once filed, so each
+      # is fetched from SEC once and kept here for later builds.
+      - name: Filing layouts from earlier builds
+        uses: actions/cache/restore@v4
+        with:
+          path: layouts
+          key: filing-layouts-none
+          restore-keys: filing-layouts-
+
       - name: Build
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -81,7 +90,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
-        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --cache-out cache-out/companies-latest.json ${TICKER:+--add "$TICKER" --reuse cache --ai-later}
+        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --cache-out cache-out/companies-latest.json --layouts layouts ${TICKER:+--add "$TICKER" --reuse cache --ai-later}
 
       - name: Save the tracked list
         if: inputs.ticker != ''
@@ -92,6 +101,13 @@ jobs:
             git commit -m "Track ${{ inputs.ticker }} (lookup)" config/coverage.json
             git push origin HEAD:main
           fi
+
+      - name: Save filing layouts
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: layouts
+          key: filing-layouts-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save AI summaries
         continue-on-error: true

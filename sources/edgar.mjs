@@ -2,6 +2,7 @@
 // Fair access (sec.gov/os/accessing-edgar-data): at most 10 requests a second, and a User-Agent that
 // names the requester with a contact address. It comes from the SEC_USER_AGENT secret, never code.
 import {createHash} from 'node:crypto';
+import {calculationArcs, statementRoles} from '../lib/linkbase.mjs';
 
 const MIN_GAP_MS = 150;   // under 7 requests a second, well inside the limit
 let last = 0;
@@ -151,4 +152,32 @@ export async function annualReportHtml(cik, submissions, {userAgent, fetch = glo
   const bytes = Buffer.from(await r.arrayBuffer());
   return {available: true, html: bytes.toString('utf8'), source: {publisher: 'SEC', kind: '10-K', section: 'Item 1. Business', form: filing.form, accession: filing.accession, filed: filing.filed, period_end: filing.period, url,
     artifact_sha256: createHash('sha256').update(bytes).digest('hex'), retrieved_at: now().toISOString()}};
+}
+
+// FC-1: a periodic filing's layout, for rebuilding figures it does not tag. The filing's folder holds
+// FilingSummary.xml (which reports are the face statements) and its calculation linkbase (how lines add
+// up), either as <name>_cal.xml or, in newer filings, embedded in the extension schema (.xsd). Only the
+// statement roles and calculation arcs are kept; each file read is recorded with its SHA-256.
+export async function filingLayout(cik, filing, {userAgent, fetch = globalThis.fetch, now = () => new Date()} = {}) {
+  userAgent = String(userAgent ?? '').replace(/\s+/g, ' ').trim();
+  const base = `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${filing.accession.replaceAll('-', '')}`;
+  const get = async name => {
+    const wait = last + MIN_GAP_MS - Date.now();
+    if (wait > 0) await pause(wait);
+    last = Date.now();
+    const r = await fetch(`${base}/${name}`, {headers: {'user-agent': userAgent}});
+    if (!r.ok) throw Error(`SEC answered ${r.status} for ${base}/${name}`);
+    const bytes = Buffer.from(await r.arrayBuffer());
+    files.push({name, sha256: createHash('sha256').update(bytes).digest('hex')});
+    return bytes.toString('utf8');
+  };
+  const files = [];
+  const names = JSON.parse(await get('index.json')).directory.item.map(i => i.name);
+  const linkbases = names.filter(n => /_cal\.xml$/.test(n));
+  const sources = linkbases.length ? linkbases : names.filter(n => /\.xsd$/.test(n));
+  const statements = names.includes('FilingSummary.xml') ? statementRoles(await get('FilingSummary.xml')) : [];
+  const calc = [];
+  for (const n of sources) calc.push(...calculationArcs(await get(n)));
+  return {format: 'filing-layout/1', accession: filing.accession, form: filing.form, filed: filing.filed, url: `${base}/`,
+    statements, calc, files, retrieved_at: now().toISOString()};
 }
