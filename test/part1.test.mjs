@@ -113,6 +113,26 @@ test('5-year growth, share-count change and returns on capital', () => {
   assert.match(roic.latest.inputs[0].source.derived.formula, /income_tax \/ pretax_income/);
 });
 
+test('P1-4: invested capital includes operating lease liabilities', () => {
+  const roicOf = extra => buildPart1({lines: {...lines, ...extra}}, config).metrics.find(x => x.id === 'roic').latest;
+  const ic = e => 100 + 900 + 2000 + e * 50 - 500;
+  const none = roicOf({});
+  assert.equal(none.inputs[1].value, (ic(19) + ic(23)) / 2, 'never filed: leases count as 0');
+  assert.match(none.inputs[1].source.derived.formula, /operating leases/);
+  // Total filed: used directly. Parts only: summed. Both raise invested capital by 300 at each year end.
+  const total = roicOf({lease_total: inst('lease_total', () => 300)});
+  const parts = roicOf({lease_current: inst('lease_current', () => 100), lease_noncurrent: inst('lease_noncurrent', () => 200)});
+  for (const r of [total, parts]) {
+    assert.equal(r.inputs[1].value, (ic(19) + ic(23)) / 2 + 300);
+    assert.ok(r.value < none.value);
+  }
+  // Filed in some periods but not at a year end: unavailable, not guessed.
+  const gap = inst('lease_total', () => 300); gap.series = gap.series.filter(f => f.period.end !== '2024-12-31');
+  const r = roicOf({lease_total: gap});
+  assert.equal(r.available, false);
+  assert.match(r.reason, /invested capital/);
+});
+
 const rec = rows => ({available: true, rows, artifact: {url: 'https://finnhub.io/api/v1/stock/recommendation?symbol=X', sha256: 'abc', retrieved_at: '2026-12-14T00:00:00Z'}});
 test('analyst ratio: latest month before the cutoff, strictly checked', () => {
   const a = analystRatio(rec([{period: '2026-12-01', strongBuy: 10, buy: 20, hold: 15, sell: 3, strongSell: 2, symbol: 'X'}, {period: '2026-11-01', strongBuy: 9, buy: 20, hold: 16, sell: 3, strongSell: 2}]), {ticker: 'X', cutoff: '2026-12-14T00:00:00Z'});

@@ -1,0 +1,19 @@
+name: Inspect (temporary)
+run-name: "Temporary: lease ROIC impact on tracked companies"
+on:
+  push:
+    branches: [claude/roic-leases-1797430396]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: base}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/tmp-lease-impact.mjs
