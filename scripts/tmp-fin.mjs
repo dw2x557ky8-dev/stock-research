@@ -34,3 +34,4 @@ for (const cik of ['0000019617', '0000070858', '0000072971']) {
       if (l) console.log('PTAG', cik, `${ns}:${tag}`, l.end, l.val, l.form, rows.length); }
   }
 }
+// rerun
