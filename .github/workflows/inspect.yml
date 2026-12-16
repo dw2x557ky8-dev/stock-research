@@ -1,0 +1,20 @@
+name: Inspect (temporary)
+run-name: "Temporary: ROIC audit of tracked companies"
+on:
+  push:
+    branches: [claude/roic-inputs-1797442685]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/tmp-roic-audit.mjs
+      - run: |
+          git config user.name ci; git config user.email ci@example.com
+          git add -f tmp && git commit -qm "Temporary: ROIC audit data" && git push
