@@ -273,7 +273,8 @@
    "concepts": [
     "us-gaap:PreferredStockValue"
    ],
-   "note": "Preferred stock on the balance sheet, subtracted from equity for the finance panel's book value per share and return on equity (FIN-1)."
+   "note": "Preferred stock on the balance sheet, subtracted from equity for the finance panel's book value per share and return on equity (FIN-1). Not checked for freshness: a company that redeems its preferred stock stops filing it.",
+   "freshness": false
   }
  },
  "changes": {
