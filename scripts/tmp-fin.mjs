@@ -21,3 +21,12 @@ for (const pair of pairs) {
   out[ticker] = {sector: sector.code, sic: profile.sic, finance: financePanel({statements, valuation: val, ticker, shareClasses}, fin)};
 }
 console.log('FINJSON' + JSON.stringify(out));
+// Which share and per-share tags each company files, with its latest fiscal-year value.
+for (const pair of pairs) {
+  const cik = pair.split(':')[1], facts = JSON.parse(fs.readFileSync(`${dir}/facts-${cik}.json`, 'utf8'));
+  for (const [ns, tags] of Object.entries(facts.facts)) for (const [tag, v] of Object.entries(tags)) {
+    if (!/Share|Preferred/i.test(tag)) continue;
+    for (const [unit, rows] of Object.entries(v.units)) { const fy = rows.filter(r => r.form === '10-K' && r.fp === 'FY'); const l = fy.at(-1);
+      if (l && l.end >= '2023-01-01') console.log('TAG', cik, `${ns}:${tag}`, unit, l.start ?? '', l.end, l.val, fy.length); }
+  }
+}
