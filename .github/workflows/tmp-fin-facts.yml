@@ -1,0 +1,27 @@
+name: Temporary finance facts fetch
+# Temporary (FIN-1 testing): fetch SEC company facts for a few finance companies. Removed before merge.
+on:
+  push:
+    branches: [claude/project-thread-cfnwdz]
+    paths: [.github/workflows/tmp-fin-facts.yml]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          UA: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          mkdir out
+          for cik in 0001067983 0000019617 0000080661; do
+            curl -sf -A "$UA" "https://data.sec.gov/api/xbrl/companyfacts/CIK$cik.json" -o "out/facts-$cik.json"
+            curl -sf -A "$UA" "https://data.sec.gov/submissions/CIK$cik.json" -o "out/sub-$cik.json"
+            sleep 1
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fin-facts
+          path: out
+          retention-days: 1

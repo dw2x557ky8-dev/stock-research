@@ -44,7 +44,7 @@ const readJson = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, JSON.stringify(v) + '\n'); };
 const log = (...m) => console.error(...m);
 
-const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json'), part1 = readJson('config/part1.json'), val4 = readJson('config/val4.json');
+const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json'), part1 = readJson('config/part1.json'), val4 = readJson('config/val4.json'), fin = readJson('config/fin.json');
 const longRun = loadLongRun(root, val4.long_run, new Date(cutoff).getUTCFullYear());
 const coverageFile = path.join(root, 'config/coverage.json');
 const coverage = JSON.parse(fs.readFileSync(coverageFile, 'utf8'));
@@ -100,7 +100,7 @@ async function main() {
     const rows = synthPrices();
     companies.push(buildCompany({ticker: 'XMPL', profile: {cik: '0000000001', name: 'Synthetic Example Corp (test data)', sic: 3571, sic_description: 'Electronic computers', exchanges: ['test'], tickers: ['XMPL'], source: {publisher: 'SEC', kind: 'fixture'}},
       companyFacts: facts, factsArtifact: {sha256: 'fixture', retrieved_at: cutoff}, priceRows: rows, priceArtifact: {url: 'fixture', retrieved_at: cutoff}, macro},
-      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, longRun}));
+      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, fin, longRun}));
   } else {
     tickers = (await sec(TICKERS_URL)).json;
     const add = opt('--add');
@@ -139,7 +139,7 @@ async function main() {
         catch (e) { priceReason = e.message; }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, longRun}));
+        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, fin, longRun}));
         companies.at(-1).part2.ai_summary = r.ticker === aiLater && !aiCache.companies[r.ticker]
           ? {available: false, pending: true, reason: 'Being written now; reload this page in about a minute'}
           : await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
