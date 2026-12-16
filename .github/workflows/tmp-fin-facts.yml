@@ -15,7 +15,7 @@ jobs:
         run: |
           mkdir out
           node -e '
-            const fs = require("fs"), H = {"User-Agent": process.env.UA, "Accept-Encoding": "gzip, deflate"};
+            const fs = require("fs"), H = {"User-Agent": process.env.UA.replace(/\s+/g, " ").trim(), "Accept-Encoding": "gzip, deflate"};
             (async () => { for (const cik of ["0001067983", "0000019617", "0000080661"]) {
               for (const [k, u] of [["facts", `https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`], ["sub", `https://data.sec.gov/submissions/CIK${cik}.json`]]) {
                 const r = await fetch(u, {headers: H}); console.log(u, r.status);
