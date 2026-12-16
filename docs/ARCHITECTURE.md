@@ -139,7 +139,8 @@ Rules:
   linkbase (how its lines add up) from EDGAR, kept per accession in the Actions cache. A missing
   value is rebuilt only from relationships the filing declares and only from filed values:
   operating income = the parts of pretax income that the US-GAAP taxonomy places under operating
-  income, kept only if all parts add up to the filed pretax income (within 0.5%); pretax income =
+  income, leaving out write-downs of investments (Joshua, 2026-12-16: to become a separate value;
+  they are recorded beside the figure), kept only if all parts add up to the filed pretax income (within 0.5%); pretax income =
   domestic + foreign where the filing adds them together, kept only if it equals net income + tax;
   noncurrent debt = approved debt tags that a classified balance sheet adds into liabilities
   outside current liabilities. A company tag the taxonomy cannot place, or parts that do not tie,

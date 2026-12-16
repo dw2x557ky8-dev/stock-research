@@ -60,6 +60,14 @@ test('operating income is rebuilt from the filing\'s pretax arithmetic and ties 
   assert.equal(buildStatements(cf, fm, {cutoff}).lines.operating_income.series.length, 0);
 });
 
+test('a write-down of an investment is left out of operating income and recorded beside it', () => {
+  const cf = retailer({EquityMethodInvestmentOtherThanTemporaryImpairment: {units: {USD: [fy(218)]}}, [PRE]: {units: {USD: [fy(7102)]}}});
+  const calc = [...incomeCalc, arc(IS, PRE, 'EquityMethodInvestmentOtherThanTemporaryImpairment', -1)];
+  const oi = rebuildFromLayouts(cf, fm, [layout(calc)], {cutoff, tax}).facts.operating_income[0];
+  assert.equal(oi.value, 56000 - 39000 - 9800);
+  assert.deepEqual(oi.calculation.investment_write_downs, [{concept: g('EquityMethodInvestmentOtherThanTemporaryImpairment'), value: -218, accession: K}]);
+});
+
 test('a company tag the taxonomy cannot place blocks the rebuild, with the reason', () => {
   const cf = retailer();
   const calc = [...incomeCalc, arc(IS, PRE, 'rtl:OtherIncomeAndLosses')];
