@@ -60,3 +60,15 @@ test('a backup line is not flagged while a line it backs up is current', () => {
   const s2 = buildStatements(c, fm, {cutoff: '2026-12-15T00:00:00Z'});
   assert.deepEqual(s2.checks.find(k => k.id === 'fresh:debt_total').candidates.map(k => k.concept), ['us-gaap:DebtInstrumentCarryingAmount']);
 });
+
+test('taxonomy suggestions: a part of an approved tag that goes on after the line stops is listed, never used', () => {
+  const cf = company();
+  // Current debt stops at 2025-06-30; LongTermDebtAndCapitalLeaseObligationsCurrent (a part of DebtCurrent in US-GAAP) goes on.
+  cf.facts['us-gaap'].DebtCurrent = {units: {USD: [r(null, '2025-03-31', 100, '10-Q', '2025-04-25'), r(null, '2025-06-30', 100, '10-Q', '2025-07-25')]}};
+  cf.facts["us-gaap"].LongTermDebtAndCapitalLeaseObligationsCurrent = {units: {USD: [r(null, '2026-06-30', 62, '10-Q', '2026-07-25'), r(null, '2026-09-30', 70, '10-Q', '2026-10-25')]}};
+  const s = buildStatements(cf, fm, {cutoff: '2026-12-15T00:00:00Z'});
+  const k = s.checks.find(k => k.id === 'fresh:debt_current');
+  assert.deepEqual(k.candidates.map(c => [c.concept, c.why]), [['us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent', 'US-GAAP lists it as a part of us-gaap:DebtCurrent']]);
+  assert.match(k.warning, /taxonomy suggestions to check against the filings: us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent \(part of us-gaap:DebtCurrent\)/);
+  assert.equal(s.lines.debt_current.latest.available, false, 'a suggestion is never used as the value');
+});

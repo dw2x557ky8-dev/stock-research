@@ -128,8 +128,12 @@ Rules:
   XBRL tag (Lockheed's 2026 10-Qs, D&A; Jacobs since 2018, revenue). A line that is blank as too
   old while the company's other figures are current gets a `fresh:<line>` data check, and its blank
   reason names the tags that carry the same nonzero value for at least two of its periods and have
-  later values. A likely new tag is a warning annotation on the build run. The check never uses a
-  candidate's values: adding the tag to the concept map is a reviewed change. Lines filed only once
+  later values. It also lists, as suggestions, tags the US-GAAP taxonomy names as a direct part of
+  one of the line's approved tags that have nonzero values after the line stops (taxonomy
+  suggestions: the taxonomy lists several breakdowns of a total side by side, so a part is often
+  not the company's whole figure). A likely new tag or a suggestion is a warning annotation on the
+  build run. The check never uses a candidate's values: adding the tag to the concept map is a
+  change Joshua approves tag by tag. Lines filed only once
   a year with no candidate are not flagged, nor is a backup line (`backup_for`, such as
   `debt_total`) while a line it backs up is current.
 - **Rebuilt from the filing's own arithmetic** (`FC-1`, `lib/filing-calc.mjs`): some companies
@@ -144,7 +148,8 @@ Rules:
   domestic + foreign where the filing adds them together, kept only if it equals net income + tax;
   noncurrent debt = approved debt tags that a classified balance sheet adds into liabilities
   outside current liabilities. A company tag the taxonomy cannot place, or parts that do not tie,
-  leave the figure blank with a `rebuild:<line>` data check and a build warning. The taxonomy's
+  leave the figure blank with a `rebuild:<line>` data check and a build warning, and the blank
+  figure's reason on the page says in plain words why it could not be rebuilt. The taxonomy's
   calculation tree is vendored as `config/taxonomy/us-gaap-2026-calc.json`, generated from FASB's
   zip by `scripts/taxonomy-calc.mjs` with the zip's SHA-256 recorded. The taxonomy is never used to
   pick a new tag for a line: that stays a reviewed change to the concept map.
