@@ -121,6 +121,23 @@ test('noncurrent debt by where a classified balance sheet places an approved deb
   assert.equal(rebuildFromLayouts(cf, fm, [{...layout(flat), lines: ['debt_noncurrent']}], {cutoff, tax}).facts.debt_noncurrent.length, 0);
 });
 
+test('short-term investments: securities lines the balance sheet adds into current assets, summed', () => {
+  const cf = {cik: 7, entityName: 'Chips', facts: {'us-gaap': {DebtSecuritiesCurrent: {units: {USD: [at('2026-01-31', 24423)]}}, EquitySecuritiesFvNi: {units: {USD: [at('2026-01-31', 44219)]}}}}};
+  const needs = layoutNeeds(cf, fm, {cutoff});
+  assert.deepEqual(needs[0].lines, ['short_investments']);
+  const calc = [arc(BS, 'AssetsCurrent', 'CashAndCashEquivalentsAtCarryingValue'), arc(BS, 'AssetsCurrent', 'DebtSecuritiesCurrent'), arc(BS, 'AssetsCurrent', 'EquitySecuritiesFvNi'), arc(BS, 'Assets', 'AssetsCurrent')];
+  const s = buildStatements(cf, fm, {cutoff, layouts: [{...layout(calc), lines: needs[0].lines}]});
+  const v = s.lines.short_investments.series.at(-1);
+  assert.deepEqual([v.period.end, v.value], ['2026-01-31', 24423 + 44219]);
+  assert.match(v.calculation.formula, /DebtSecuritiesCurrent \+ us-gaap:EquitySecuritiesFvNi, which the balance sheet adds into current assets/);
+  // Equity securities outside current assets (Berkshire's portfolio): not short-term investments.
+  const outside = [arc(BS, 'AssetsCurrent', 'DebtSecuritiesCurrent'), arc(BS, 'Assets', 'EquitySecuritiesFvNi'), arc(BS, 'Assets', 'AssetsCurrent')];
+  const r = rebuildFromLayouts(cf, fm, [{...layout(outside), lines: ['short_investments']}], {cutoff, tax}).facts.short_investments;
+  assert.deepEqual(r.map(f => f.value), [24423]);
+  const none = [arc(BS, 'Assets', 'EquitySecuritiesFvNi')];
+  assert.equal(rebuildFromLayouts(cf, fm, [{...layout(none), lines: ['short_investments']}], {cutoff, tax}).facts.short_investments.length, 0);
+});
+
 test('the vendored taxonomy file matches its recorded source', () => {
   assert.equal(tax.format, 'taxonomy-calc/1');
   assert.equal(tax.url, 'https://xbrl.fasb.org/us-gaap/2026/us-gaap-2026.zip');
