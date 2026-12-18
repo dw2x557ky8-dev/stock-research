@@ -17,5 +17,6 @@ jobs:
             node -e 'const [u,o]=process.argv.slice(1);fetch(u,{headers:{"User-Agent":process.env.UA.replace(/\s+/g," ").trim()}}).then(async r=>{if(!r.ok)throw Error(r.status);require("fs").writeFileSync(o,Buffer.from(await r.arrayBuffer()))})' "https://data.sec.gov/api/xbrl/companyfacts/CIK$cik.json" out/$t.json; sleep 1
           done
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: facts, path: out, retention-days: 2}
+      - uses: actions/checkout@v4
+        with: {path: repo}
+      - run: node repo/scripts/tag-check-tmp.mjs
