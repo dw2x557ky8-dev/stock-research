@@ -9,6 +9,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 24}
       - uses: actions/checkout@v4
-        with: {path: repo}
-      - run: node repo/scripts/tag-check-tmp2.mjs
+        with: {path: tmp}
+      - uses: actions/checkout@v4
+        with: {path: old, ref: main}
+      - uses: actions/checkout@v4
+        with: {path: new, ref: claude/project-thread-5cfvhd}
+      - run: cp tmp/scripts/tag-check-tmp3.mjs scripts-check.mjs && mkdir -p chk && mv scripts-check.mjs chk/ && node chk/scripts-check.mjs
         env: {UA: "${{ secrets.SEC_USER_AGENT }}"}
