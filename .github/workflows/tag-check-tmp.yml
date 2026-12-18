@@ -1,0 +1,19 @@
+name: Temporary tag check
+on: push
+permissions: {contents: read}
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/claude/tag-check-tmp'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch companyfacts
+        env: {UA: "${{ secrets.SEC_USER_AGENT }}"}
+        run: |
+          mkdir out
+          for c in 0001341439:ORCL 0000920760:LEN 0000909832:COST 0000882184:DHI 0000052988:J 0001326801:META 0001045810:NVDA; do
+            cik=${c%%:*}; t=${c##*:}
+            curl -sSf -A "$UA" "https://data.sec.gov/api/xbrl/companyfacts/CIK$cik.json" -o out/$t.json; sleep 1
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: facts, path: out, retention-days: 2}
