@@ -30,9 +30,20 @@ test('total assets and liabilities come from the balance sheet total when not fi
 
 test('temporary equity is subtracted from the total along with equity', () => {
   const s = buildStatements({cik: 6, entityName: 'Mezz', facts: {'us-gaap': {
+    Liabilities: usd([r('2026-05-31', 340, '10-Q', '2026-07-01')]),
     LiabilitiesAndStockholdersEquity: usd([r('2026-08-31', 1000, '10-Q', '2026-10-02')]),
     StockholdersEquity: usd([r('2026-08-31', 600, '10-Q', '2026-10-02')]),
     TemporaryEquityCarryingAmountAttributableToParent: usd([r('2026-08-31', 50, '10-Q', '2026-10-02')]),
   }}}, fm, {cutoff: '2026-12-15T00:00:00Z'});
   assert.equal(s.lines.total_liabilities.latest.value, 350);
+});
+
+test('a company that never files total liabilities keeps it blank', () => {
+  const s = buildStatements({cik: 7, entityName: 'NoTotal', facts: {'us-gaap': {
+    Assets: usd([r('2026-08-31', 1000, '10-Q', '2026-10-02')]),
+    LiabilitiesAndStockholdersEquity: usd([r('2026-08-31', 1000, '10-Q', '2026-10-02')]),
+    StockholdersEquity: usd([r('2026-08-31', 600, '10-Q', '2026-10-02')]),
+  }}}, fm, {cutoff: '2026-12-15T00:00:00Z'});
+  assert.equal(s.lines.total_liabilities.latest.available, false);
+  assert.equal(s.lines.total_assets.latest.source.concept, 'us-gaap:Assets');
 });
