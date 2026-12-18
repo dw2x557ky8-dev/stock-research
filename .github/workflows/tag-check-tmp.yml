@@ -8,15 +8,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v4
         with: {node-version: 24}
-      - name: Fetch companyfacts
-        env: {UA: "${{ secrets.SEC_USER_AGENT }}"}
-        run: |
-          mkdir out
-          for c in 0001341439:ORCL 0000920760:LEN 0000909832:COST 0000882184:DHI 0000052988:J 0001326801:META 0001045810:NVDA; do
-            cik=${c%%:*}; t=${c##*:}
-            node -e 'const [u,o]=process.argv.slice(1);fetch(u,{headers:{"User-Agent":process.env.UA.replace(/\s+/g," ").trim()}}).then(async r=>{if(!r.ok)throw Error(r.status);require("fs").writeFileSync(o,Buffer.from(await r.arrayBuffer()))})' "https://data.sec.gov/api/xbrl/companyfacts/CIK$cik.json" out/$t.json; sleep 1
-          done
-          ls -la out
       - uses: actions/checkout@v4
         with: {path: repo}
-      - run: node repo/scripts/tag-check-tmp.mjs
+      - run: node repo/scripts/tag-check-tmp2.mjs
+        env: {UA: "${{ secrets.SEC_USER_AGENT }}"}
