@@ -41,7 +41,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -99,7 +99,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: no shares bought back filed for FY 2021; FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -116,7 +116,7 @@
   }
  },
  "AMZN": {
-  "summary": "4 of 6 pass, 2 fail",
+  "summary": "4 of 6 pass, 1 fail, 1 not determined",
   "window": {
    "start": "2021-01-01",
    "end": "2025-12-31"
@@ -159,33 +159,8 @@
     "note": "10,198,000,000 to 10,827,000,000 shares"
    },
    "buybacks": {
-    "pass": false,
-    "value": 0,
-    "unit": "of 1 buyback years at or below the year's average price",
-    "note": "FY 2022 paid $129.87 vs average $126.1 ✗",
-    "inputs": [
-     {
-      "name": "FY 2022 buybacks",
-      "value": 6000000000,
-      "price_paid": 129.87,
-      "average_price": 126.1,
-      "shares": 46200000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0001018724-25-000004",
-       "filed": "2025-02-07",
-       "fy": 2024,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/",
-       "artifact_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
-       "retrieved_at": "2026-12-19T11:26:11.645Z",
-       "first_filed": "2023-02-03"
-      }
-     }
-    ]
+    "reason": "Average price paid is known for 0 of 1 buyback years, too few to decide",
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -237,7 +212,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: no shares bought back filed for FY 2021; FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -254,16 +229,12 @@
   }
  },
  "COST": {
-  "summary": "4 of 6 pass, 1 fail, 1 not determined",
+  "summary": "4 of 6 pass, 2 not determined",
   "window": {
    "start": "2021-08-30",
    "end": "2026-08-30"
   },
   "splits": [
-   {
-    "date": "1993-10-22",
-    "factor": 2.132
-   },
    {
     "date": "2000-01-14",
     "factor": 2
@@ -290,12 +261,10 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
-    "pass": false,
-    "unit": "percent of acquisition spending",
-    "note": "written off $118M with no acquisitions in these years"
+    "reason": "Written off $118M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
    },
    "cash_backing": {
     "pass": true,
@@ -315,10 +284,6 @@
    {
     "date": "1995-09-18",
     "factor": 1.4
-   },
-   {
-    "date": "2001-03-07",
-    "factor": 1.1099998779
    },
    {
     "date": "2002-04-10",
@@ -354,7 +319,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -397,7 +362,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: no shares bought back filed for FY 2021; FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -435,14 +400,6 @@
    {
     "date": "2007-03-16",
     "factor": 2
-   },
-   {
-    "date": "2024-09-30",
-    "factor": 1.197
-   },
-   {
-    "date": "2025-05-16",
-    "factor": 1.01
    }
   ],
   "checks": {
@@ -457,13 +414,13 @@
    },
    "dilution": {
     "pass": true,
-    "value": -5.69,
+    "value": -2.04,
     "unit": "percent a year",
-    "note": "158,706,328 to 118,435,000 shares, adjusted for later stock splits"
+    "note": "131,274,000 to 118,435,000 shares"
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -497,14 +454,6 @@
    {
     "date": "2004-01-21",
     "factor": 2
-   },
-   {
-    "date": "2017-11-09",
-    "factor": 1.017
-   },
-   {
-    "date": "2025-01-21",
-    "factor": 1.033
    }
   ],
   "checks": {
@@ -519,7 +468,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: no shares bought back filed for FY 2021; FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": false,
@@ -567,8 +516,8 @@
     "note": "281,200,000 to 233,500,000 shares"
    },
    "buybacks": {
-    "reason": "Average price paid is known for 2 of 5 buyback years, too few to decide",
-    "note": "FY 2021 paid $434.79 vs average $358.92 ✗; FY 2022 paid $431.69 vs average $431.69 ✓; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -608,7 +557,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: no shares bought back filed for FY 2021; FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025"
+    "note": "FY 2021: no tag for the dollar amount of shares bought back is approved yet\nFY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -651,7 +600,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 1 buyback years, too few to decide",
-    "note": "FY 2024: no shares bought back filed for FY 2024"
+    "note": "FY 2024: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -668,7 +617,7 @@
   }
  },
  "MSFT": {
-  "summary": "5 of 6 pass, 1 fail",
+  "summary": "5 of 6 pass, 1 not determined",
   "window": {
    "start": "2021-07-01",
    "end": "2026-06-30"
@@ -727,116 +676,8 @@
     "note": "7,608,000,000 to 7,453,000,000 shares"
    },
    "buybacks": {
-    "pass": false,
-    "value": 0,
-    "unit": "of 5 buyback years at or below the year's average price",
-    "note": "FY 2022 paid $344.17 vs average $297.02 ✗; FY 2023 paid $322.39 vs average $267.99 ✗; FY 2024 paid $539.19 vs average $378.17 ✗; FY 2025 paid $594.19 vs average $424.02 ✗; FY 2026 paid $618.64 vs average $459.48 ✗",
-    "inputs": [
-     {
-      "name": "FY 2022 buybacks",
-      "value": 32696000000,
-      "price_paid": 344.17,
-      "average_price": 297.02,
-      "shares": 95000000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0000950170-24-087843",
-       "filed": "2024-07-30",
-       "fy": 2024,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
-       "artifact_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-       "retrieved_at": "2026-12-19T11:25:44.361Z",
-       "first_filed": "2022-07-28"
-      }
-     },
-     {
-      "name": "FY 2023 buybacks",
-      "value": 22245000000,
-      "price_paid": 322.39,
-      "average_price": 267.99,
-      "shares": 69000000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0000950170-25-100235",
-       "filed": "2025-07-30",
-       "fy": 2025,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
-       "artifact_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-       "retrieved_at": "2026-12-19T11:25:44.361Z",
-       "first_filed": "2023-07-27"
-      }
-     },
-     {
-      "name": "FY 2024 buybacks",
-      "value": 17254000000,
-      "price_paid": 539.19,
-      "average_price": 378.17,
-      "shares": 32000000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0001193125-26-323660",
-       "filed": "2026-07-29",
-       "fy": 2026,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
-       "artifact_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-       "retrieved_at": "2026-12-19T11:25:44.361Z",
-       "first_filed": "2024-07-30"
-      }
-     },
-     {
-      "name": "FY 2025 buybacks",
-      "value": 18420000000,
-      "price_paid": 594.19,
-      "average_price": 424.02,
-      "shares": 31000000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0001193125-26-323660",
-       "filed": "2026-07-29",
-       "fy": 2026,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
-       "artifact_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-       "retrieved_at": "2026-12-19T11:25:44.361Z",
-       "first_filed": "2025-07-30"
-      }
-     },
-     {
-      "name": "FY 2026 buybacks",
-      "value": 22271000000,
-      "price_paid": 618.64,
-      "average_price": 459.48,
-      "shares": 36000000,
-      "source": {
-       "publisher": "SEC",
-       "kind": "xbrl",
-       "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
-       "form": "10-K",
-       "accession": "0001193125-26-323660",
-       "filed": "2026-07-29",
-       "fy": 2026,
-       "fp": "FY",
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
-       "artifact_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
-       "retrieved_at": "2026-12-19T11:25:44.361Z"
-      }
-     }
-    ]
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -853,7 +694,7 @@
   }
  },
  "MU": {
-  "summary": "3 of 6 pass, 1 fail, 2 not determined",
+  "summary": "3 of 6 pass, 3 not determined",
   "window": {
    "start": "2021-09-03",
    "end": "2026-09-03"
@@ -890,12 +731,10 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 4 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
-    "pass": false,
-    "unit": "percent of acquisition spending",
-    "note": "written off $101M with no acquisitions in these years"
+    "reason": "Written off $101M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
    },
    "cash_backing": {
     "pass": true,
@@ -958,7 +797,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 4 buyback years, too few to decide",
-    "note": "FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -1031,7 +870,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -1048,7 +887,7 @@
   }
  },
  "TJX": {
-  "summary": "4 of 6 pass, 1 fail, 1 not determined",
+  "summary": "4 of 6 pass, 2 not determined",
   "window": {
    "start": "2021-01-31",
    "end": "2026-01-31"
@@ -1095,13 +934,11 @@
     "note": "1,215,000,000 to 1,128,000,000 shares"
    },
    "buybacks": {
-    "reason": "Average price paid is known for 2 of 5 buyback years, too few to decide",
-    "note": "FY 2022 paid $70.19 vs average $68.92 ✗; FY 2023 paid $64.43 vs average $66.7 ✓; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
-    "pass": false,
-    "unit": "percent of acquisition spending",
-    "note": "written off $218M with no acquisitions in these years"
+    "reason": "Written off $218M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
    },
    "cash_backing": {
     "pass": true,
@@ -1184,7 +1021,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
@@ -1245,7 +1082,7 @@
    },
    "buybacks": {
     "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2022: no shares bought back filed for FY 2022; FY 2023: no shares bought back filed for FY 2023; FY 2024: no shares bought back filed for FY 2024; FY 2025: no shares bought back filed for FY 2025; FY 2026: no shares bought back filed for FY 2026"
+    "note": "FY 2022: no tag for the dollar amount of shares bought back is approved yet\nFY 2023: no tag for the dollar amount of shares bought back is approved yet\nFY 2024: no tag for the dollar amount of shares bought back is approved yet\nFY 2025: no tag for the dollar amount of shares bought back is approved yet\nFY 2026: no tag for the dollar amount of shares bought back is approved yet"
    },
    "write_offs": {
     "pass": true,
