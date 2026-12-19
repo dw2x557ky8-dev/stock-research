@@ -1,4 +1,4 @@
-// Temporary: print MGMT-1 results for every built company and take screenshots. Removed before merge.
+// Temporary: print MGMT-1 results for every built company and take screenshots. Removed before merge (run 4).
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
