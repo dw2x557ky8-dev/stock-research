@@ -66,7 +66,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        },
        {
         "publisher": "SEC",
@@ -79,7 +79,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        }
       ]
      },
@@ -102,7 +102,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        },
        {
         "publisher": "SEC",
@@ -115,7 +115,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        }
       ]
      },
@@ -138,7 +138,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        },
        {
         "publisher": "SEC",
@@ -151,7 +151,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        }
       ]
      },
@@ -174,7 +174,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        },
        {
         "publisher": "SEC",
@@ -187,7 +187,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        }
       ]
      },
@@ -210,7 +210,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        },
        {
         "publisher": "SEC",
@@ -223,7 +223,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T12:55:59.795Z"
+        "retrieved_at": "2026-12-19T13:01:14.691Z"
        }
       ]
      }
@@ -371,7 +371,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/",
         "artifact_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
-        "retrieved_at": "2026-12-19T12:56:56.869Z",
+        "retrieved_at": "2026-12-19T13:02:06.786Z",
         "first_filed": "2023-02-03"
        },
        {
@@ -385,7 +385,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/",
         "artifact_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
-        "retrieved_at": "2026-12-19T12:56:56.869Z",
+        "retrieved_at": "2026-12-19T13:02:06.786Z",
         "first_filed": "2023-02-03"
        }
       ]
@@ -514,7 +514,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2022-10-05"
        },
        {
@@ -528,7 +528,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2022-10-05"
        }
       ]
@@ -552,7 +552,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2023-10-11"
        },
        {
@@ -566,7 +566,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2023-10-11"
        }
       ]
@@ -590,7 +590,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2024-10-09"
        },
        {
@@ -604,7 +604,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2024-10-09"
        }
       ]
@@ -628,7 +628,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2025-10-08"
        },
        {
@@ -642,7 +642,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "retrieved_at": "2026-12-19T13:02:25.648Z",
         "first_filed": "2025-10-08"
        }
       ]
@@ -666,7 +666,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z"
+        "retrieved_at": "2026-12-19T13:02:25.648Z"
        },
        {
         "publisher": "SEC",
@@ -679,7 +679,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
         "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
-        "retrieved_at": "2026-12-19T12:57:13.283Z"
+        "retrieved_at": "2026-12-19T13:02:25.648Z"
        }
       ]
      }
@@ -1242,7 +1242,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "retrieved_at": "2026-12-19T13:01:52.032Z",
         "first_filed": "2023-02-24"
        },
        {
@@ -1256,7 +1256,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z"
+        "retrieved_at": "2026-12-19T13:01:52.032Z"
        }
       ]
      },
@@ -1279,7 +1279,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "retrieved_at": "2026-12-19T13:01:52.032Z",
         "first_filed": "2024-02-21"
        },
        {
@@ -1293,7 +1293,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "retrieved_at": "2026-12-19T13:01:52.032Z",
         "first_filed": "2024-02-21"
        }
       ]
@@ -1317,7 +1317,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "retrieved_at": "2026-12-19T13:01:52.032Z",
         "first_filed": "2025-02-26"
        },
        {
@@ -1331,7 +1331,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "retrieved_at": "2026-12-19T13:01:52.032Z",
         "first_filed": "2025-02-26"
        }
       ]
@@ -1355,7 +1355,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z"
+        "retrieved_at": "2026-12-19T13:01:52.032Z"
        },
        {
         "publisher": "SEC",
@@ -1368,7 +1368,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
         "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
-        "retrieved_at": "2026-12-19T12:56:43.173Z"
+        "retrieved_at": "2026-12-19T13:01:52.032Z"
        }
       ]
      }
@@ -1468,7 +1468,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2022-06-21"
        },
        {
@@ -1482,7 +1482,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2022-06-21"
        }
       ]
@@ -1506,7 +1506,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2023-06-20"
        },
        {
@@ -1520,7 +1520,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2023-06-20"
        }
       ]
@@ -1544,7 +1544,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2024-06-20"
        },
        {
@@ -1558,7 +1558,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2024-06-20"
        }
       ]
@@ -1582,7 +1582,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2025-06-18"
        },
        {
@@ -1596,7 +1596,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "retrieved_at": "2026-12-19T13:01:37.215Z",
         "first_filed": "2025-06-18"
        }
       ]
@@ -1620,7 +1620,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z"
+        "retrieved_at": "2026-12-19T13:01:37.215Z"
        },
        {
         "publisher": "SEC",
@@ -1633,7 +1633,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
         "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
-        "retrieved_at": "2026-12-19T12:56:31.260Z"
+        "retrieved_at": "2026-12-19T13:01:37.215Z"
        }
       ]
      }
@@ -1654,7 +1654,7 @@
   }
  },
  "TJX": {
-  "summary": "4 of 6 pass, 2 not determined",
+  "summary": "4 of 6 pass, 1 fail, 1 not determined",
   "window": {
    "start": "2021-01-31",
    "end": "2026-01-31"
@@ -1701,8 +1701,199 @@
     "note": "1,215,000,000 to 1,128,000,000 shares"
    },
    "buybacks": {
-    "reason": "Average price paid is known for 3 of 5 buyback years, too few to decide",
-    "note": "FY 2022 paid $70.19 vs average $68.92 ✗\nFY 2023 paid $64.43 vs average $66.7 ✓\nFY 2024: the dollars (us-gaap:StockRepurchasedDuringPeriodValue) and shares (us-gaap:StockRepurchasedAndRetiredDuringPeriodShares) bought back in FY 2024 are not one filed pair\nFY 2025: the dollars (us-gaap:StockRepurchasedDuringPeriodValue) and shares (us-gaap:StockRepurchasedAndRetiredDuringPeriodShares) bought back in FY 2025 are not one filed pair\nFY 2026 paid $136.32 vs average $135.01 ✗"
+    "pass": false,
+    "value": 1,
+    "unit": "of 5 buyback years at or below the year's average price",
+    "note": "FY 2022 paid $69.52 vs average $68.92 ✗\nFY 2023 paid $64.61 vs average $66.7 ✓\nFY 2024 paid $86.31 vs average $85.05 ✗\nFY 2025 paid $112.6 vs average $110.44 ✗\nFY 2026 paid $136.32 vs average $135.01 ✗",
+    "inputs": [
+     {
+      "name": "FY 2022 buybacks",
+      "value": 2176000000,
+      "spent": 2176000000,
+      "shares": 31300000,
+      "price_paid": 69.52,
+      "average_price": 68.92,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000109198-24-000014",
+        "filed": "2024-04-03",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919824000014/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2022-03-30"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000109198-24-000014",
+        "filed": "2024-04-03",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919824000014/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z"
+       }
+      ]
+     },
+     {
+      "name": "FY 2023 buybacks",
+      "value": 2255000000,
+      "spent": 2255000000,
+      "shares": 34900000,
+      "price_paid": 64.61,
+      "average_price": 66.7,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000109198-25-000010",
+        "filed": "2025-04-02",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919825000010/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2023-03-29"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000109198-25-000010",
+        "filed": "2025-04-02",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919825000010/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2024-04-03"
+       }
+      ]
+     },
+     {
+      "name": "FY 2024 buybacks",
+      "value": 2484000000,
+      "spent": 2503000000,
+      "shares": 29000000,
+      "price_paid": 86.31,
+      "average_price": 85.05,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2024-04-03"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2024-04-03"
+       }
+      ]
+     },
+     {
+      "name": "FY 2025 buybacks",
+      "value": 2513000000,
+      "spent": 2511000000,
+      "shares": 22300000,
+      "price_paid": 112.6,
+      "average_price": 110.44,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2025-04-02"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z",
+        "first_filed": "2025-04-02"
+       }
+      ]
+     },
+     {
+      "name": "FY 2026 buybacks",
+      "value": 2522000000,
+      "spent": 2522000000,
+      "shares": 18500000,
+      "price_paid": 136.32,
+      "average_price": 135.01,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000109198-26-000008",
+        "filed": "2026-03-31",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+        "artifact_sha256": "1eabbb0bafa52957d9fca626970501dbbe5a2b663fec8b10de72cfa76e872e1d",
+        "retrieved_at": "2026-12-19T13:03:04.668Z"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "reason": "Written off $218M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
@@ -1811,7 +2002,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837024003941/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2022-03-25"
        },
        {
@@ -1825,7 +2016,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837024003941/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2022-03-25"
        }
       ]
@@ -1849,7 +2040,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837025003810/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2023-03-24"
        },
        {
@@ -1863,7 +2054,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837025003810/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2023-03-24"
        }
       ]
@@ -1887,7 +2078,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2024-03-26"
        },
        {
@@ -1901,7 +2092,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2024-03-26"
        }
       ]
@@ -1925,7 +2116,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2025-03-27"
        },
        {
@@ -1939,7 +2130,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "retrieved_at": "2026-12-19T13:03:02.919Z",
         "first_filed": "2025-03-27"
        }
       ]
@@ -1963,7 +2154,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z"
+        "retrieved_at": "2026-12-19T13:03:02.919Z"
        },
        {
         "publisher": "SEC",
@@ -1976,7 +2167,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
         "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
-        "retrieved_at": "2026-12-19T12:57:48.662Z"
+        "retrieved_at": "2026-12-19T13:03:02.919Z"
        }
       ]
      }
