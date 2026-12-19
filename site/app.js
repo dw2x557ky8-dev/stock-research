@@ -296,7 +296,7 @@ document.addEventListener('click', e => {
 // ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
 function part3(p3) {
   const h = p3?.own_pe;
-  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}${checksPart(p3?.checks)}${financePart(p3?.finance)}`;
+  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}${checksPart(p3?.checks, p3?.management)}${financePart(p3?.finance)}`;
   const cap = Math.round(h.p75.value * 3), capped = h.chart.some(p => p[1] > cap);
   const chart = lineChart({
     label: 'P/E over the last 5 years against its own median and middle half',
@@ -309,7 +309,7 @@ function part3(p3) {
   return `<h3>Against its own history</h3>
     <div class="grid">${card('P/E now', h.current)}${card('5-year median', h.median)}<div class="card"><div class="label">Middle half of 5 years</div><div class="value">${val(h.p25, `${h.p25.value.toFixed(1)}×`)}–${val(h.p75, `${h.p75.value.toFixed(1)}×`)}</div><div class="small muted">25th to 75th percentile</div></div>${card('Cheaper than today on', h.rank, '<div class="small muted">of the last 5 years\' trading days</div>')}</div>
     <div style="margin-top:10px">${chart}</div>
-    ${marketPart(p3.market, h)}${checksPart(p3.checks)}${financePart(p3.finance)}`;
+    ${marketPart(p3.market, h)}${checksPart(p3.checks, p3.management)}${financePart(p3.finance)}`;
 }
 
 // Against the S&P 500 and the company's Fama-French sector (VAL-3).
@@ -348,8 +348,8 @@ function avgLine(c) {
   return `<div class="small">averaged <b class="${c.average_percent > 0 ? '' : 'bad'}">${c.average_percent.toLocaleString('en-US', {maximumFractionDigits: 1})}%</b> a year ${yrs}</div>`;
 }
 function checkRow(name, c) {
-  if (!c.available) return `<tr><td>${esc(name)}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}${avgLine(c)}</td></tr>`;
-  const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
+  if (!c.available) return `<tr><td>${esc(name)}${c.rule ? `<div class="small muted">${esc(c.rule)}</div>` : ''}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
+  const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : c.pass ? '' : '<span class="bad">∞</span>';
   return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
@@ -388,7 +388,18 @@ function oeSteps(oe) {
   rows.push(['= Owner earnings', s.available ? `with all capital spending counted it would be ${$(oe.all_capex_value)}` : '', $(oe.value)]);
   return `<div class="scroll"><table class="metrics oe-steps"><tbody>${rows.map(([a, b, c], i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><td>${a}${b ? `<div class="small muted">${b}</div>` : ''}</td><td class="num">${c}</td></tr>`).join('')}</tbody></table></div>`;
 }
-function checksPart(k) {
+// Management checks (MGMT-1): what management did with the owners' money, against fixed bars.
+// Shown only; they do not change the verdict.
+function mgmtPart(m) {
+  if (!m) return '';
+  const c = m.checks, yrs = m.window ? ` FY ${m.window.start.slice(0, 4)} to ${m.window.end.slice(0, 4)},` : '';
+  return `<h3>Management <span class="muted small">(${esc(m.summary)}; shown only, not in the verdict)</span></h3>
+    <p class="small muted" style="margin:0 0 8px">What management did with the owners' money over the last 5 fiscal years,${esc(yrs)} each against a fixed bar.</p>
+    <div class="scroll"><table class="metrics checks4 mgmt"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
+      ${checkRow('Value from profit kept', c.value_kept)}${checkRow('Return on new capital', c.new_capital)}${checkRow('Share count', c.dilution)}${checkRow('Buyback prices', c.buybacks)}${checkRow('Write-offs', c.write_offs)}${checkRow('Earnings backed by cash', c.cash_backing)}</tbody></table></div>
+    <p class="foot">${esc(m.method)}. Market value at a year end = closing price × diluted shares for that year. Share counts and prices are put on today's share basis using the stock splits in the price history${m.splits?.length ? ` (${m.splits.map(s => `${esc(s.date)}: ${s.factor} for 1`).join(', ')})` : ''}${m.ignored_adjustments?.length ? `; price adjustments that are not whole-number splits, such as spin-offs, are left out (${m.ignored_adjustments.map(s => `${esc(s.date)}: ${s.factor}`).join(', ')})` : ''}. A year with no dividends, buybacks, acquisitions or write-offs filed counts as zero.</p>`;
+}
+function checksPart(k, mgmt) {
   if (!k) return '';
   const d = k.durability, v = k.value_range, w = k.verdict, m = k.macro;
   const tn = !v.available ? 'neutral' : w.durability === 'not durable' ? 'warn' : VERDICT_TONE[w.price_word];
@@ -405,6 +416,7 @@ function checksPart(k) {
     <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
     <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
       ${checkRow('Returns on capital', d.checks.roic)}${checkRow('Gross margin trend', d.checks.margins)}${checkRow('Debt load', d.checks.debt)}</tbody></table></div>
+    ${mgmtPart(mgmt)}
     <h3>Price vs. estimated worth</h3>
     <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
     <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after the spending needed to keep the business as it is</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>

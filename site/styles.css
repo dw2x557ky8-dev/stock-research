@@ -165,6 +165,8 @@ blockquote.quote10k p { margin: 0 0 10px; line-height: 1.6; }
 .key.mid { background: var(--series-1); } .key.mos { background: var(--good); } .key.price { background: var(--text); height: 3px; }
 .card.verdict { margin-bottom: 14px; }
 table.checks4 td:first-child { max-width: 420px; white-space: normal; }
+@media (min-width: 601px) { table.mgmt td:first-child { min-width: 260px; } table.mgmt td:last-child { white-space: normal; min-width: 280px; } }
+table.mgmt td:last-child div { white-space: pre-line; }
 /* AI-1 summary: labeled as AI, each sentence followed by links to the 10-K paragraphs it cites */
 .tag.ai-tag { display: inline-block; font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid var(--amber); color: var(--amber); vertical-align: middle; }
 ul.ai { margin: 4px 0 10px; padding-left: 18px; } ul.ai li { margin: 4px 0; line-height: 1.5; }
@@ -205,6 +207,7 @@ td.spark { width: 150px; min-width: 150px; }
 .foot + h3, .foot + .card, p.foot + div > h3 { margin-top: 18px; }
 @media (max-width: 600px) {
   table.checks4 tr { grid-template-columns: auto 1fr; gap: 0 10px; }
+  table.mgmt tr { grid-template-columns: minmax(0, auto) minmax(55%, 1fr); }
   table.metrics.checks4 td { text-align: left; }
 }
 details.part > summary h2 { margin-bottom: 8px; } details.part:not([open]) > summary h2 { margin-bottom: 0; }

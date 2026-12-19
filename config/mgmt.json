@@ -1,0 +1,11 @@
+{
+ "version": "MGMT-1",
+ "note": "Part 3 management checks (docs/ARCHITECTURE.md section 5g). What management did with the owners' money over the last 5 fiscal years, each against a fixed bar. Shown only: not part of the verdict. Bars approved by Joshua 2026-12-19. A change to any number here is a new version.",
+ "years": 5,
+ "value_per_dollar_kept_min": 1,
+ "new_capital_return_min_percent": 12,
+ "dilution_max_percent_a_year": 1,
+ "buyback_years_needed": 3,
+ "write_off_max_percent": 10,
+ "cash_backing_min_ratio": 0.9
+}
