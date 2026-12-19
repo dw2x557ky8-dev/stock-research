@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {managementChecks} from '../lib/management.mjs';
+import {managementChecks, isSplitRatio} from '../lib/management.mjs';
 
 const cfg = JSON.parse(fs.readFileSync(new URL('../config/mgmt.json', import.meta.url)));
 // Fiscal years ending Dec 31, 2020 (the base) to 2025.
 const Y = [2020, 2021, 2022, 2023, 2024, 2025];
-const fy = (y, value, filed = `${y + 1}-02-15`) => ({available: true, value, period: {start: `${y}-01-01`, end: `${y}-12-31`, type: 'FY'}, source: {concept: 'x', filed}});
-const line = map => ({series: Object.entries(map).map(([y, v]) => fy(Number(y), v))});
+const fy = (y, value, filed = `${y + 1}-02-15`, concept = 'x') => ({available: true, value, period: {start: `${y}-01-01`, end: `${y}-12-31`, type: 'FY'}, source: {concept, filed, accession: `acc-${y + 1}`}});
+const line = (map, concept) => ({series: Object.entries(map).map(([y, v]) => fy(Number(y), v, undefined, concept))});
 // Daily prices: `price(date)` before any split; a 2-for-1 split on 2023-07-03 halves the quoted close after it.
 function rows(price = () => 100, {split = true} = {}) {
   const out = [];
@@ -28,7 +28,8 @@ function statements(o = {}) {
     // Filed before the split (2020-2022 counts in early 2023 10-Ks would be restated; here the 2020
     // count comes from a 10-K filed before the split, so it is on the old basis).
     diluted_shares: {series: [fy(2020, o.s0 ?? 10, '2021-02-15'), fy(2025, o.s1 ?? 20, '2026-02-15')]},
-    shares_repurchased: line(o.sr ?? {2021: 0.5, 2022: 0.5, 2023: 0.5, 2024: 1, 2025: 1}),
+    shares_repurchased: line(o.sr ?? {2021: 0.5, 2022: 0.5, 2023: 0.5, 2024: 1, 2025: 1}, 'us-gaap:StockRepurchasedDuringPeriodShares'),
+    ...(o.noValue ? {} : {buyback_value: line(o.bv ?? {2021: 50, 2022: 50, 2023: 50, 2024: 50, 2025: 50}, o.bvConcept ?? 'us-gaap:StockRepurchasedDuringPeriodValue')}),
     operating_cash_flow: line(o.ocf ?? {2021: 95, 2022: 95, 2023: 95, 2024: 95, 2025: 95}),
     acquisitions: line(o.acq ?? {2022: 1000}),
     impairment_goodwill: line(o.gw ?? {}), impairment_intangibles: line({}), investment_write_downs: line(o.inv ?? {}),
@@ -78,6 +79,19 @@ test('buyback prices: price paid against the year\'s average close, split-adjust
   assert.equal(gap.available, false); assert.match(gap.reason, /too few to decide/);
   // Only two buyback years: both must be at or below the average.
   assert.equal(run({bb: {2021: 50, 2022: 50}}).checks.buybacks.pass, true);
+  // Dollars and shares must be one filed pair; the cash flow line is never the price.
+  assert.match(run({bvConcept: 'us-gaap:StockRepurchasedAndRetiredDuringPeriodValue'}).checks.buybacks.note, /not one filed pair/);
+  assert.match(run({noValue: true}).checks.buybacks.reason, /too few to decide/);
+  assert.match(run({noValue: true}).checks.buybacks.note, /no tag for the dollar amount/);
+});
+
+test('only whole-number ratios count as stock splits, not spin-off adjustments', () => {
+  for (const f of [2, 4, 7.000007, 20, 1.5, 4 / 3, 0.1, 50]) assert.equal(isSplitRatio(f), true, String(f));
+  for (const f of [1.197, 1.01, 1.033, 1.017]) assert.equal(isSplitRatio(f), false, String(f));
+  const r = rows(); r.rows.find(x => x.date === '2024-10-01').split = 1.197;
+  const m = run({}, r);
+  assert.deepEqual(m.ignored_adjustments, [{date: '2024-10-01', factor: 1.197}]);
+  assert.equal(m.checks.dilution.value, 0);
 });
 
 test('write-offs against acquisitions, and earnings backed by cash', () => {
@@ -85,7 +99,7 @@ test('write-offs against acquisitions, and earnings backed by cash', () => {
   const w = run({gw: {2024: 80}, inv: {2025: 40}}).checks.write_offs;
   assert.equal(w.value, 12); assert.equal(w.pass, false);
   const noAcq = run({acq: {}, inv: {2023: 5}}).checks.write_offs;
-  assert.equal(noAcq.pass, false); assert.match(noAcq.note, /no acquisitions/);
+  assert.equal(noAcq.available, false); assert.match(noAcq.reason, /no cash was spent buying businesses/);
   const cash = run().checks.cash_backing;
   assert.equal(cash.value, 0.95); assert.equal(cash.pass, true);
   assert.equal(run({ocf: {2021: 50, 2022: 50, 2023: 50, 2024: 50, 2025: 50}}).checks.cash_backing.pass, false);

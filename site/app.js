@@ -395,9 +395,9 @@ function mgmtPart(m) {
   const c = m.checks, yrs = m.window ? ` FY ${m.window.start.slice(0, 4)} to ${m.window.end.slice(0, 4)},` : '';
   return `<h3>Management <span class="muted small">(${esc(m.summary)}; shown only, not in the verdict)</span></h3>
     <p class="small muted" style="margin:0 0 8px">What management did with the owners' money over the last 5 fiscal years,${esc(yrs)} each against a fixed bar.</p>
-    <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
+    <div class="scroll"><table class="metrics checks4 mgmt"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
       ${checkRow('Value from profit kept', c.value_kept)}${checkRow('Return on new capital', c.new_capital)}${checkRow('Share count', c.dilution)}${checkRow('Buyback prices', c.buybacks)}${checkRow('Write-offs', c.write_offs)}${checkRow('Earnings backed by cash', c.cash_backing)}</tbody></table></div>
-    <p class="foot">${esc(m.method)}. Market value at a year end = closing price × diluted shares for that year. Share counts and prices are put on today's share basis using the stock splits in the price history${m.splits?.length ? ` (${m.splits.map(s => `${esc(s.date)}: ${s.factor} for 1`).join(', ')})` : ''}. A year with no dividends, buybacks, acquisitions or write-offs filed counts as zero.</p>`;
+    <p class="foot">${esc(m.method)}. Market value at a year end = closing price × diluted shares for that year. Share counts and prices are put on today's share basis using the stock splits in the price history${m.splits?.length ? ` (${m.splits.map(s => `${esc(s.date)}: ${s.factor} for 1`).join(', ')})` : ''}${m.ignored_adjustments?.length ? `; price adjustments that are not whole-number splits, such as spin-offs, are left out (${m.ignored_adjustments.map(s => `${esc(s.date)}: ${s.factor}`).join(', ')})` : ''}. A year with no dividends, buybacks, acquisitions or write-offs filed counts as zero.</p>`;
 }
 function checksPart(k, mgmt) {
   if (!k) return '';
