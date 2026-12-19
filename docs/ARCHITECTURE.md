@@ -372,8 +372,8 @@ is the last 5 fiscal years of net income, back to back; the base is the fiscal y
   diluted shares for that fiscal year.
 - **Return on new capital**: (after-tax operating income, last year - first year) / (average invested
   capital, last year - first year), at least 12%, from Part 1's return on capital (leases included,
-  `P1-4`). When invested capital did not grow: passes if after-tax operating income rose (Joshua,
-  2026-12-19), otherwise not determined.
+  `P1-4`). When invested capital did not grow: passes if after-tax operating income rose, fails if it did not (Joshua,
+  2026-12-19).
 - **Share count**: compound yearly change in diluted shares, base to last year, at most 1% a year.
 - **Buyback prices**: each year with buybacks, price paid = dollars / shares bought back, both from
   one filed tag pair (`buyback_value` and `shares_repurchased`; the cash flow
