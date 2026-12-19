@@ -390,7 +390,7 @@ is the last 5 fiscal years of net income, back to back; the base is the fiscal y
   out and listed.
 - **Zero years**: dividends, buybacks, acquisitions and write-offs are filed only in years when they
   happen; a year with nothing filed counts as 0 and says so in the inputs.
-- Lines (`FM-13`): `shares_repurchased`, `acquisitions`, `impairment_goodwill`,
+- Lines (`FM-13`): `shares_repurchased`, `buyback_value`, `acquisitions`, `impairment_goodwill`,
   `impairment_intangibles`, `investment_write_downs` (the `FC-1` write-down tags, first filed tag per
   period). None is checked for freshness.
 
