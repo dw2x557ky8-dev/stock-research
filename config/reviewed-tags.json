@@ -1,0 +1,11 @@
+{
+  "format": "reviewed-tags/1",
+  "note": "Tag suggestions from the freshness check (FR-1) that Joshua reviewed and rejected: each is a different figure from the line it was suggested for. A rejected suggestion is no longer listed or raised as a build warning for that company and line; the line stays blank and the check stays in the log. Keyed by SEC CIK; the ticker is for reading only.",
+  "rejected": [
+    {"cik": 909832, "ticker": "COST", "line": "commercial_paper", "concepts": ["us-gaap:BankOverdrafts", "us-gaap:OtherShortTermBorrowings"], "reason": "Overdrafts and other borrowings stopped in 2022; Costco has filed no short-term borrowings since 2013", "decided": "2026-12-18"},
+    {"cik": 52988, "ticker": "J", "line": "commercial_paper", "concepts": ["us-gaap:ShortTermBankLoansAndNotesPayable"], "reason": "Stopped in 2023; Jacobs has filed no short-term borrowings since", "decided": "2026-12-18"},
+    {"cik": 882184, "ticker": "DHI", "line": "interest_expense", "concepts": ["us-gaap:InterestCostsIncurred"], "reason": "Interest incurred, nearly all capitalized into homebuilding inventory, not interest expense", "decided": "2026-12-18"},
+    {"cik": 920760, "ticker": "LEN", "line": "interest_expense", "concepts": ["us-gaap:AmortizationOfDebtDiscountPremium"], "reason": "Amortization of debt discount or premium (a few million dollars), one piece of interest, not the total", "decided": "2026-12-18"},
+    {"cik": 1326801, "ticker": "META", "line": "interest_net", "concepts": ["us-gaap:InvestmentIncomeInterest"], "reason": "Interest income only, not net interest; Meta files operating income, so net interest is not needed", "decided": "2026-12-18"}
+  ]
+}
