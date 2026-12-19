@@ -1,5 +1,5 @@
 {
- "version": "FM-12",
+ "version": "FM-13",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -289,6 +289,55 @@
    ],
    "note": "Preferred stock on the balance sheet, subtracted from equity for the finance panel's book value per share and return on equity (FIN-1). Not checked for freshness: a company that redeems its preferred stock stops filing it.",
    "freshness": false
+  },
+  "shares_repurchased": {
+   "kind": "duration",
+   "unit": "shares",
+   "concepts": [
+    "us-gaap:StockRepurchasedDuringPeriodShares"
+   ],
+   "freshness": false,
+   "note": "Shares bought back in the period, for the average price paid (MGMT-1 buyback check). Not checked for freshness: a company that stops buying back stops filing it."
+  },
+  "acquisitions": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired"
+   ],
+   "freshness": false,
+   "note": "Cash paid for acquired businesses, net of their cash (MGMT-1 write-off check). Not checked for freshness: filed only in years with acquisitions."
+  },
+  "impairment_goodwill": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:GoodwillImpairmentLoss"
+   ],
+   "freshness": false,
+   "note": "Goodwill written off (MGMT-1 write-off check). Not checked for freshness: filed only in years with a write-off."
+  },
+  "impairment_intangibles": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:ImpairmentOfIntangibleAssetsExcludingGoodwill"
+   ],
+   "freshness": false,
+   "note": "Intangible assets other than goodwill written off (MGMT-1 write-off check). Not checked for freshness: filed only in years with a write-off."
+  },
+  "investment_write_downs": {
+   "kind": "duration",
+   "unit": "USD",
+   "concepts": [
+    "us-gaap:EquityMethodInvestmentOtherThanTemporaryImpairment",
+    "us-gaap:ImpairmentOfInvestments",
+    "us-gaap:AffordableHousingProjectInvestmentWriteDownAmount",
+    "us-gaap:OtherThanTemporaryImpairmentLossesInvestmentsHeldtomaturitySecurities",
+    "us-gaap:OtherThanTemporaryImpairmentLossDebtSecuritiesAvailableForSaleRecognizedInEarnings"
+   ],
+   "freshness": false,
+   "note": "Investments written down: the tags FC-1 already keeps out of operating income (lib/filing-calc.mjs INVESTMENT_WRITE_DOWNS), read in that order, first filed tag per period (not summed, so a total and its part are never added together). MGMT-1 write-off check."
   }
  },
  "changes": {
@@ -302,6 +351,7 @@
   "FM-9": "Adds operating lease liabilities (lease_current, lease_noncurrent, lease_total) for return on invested capital (P1-4). Existing lines unchanged.",
   "FM-10": "Adds interest_net (net interest income or expense) for P1-5. Fiscal years come only from annual reports: a year-long column in a 10-Q is a trailing twelve months (Amazon), not a fiscal year. Existing lines unchanged.",
   "FM-11": "Adds preferred_stock (us-gaap:PreferredStockValue, then PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount for JPMorgan, then PreferredStockIncludingAdditionalPaidInCapital for Bank of America; all approved by Joshua 2026-12-16) for common equity in the finance panel (FIN-1). Existing lines unchanged.",
-  "FM-12": "Current debt falls back to us-gaap:NotesPayableCurrent (approved by Joshua 2026-12-18). Oracle files current debt each quarter only under it; its 10-K DebtCurrent values for May 2024, 2025 and 2026 are the same figures, and DebtCurrent is not filed after May 2026. Tried last, so periods already covered keep their concept. Noncurrent debt falls back to us-gaap:LongTermNotesAndLoans (approved by Joshua 2026-12-18): Oracle files its long-term notes only under it ($124.9B at 2026-11-30), so its noncurrent debt was blank and enterprise value counted no debt. Total assets and total liabilities are derived from total liabilities and equity for dates after the company last filed them (Lennar, August 2026 10-Q; approved by Joshua 2026-12-18). Short-term investments also come from us-gaap:DebtSecuritiesCurrent and us-gaap:EquitySecuritiesFvNi, summed, where the balance sheet adds them into current assets (FC-1 position rule; Nvidia from January 2026; approved by Joshua 2026-12-18, counted as cash-like)."
+  "FM-12": "Current debt falls back to us-gaap:NotesPayableCurrent (approved by Joshua 2026-12-18). Oracle files current debt each quarter only under it; its 10-K DebtCurrent values for May 2024, 2025 and 2026 are the same figures, and DebtCurrent is not filed after May 2026. Tried last, so periods already covered keep their concept. Noncurrent debt falls back to us-gaap:LongTermNotesAndLoans (approved by Joshua 2026-12-18): Oracle files its long-term notes only under it ($124.9B at 2026-11-30), so its noncurrent debt was blank and enterprise value counted no debt. Total assets and total liabilities are derived from total liabilities and equity for dates after the company last filed them (Lennar, August 2026 10-Q; approved by Joshua 2026-12-18). Short-term investments also come from us-gaap:DebtSecuritiesCurrent and us-gaap:EquitySecuritiesFvNi, summed, where the balance sheet adds them into current assets (FC-1 position rule; Nvidia from January 2026; approved by Joshua 2026-12-18, counted as cash-like).",
+  "FM-13": "Management checks (MGMT-1, Joshua approved 2026-12-19): shares_repurchased (StockRepurchasedDuringPeriodShares), acquisitions (PaymentsToAcquireBusinessesNetOfCashAcquired), impairment_goodwill (GoodwillImpairmentLoss), impairment_intangibles (ImpairmentOfIntangibleAssetsExcludingGoodwill), and investment_write_downs (the FC-1 write-down tags as a line of their own). None is checked for freshness: each is filed only in years when it happens."
  }
 }

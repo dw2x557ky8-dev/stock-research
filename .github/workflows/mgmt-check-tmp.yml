@@ -1,0 +1,34 @@
+name: Temporary management check
+on:
+  push:
+    branches: [claude/project-thread-erc8bo]
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/cache/restore@v4
+        with:
+          path: layouts
+          key: filing-layouts-none
+          restore-keys: filing-layouts-
+      - name: Build all tracked companies
+        env:
+          MACRO_SNAPSHOT_TOKEN: ${{ secrets.MACRO_SNAPSHOT_TOKEN }}
+          MACRO_REPO: dw2x557ky8-dev/macro-dashboard
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/run.mjs --out dist --layouts layouts
+      - name: Results and screenshots
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node scripts/mgmt-check-tmp.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp/mgmt && git commit -m "Temporary: management check results" && git push origin HEAD:claude/project-thread-erc8bo

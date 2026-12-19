@@ -360,6 +360,36 @@ check unavailable with its reason.
   (it holds latest values only) and are a later step.
 
 
+## 5g. Part 3: management checks (`MGMT-1`)
+
+What management did with the owners' money over the last 5 fiscal years, each against a fixed bar in
+`config/mgmt.json` (bars approved by Joshua 2026-12-19), computed in `lib/management.mjs`. **Shown
+only**: the checks do not change the verdict. Not shown for finance companies (`FIN-1`). The window
+is the last 5 fiscal years of net income, back to back; the base is the fiscal year end before them.
+
+- **Value from profit kept**: (market value at the last year end - market value at the base + cash
+  spent on buybacks) / (net income - dividends), at least $1. Market value at a year end = close x
+  diluted shares for that fiscal year.
+- **Return on new capital**: (after-tax operating income, last year - first year) / (average invested
+  capital, last year - first year), at least 12%, from Part 1's return on capital (leases included,
+  `P1-4`). Not determined when invested capital did not grow.
+- **Share count**: compound yearly change in diluted shares, base to last year, at most 1% a year.
+- **Buyback prices**: each year with buybacks, price paid = buybacks / shares bought back
+  (`shares_repurchased`), against the mean daily close over the fiscal year; at or below it in at
+  least 3 of the buyback years (all of them when there were fewer). Decided as soon as the known
+  years settle it. Skipped when there were no buybacks.
+- **Write-offs**: (investment write-downs + goodwill write-offs + other intangible write-offs) /
+  cash paid for acquisitions, at most 10%. Nothing written off passes; write-offs with no
+  acquisitions fail.
+- **Earnings backed by cash**: total operating cash flow / total net income, at least 0.9.
+- **Splits**: share counts are multiplied, and closes divided, by the stock splits in Tiingo's price
+  history after the figure was filed (or quoted), so every figure is on today's share basis.
+- **Zero years**: dividends, buybacks, acquisitions and write-offs are filed only in years when they
+  happen; a year with nothing filed counts as 0 and says so in the inputs.
+- Lines (`FM-13`): `shares_repurchased`, `acquisitions`, `impairment_goodwill`,
+  `impairment_intangibles`, `investment_write_downs` (the `FC-1` write-down tags, first filed tag per
+  period). None is checked for freshness.
+
 
 - **Sectors** (`SM-2`): the Fama-French 12 industries. A company's sector comes only from the SIC
   code it files with the SEC (`submissions` API), looked up in Ken French's published
