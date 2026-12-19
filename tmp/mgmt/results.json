@@ -1,6 +1,6 @@
 {
  "AAPL": {
-  "summary": "5 of 6 pass, 1 not determined",
+  "summary": "6 of 6 pass",
   "window": {
    "start": "2021-09-26",
    "end": "2026-09-26"
@@ -31,7 +31,9 @@
     "note": "market value rose $2542.9B, buybacks $439.0B, profit kept $458.5B (FY 2021 to 2026)"
    },
    "new_capital": {
-    "reason": "Invested capital did not grow (down $2.3B) from FY 2022 to FY 2026, so there is no new capital to measure; after-tax operating income rose $31.1B"
+    "pass": true,
+    "unit": "more income on less capital",
+    "note": "after-tax operating income up $31.1B while invested capital fell $2.3B, FY 2022 to FY 2026"
    },
    "dilution": {
     "pass": true,
@@ -64,7 +66,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        },
        {
         "publisher": "SEC",
@@ -77,7 +79,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        }
       ]
      },
@@ -100,7 +102,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        },
        {
         "publisher": "SEC",
@@ -113,7 +115,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        }
       ]
      },
@@ -136,7 +138,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        },
        {
         "publisher": "SEC",
@@ -149,7 +151,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        }
       ]
      },
@@ -172,7 +174,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        },
        {
         "publisher": "SEC",
@@ -185,7 +187,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        }
       ]
      },
@@ -208,7 +210,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        },
        {
         "publisher": "SEC",
@@ -221,7 +223,7 @@
         "fp": "FY",
         "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
         "artifact_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
-        "retrieved_at": "2026-12-19T11:44:27.420Z"
+        "retrieved_at": "2026-12-19T12:55:59.795Z"
        }
       ]
      }
@@ -242,23 +244,50 @@
   }
  },
  "ADBE": {
-  "summary": "2 of 6 pass, 4 not determined",
+  "summary": "4 of 6 pass, 1 fail, 1 not determined",
   "window": {
    "start": "2020-11-28",
    "end": "2025-11-28"
   },
+  "splits": [
+   {
+    "date": "1993-08-11",
+    "factor": 2
+   },
+   {
+    "date": "1999-10-27",
+    "factor": 2
+   },
+   {
+    "date": "2000-10-25",
+    "factor": 2
+   },
+   {
+    "date": "2005-05-24",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": false,
+    "value": -2.14,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value fell $94.9B, buybacks $35.7B, profit kept $27.7B (FY 2020 to 2025)"
    },
    "new_capital": {
-    "reason": "Invested capital did not grow (down $1.9B) from FY 2021 to FY 2025, so there is no new capital to measure; after-tax operating income rose $2.2B"
+    "pass": true,
+    "unit": "more income on less capital",
+    "note": "after-tax operating income up $2.2B while invested capital fell $1.9B, FY 2021 to FY 2025"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -2.54,
+    "unit": "percent a year",
+    "note": "485,500,000 to 427,000,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2021: no shares bought back filed for FY 2021\nFY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
    },
    "write_offs": {
     "pass": true,
@@ -275,14 +304,35 @@
   }
  },
  "AMZN": {
-  "summary": "3 of 6 pass, 3 not determined",
+  "summary": "4 of 6 pass, 2 fail",
   "window": {
    "start": "2021-01-01",
    "end": "2025-12-31"
   },
+  "splits": [
+   {
+    "date": "1998-06-02",
+    "factor": 2
+   },
+   {
+    "date": "1999-01-05",
+    "factor": 3
+   },
+   {
+    "date": "1999-09-02",
+    "factor": 2
+   },
+   {
+    "date": "2022-06-06",
+    "factor": 20
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 4.26,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $838.4B, buybacks $6.0B, profit kept $198.0B (FY 2021 to 2025)"
    },
    "new_capital": {
     "pass": true,
@@ -291,10 +341,56 @@
     "note": "after-tax operating income up $42.5B on $246.3B more capital, FY 2021 to FY 2025"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": false,
+    "value": 1.2,
+    "unit": "percent a year",
+    "note": "10,198,000,000 to 10,827,000,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "pass": false,
+    "value": 0,
+    "unit": "of 1 buyback years at or below the year's average price",
+    "note": "FY 2022 paid $129.87 vs average $126.1 ✗",
+    "inputs": [
+     {
+      "name": "FY 2022 buybacks",
+      "value": 6000000000,
+      "spent": 6000000000,
+      "shares": 46200000,
+      "price_paid": 129.87,
+      "average_price": 126.1,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001018724-25-000004",
+        "filed": "2025-02-07",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/",
+        "artifact_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+        "retrieved_at": "2026-12-19T12:56:56.869Z",
+        "first_filed": "2023-02-03"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001018724-25-000004",
+        "filed": "2025-02-07",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/",
+        "artifact_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+        "retrieved_at": "2026-12-19T12:56:56.869Z",
+        "first_filed": "2023-02-03"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "pass": true,
@@ -314,14 +410,23 @@
   "none": "finance company"
  },
  "CMG": {
-  "summary": "3 of 6 pass, 3 not determined",
+  "summary": "5 of 6 pass, 1 not determined",
   "window": {
    "start": "2021-01-01",
    "end": "2025-12-31"
   },
+  "splits": [
+   {
+    "date": "2024-06-26",
+    "factor": 50
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 2.66,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $10.3B, buybacks $5.3B, profit kept $5.9B (FY 2021 to 2025)"
    },
    "new_capital": {
     "pass": true,
@@ -330,10 +435,14 @@
     "note": "after-tax operating income up $833M on $2.7B more capital, FY 2021 to FY 2025"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -1.13,
+    "unit": "percent a year",
+    "note": "1,420,800,000 to 1,342,616,000 shares, adjusted for later stock splits"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2021: no shares bought back filed for FY 2021\nFY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
    },
    "write_offs": {
     "pass": true,
@@ -350,14 +459,23 @@
   }
  },
  "COST": {
-  "summary": "2 of 6 pass, 4 not determined",
+  "summary": "5 of 6 pass, 1 not determined",
   "window": {
    "start": "2021-08-30",
    "end": "2026-08-30"
   },
+  "splits": [
+   {
+    "date": "2000-01-14",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 10.96,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $220.1B, buybacks $3.6B, profit kept $20.4B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": true,
@@ -366,10 +484,206 @@
     "note": "after-tax operating income up $2.9B on $5.7B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": 0,
+    "unit": "percent a year",
+    "note": "444,346,000 to 444,427,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "pass": true,
+    "value": 4,
+    "unit": "of 5 buyback years at or below the year's average price",
+    "note": "FY 2022 paid $512.17 vs average $511.7 ✗\nFY 2023 paid $504.85 vs average $505.46 ✓\nFY 2024 paid $695.22 vs average $712.94 ✓\nFY 2025 paid $957.58 vs average $959.24 ✓\nFY 2026 paid $950.62 vs average $955.46 ✓",
+    "inputs": [
+     {
+      "name": "FY 2022 buybacks",
+      "value": 439000000,
+      "spent": 442000000,
+      "shares": 863000,
+      "price_paid": 512.17,
+      "average_price": 511.7,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000909832-24-000049",
+        "filed": "2024-10-09",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2022-10-05"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000909832-24-000049",
+        "filed": "2024-10-09",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2022-10-05"
+       }
+      ]
+     },
+     {
+      "name": "FY 2023 buybacks",
+      "value": 676000000,
+      "spent": 677000000,
+      "shares": 1341000,
+      "price_paid": 504.85,
+      "average_price": 505.46,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000909832-25-000101",
+        "filed": "2025-10-08",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2023-10-11"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000909832-25-000101",
+        "filed": "2025-10-08",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2023-10-11"
+       }
+      ]
+     },
+     {
+      "name": "FY 2024 buybacks",
+      "value": 700000000,
+      "spent": 698000000,
+      "shares": 1004000,
+      "price_paid": 695.22,
+      "average_price": 712.94,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2024-10-09"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2024-10-09"
+       }
+      ]
+     },
+     {
+      "name": "FY 2025 buybacks",
+      "value": 903000000,
+      "spent": 903000000,
+      "shares": 943000,
+      "price_paid": 957.58,
+      "average_price": 959.24,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2025-10-08"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z",
+        "first_filed": "2025-10-08"
+       }
+      ]
+     },
+     {
+      "name": "FY 2026 buybacks",
+      "value": 848000000,
+      "spent": 847000000,
+      "shares": 891000,
+      "price_paid": 950.62,
+      "average_price": 955.46,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000909832-26-000093",
+        "filed": "2026-10-07",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+        "artifact_sha256": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+        "retrieved_at": "2026-12-19T12:57:13.283Z"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "reason": "Written off $118M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
@@ -383,14 +697,35 @@
   }
  },
  "DHI": {
-  "summary": "1 of 6 pass, 2 fail, 3 not determined",
+  "summary": "3 of 6 pass, 2 fail, 1 not determined",
   "window": {
    "start": "2021-10-01",
    "end": "2026-09-30"
   },
+  "splits": [
+   {
+    "date": "1995-09-18",
+    "factor": 1.4
+   },
+   {
+    "date": "2002-04-10",
+    "factor": 1.5
+   },
+   {
+    "date": "2004-01-13",
+    "factor": 1.5
+   },
+   {
+    "date": "2005-03-17",
+    "factor": 1.3333333333
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 1.03,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $8.3B, buybacks $12.0B, profit kept $19.8B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": false,
@@ -399,10 +734,14 @@
     "note": "after-tax operating income down $3.1B on $7.2B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -4.82,
+    "unit": "percent a year",
+    "note": "365,800,000 to 285,800,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025\nFY 2026: no shares bought back filed for FY 2026"
    },
    "write_offs": {
     "pass": true,
@@ -462,23 +801,48 @@
   }
  },
  "J": {
-  "summary": "2 of 6 pass, 4 not determined",
+  "summary": "3 of 6 pass, 1 fail, 2 not determined",
   "window": {
    "start": "2021-10-02",
    "end": "2026-10-02"
   },
+  "splits": [
+   {
+    "date": "1990-04-03",
+    "factor": 2
+   },
+   {
+    "date": "1991-05-29",
+    "factor": 2
+   },
+   {
+    "date": "2002-04-02",
+    "factor": 2
+   },
+   {
+    "date": "2007-03-16",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": false,
+    "value": 0.53,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value fell $1.3B, buybacks $2.4B, profit kept $2.1B (FY 2021 to 2026)"
    },
    "new_capital": {
     "reason": "Invested capital did not grow (down $3.3B) from FY 2022 to FY 2026, so there is no new capital to measure; after-tax operating income fell $20M"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -2.04,
+    "unit": "percent a year",
+    "note": "131,274,000 to 118,435,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025\nFY 2026: no shares bought back filed for FY 2026"
    },
    "write_offs": {
     "pass": true,
@@ -500,18 +864,33 @@
    "start": "2020-12-01",
    "end": "2025-11-30"
   },
+  "splits": [
+   {
+    "date": "1992-02-26",
+    "factor": 2
+   },
+   {
+    "date": "1994-04-21",
+    "factor": 1.5
+   },
+   {
+    "date": "2004-01-21",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "reason": "No diluted share count for FY 2025"
    },
    "new_capital": {
     "reason": "Return on capital is not available for FY 2021: No invested capital (debt + operating leases + equity - cash) at both 2020-11-30 and 2021-11-30"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "reason": "No diluted share count for FY 2025"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2021: no shares bought back filed for FY 2021\nFY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
    },
    "write_offs": {
     "pass": false,
@@ -528,14 +907,23 @@
   }
  },
  "LMT": {
-  "summary": "2 of 6 pass, 1 fail, 3 not determined",
+  "summary": "4 of 6 pass, 1 fail, 1 not determined",
   "window": {
    "start": "2021-01-01",
    "end": "2025-12-31"
   },
+  "splits": [
+   {
+    "date": "1999-01-04",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 2.68,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $13.1B, buybacks $24.7B, profit kept $14.1B (FY 2021 to 2025)"
    },
    "new_capital": {
     "pass": false,
@@ -544,10 +932,14 @@
     "note": "after-tax operating income down $1.1B on $7.0B more capital, FY 2021 to FY 2025"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -3.65,
+    "unit": "percent a year",
+    "note": "281,200,000 to 233,500,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 2 of 5 buyback years, too few to decide",
+    "note": "FY 2021 paid $434.79 vs average $358.92 ✗\nFY 2022 paid $431.69 vs average $431.69 ✓\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
    },
    "write_offs": {
     "pass": true,
@@ -586,8 +978,8 @@
     "note": "2,888,000,000 to 2,574,000,000 shares"
    },
    "buybacks": {
-    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
-    "note": "FY 2021: the dollars (us-gaap:StockRepurchasedAndRetiredDuringPeriodValue) and shares (us-gaap:StockRepurchasedAndRetiredDuringPeriodShares) bought back in FY 2021 are not one filed pair\nFY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
+    "reason": "Average price paid is known for 1 of 5 buyback years, too few to decide",
+    "note": "FY 2021 paid $329.49 vs average $321.17 ✗\nFY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025"
    },
    "write_offs": {
     "pass": true,
@@ -724,23 +1116,44 @@
   }
  },
  "MU": {
-  "summary": "1 of 6 pass, 5 not determined",
+  "summary": "3 of 6 pass, 3 not determined",
   "window": {
    "start": "2021-09-03",
    "end": "2026-09-03"
   },
+  "splits": [
+   {
+    "date": "1994-04-19",
+    "factor": 2.5
+   },
+   {
+    "date": "1995-05-23",
+    "factor": 2
+   },
+   {
+    "date": "2000-05-02",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 10.73,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $1010.8B, buybacks $3.8B, profit kept $94.5B (FY 2021 to 2026)"
    },
    "new_capital": {
     "reason": "Return on capital is not available for FY 2026: No invested capital (debt + operating leases + equity - cash) at both 2025-08-28 and 2026-09-03"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": 0.04,
+    "unit": "percent a year",
+    "note": "1,141,000,000 to 1,143,000,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 4 buyback years, too few to decide",
+    "note": "FY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2026: no shares bought back filed for FY 2026"
    },
    "write_offs": {
     "reason": "Written off $101M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
@@ -754,14 +1167,43 @@
   }
  },
  "NVDA": {
-  "summary": "2 of 6 pass, 1 fail, 3 not determined",
+  "summary": "5 of 6 pass, 1 fail",
   "window": {
    "start": "2021-02-01",
    "end": "2026-01-25"
   },
+  "splits": [
+   {
+    "date": "2000-06-27",
+    "factor": 2
+   },
+   {
+    "date": "2001-09-17",
+    "factor": 2
+   },
+   {
+    "date": "2006-04-07",
+    "factor": 2
+   },
+   {
+    "date": "2007-09-11",
+    "factor": 1.49999925
+   },
+   {
+    "date": "2021-07-20",
+    "factor": 4
+   },
+   {
+    "date": "2024-06-10",
+    "factor": 10
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 18.68,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $4274.5B, buybacks $93.4B, profit kept $233.8B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": true,
@@ -770,10 +1212,167 @@
     "note": "after-tax operating income up $100.8B on $89.4B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -0.47,
+    "unit": "percent a year",
+    "note": "25,100,000,000 to 24,514,000,000 shares, adjusted for later stock splits"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "pass": true,
+    "value": 3,
+    "unit": "of 4 buyback years at or below the year's average price",
+    "note": "FY 2023 paid $15.93 vs average $17.91 ✓\nFY 2024 paid $46.41 vs average $39.32 ✗\nFY 2025 paid $109.73 vs average $113.56 ✓\nFY 2026 paid $143.22 vs average $156.65 ✓",
+    "inputs": [
+     {
+      "name": "FY 2023 buybacks",
+      "value": 10039000000,
+      "spent": 10039000000,
+      "shares": 63000000,
+      "price_paid": 15.93,
+      "average_price": 17.91,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001045810-25-000023",
+        "filed": "2025-02-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "first_filed": "2023-02-24"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001045810-23-000017",
+        "filed": "2023-02-24",
+        "fy": 2023,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z"
+       }
+      ]
+     },
+     {
+      "name": "FY 2024 buybacks",
+      "value": 9533000000,
+      "spent": 9746000000,
+      "shares": 210000000,
+      "price_paid": 46.41,
+      "average_price": 39.32,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001045810-26-000021",
+        "filed": "2026-02-25",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "first_filed": "2024-02-21"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001045810-25-000023",
+        "filed": "2025-02-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "first_filed": "2024-02-21"
+       }
+      ]
+     },
+     {
+      "name": "FY 2025 buybacks",
+      "value": 33706000000,
+      "spent": 34015000000,
+      "shares": 310000000,
+      "price_paid": 109.73,
+      "average_price": 113.56,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001045810-26-000021",
+        "filed": "2026-02-25",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "first_filed": "2025-02-26"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001045810-26-000021",
+        "filed": "2026-02-25",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z",
+        "first_filed": "2025-02-26"
+       }
+      ]
+     },
+     {
+      "name": "FY 2026 buybacks",
+      "value": 40086000000,
+      "spent": 40388000000,
+      "shares": 282000000,
+      "price_paid": 143.22,
+      "average_price": 156.65,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001045810-26-000021",
+        "filed": "2026-02-25",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001045810-26-000021",
+        "filed": "2026-02-25",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+        "artifact_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "retrieved_at": "2026-12-19T12:56:43.173Z"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "pass": true,
@@ -790,14 +1389,47 @@
   }
  },
  "ORCL": {
-  "summary": "2 of 6 pass, 1 fail, 3 not determined",
+  "summary": "5 of 6 pass, 1 fail",
   "window": {
    "start": "2021-06-01",
    "end": "2026-05-31"
   },
+  "splits": [
+   {
+    "date": "1993-11-09",
+    "factor": 2
+   },
+   {
+    "date": "1995-02-23",
+    "factor": 1.5
+   },
+   {
+    "date": "1996-04-18",
+    "factor": 1.5
+   },
+   {
+    "date": "1997-08-18",
+    "factor": 1.5
+   },
+   {
+    "date": "1999-03-01",
+    "factor": 1.5
+   },
+   {
+    "date": "2000-01-19",
+    "factor": 2
+   },
+   {
+    "date": "2000-10-13",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 13.25,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $420.0B, buybacks $19.4B, profit kept $33.2B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": false,
@@ -806,10 +1438,206 @@
     "note": "after-tax operating income up $8.4B on $86.3B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -0.73,
+    "unit": "percent a year",
+    "note": "3,022,000,000 to 2,914,000,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "pass": true,
+    "value": 3,
+    "unit": "of 5 buyback years at or below the year's average price",
+    "note": "FY 2022 paid $87.19 vs average $85.07 ✗\nFY 2023 paid $75.65 vs average $81.09 ✓\nFY 2024 paid $113.21 vs average $114.5 ✓\nFY 2025 paid $153.85 vs average $156.87 ✓\nFY 2026 paid $232.5 vs average $210.36 ✗",
+    "inputs": [
+     {
+      "name": "FY 2022 buybacks",
+      "value": 16248000000,
+      "spent": 16200000000,
+      "shares": 185800000,
+      "price_paid": 87.19,
+      "average_price": 85.07,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000950170-24-075605",
+        "filed": "2024-06-20",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2022-06-21"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000950170-24-075605",
+        "filed": "2024-06-20",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2022-06-21"
+       }
+      ]
+     },
+     {
+      "name": "FY 2023 buybacks",
+      "value": 1300000000,
+      "spent": 1286000000,
+      "shares": 17000000,
+      "price_paid": 75.65,
+      "average_price": 81.09,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0000950170-25-087926",
+        "filed": "2025-06-18",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2023-06-20"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0000950170-25-087926",
+        "filed": "2025-06-18",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2023-06-20"
+       }
+      ]
+     },
+     {
+      "name": "FY 2024 buybacks",
+      "value": 1202000000,
+      "spent": 1200000000,
+      "shares": 10600000,
+      "price_paid": 113.21,
+      "average_price": 114.5,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2024-06-20"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2024-06-20"
+       }
+      ]
+     },
+     {
+      "name": "FY 2025 buybacks",
+      "value": 600000000,
+      "spent": 600000000,
+      "shares": 3900000,
+      "price_paid": 153.85,
+      "average_price": 156.87,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2025-06-18"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z",
+        "first_filed": "2025-06-18"
+       }
+      ]
+     },
+     {
+      "name": "FY 2026 buybacks",
+      "value": 95000000,
+      "spent": 93000000,
+      "shares": 400000,
+      "price_paid": 232.5,
+      "average_price": 210.36,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001193125-26-277521",
+        "filed": "2026-06-22",
+        "fy": 2026,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+        "artifact_sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785",
+        "retrieved_at": "2026-12-19T12:56:31.260Z"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "pass": true,
@@ -826,14 +1654,39 @@
   }
  },
  "TJX": {
-  "summary": "2 of 6 pass, 4 not determined",
+  "summary": "4 of 6 pass, 2 not determined",
   "window": {
    "start": "2021-01-31",
    "end": "2026-01-31"
   },
+  "splits": [
+   {
+    "date": "1997-06-27",
+    "factor": 2
+   },
+   {
+    "date": "1998-06-26",
+    "factor": 2
+   },
+   {
+    "date": "2002-05-09",
+    "factor": 2
+   },
+   {
+    "date": "2012-02-03",
+    "factor": 2
+   },
+   {
+    "date": "2018-11-07",
+    "factor": 2
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 7.34,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $91.2B, buybacks $11.9B, profit kept $14.0B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": true,
@@ -842,10 +1695,14 @@
     "note": "after-tax operating income up $1.9B on $5.1B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -1.47,
+    "unit": "percent a year",
+    "note": "1,215,000,000 to 1,128,000,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 3 of 5 buyback years, too few to decide",
+    "note": "FY 2022 paid $70.19 vs average $68.92 ✗\nFY 2023 paid $64.43 vs average $66.7 ✓\nFY 2024: the dollars (us-gaap:StockRepurchasedDuringPeriodValue) and shares (us-gaap:StockRepurchasedAndRetiredDuringPeriodShares) bought back in FY 2024 are not one filed pair\nFY 2025: the dollars (us-gaap:StockRepurchasedDuringPeriodValue) and shares (us-gaap:StockRepurchasedAndRetiredDuringPeriodShares) bought back in FY 2025 are not one filed pair\nFY 2026 paid $136.32 vs average $135.01 ✗"
    },
    "write_offs": {
     "reason": "Written off $218M, but no cash was spent buying businesses in these years, so there is no spending to measure it against"
@@ -905,14 +1762,17 @@
   }
  },
  "ULTA": {
-  "summary": "3 of 6 pass, 3 not determined",
+  "summary": "6 of 6 pass",
   "window": {
    "start": "2021-01-31",
    "end": "2026-01-31"
   },
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 3.17,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $13.3B, buybacks $5.3B, profit kept $5.9B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": true,
@@ -921,10 +1781,206 @@
     "note": "after-tax operating income up $172M on $1.2B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -4.47,
+    "unit": "percent a year",
+    "note": "56,558,000 to 44,991,000 shares"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "pass": true,
+    "value": 4,
+    "unit": "of 5 buyback years at or below the year's average price",
+    "note": "FY 2022 paid $358.1 vs average $353.98 ✗\nFY 2023 paid $410.41 vs average $410.49 ✓\nFY 2024 paid $464.5 vs average $465.08 ✓\nFY 2025 paid $411.19 vs average $414 ✓\nFY 2026 paid $449.24 vs average $485.2 ✓",
+    "inputs": [
+     {
+      "name": "FY 2022 buybacks",
+      "value": 1521925000,
+      "spent": 1521925000,
+      "shares": 4250000,
+      "price_paid": 358.1,
+      "average_price": 353.98,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001558370-24-003941",
+        "filed": "2024-03-26",
+        "fy": 2023,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837024003941/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2022-03-25"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001558370-24-003941",
+        "filed": "2024-03-26",
+        "fy": 2023,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837024003941/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2022-03-25"
+       }
+      ]
+     },
+     {
+      "name": "FY 2023 buybacks",
+      "value": 900033000,
+      "spent": 900033000,
+      "shares": 2193000,
+      "price_paid": 410.41,
+      "average_price": 410.49,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001558370-25-003810",
+        "filed": "2025-03-27",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837025003810/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2023-03-24"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001558370-25-003810",
+        "filed": "2025-03-27",
+        "fy": 2024,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000155837025003810/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2023-03-24"
+       }
+      ]
+     },
+     {
+      "name": "FY 2024 buybacks",
+      "value": 995738000,
+      "spent": 1009348000,
+      "shares": 2173000,
+      "price_paid": 464.5,
+      "average_price": 465.08,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2024-03-26"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2024-03-26"
+       }
+      ]
+     },
+     {
+      "name": "FY 2025 buybacks",
+      "value": 1003328000,
+      "spent": 1023458000,
+      "shares": 2489000,
+      "price_paid": 411.19,
+      "average_price": 414,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2025-03-27"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z",
+        "first_filed": "2025-03-27"
+       }
+      ]
+     },
+     {
+      "name": "FY 2026 buybacks",
+      "value": 901388000,
+      "spent": 898480000,
+      "shares": 2000000,
+      "price_paid": 449.24,
+      "average_price": 485.2,
+      "sources": [
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodValue",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z"
+       },
+       {
+        "publisher": "SEC",
+        "kind": "xbrl",
+        "concept": "us-gaap:StockRepurchasedAndRetiredDuringPeriodShares",
+        "form": "10-K",
+        "accession": "0001104659-26-035243",
+        "filed": "2026-03-26",
+        "fy": 2025,
+        "fp": "FY",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/",
+        "artifact_sha256": "4904f28b93f89c493d740358713ae783de71ee733f5e14c6d6291d09b930386e",
+        "retrieved_at": "2026-12-19T12:57:48.662Z"
+       }
+      ]
+     }
+    ]
    },
    "write_offs": {
     "pass": true,
@@ -941,14 +1997,35 @@
   }
  },
  "WMT": {
-  "summary": "3 of 6 pass, 3 not determined",
+  "summary": "5 of 6 pass, 1 not determined",
   "window": {
    "start": "2021-02-01",
    "end": "2026-01-31"
   },
+  "splits": [
+   {
+    "date": "1990-07-09",
+    "factor": 2
+   },
+   {
+    "date": "1993-02-26",
+    "factor": 2
+   },
+   {
+    "date": "1999-04-20",
+    "factor": 2
+   },
+   {
+    "date": "2024-02-26",
+    "factor": 3
+   }
+  ],
   "checks": {
    "value_kept": {
-    "reason": "No price history, so market value cannot be measured"
+    "pass": true,
+    "value": 11.91,
+    "unit": "dollars of value per dollar kept",
+    "note": "market value rose $555.8B, buybacks $35.1B, profit kept $49.6B (FY 2021 to 2026)"
    },
    "new_capital": {
     "pass": true,
@@ -957,10 +2034,14 @@
     "note": "after-tax operating income up $3.2B on $20.7B more capital, FY 2022 to FY 2026"
    },
    "dilution": {
-    "reason": "No price history, so stock splits cannot be accounted for"
+    "pass": true,
+    "value": -1.25,
+    "unit": "percent a year",
+    "note": "8,541,000,000 to 8,022,000,000 shares, adjusted for later stock splits"
    },
    "buybacks": {
-    "reason": "No price history to compare buyback prices with"
+    "reason": "Average price paid is known for 0 of 5 buyback years, too few to decide",
+    "note": "FY 2022: no shares bought back filed for FY 2022\nFY 2023: no shares bought back filed for FY 2023\nFY 2024: no shares bought back filed for FY 2024\nFY 2025: no shares bought back filed for FY 2025\nFY 2026: no shares bought back filed for FY 2026"
    },
    "write_offs": {
     "pass": true,
