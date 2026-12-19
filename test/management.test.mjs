@@ -56,7 +56,9 @@ test('return on new capital: extra after-tax operating income over extra investe
   assert.equal(c.value, 15); assert.equal(c.pass, true);      // 60 / 400
   assert.equal(run({}, rows(), part1([100, 1000], [120, 1400])).checks.new_capital.pass, false);   // 20 / 400 = 5%
   const shrink = run({}, rows(), part1([100, 1000], [160, 900])).checks.new_capital;
-  assert.equal(shrink.available, false); assert.match(shrink.reason, /did not grow/);
+  assert.equal(shrink.pass, true); assert.match(shrink.note, /up \$60 while invested capital fell \$100/);
+  const both = run({}, rows(), part1([100, 1000], [90, 900])).checks.new_capital;
+  assert.equal(both.available, false); assert.match(both.reason, /did not grow/);
 });
 
 test('share count: compound yearly change on today\'s basis', () => {

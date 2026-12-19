@@ -349,7 +349,7 @@ function avgLine(c) {
 }
 function checkRow(name, c) {
   if (!c.available) return `<tr><td>${esc(name)}${c.rule ? `<div class="small muted">${esc(c.rule)}</div>` : ''}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
-  const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : '<span class="bad">∞</span>';
+  const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : c.pass ? '' : '<span class="bad">∞</span>';
   return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
 }
 function rangeBar(v) {
