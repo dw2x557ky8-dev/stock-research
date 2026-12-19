@@ -72,3 +72,32 @@ test('taxonomy suggestions: a part of an approved tag that goes on after the lin
   assert.match(k.warning, /taxonomy suggestions to check against the filings: us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent \(part of us-gaap:DebtCurrent\)/);
   assert.equal(s.lines.debt_current.latest.available, false, 'a suggestion is never used as the value');
 });
+
+test('a suggestion Joshua reviewed and rejected is not raised again for that company and line', async () => {
+  const {freshnessChecks} = await import('../lib/freshness.mjs');
+  // D&A filed each quarter through 2025, then only under a new tag.
+  const q = quarters.map(([s, e, f]) => r(s, e, 100, '10-Q', f));
+  const cf = {cik: 4, entityName: 'Switcher', facts: {'us-gaap': {
+    Revenues: {units: {USD: quarters.map(([s, e, f]) => r(s, e, 1000, '10-Q', f))}},
+    DepreciationAndAmortization: {units: {USD: q.slice(0, 4)}}, NewDandA: {units: {USD: q.map(x => ({...x, accn: x.accn + 'n'}))}}}}};
+  const run = rev => { const s = buildStatements(cf, fm, {cutoff: '2026-12-15T00:00:00Z'});
+    const lines = s.lines; lines.depreciation.ttm = {available: false, reason: 'Too old'};
+    return {lines, k: freshnessChecks(cf, fm, lines, '2026-12-15T00:00:00Z', rev).find(k => k.id === 'fresh:depreciation')}; };
+  const before = run({rejected: []});
+  assert.deepEqual(before.k.candidates.map(c => c.concept), ['us-gaap:NewDandA']);
+  const {k, lines} = run({rejected: [{cik: 4, line: 'depreciation', concepts: ['us-gaap:NewDandA']}]});
+  assert.deepEqual(k.candidates, []);
+  assert.deepEqual(k.rejected, ['us-gaap:NewDandA']);
+  assert.match(k.warning, /suggestions reviewed and rejected: us-gaap:NewDandA/);
+  assert.match(lines.depreciation.ttm.reason, /were reviewed and are a different figure/);
+  // Another company with the same tag still gets the suggestion.
+  assert.deepEqual(run({rejected: [{cik: 9, line: 'depreciation', concepts: ['us-gaap:NewDandA']}]}).k.candidates.map(c => c.concept), ['us-gaap:NewDandA']);
+});
+
+test('the reviewed-tags file names real lines', async () => {
+  const {loadReviewed} = await import('../lib/freshness.mjs');
+  for (const r of loadReviewed().rejected) {
+    assert.ok(fm.lines[r.line], `${r.ticker}: unknown line ${r.line}`);
+    for (const c of r.concepts) assert.ok(!fm.lines[r.line].concepts.includes(c), `${r.ticker}: ${c} is an approved tag`);
+  }
+});
