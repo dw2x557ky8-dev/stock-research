@@ -289,3 +289,16 @@ footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
 .btn:hover { background: var(--amber); color: #111; }
 /* Finance panel yearly table on phones: label each figure, since the header row is hidden */
 @media (max-width: 600px) { table.fin td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; text-align: inherit; } }
+/* iOS 26 draws a "scroll edge" fade over the top ~40pt of a Home Screen web app, whatever the
+   status bar style, and it dims the macro strip. The page can't turn it off for certain, so in the
+   installed iOS app a solid fixed band sits at the top (a real element, full width, taller than 10px,
+   which also lets WebKit skip the fade where it honours that) and the strip sticks just below it. */
+.edge-band { display: none; }
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    :root { --edge-gap: 12px; }
+    .edge-band { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 6; height: calc(env(safe-area-inset-top) + var(--edge-gap)); background: var(--bg); pointer-events: none; }
+    body { padding-top: var(--edge-gap); }
+    .strip { top: var(--edge-gap); }
+  }
+}
