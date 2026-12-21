@@ -41,15 +41,17 @@ function draw(id, spec, range) {
   const band = spec.band ? spec.band.points.filter(p => p[0] >= from) : [];
   const fmt = spec.format ?? (v => v.toLocaleString('en-US', {maximumFractionDigits: 2}));
   const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
-  const W = box.clientWidth || 800, H = 280, L = 8, R = 64, T = 12, B = 30;
+  const W = box.clientWidth || 800, H = 280, L = 8, T = 12, B = 30;
   const all = [...series.flatMap(s => s.pts.map(p => p[1])), ...band.flatMap(p => [p[1], p[2]])];
   const dates = [...series.flatMap(s => s.pts.map(p => p[0])), ...band.map(p => p[0]), ...(spec.xEnd ? [spec.xEnd] : [])].sort();
   if (!dates.length) { svg.innerHTML = ''; return; }
   const x0 = Date.parse(dates[0]), x1 = Date.parse(dates.at(-1));
   const lo = Math.min(...all), hi = Math.min(Math.max(...all), spec.yCap ?? Infinity), pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.05 || 1;
+  const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
+  // Room on the right for the widest tick label (11px monospace is about 6.7px a character).
+  const R = Math.max(64, Math.ceil(Math.max(...ticks.map(v => String(fmt(v)).length)) * 6.7) + 10);
   const X = d => L + (Date.parse(d) - x0) / Math.max(x1 - x0, 1) * (W - L - R);
   const Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
-  const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
   const path = (pts, gapDays = Infinity) => pts.map((p, i) => `${i && Date.parse(p[0]) - Date.parse(pts[i - 1][0]) <= gapDays * 864e5 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const clip = `${id}-clip`;
