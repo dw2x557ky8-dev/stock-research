@@ -88,6 +88,10 @@
     {
       "ticker": "TSMWF",
       "added": "2026-12-17"
+    },
+    {
+      "ticker": "LOW",
+      "added": "2026-12-21"
     }
   ]
 }
