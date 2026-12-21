@@ -485,7 +485,7 @@ async function company(t) {
       ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
     <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
     <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.finance?.method ?? c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary>${part3(c.part3)}</details>
+    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.finance?.method ?? c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary><p class="disclaimer note">Not investment advice. The verdicts and value ranges below come from fixed formulas run on public data. They are not a recommendation to buy or sell, and they can be wrong.</p>${part3(c.part3)}</details>
     <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
     <h2>Data checks</h2>
     <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
@@ -629,5 +629,5 @@ document.addEventListener('visibilitychange', () => {
 });
 // "/" jumps to the search box, as on the dashboard.
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); q.focus(); } });
-get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('foot').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
+get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('build').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
 route();

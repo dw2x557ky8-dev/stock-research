@@ -54,6 +54,10 @@ a:hover { text-decoration-color: var(--amber); }
 
 main { max-width: 1180px; margin: 0 auto; padding: 8px 20px 40px; }
 footer { max-width: 1180px; margin: 0 auto; padding: 14px 20px 32px; font-size: 11px; border-top: 1px solid var(--border); }
+footer p { margin: 0 0 6px; }
+.disclaimer { font-size: 12px; color: var(--text-2); max-width: 80ch; }
+.disclaimer b { color: var(--text); font-weight: 600; }
+.disclaimer.note { margin: 10px 0 12px; padding: 8px 10px; border: 1px solid var(--border); border-left: 3px solid var(--amber); background: var(--panel); color: var(--text); }
 h1 { font-size: 20px; font-weight: 700; margin: 18px 0 4px; }
 h1 .muted { font-weight: 400; }
 h2 { font-size: 14px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .08em; margin: 30px 0 10px; padding-top: 14px; border-top: 1px solid var(--border); }
