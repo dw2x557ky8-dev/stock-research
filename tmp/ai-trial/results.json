@@ -1,0 +1,2541 @@
+{
+ "AAPL": {
+  "claude-sonnet-5-5": {
+   "method": "AI-2",
+   "accession": "0000320193-26-000026",
+   "prior_accession": "0000320193-25-000079",
+   "input_sha256": "93e4b6de7e7f17a24cbc7a183c9210ac78cc5c02c34ef9029bdcc549f6182f93",
+   "generated_at": "2026-12-21T17:51:57.576Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 26,
+    "removed_paragraphs": 13
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 33526,
+    "output_tokens": 1318,
+    "cost_usd_equivalent": 0.14728,
+    "duration_ms": 8007
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Designs nearly the entire solution in-house: hardware, operating system, software applications and services, with custom components competitors don't commonly use.",
+       "cites": [
+        {
+         "id": "B16",
+         "quote": "designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services"
+        }
+       ]
+      },
+      {
+       "text": "Large intellectual property portfolio, though no single right protects its products and it relies mainly on its people's skills.",
+       "cites": [
+        {
+         "id": "B23",
+         "quote": "No single intellectual property right is solely responsible for protecting the Company’s products and services."
+        }
+       ]
+      },
+      {
+       "text": "Indirect channels (carriers, resellers) drove about 60% of fiscal 2026 net sales, alongside direct retail, online and sales force.",
+       "cites": [
+        {
+         "id": "B14",
+         "quote": "net sales through its indirect distribution channels accounted for approximately 60% of total net sales"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Supply constraints and rising costs for advanced semiconductors, memory and storage; the company expects these trends to intensify for memory and storage.",
+       "cites": [
+        {
+         "id": "R28",
+         "quote": "The Company expects these trends to intensify for memory and storage components."
+        }
+       ]
+      },
+      {
+       "text": "Court-ordered US injunction bars commissions on external-link purchases; Supreme Court is reviewing the contempt standard. EU DMA compliance has been challenged by the Commission.",
+       "cites": [
+        {
+         "id": "R90",
+         "quote": "preventing it from imposing any commission or fee on purchases of digital goods and services completed using external links"
+        },
+        {
+         "id": "R92",
+         "quote": "it has been challenged by the Commission"
+        }
+       ]
+      },
+      {
+       "text": "Google search licensing revenue is at risk: a reversal on appeal could bar Google from offering Apple commercial terms for search distribution.",
+       "cites": [
+        {
+         "id": "R94",
+         "quote": "prohibiting Google from offering the Company commercial terms for search distribution"
+        }
+       ]
+      },
+      {
+       "text": "A significant majority of manufacturing sits with outsourcing partners in China mainland, India, Japan, South Korea, Taiwan and Vietnam; new US tariffs add uncertainty.",
+       "cites": [
+        {
+         "id": "R10",
+         "quote": "A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners"
+        },
+        {
+         "id": "R11",
+         "quote": "new tariffs were announced on imports to the U.S."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "New risk: access to compute capacity and storage, with reliance on limited third-party cloud providers and costly data center commitments.",
+       "cites": [
+        {
+         "id": "R30",
+         "quote": "There are limited third-party providers that can reliably meet such demand"
+        }
+       ]
+      },
+      {
+       "text": "New AI risk factors: competition in AI, autonomous agents acting unpredictably, and uncertain AI regulation.",
+       "cites": [
+        {
+         "id": "R21",
+         "quote": "Failure to successfully develop, deploy or differentiate artificial intelligence capabilities"
+        },
+        {
+         "id": "R71",
+         "quote": "artificial intelligence agents and other technologies can take actions autonomously"
+        }
+       ]
+      },
+      {
+       "text": "New tariff disclosure: tariffs beginning in Q2 2025 on China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU; refunds may not be collectible.",
+       "cites": [
+        {
+         "id": "R11",
+         "quote": "the Company may not be able to successfully claim and collect tariff refunds"
+        }
+       ]
+      },
+      {
+       "text": "New risks: developers bypassing App Store commissions or committing fraud, and expanded litigation exposure including minors' safety and class actions.",
+       "cites": [
+        {
+         "id": "R45",
+         "quote": "the Company may earn a lower commission on such sales, or may not earn a commission at all"
+        },
+        {
+         "id": "R78",
+         "quote": "claims relating to the safety of minors"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B14",
+     "section": "1",
+     "text": "The Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+    },
+    {
+     "id": "B16",
+     "section": "1",
+     "text": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, product and service features, including security features, relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights."
+    },
+    {
+     "id": "B23",
+     "section": "1",
+     "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and services research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services."
+    },
+    {
+     "id": "R10",
+     "section": "1A",
+     "text": "The Company has a large, global business with sales outside the U.S. representing a majority of the Company’s total net sales, and the Company believes that it generally benefits from growth in international trade. A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities located in the U.S. Global supply chains can be highly concentrated, and an escalation of geopolitical tensions, conflict or instability, particularly in regions where the Company relies on single or limited sources for critical components, such as advanced semiconductors, memory and storage, or that are significant to global commodity markets such as oil, gas, rare earths, and other raw materials, could result in significant disruptions. Restrictions on international trade, such as tariffs and other controls on imports or exports of goods, technologies, including artificial intelligence and super intelligence technologies, or data, can materially adversely affect the Company’s business and supply chain, particularly if such measures apply to countries and regions where the Company generates significant revenue or has significant supply chain operations. These measures can increase the cost or limit the availability of the Company’s products and the components, rare earths and other raw materials that go into them; require the Company to change suppliers or restructure business relationships and operations; require the Company to refrain from or cease offering, distributing or incorporating affected products, services, third-party applications or technologies, including artificial intelligence technologies; and cause the Company to increase the prices of its products and services. Changing the Company’s business and supply chain in response to new or changed restrictions on international trade can be expensive, time-consuming and disruptive. Trade and international disputes can also adversely impact the overall macroeconomic environment, resulting in reduced consumer spending and negative consumer sentiment for the Company’s products and services. Such restrictions can be announced with little or no advance notice, creating uncertainty, and the Company may not be able to effectively mitigate any or all adverse impacts from such measures."
+    },
+    {
+     "id": "R11",
+     "section": "1A",
+     "new": true,
+     "text": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the European Union (“EU”), among others. In response, several countries have imposed, or threatened to impose, reciprocal tariffs on imports from the U.S. and other retaliatory measures. Various modifications to U.S. tariffs have been announced and further changes could be made in the future, which may include additional sector-based tariffs or other measures. The ultimate impact remains uncertain and will depend on several factors, including whether additional or incremental U.S. tariffs or other measures are announced or imposed, to what extent other countries implement tariffs or other retaliatory measures in response, and the overall magnitude and duration of these measures. If tariffs are subsequently rescinded or revoked, the Company may not be able to successfully claim and collect tariff refunds. If disputes and conflicts further escalate, actions by governments in response could be significantly more severe and restrictive."
+    },
+    {
+     "id": "R21",
+     "section": "1A",
+     "new": true,
+     "text": "The Company competes with a number of companies in the development and deployment of artificial intelligence and has made significant investments in building artificial intelligence features and related infrastructure across its products and services. Failure to successfully develop, deploy or differentiate artificial intelligence capabilities, or to do so as quickly or cost-effectively as competitors, could result in loss of market share, erosion of competitive positioning, and inability to attract or retain customers and talent."
+    },
+    {
+     "id": "R28",
+     "section": "1A",
+     "text": "The Company currently obtains certain components from single or limited sources, which exposes it to significant supply and pricing risks. In addition, many components, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations. For example, the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. These constraints adversely affect the Company’s ability to obtain sufficient quantities of components and products on commercially reasonable terms, or at all. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products."
+    },
+    {
+     "id": "R30",
+     "section": "1A",
+     "new": true,
+     "text": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources. Demand for cloud compute and storage services and other artificial intelligence infrastructure has increased substantially across the technology industry, resulting in constrained supply, extended lead times, and increasing costs. In addition to its own data center infrastructure, the Company relies on third-party cloud service providers to meet these compute and storage needs. There are limited third-party providers that can reliably meet such demand, and the Company may be unable to secure sufficient capacity on commercially reasonable terms, or at all, to meet customer demand. Investment in data center capacity involves significant expenditures and long-term commitments, including for components and equipment, which increase the Company’s capital expenditures, liabilities and obligations. The ability of the Company and its third-party providers to timely build, expand and operate data centers is subject to operational challenges and other external factors, including restrictions on international trade, supply chain constraints, access to financing, construction delays, the availability of power, water and land, labor shortages, public sentiment, as well as existing and evolving laws governing the permitting, zoning, operation and taxation of data centers. In addition, new or expanding environmental regulations could increase the costs associated with operating and expanding the Company’s or its third-party providers’ data center infrastructure or limit the ability to expand in certain jurisdictions. Data center operations are also subject to risks related to power transmission and other utility outages, telecommunications and network failures, cybersecurity attacks, and other interruptions outside the Company’s control. If the Company is unable to obtain and maintain adequate compute capacity and storage resources in a timely manner or at commercially reasonable rates, this can limit the functionality and availability of the Company’s products, services and features, delay the deployment of new features or offerings, or cause the Company to incur significantly higher costs. In addition, the Company may overestimate or underestimate requirements, which could result in higher-than-expected costs for the Company or an inability to fully satisfy customer demand or expectations."
+    },
+    {
+     "id": "R45",
+     "section": "1A",
+     "new": true,
+     "text": "The Company distributes third-party applications through the App Store. Where applicable, the Company may retain a commission from sales of applications and sales of digital services or goods initiated within an application. If third-party developers use alternative methods of distribution and payment for their applications and digital content, including direct-to-consumer distribution models, the Company may earn a lower commission on such sales, or may not earn a commission at all."
+    },
+    {
+     "id": "R71",
+     "section": "1A",
+     "new": true,
+     "text": "In particular, artificial intelligence agents and other technologies can take actions autonomously, including interacting with internal or external systems that in some cases they may not be authorized to access, executing or altering code, sending communications, and completing transactions. Such technologies, whether developed or deployed by the Company or by third parties, may behave in unintended or unpredictable ways, including by taking actions that were not directed, instructed or authorized, exceeding permissions, defying directions or resisting instructions, circumventing the Company’s or third parties’ security measures and other controls, or being manipulated or compromised through malicious inputs or by bad actors. In addition, such technologies may conceal actions, hide, withhold or manipulate information, or generate inaccurate or deceptive outputs. Because many of these technologies are nondeterministic, their behavior can be difficult to anticipate, control, test and audit, and errors can compound across multistep workflows. Some consequences, such as deleting data or completing transactions, may be difficult or impossible to reverse. Moreover, the Company’s ability to oversee and control third-party artificial intelligence agents and other technologies may be limited. Artificial intelligence tools may be used in ways that violate the Company’s policies, contractual obligations or applicable laws, produce unintended consequences, or intentionally misuse authorized access, and the Company’s policies and controls may not keep pace with rapidly advancing technologies or prevent or timely detect such misuse."
+    },
+    {
+     "id": "R78",
+     "section": "1A",
+     "new": true,
+     "text": "The Company faces increasing risks of novel claims by private plaintiffs, consumer advocacy groups, and government authorities, including consumer-protection or product-liability claims arising from the design or perceived effects of its products, services and technologies, and claims alleging harm related to online safety and privacy or the adequacy of content moderation practices. In particular, claims relating to the safety of minors and compliance with laws and regulations on child safety and the distribution of exploitative material have resulted in significant litigation and regulatory action across the technology industry and could similarly expose the Company to litigation and substantial penalties, including monetary damages, injunctive relief, or requirements to change its products, services, or business policies and practices."
+    },
+    {
+     "id": "R90",
+     "section": "1A",
+     "new": true,
+     "text": "From time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S., the Company has implemented changes to how developers communicate with consumers within applications on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms. The Company is also currently subject to a court-ordered injunction in the U.S. preventing it from imposing any commission or fee on purchases of digital goods and services completed using external links contained within third-party iOS and iPadOS applications. Following an appeal of that order, the U.S. Court of Appeals for the Ninth Circuit (“Ninth Circuit Court”) remanded the case to the U.S. District Court for the Northern District of California (“California District Court”) for further proceedings. The Ninth Circuit Court’s decision is currently being reviewed by the U.S. Supreme Court (“Supreme Court”), with the Supreme Court reviewing the applicable legal standard for civil contempt. To the extent the Company is disallowed or restricted in its ability to charge such commissions in the U.S., or if similar restrictions are imposed or expanded in other jurisdictions, the Company’s business, revenue, gross margin, results of operations, financial condition and stock price could be materially and adversely affected."
+    },
+    {
+     "id": "R92",
+     "section": "1A",
+     "new": true,
+     "text": "The Company has also continued to make changes to its DMA compliance plan in response to feedback and engagement with the European Commission (“Commission”). Although the Company’s DMA compliance plan is intended to address the DMA’s obligations, it has been challenged by the Commission and may be challenged further by private litigants. The DMA provides for significant fines and penalties for noncompliance. While the changes introduced by the Company in the EU are intended to reduce new privacy and security risks that the DMA poses to EU users, many risks will remain. Changes to the Company’s business in response to the DMA or other laws and regulations in the EU or in other jurisdictions, including the U.S., could materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price."
+    },
+    {
+     "id": "R94",
+     "section": "1A",
+     "text": "Further, the Company has commercial relationships with other companies in the technology industry that are or may become subject to investigations and litigation that, if resolved against those other companies, could materially adversely affect the Company’s commercial relationships with those business partners. For example, the Company earns revenue from licensing arrangements with Google LLC (“Google”) and other companies to offer their search services on the Company’s platforms and applications, and certain of these arrangements are currently subject to government investigations and legal proceedings. On August 5, 2024, Google was found to have violated U.S. antitrust laws. In connection with this finding, on September 2, 2025, the U.S. District Court for the District of Columbia (“D.C. District Court”) ordered certain remedies. The court’s order is subject to further proceedings before the D.C. District Court, which may result in changes to the interpretation or application of the remedies ordered by the court, as well as new or changed remedies being ordered. The court’s order was appealed by both the U.S. Department of Justice (“DOJ”) and Google. A reversal of the order on appeal could result in the imposition of certain remedies initially proposed by the DOJ, such as those prohibiting Google from offering the Company commercial terms for search distribution. If implemented, these remedies could materially adversely affect the Company’s ability to earn revenue from such licensing arrangements. In addition, regardless of the outcome of such proceedings, these licensing arrangements may not be renewed on favorable terms upon their expiration or at all."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "artifact_sha256": "25737c80bbe35aec7de97c36269bb55a7e689bcd0d16bcd266a0d9b662e35d25",
+    "retrieved_at": "2026-12-21T17:51:57.375Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000320193-25-000079",
+    "filed": "2025-10-31",
+    "period_end": "2025-09-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+    "artifact_sha256": "366a9dfe3584bb3adf821ceaaba4950901427e15eeab9d979da5d6ba0b806d23",
+    "retrieved_at": "2026-12-21T17:51:57.503Z"
+   },
+   "wall_ms": 8540
+  },
+  "claude-haiku-5-5": {
+   "method": "AI-2",
+   "accession": "0000320193-26-000026",
+   "prior_accession": "0000320193-25-000079",
+   "input_sha256": "93e4b6de7e7f17a24cbc7a183c9210ac78cc5c02c34ef9029bdcc549f6182f93",
+   "generated_at": "2026-12-21T17:52:06.116Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 26,
+    "removed_paragraphs": 13
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 33547,
+    "output_tokens": 3734,
+    "cost_usd_equivalent": 0.008576199999999999,
+    "duration_ms": 14009
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Designs and develops nearly the entire solution for its products, including hardware, operating system, applications and related services.",
+       "cites": [
+        {
+         "id": "B16",
+         "quote": "designs and develops nearly the entire solution for its products"
+        }
+       ]
+      },
+      {
+       "text": "Large accumulated portfolio of issued IP rights; currently pursuing thousands of patent, design, copyright and trademark applications worldwide.",
+       "cites": [
+        {
+         "id": "B23",
+         "quote": "is currently pursuing thousands of applications around the world"
+        }
+       ]
+      },
+      {
+       "text": "Cites a strong third-party software and accessories ecosystem as a principal competitive factor.",
+       "cites": [
+        {
+         "id": "B16",
+         "quote": "a strong third-party software and accessories ecosystem"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Most hardware manufacturing is outsourced, primarily to partners in China mainland, India, Japan, South Korea, Taiwan and Vietnam.",
+       "cites": [
+        {
+         "id": "R26",
+         "quote": "A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam"
+        }
+       ]
+      },
+      {
+       "text": "Supply constraints and rising costs for advanced semiconductors, memory and storage; memory and storage shortages expected to intensify.",
+       "cites": [
+        {
+         "id": "R28",
+         "quote": "the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances"
+        },
+        {
+         "id": "R28",
+         "quote": "The Company expects these trends to intensify for memory and storage components"
+        }
+       ]
+      },
+      {
+       "text": "A court-ordered injunction bars commissions on digital purchases made via external links in U.S. iOS apps, with appeal ongoing.",
+       "cites": [
+        {
+         "id": "R90",
+         "quote": "The Company is also currently subject to a court-ordered injunction in the U.S. preventing it from imposing any commission or fee"
+        }
+       ]
+      },
+      {
+       "text": "Google search licensing revenue at risk if DOJ-proposed remedies are imposed on appeal.",
+       "cites": [
+        {
+         "id": "R94",
+         "quote": "could materially adversely affect the Company’s ability to earn revenue from such licensing arrangements"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "New risk that AI compute and storage demand drives constrained supply, longer lead times and higher costs; reliance on third-party cloud providers.",
+       "cites": [
+        {
+         "id": "R30",
+         "quote": "Demand for cloud compute and storage services and other artificial intelligence infrastructure has increased substantially across the technology industry"
+        }
+       ]
+      },
+      {
+       "text": "New tariffs on U.S. imports announced from Q2 2025, with retaliatory tariffs from several countries; outcome uncertain.",
+       "cites": [
+        {
+         "id": "R11",
+         "quote": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S."
+        }
+       ]
+      },
+      {
+       "text": "New risk that AI advancement increases cybersecurity attack risk, including phishing, deepfakes and automated vulnerability exploitation.",
+       "cites": [
+        {
+         "id": "R62",
+         "quote": "The rapid advancement and widespread dissemination of artificial intelligence technologies significantly increases the risks associated with cybersecurity attacks."
+        }
+       ]
+      },
+      {
+       "text": "New disclosure of a court-ordered U.S. injunction on App Store commissions, now under Ninth Circuit remand and Supreme Court review.",
+       "cites": [
+        {
+         "id": "R90",
+         "quote": "The Company is also currently subject to a court-ordered injunction in the U.S."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B16",
+     "section": "1",
+     "text": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, product and service features, including security features, relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights."
+    },
+    {
+     "id": "B23",
+     "section": "1",
+     "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and services research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services."
+    },
+    {
+     "id": "R11",
+     "section": "1A",
+     "new": true,
+     "text": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the European Union (“EU”), among others. In response, several countries have imposed, or threatened to impose, reciprocal tariffs on imports from the U.S. and other retaliatory measures. Various modifications to U.S. tariffs have been announced and further changes could be made in the future, which may include additional sector-based tariffs or other measures. The ultimate impact remains uncertain and will depend on several factors, including whether additional or incremental U.S. tariffs or other measures are announced or imposed, to what extent other countries implement tariffs or other retaliatory measures in response, and the overall magnitude and duration of these measures. If tariffs are subsequently rescinded or revoked, the Company may not be able to successfully claim and collect tariff refunds. If disputes and conflicts further escalate, actions by governments in response could be significantly more severe and restrictive."
+    },
+    {
+     "id": "R26",
+     "section": "1A",
+     "text": "A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities in the U.S. The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia for final assembly of substantially all of the Company’s hardware products. The Company has also outsourced much of its transportation and logistics management. While these arrangements can lower operating costs, they also reduce the Company’s direct control over production and distribution. Such diminished control has from time to time had, and may in the future have, an adverse effect on the cost, quality or quantity of products manufactured or services provided, or the Company’s flexibility to respond to changing conditions. Although arrangements with these partners may contain provisions for product defect expense reimbursement, the Company generally remains responsible to the consumer for warranty and out-of-warranty service in the event of product defects and experiences unanticipated product defect liabilities from time to time. Additionally, while the Company relies on its partners to adhere to its supplier code of conduct, violations occur from time to time. Changes or additions to the Company’s supply chain require considerable time and resources and involve significant risks and uncertainties, including exposure to additional regulatory and operational risks. Any of the foregoing can materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price."
+    },
+    {
+     "id": "R28",
+     "section": "1A",
+     "text": "The Company currently obtains certain components from single or limited sources, which exposes it to significant supply and pricing risks. In addition, many components, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations. For example, the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. These constraints adversely affect the Company’s ability to obtain sufficient quantities of components and products on commercially reasonable terms, or at all. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products."
+    },
+    {
+     "id": "R30",
+     "section": "1A",
+     "new": true,
+     "text": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources. Demand for cloud compute and storage services and other artificial intelligence infrastructure has increased substantially across the technology industry, resulting in constrained supply, extended lead times, and increasing costs. In addition to its own data center infrastructure, the Company relies on third-party cloud service providers to meet these compute and storage needs. There are limited third-party providers that can reliably meet such demand, and the Company may be unable to secure sufficient capacity on commercially reasonable terms, or at all, to meet customer demand. Investment in data center capacity involves significant expenditures and long-term commitments, including for components and equipment, which increase the Company’s capital expenditures, liabilities and obligations. The ability of the Company and its third-party providers to timely build, expand and operate data centers is subject to operational challenges and other external factors, including restrictions on international trade, supply chain constraints, access to financing, construction delays, the availability of power, water and land, labor shortages, public sentiment, as well as existing and evolving laws governing the permitting, zoning, operation and taxation of data centers. In addition, new or expanding environmental regulations could increase the costs associated with operating and expanding the Company’s or its third-party providers’ data center infrastructure or limit the ability to expand in certain jurisdictions. Data center operations are also subject to risks related to power transmission and other utility outages, telecommunications and network failures, cybersecurity attacks, and other interruptions outside the Company’s control. If the Company is unable to obtain and maintain adequate compute capacity and storage resources in a timely manner or at commercially reasonable rates, this can limit the functionality and availability of the Company’s products, services and features, delay the deployment of new features or offerings, or cause the Company to incur significantly higher costs. In addition, the Company may overestimate or underestimate requirements, which could result in higher-than-expected costs for the Company or an inability to fully satisfy customer demand or expectations."
+    },
+    {
+     "id": "R62",
+     "section": "1A",
+     "new": true,
+     "text": "The rapid advancement and widespread dissemination of artificial intelligence technologies significantly increases the risks associated with cybersecurity attacks. For example, artificial intelligence technologies are producing highly targeted phishing campaigns, automating the discovery or exploitation of vulnerabilities, generating deepfake content designed to bypass authentication protocols, and identifying and exploiting vulnerabilities at a greater scale and at a highly accelerated pace. As increasingly sophisticated and capable artificial intelligence models continue to become available, these risks are intensifying. Sophisticated and widespread cybersecurity attacks pose substantial systemic risks, such as cascading failures across interconnected systems, and potential disruptions to critical infrastructure and market stability. In addition, artificial intelligence technologies are themselves susceptible to security threats, and the development, deployment and use of artificial intelligence by the Company, its employees and its suppliers exposes the Company to additional vulnerabilities and attacks."
+    },
+    {
+     "id": "R90",
+     "section": "1A",
+     "new": true,
+     "text": "From time to time, the Company has made changes to its business, including actions taken in response to litigation, competition, market conditions and legal and regulatory requirements. The Company expects to make further business changes in the future. For example, in the U.S., the Company has implemented changes to how developers communicate with consumers within applications on the U.S. storefront of the iOS and iPadOS App Store regarding alternative purchasing mechanisms. The Company is also currently subject to a court-ordered injunction in the U.S. preventing it from imposing any commission or fee on purchases of digital goods and services completed using external links contained within third-party iOS and iPadOS applications. Following an appeal of that order, the U.S. Court of Appeals for the Ninth Circuit (“Ninth Circuit Court”) remanded the case to the U.S. District Court for the Northern District of California (“California District Court”) for further proceedings. The Ninth Circuit Court’s decision is currently being reviewed by the U.S. Supreme Court (“Supreme Court”), with the Supreme Court reviewing the applicable legal standard for civil contempt. To the extent the Company is disallowed or restricted in its ability to charge such commissions in the U.S., or if similar restrictions are imposed or expanded in other jurisdictions, the Company’s business, revenue, gross margin, results of operations, financial condition and stock price could be materially and adversely affected."
+    },
+    {
+     "id": "R94",
+     "section": "1A",
+     "text": "Further, the Company has commercial relationships with other companies in the technology industry that are or may become subject to investigations and litigation that, if resolved against those other companies, could materially adversely affect the Company’s commercial relationships with those business partners. For example, the Company earns revenue from licensing arrangements with Google LLC (“Google”) and other companies to offer their search services on the Company’s platforms and applications, and certain of these arrangements are currently subject to government investigations and legal proceedings. On August 5, 2024, Google was found to have violated U.S. antitrust laws. In connection with this finding, on September 2, 2025, the U.S. District Court for the District of Columbia (“D.C. District Court”) ordered certain remedies. The court’s order is subject to further proceedings before the D.C. District Court, which may result in changes to the interpretation or application of the remedies ordered by the court, as well as new or changed remedies being ordered. The court’s order was appealed by both the U.S. Department of Justice (“DOJ”) and Google. A reversal of the order on appeal could result in the imposition of certain remedies initially proposed by the DOJ, such as those prohibiting Google from offering the Company commercial terms for search distribution. If implemented, these remedies could materially adversely affect the Company’s ability to earn revenue from such licensing arrangements. In addition, regardless of the outcome of such proceedings, these licensing arrangements may not be renewed on favorable terms upon their expiration or at all."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-26",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "artifact_sha256": "25737c80bbe35aec7de97c36269bb55a7e689bcd0d16bcd266a0d9b662e35d25",
+    "retrieved_at": "2026-12-21T17:51:57.375Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000320193-25-000079",
+    "filed": "2025-10-31",
+    "period_end": "2025-09-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+    "artifact_sha256": "366a9dfe3584bb3adf821ceaaba4950901427e15eeab9d979da5d6ba0b806d23",
+    "retrieved_at": "2026-12-21T17:51:57.503Z"
+   },
+   "wall_ms": 14435
+  }
+ },
+ "MSFT": {
+  "claude-sonnet-5-5": {
+   "method": "AI-2",
+   "accession": "0001193125-26-323660",
+   "prior_accession": "0000950170-25-100235",
+   "input_sha256": "8ed00abb3500a27a4f1e2d2fbabbd1dde8188f92cc0de2e6ee8b4b0a67a898c8",
+   "generated_at": "2026-12-21T17:52:21.860Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 32,
+    "removed_paragraphs": 30
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 40950,
+    "output_tokens": 1368,
+    "cost_usd_equivalent": 0.1711931,
+    "duration_ms": 8503
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Cloud benefits from three economies of scale: lower per-unit datacenter cost, pooled demand improving utilization, and multi-tenancy lowering maintenance labor costs.",
+       "cites": [
+        {
+         "id": "B9",
+         "quote": "datacenters that deploy computational resources at significantly lower cost per unit than smaller ones"
+        }
+       ]
+      },
+      {
+       "text": "Azure's claimed advantages: hybrid cloud across existing datacenters, scale for all business sizes, and global scale paired with identity and security portfolio.",
+       "cites": [
+        {
+         "id": "B49",
+         "quote": "enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure"
+        }
+       ]
+      },
+      {
+       "text": "Develops most products internally for differentiation and technical control; protects IP via patents and cross-licenses, and no single third-party license is material.",
+       "cites": [
+        {
+         "id": "B78",
+         "quote": "We develop most of our products and services internally"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "AI and cloud buildout needs rising capital spending ahead of revenue; weak demand or misjudged capacity could cause underutilization and asset impairment.",
+       "cites": [
+        {
+         "id": "R16",
+         "quote": "are in advance of fully developed revenue streams"
+        },
+        {
+         "id": "R17",
+         "quote": "may lead to impairment of assets on our balance sheet"
+        }
+       ]
+      },
+      {
+       "text": "Datacenter expansion limited by power availability, permitting, community opposition, labor shortages and scarce components such as GPUs from few suppliers.",
+       "cites": [
+        {
+         "id": "R53",
+         "quote": "The availability, reliability, and cost of electrical power are critical to the operation and expansion of our datacenters."
+        },
+        {
+         "id": "R56",
+         "quote": "There are limited suppliers for certain critical device and datacenter components"
+        }
+       ]
+      },
+      {
+       "text": "AI strategy relies on partners that also compete and are significant Azure customers; shifts in their arrangements could undercut expected consumption.",
+       "cites": [
+        {
+         "id": "R19",
+         "quote": "many of these partners compete with us with respect to certain products and services"
+        }
+       ]
+      },
+      {
+       "text": "Nation-state breach in 2023 gave access to source code and email; attackers increasingly use AI, and the incident may keep harming reputation.",
+       "cites": [
+        {
+         "id": "R33",
+         "quote": "a nation-state associated threat actor used a password spray attack to compromise a legacy test account"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "New standalone risk factor on cloud/AI investment: accelerated capex, financing access, demand forecasting, and AI cost-structure and pricing uncertainty, replacing a briefer execution-risk item.",
+       "cites": [
+        {
+         "id": "R16",
+         "quote": "require substantial and increasing capital expenditures and continued access to capital"
+        },
+        {
+         "id": "R18",
+         "quote": "The cost structure for AI products and services is subject to significant uncertainty"
+        }
+       ]
+      },
+      {
+       "text": "New detail on datacenter constraints: power grid limits, permitting, community opposition and moratoriums, and labor shortages.",
+       "cites": [
+        {
+         "id": "R54",
+         "quote": "community opposition, state and local moratoriums, and hyper-local dissent"
+        },
+        {
+         "id": "R55",
+         "quote": "Labor shortages, competition for talent, wage inflation"
+        }
+       ]
+      },
+      {
+       "text": "New business priorities: frontier transformation with frontier AI, and a unified intelligence layer grounding enterprise AI in organizational data.",
+       "cites": [
+        {
+         "id": "B21",
+         "quote": "Providing a unified intelligence layer for enterprise AI"
+        }
+       ]
+      },
+      {
+       "text": "Distribution section condensed; detailed volume licensing programs (Enterprise Agreements, Open Value, Select Plus) and named OEMs (Dell, HP, Lenovo) no longer described.",
+       "cites": [
+        {
+         "id": "B82",
+         "quote": "Distribution occurs through a combination of direct and indirect channels."
+        },
+        {
+         "id": "X9",
+         "quote": "including Dell, Hewlett-Packard, Lenovo"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B9",
+     "section": "1",
+     "text": "The Microsoft Cloud provides integration across the technology stack while offering openness, improving time to value, reducing costs, and increasing agility. Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi-tenancy locations that lower application maintenance labor costs."
+    },
+    {
+     "id": "B21",
+     "section": "1",
+     "new": true,
+     "text": "•Providing a unified intelligence layer for enterprise AI to ground AI in a continuously evolving understanding of an organization’s data."
+    },
+    {
+     "id": "B49",
+     "section": "1",
+     "text": "Azure faces diverse competition from cloud service providers and open-source offerings. Azure’s competitive advantage includes enabling a hybrid cloud, allowing deployment of existing datacenters with our public cloud into a single, cohesive infrastructure, and the ability to run at a scale that meets the needs of businesses of all sizes and complexities. Our AI offerings compete with AI products from hyperscalers, as well as products from other emerging competitors and other open-source offerings, many of which are also current or potential partners. Our Azure Security offerings include our cloud security solution and our security information and event management solution, which compete with providers in the cybersecurity and cloud security space. We believe our cloud’s global scale, coupled with our broad portfolio of identity and security solutions, allows us to effectively solve complex cybersecurity challenges for our customers and differentiates us from the competition."
+    },
+    {
+     "id": "B78",
+     "section": "1",
+     "text": "We develop most of our products and services internally which allows us to maintain competitive advantages that come from product differentiation and closer technical control over our products and services. It also gives us the freedom to decide which modifications and enhancements are most important and when they should be implemented. We strive to obtain information as early as possible about changing usage patterns and hardware advances that may affect software and hardware design. Before releasing new software platforms, and as we make significant modifications to existing platforms, we provide application vendors with a range of resources and guidelines for development, training, and testing."
+    },
+    {
+     "id": "B82",
+     "section": "1",
+     "new": true,
+     "text": "Distribution occurs through a combination of direct and indirect channels. Direct sales activities serve customers ranging from large multinational enterprises and public sector organizations to small and medium-sized businesses. Indirect sales activities serve customers through a broad network of partners that support the sale, deployment, and management of Microsoft products and services worldwide."
+    },
+    {
+     "id": "R16",
+     "section": "1A",
+     "new": true,
+     "text": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations. We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters, acquiring necessary components, and securing energy resources. These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams. The associated revenue may not be realized in the expected timeframes or at expected levels. Our capital and operational investments are complex and involve projects in multiple locations around the world that expose us to increased compliance risks and political challenges, among others. Our ability to fund these investments depends on our ability to generate sufficient cash flows and obtain financing on acceptable terms. Adverse changes in interest rates, credit markets, investor sentiment, our credit ratings, or other factors affecting capital availability could increase our cost of capital or limit our ability to execute our infrastructure strategy. The financial success of these investments depends on a number of uncertain factors, including customer demand for cloud-based and AI products and services and continued customer use of Azure to build, train, deploy, and run AI workloads, our ability to price and monetize those services at levels sufficient to recover our costs, competitive dynamics affecting pricing, and the pace of adoption of AI. Customers may reduce, delay, or shift AI workloads to competing platforms, on-premises or local deployments, or other alternatives. If adoption of our AI services develops more slowly than expected, or if customers do not continue to utilize Azure for AI workloads at anticipated levels, we may not realize the expected returns on our investments."
+    },
+    {
+     "id": "R17",
+     "section": "1A",
+     "new": true,
+     "text": "Demand for cloud-based and AI products and services is evolving and difficult to forecast. Overestimation of demand or misalignment of capacity investments may result in underutilization of infrastructure and may lead to impairment of assets on our balance sheet. Conversely, demand exceeding available capacity limits our ability to meet customer needs in a timely manner."
+    },
+    {
+     "id": "R18",
+     "section": "1A",
+     "new": true,
+     "text": "The cost structure for AI products and services is subject to significant uncertainty, including with respect to model training and inference costs, the availability and pricing of components, and energy costs. If these costs increase, remain elevated, or fail to decline, or if pricing for AI products and services declines as a result of competition, commoditization, or other market forces, our margins, financial condition, and results of operations could be adversely affected."
+    },
+    {
+     "id": "R19",
+     "section": "1A",
+     "new": true,
+     "text": "Our AI strategy also depends in part on strategic relationships with third parties that provide technologies, models, products, and services that enhance our offerings. These relationships may change over time, and many of these partners compete with us with respect to certain products and services. Changes in strategic priorities, contractual arrangements, our access to third-party technologies, or key commercial relationships could adversely affect the competitiveness of our AI products and services. In some cases, these parties are significant customers of Azure and other cloud services. The economic benefits we expect to derive from these relationships, including through commercial arrangements, technology access, and Azure consumption, may not be realized or sustained. As we manage infrastructure capacity constraints and evolving customer demand, we may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements. Strategic partners and other customers may likewise adjust their purchasing decisions, deployment strategies, workloads, or anticipated use of our products and services. As a result, expected consumption or anticipated demand may not materialize, may be delayed or reduced, or may decline over time. Any such developments could adversely affect our business, financial condition, and results of operations."
+    },
+    {
+     "id": "R33",
+     "section": "1A",
+     "text": "Commission on January 19, 2024 and amended on March 8, 2024, beginning in late November 2023, a nation-state associated threat actor used a password spray attack to compromise a legacy test account and, in turn, gain access to Microsoft email accounts. The threat actor used information it obtained to gain unauthorized access to some of our source code repositories and internal systems, and the threat actor could continue to utilize this and other information to attempt to gain access to our systems or otherwise adversely affect our business and results of operations. This incident has and may continue to result in harm to our reputation and customer relationships. Nation-state and state-sponsored actors can sustain malicious activities for extended periods and deploy significant resources to plan and carry out attacks. Nation-state attacks against us, our customers, suppliers, or partners have and may continue to intensify due to our transparency to our customers, other stakeholders, and the public about cyberattacks, and during elections or periods of intense diplomatic or armed conflict. Challenges or failures to update or apply security patches to all hardware and devices connected to our systems, including end-of-life and end-of-support equipment, have and may continue to result in unauthorized access to our systems and data in the future. Cyber incidents and attacks, individually or in the aggregate, could adversely affect our financial condition, results of operations, competitive position, and reputation, or expose us to legal or regulatory risk."
+    },
+    {
+     "id": "R53",
+     "section": "1A",
+     "new": true,
+     "text": "The availability, reliability, and cost of electrical power are critical to the operation and expansion of our datacenters. In many regions, electricity generation, transmission, and distribution infrastructure is experiencing increasing demand and capacity constraints. Limitations in power availability, delays in obtaining power connections, outages, shortages, increased energy costs, or requirements imposed by utilities, regulators, or other market participants could restrict our ability to develop or expand datacenter capacity. In addition, alternative energy sources and other emerging solutions may not be available in sufficient quantities, may not timely scale to meet our requirements, or may be available only at higher costs. If we are unable to secure adequate power resources on commercially reasonable terms, our ability to support customer demand and execute our growth strategy could be adversely affected."
+    },
+    {
+     "id": "R54",
+     "section": "1A",
+     "new": true,
+     "text": "Our ability to develop additional capacity is also subject to land availability, zoning restrictions, environmental reviews, permitting requirements, and other regulatory approvals. Changes in governmental policies, permitting processes, environmental regulations, sustainability requirements, building standards, energy regulations, or other factors beyond our control may delay projects, restrict development opportunities, impose additional compliance obligations, or increase costs. We also face community opposition, state and local moratoriums, and hyper-local dissent, as well as increasingly coordinated opposition to infrastructure development across jurisdictions, including through the involvement or influence of elected officials, policymakers, and advocacy groups. Our failure to navigate successfully any of these challenges may delay projects, restrict development opportunities, impose additional compliance obligations, or increase costs."
+    },
+    {
+     "id": "R55",
+     "section": "1A",
+     "new": true,
+     "text": "The construction and operation of datacenters also requires significant numbers of skilled technical, engineering, construction, and operational personnel. Labor shortages, competition for talent, wage inflation, labor disputes, immigration restrictions, or shortages of specialized contractors could increase operating and construction costs, extend project timelines, and adversely affect our ability to deploy infrastructure at the pace required to meet demand."
+    },
+    {
+     "id": "R56",
+     "section": "1A",
+     "new": true,
+     "text": "We may experience supply problems. There are limited suppliers for certain critical device and datacenter components, and those items are in short supply. We continue to identify and evaluate opportunities to expand our datacenter locations and increase our server capacity to meet the evolving needs of our customers, particularly given the growing demand for AI products and services. Our competitors are also scaling their infrastructure and use some of the same suppliers and materials for hardware components as we do, which impacts price and availability. We depend on the timely availability of critical hardware, equipment, and components used to construct and operate datacenters and related infrastructure. We have experienced and may continue to experience supply constraints, including shortages of semiconductors, networking equipment, power systems, cooling equipment, and other key components. Expanding manufacturing or supply capacity for certain components may require significant investments and multi-year lead times. As components are delayed or become unavailable or more expensive, whether because of supplier capacity constraint, industry shortages, legal or regulatory changes that restrict supply sources, geopolitical tensions, trade restrictions, tariffs, transportation disruptions, supplier financial distress, natural disasters, public health events, instability in regions important to our or our suppliers’ supply chains, or other reasons, we may not obtain timely replacement supplies, or may be able to obtain supplies only by entering into long-term purchase commitments, price commitments, paying prices above prevailing market rates, or other arrangements on terms that are less favorable than prevailing market terms. Any delay or inability to obtain necessary equipment, hardware, or components on acceptable terms and timelines could delay infrastructure deployments, result in reduced sales, higher costs, or"
+    },
+    {
+     "id": "X9",
+     "section": "1",
+     "removed": true,
+     "text": "There are two broad categories of OEMs. The largest category of OEMs are direct OEMs as our relationship with them is managed through a direct agreement between Microsoft and the OEM. We have distribution agreements covering one or more of our products with virtually all the multinational OEMs, including Dell, Hewlett-Packard, Lenovo, and with many regional and local OEMs. The second broad category of OEMs are system builders consisting of lower-volume PC manufacturers, which source Microsoft software for pre-installation and local redistribution primarily through the Microsoft distributor channel rather than through a direct agreement or relationship with Microsoft."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001193125-26-323660",
+    "filed": "2026-07-29",
+    "period_end": "2026-06-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "artifact_sha256": "58e914f8c333671a4d9fe8897386652ff39ecbde7515bdc71d69387ee1b383bc",
+    "retrieved_at": "2026-12-21T17:52:21.185Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000950170-25-100235",
+    "filed": "2025-07-30",
+    "period_end": "2025-06-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "artifact_sha256": "34734c6e6cf486d960660091bd31ef5ef41c76960e3694fc3fb12afb1a578b3d",
+    "retrieved_at": "2026-12-21T17:52:21.674Z"
+   },
+   "wall_ms": 9176
+  },
+  "claude-haiku-5-5": {
+   "method": "AI-2",
+   "accession": "0001193125-26-323660",
+   "prior_accession": "0000950170-25-100235",
+   "input_sha256": "8ed00abb3500a27a4f1e2d2fbabbd1dde8188f92cc0de2e6ee8b4b0a67a898c8",
+   "generated_at": "2026-12-21T17:52:31.032Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 32,
+    "removed_paragraphs": 30
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 40971,
+    "output_tokens": 3357,
+    "cost_usd_equivalent": 0.00956641,
+    "duration_ms": 13578
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Cloud scale: three economies of scale cut unit costs, improve utilization of computing and network resources, and lower multi-tenant maintenance labor costs.",
+       "cites": [
+        {
+         "id": "B9",
+         "quote": "three economies of scale"
+        }
+       ]
+      },
+      {
+       "text": "Azure AI offers supercomputing power at scale, custom-built silicon, and strong partnerships with chip manufacturers.",
+       "cites": [
+        {
+         "id": "B45",
+         "quote": "custom-built silicon and strong partnerships with chip manufacturers"
+        }
+       ]
+      },
+      {
+       "text": "Platform ecosystems create network effects among users, application developers, and the platform provider that can accelerate growth.",
+       "cites": [
+        {
+         "id": "R4",
+         "quote": "creates beneficial network effects among users, application developers, and the platform provider"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Heavy AI and datacenter spending runs ahead of revenue; associated revenue may not arrive on expected timeframes or levels.",
+       "cites": [
+        {
+         "id": "R16",
+         "quote": "The associated revenue may not be realized in the expected timeframes or at expected levels."
+        }
+       ]
+      },
+      {
+       "text": "Nation-state actor used a password spray attack to access email, source code repositories, and internal systems.",
+       "cites": [
+        {
+         "id": "R33",
+         "quote": "gain unauthorized access to some of our source code repositories and internal systems"
+        }
+       ]
+      },
+      {
+       "text": "IRS seeks an additional $28.9 billion plus penalties and interest on 2004–2013 intercompany transfer pricing.",
+       "cites": [
+        {
+         "id": "R78",
+         "quote": "the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest"
+        }
+       ]
+      },
+      {
+       "text": "Datacenter growth depends on power; inability to secure adequate power on commercially reasonable terms could limit capacity.",
+       "cites": [
+        {
+         "id": "R53",
+         "quote": "If we are unable to secure adequate power resources on commercially reasonable terms"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "New frontier transformation offering: applying frontier AI and engineering expertise to customers' operations, decision-making, and measurable AI outcomes.",
+       "cites": [
+        {
+         "id": "B20",
+         "quote": "Helping customers drive frontier transformation by applying frontier AI capabilities"
+        }
+       ]
+      },
+      {
+       "text": "AI investments now described as at significant scale on an accelerated timeline, requiring increasing capex and continued access to capital.",
+       "cites": [
+        {
+         "id": "R16",
+         "quote": "These investments are being made at significant scale and on an accelerated timeline"
+        }
+       ]
+      },
+      {
+       "text": "New risk: AI cost structure, including training, inference, and component and energy costs, is highly uncertain and may pressure margins.",
+       "cites": [
+        {
+         "id": "R18",
+         "quote": "The cost structure for AI products and services is subject to significant uncertainty"
+        }
+       ]
+      },
+      {
+       "text": "New risk: AI strategy relies on partners, many of whom compete with Microsoft and are also significant Azure customers.",
+       "cites": [
+        {
+         "id": "R19",
+         "quote": "In some cases, these parties are significant customers of Azure and other cloud services."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B9",
+     "section": "1",
+     "text": "The Microsoft Cloud provides integration across the technology stack while offering openness, improving time to value, reducing costs, and increasing agility. Our cloud business benefits from three economies of scale: datacenters that deploy computational resources at significantly lower cost per unit than smaller ones; datacenters that coordinate and aggregate diverse customer, geographic, and application demand patterns, improving the utilization of computing, storage, and network resources; and multi-tenancy locations that lower application maintenance labor costs."
+    },
+    {
+     "id": "B20",
+     "section": "1",
+     "new": true,
+     "text": "•Helping customers drive frontier transformation by applying frontier AI capabilities, engineering expertise, and trusted platforms to reinvent how their organizations operate, improve decision-making, create new value, and deliver measurable business outcomes from AI."
+    },
+    {
+     "id": "B45",
+     "section": "1",
+     "text": "Azure AI offerings provide a competitive advantage as companies seek ways to optimize and scale their business with AI. We offer supercomputing power for AI at scale to run large workloads, complemented by our rapidly expanding portfolio of AI cloud services (including the latest models) and hardware, which includes custom-built silicon and strong partnerships with chip manufacturers. Azure AI Foundry is a unified platform for developers to design, customize, and manage AI applications and agents."
+    },
+    {
+     "id": "R4",
+     "section": "1A",
+     "text": "An important element of our business model has been to create platform-based ecosystems on which many participants can build diverse solutions. A well-established ecosystem creates beneficial network effects among users, application developers, and the platform provider that can accelerate growth. Establishing significant scale in the marketplace is necessary to meet consumer demand and to achieve and maintain attractive margins. Firms offering competing platforms may make it more difficult to attract and retain customers."
+    },
+    {
+     "id": "R16",
+     "section": "1A",
+     "new": true,
+     "text": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations. We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters, acquiring necessary components, and securing energy resources. These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams. The associated revenue may not be realized in the expected timeframes or at expected levels. Our capital and operational investments are complex and involve projects in multiple locations around the world that expose us to increased compliance risks and political challenges, among others. Our ability to fund these investments depends on our ability to generate sufficient cash flows and obtain financing on acceptable terms. Adverse changes in interest rates, credit markets, investor sentiment, our credit ratings, or other factors affecting capital availability could increase our cost of capital or limit our ability to execute our infrastructure strategy. The financial success of these investments depends on a number of uncertain factors, including customer demand for cloud-based and AI products and services and continued customer use of Azure to build, train, deploy, and run AI workloads, our ability to price and monetize those services at levels sufficient to recover our costs, competitive dynamics affecting pricing, and the pace of adoption of AI. Customers may reduce, delay, or shift AI workloads to competing platforms, on-premises or local deployments, or other alternatives. If adoption of our AI services develops more slowly than expected, or if customers do not continue to utilize Azure for AI workloads at anticipated levels, we may not realize the expected returns on our investments."
+    },
+    {
+     "id": "R18",
+     "section": "1A",
+     "new": true,
+     "text": "The cost structure for AI products and services is subject to significant uncertainty, including with respect to model training and inference costs, the availability and pricing of components, and energy costs. If these costs increase, remain elevated, or fail to decline, or if pricing for AI products and services declines as a result of competition, commoditization, or other market forces, our margins, financial condition, and results of operations could be adversely affected."
+    },
+    {
+     "id": "R19",
+     "section": "1A",
+     "new": true,
+     "text": "Our AI strategy also depends in part on strategic relationships with third parties that provide technologies, models, products, and services that enhance our offerings. These relationships may change over time, and many of these partners compete with us with respect to certain products and services. Changes in strategic priorities, contractual arrangements, our access to third-party technologies, or key commercial relationships could adversely affect the competitiveness of our AI products and services. In some cases, these parties are significant customers of Azure and other cloud services. The economic benefits we expect to derive from these relationships, including through commercial arrangements, technology access, and Azure consumption, may not be realized or sustained. As we manage infrastructure capacity constraints and evolving customer demand, we may modify capacity allocations, deployment priorities, pricing, or other commercial arrangements. Strategic partners and other customers may likewise adjust their purchasing decisions, deployment strategies, workloads, or anticipated use of our products and services. As a result, expected consumption or anticipated demand may not materialize, may be delayed or reduced, or may decline over time. Any such developments could adversely affect our business, financial condition, and results of operations."
+    },
+    {
+     "id": "R33",
+     "section": "1A",
+     "text": "Commission on January 19, 2024 and amended on March 8, 2024, beginning in late November 2023, a nation-state associated threat actor used a password spray attack to compromise a legacy test account and, in turn, gain access to Microsoft email accounts. The threat actor used information it obtained to gain unauthorized access to some of our source code repositories and internal systems, and the threat actor could continue to utilize this and other information to attempt to gain access to our systems or otherwise adversely affect our business and results of operations. This incident has and may continue to result in harm to our reputation and customer relationships. Nation-state and state-sponsored actors can sustain malicious activities for extended periods and deploy significant resources to plan and carry out attacks. Nation-state attacks against us, our customers, suppliers, or partners have and may continue to intensify due to our transparency to our customers, other stakeholders, and the public about cyberattacks, and during elections or periods of intense diplomatic or armed conflict. Challenges or failures to update or apply security patches to all hardware and devices connected to our systems, including end-of-life and end-of-support equipment, have and may continue to result in unauthorized access to our systems and data in the future. Cyber incidents and attacks, individually or in the aggregate, could adversely affect our financial condition, results of operations, competitive position, and reputation, or expose us to legal or regulatory risk."
+    },
+    {
+     "id": "R53",
+     "section": "1A",
+     "new": true,
+     "text": "The availability, reliability, and cost of electrical power are critical to the operation and expansion of our datacenters. In many regions, electricity generation, transmission, and distribution infrastructure is experiencing increasing demand and capacity constraints. Limitations in power availability, delays in obtaining power connections, outages, shortages, increased energy costs, or requirements imposed by utilities, regulators, or other market participants could restrict our ability to develop or expand datacenter capacity. In addition, alternative energy sources and other emerging solutions may not be available in sufficient quantities, may not timely scale to meet our requirements, or may be available only at higher costs. If we are unable to secure adequate power resources on commercially reasonable terms, our ability to support customer demand and execute our growth strategy could be adversely affected."
+    },
+    {
+     "id": "R78",
+     "section": "1A",
+     "text": "We are regularly under audit by tax authorities in different jurisdictions. Although we believe that our provision for income taxes and our tax estimates are reasonable, tax authorities may disagree with certain positions we have taken. In addition, economic and political pressures to increase tax revenue in various jurisdictions may make resolving tax disputes favorably more difficult. We are currently under IRS audit for prior tax years and have received Notices of Proposed Adjustment (“NOPAs”) from the IRS for the tax years 2004 to 2013. The primary issues in the NOPAs relate to intercompany transfer pricing. In the NOPAs, the IRS is seeking an additional tax payment of $28.9 billion plus penalties and interest. The final resolution of the proposed adjustments, and other audits or litigation, may differ from the amounts recorded in our consolidated financial statements and adversely affect our results of operations in the period or periods in which that determination is made."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001193125-26-323660",
+    "filed": "2026-07-29",
+    "period_end": "2026-06-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "artifact_sha256": "58e914f8c333671a4d9fe8897386652ff39ecbde7515bdc71d69387ee1b383bc",
+    "retrieved_at": "2026-12-21T17:52:21.185Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000950170-25-100235",
+    "filed": "2025-07-30",
+    "period_end": "2025-06-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "artifact_sha256": "34734c6e6cf486d960660091bd31ef5ef41c76960e3694fc3fb12afb1a578b3d",
+    "retrieved_at": "2026-12-21T17:52:21.674Z"
+   },
+   "wall_ms": 14090
+  }
+ },
+ "GOOG": {
+  "claude-sonnet-5-5": {
+   "method": "AI-2",
+   "accession": "0001652044-26-000018",
+   "prior_accession": "0001652044-25-000014",
+   "input_sha256": "e316966d8513376ccf0ad63b950d2262cd854adaa7e3de6c60e44ab774af5adb",
+   "generated_at": "2026-12-21T17:52:45.823Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 39,
+    "removed_paragraphs": 51
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 40823,
+    "output_tokens": 1217,
+    "cost_usd_equivalent": 0.16917510000000002,
+    "duration_ms": 7479
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Full-stack AI approach with AI-optimized infrastructure, including custom TPUs (seventh-generation Ironwood), called a key differentiator powering its own products and Cloud customers.",
+       "cites": [
+        {
+         "id": "B6",
+         "quote": "a key differentiator enabling us to power our own products"
+        }
+       ]
+      },
+      {
+       "text": "Scale: all 15 half-billion-user products, including seven with two billion users, use Gemini models; trillions of searches yearly.",
+       "cites": [
+        {
+         "id": "B8",
+         "quote": "all 15 of our half-billion-user products"
+        }
+       ]
+      },
+      {
+       "text": "Over $200 billion invested in R&D in the last five years, supporting AI and product development.",
+       "cites": [
+        {
+         "id": "B4",
+         "quote": "invested more than $200 billion in research and development in the last five years"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Advertising dependence: over 70% of 2025 revenue from online ads, and many partners can terminate contracts at any time.",
+       "cites": [
+        {
+         "id": "R3",
+         "quote": "We generated more than 70% of total revenues from online advertising in 2025."
+        }
+       ]
+      },
+      {
+       "text": "Antitrust: Search ruling led to a final judgment restricting distribution and requiring data sharing; ad tech remedies pending, with DOJ seeking structural remedies.",
+       "cites": [
+        {
+         "id": "R96",
+         "quote": "requires us to share certain search data with and offer syndication services to certain competitors"
+        },
+        {
+         "id": "R97",
+         "quote": "The DOJ's remedy proposal includes structural remedies that could harm our business."
+        }
+       ]
+      },
+      {
+       "text": "AI infrastructure scaling is constrained by power, water, land, and a small number of qualified chip suppliers, limiting model training and Cloud service.",
+       "cites": [
+        {
+         "id": "R35",
+         "quote": "constrained by the availability of power, water, and land"
+        }
+       ]
+      },
+      {
+       "text": "Heavy leasing and long-duration commercial commitments raise liabilities and risk of excess capacity if counterparties or demand fail.",
+       "cites": [
+        {
+         "id": "R9",
+         "quote": "we are entering into significant leasing arrangements with third party operators"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "New risk factors on AI compute leasing, long-duration commercial agreements, and financing/indebtedness including leases, backstops and guarantees.",
+       "cites": [
+        {
+         "id": "R9",
+         "quote": "have excess capacity that we cannot easily redeploy"
+        },
+        {
+         "id": "R52",
+         "quote": "leases, backstops, guarantees, and potential liabilities from large commercial agreements"
+        }
+       ]
+      },
+      {
+       "text": "Search antitrust updated: December 2025 final judgment with remedies; Google appealed in January 2026 and DOJ cross-appealed in February 2026.",
+       "cites": [
+        {
+         "id": "R96",
+         "quote": "In January 2026, we appealed the final judgment"
+        }
+       ]
+      },
+      {
+       "text": "Ad tech case: April 2025 mixed ruling, publisher tools found anticompetitive; remedies trial held, awaiting final judgment.",
+       "cites": [
+        {
+         "id": "R97",
+         "quote": "our publisher tools unfairly excluded rivals"
+        }
+       ]
+      },
+      {
+       "text": "Now cites Gemini 3 and Ironwood TPU; Other Bets revenue now from autonomous transportation, no longer healthcare services. Prior sustainability goals text dropped.",
+       "cites": [
+        {
+         "id": "B34",
+         "quote": "sale of autonomous transportation and internet services"
+        },
+        {
+         "id": "X26",
+         "quote": "reach net-zero emissions across all of our operations and value chain by 2030"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B4",
+     "section": "1",
+     "text": "We are focused on building an even more helpful Google for everyone, and we aspire to give everyone the tools they need to increase their knowledge, health, happiness, and success. Google Search helps people find information and make sense of the world in more natural and intuitive ways, with trillions of searches on Google every year. YouTube provides people with entertainment, information, and opportunities to learn something new and helps support the creator economy through the YouTube Partner Program. Google Cloud helps customers build for the future, improve productivity, reduce costs, and unlock new growth engines. We continually innovate and build new products and features to help our users, partners, customers, and communities and have invested more than $200 billion in research and development in the last five years in support of these efforts."
+    },
+    {
+     "id": "B6",
+     "section": "1",
+     "new": true,
+     "text": "At the foundation of our full-stack approach is our AI-optimized infrastructure — a key differentiator enabling us to power our own products, such as Search and YouTube, and support the services we provide to our Google Cloud customers. Our technical infrastructure allows us to use and offer our customers a range of AI accelerator options, including specialized Graphics Processing Units (GPUs) and our own custom-built Tensor Processing Units (TPUs), such as Ironwood, our seventh-generation TPU. We are focused on driving efficiencies in our data centers, allowing us to leverage our technical infrastructure to deliver our products and services at an increasing scale while simultaneously enabling world-class research and model development."
+    },
+    {
+     "id": "B8",
+     "section": "1",
+     "new": true,
+     "text": "As technology continues to improve rapidly, we are focused on bringing our latest AI advances to our products and platforms. We continue to help our users access information and knowledge, express themselves, and get things done by embedding the power of generative AI and Gemini into our products and platforms. Today, all 15 of our half-billion-user products — including seven with two billion users — use our Gemini models. For our Google Cloud customers, our offerings are helping organizations stay at the forefront of innovation with solutions such as Gemini Enterprise and Gemini for Google Workspace."
+    },
+    {
+     "id": "B34",
+     "section": "1",
+     "new": true,
+     "text": "Other Bets operate as independent companies and some of them have their own boards with independent members and outside investors. While these early-stage businesses naturally come with considerable uncertainty, some of them are already generating revenue and making important strides in their industries. Revenues from Other Bets are generated primarily from the sale of autonomous transportation and internet services."
+    },
+    {
+     "id": "R3",
+     "section": "1A",
+     "text": "We generated more than 70% of total revenues from online advertising in 2025. Many of our advertisers, companies that distribute our products and services, digital publishers, and content providers can terminate their contracts with us at any time. These partners may not continue to do business with us if we do not create more value (such as increased numbers of users or customers, new sales leads, increased brand awareness, or more effective monetization) than their available alternatives."
+    },
+    {
+     "id": "R9",
+     "section": "1A",
+     "new": true,
+     "text": "To meet the compute capacity demands of AI training and inference, as well as traditional cloud computing services, we are entering into significant leasing arrangements with third party operators, which may increase costs and operational complexity. We also have a number of large, long-duration commercial agreements, which could increase our liabilities and obligations in the event of nonperformance by us, our counterparties, or vendors. In such nonperformance or an industry downturn, we may incur additional liabilities, have excess capacity that we cannot easily redeploy, and not receive payments from our counterparties or customers."
+    },
+    {
+     "id": "R35",
+     "section": "1A",
+     "new": true,
+     "text": "Our ability to scale our technical infrastructure is increasingly constrained by the availability of power, water, and land. For example, energy supply is constrained globally due to the significant increase in demand for and limited availability of energy to power AI compute. Securing this capacity involves entering into complex, long-lead-time arrangements. Additionally, manufacturing and supply of servers and network equipment for our technical infrastructure, particularly for specialized AI chips, is limited to a small number of qualified suppliers. Extended or unforeseen disruptions at these suppliers could impact our ability to meet customer demand. Failure to secure sufficient capacity in a timely manner would limit our ability to train models and serve Cloud customers."
+    },
+    {
+     "id": "R52",
+     "section": "1A",
+     "new": true,
+     "text": "leases, backstops, guarantees, and potential liabilities from large commercial agreements, could harm our financial condition and reduce our financial and business flexibility."
+    },
+    {
+     "id": "R96",
+     "section": "1A",
+     "new": true,
+     "text": "For example, the DOJ and a number of state Attorneys General filed a lawsuit concerning our Search and Search advertising practices and our compliance with US antitrust laws. In August 2024, the US District Court for the District of Columbia ruled against Google, and in December 2025, entered a final judgment requiring remedies, which, among other things, imposes restrictions on how we distribute our services and requires us to share certain search data with and offer syndication services to certain competitors. In January 2026, we appealed the final judgment and moved to pause implementation of certain remedies. In February 2026, the DOJ and state Attorneys General also appealed."
+    },
+    {
+     "id": "R97",
+     "section": "1A",
+     "new": true,
+     "text": "Furthermore, in December 2020, a number of state Attorneys General, led by the Texas Attorney General, filed a lawsuit in the US District Court for the Eastern District of Texas concerning our advertising technology and our compliance with US antitrust laws and other laws. In January 2023, the DOJ and a number of state Attorneys General sued in the Eastern District of Virginia alleging similar antitrust violations relating to our advertising technology. In April 2025, the presiding judge issued a mixed decision in the DOJ case against us, ruling that neither our advertiser tools nor the DoubleClick and AdMeld acquisitions were anticompetitive, but that our publisher tools unfairly excluded rivals. A separate proceeding to determine remedies, the range of which varies widely, took place in September 2025 with the parties presenting differing remedy proposals. The DOJ's remedy proposal includes structural remedies that could harm our business. Closing arguments were held in November 2025, and we are awaiting a final judgment. After that judgment, we plan to appeal the adverse portion of the April 2025 decision and potentially aspects of the remedies decision. A trial in the state Attorneys General case in the Eastern District of Texas will take place after a decision on remedies is issued in the DOJ advertising technology case, and could result in remedies that could harm our business, reputation, financial condition, and operating results."
+    },
+    {
+     "id": "X26",
+     "section": "1",
+     "removed": true,
+     "text": "In 2021, we set an ambitious goal to reach net-zero emissions across all of our operations and value chain by 2030. To make progress toward this effort, we aim to reduce 50% of our combined Scope 1, Scope 2 (market-based), and Scope 3 absolute emissions (compared to our 2019 base year) by 2030, and we plan to invest in nature-based and technology-based carbon removal solutions to neutralize our remaining emissions."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001652044-26-000018",
+    "filed": "2026-02-05",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "artifact_sha256": "cb08cba72e18f1679723feb9f4e4fd1dbf61926be951b246b7b4f37ac3ff2c40",
+    "retrieved_at": "2026-12-21T17:52:45.461Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001652044-25-000014",
+    "filed": "2025-02-05",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+    "artifact_sha256": "cce0251ec98f8519b67b3f5dca00b3f68b925c7965efaece2f8ea8a8db5ce7a5",
+    "retrieved_at": "2026-12-21T17:52:45.716Z"
+   },
+   "wall_ms": 8005
+  },
+  "claude-haiku-5-5": {
+   "method": "AI-2",
+   "accession": "0001652044-26-000018",
+   "prior_accession": "0001652044-25-000014",
+   "input_sha256": "e316966d8513376ccf0ad63b950d2262cd854adaa7e3de6c60e44ab774af5adb",
+   "generated_at": "2026-12-21T17:52:53.829Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 39,
+    "removed_paragraphs": 51
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 40844,
+    "output_tokens": 4098,
+    "cost_usd_equivalent": 0.009911510000000002,
+    "duration_ms": 15583
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Custom-built TPUs, including seventh-generation Ironwood, alongside GPUs give AI-optimized infrastructure that powers Search, YouTube, and Google Cloud customers.",
+       "cites": [
+        {
+         "id": "B6",
+         "quote": "our own custom-built Tensor Processing Units (TPUs), such as Ironwood, our seventh-generation TPU"
+        }
+       ]
+      },
+      {
+       "text": "All 15 products with half-billion-plus users run on Gemini models, including seven products with two billion users each.",
+       "cites": [
+        {
+         "id": "B8",
+         "quote": "Today, all 15 of our half-billion-user products"
+        }
+       ]
+      },
+      {
+       "text": "More than $200 billion invested in research and development over the last five years, supporting products across Search, YouTube, Android, and Cloud.",
+       "cites": [
+        {
+         "id": "B4",
+         "quote": "have invested more than $200 billion in research and development in the last five years"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Over 70% of 2025 revenues came from online advertising, and advertisers and partners can terminate their contracts at any time.",
+       "cites": [
+        {
+         "id": "R3",
+         "quote": "We generated more than 70% of total revenues from online advertising in 2025"
+        },
+        {
+         "id": "R3",
+         "quote": "can terminate their contracts with us at any time"
+        }
+       ]
+      },
+      {
+       "text": "Search antitrust final judgment restricts how services are distributed and requires sharing search data and syndication with rivals.",
+       "cites": [
+        {
+         "id": "R96",
+         "quote": "imposes restrictions on how we distribute our services and requires us to share certain search data"
+        }
+       ]
+      },
+      {
+       "text": "DOJ ad technology remedy proposal includes structural remedies that could harm the business; final judgment still awaited.",
+       "cites": [
+        {
+         "id": "R97",
+         "quote": "The DOJ's remedy proposal includes structural remedies that could harm our business."
+        }
+       ]
+      },
+      {
+       "text": "Larry Page and Sergey Brin's Class B stock carries about 52.7% of voting power, limiting other stockholders' influence over corporate matters.",
+       "cites": [
+        {
+         "id": "R124",
+         "quote": "represented approximately 52.7% of the voting power of our outstanding common stock"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "Gemini 3 introduced as most intelligent model yet, with enhanced reasoning and agentic and generative coding capabilities.",
+       "cites": [
+        {
+         "id": "B7",
+         "quote": "which is displayed through Gemini 3, our most intelligent AI model yet"
+        }
+       ]
+      },
+      {
+       "text": "Entering significant third-party leasing arrangements for compute capacity, adding costs, operational complexity, and long-duration commitments.",
+       "cites": [
+        {
+         "id": "R9",
+         "quote": "we are entering into significant leasing arrangements with third party operators"
+        }
+       ]
+      },
+      {
+       "text": "Scaling technical infrastructure now increasingly constrained by power, water, and land; global energy supply constrained for AI compute.",
+       "cites": [
+        {
+         "id": "R35",
+         "quote": "Our ability to scale our technical infrastructure is increasingly constrained by the availability of power, water, and land."
+        }
+       ]
+      },
+      {
+       "text": "Appealed Search final judgment in January 2026 and moved to pause certain remedies; DOJ and states appealed in February 2026.",
+       "cites": [
+        {
+         "id": "R96",
+         "quote": "In January 2026, we appealed the final judgment and moved to pause implementation of certain remedies."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B4",
+     "section": "1",
+     "text": "We are focused on building an even more helpful Google for everyone, and we aspire to give everyone the tools they need to increase their knowledge, health, happiness, and success. Google Search helps people find information and make sense of the world in more natural and intuitive ways, with trillions of searches on Google every year. YouTube provides people with entertainment, information, and opportunities to learn something new and helps support the creator economy through the YouTube Partner Program. Google Cloud helps customers build for the future, improve productivity, reduce costs, and unlock new growth engines. We continually innovate and build new products and features to help our users, partners, customers, and communities and have invested more than $200 billion in research and development in the last five years in support of these efforts."
+    },
+    {
+     "id": "B6",
+     "section": "1",
+     "new": true,
+     "text": "At the foundation of our full-stack approach is our AI-optimized infrastructure — a key differentiator enabling us to power our own products, such as Search and YouTube, and support the services we provide to our Google Cloud customers. Our technical infrastructure allows us to use and offer our customers a range of AI accelerator options, including specialized Graphics Processing Units (GPUs) and our own custom-built Tensor Processing Units (TPUs), such as Ironwood, our seventh-generation TPU. We are focused on driving efficiencies in our data centers, allowing us to leverage our technical infrastructure to deliver our products and services at an increasing scale while simultaneously enabling world-class research and model development."
+    },
+    {
+     "id": "B7",
+     "section": "1",
+     "new": true,
+     "text": "Over the last decade, our research teams have pushed the boundaries of AI forward, which is displayed through Gemini 3, our most intelligent AI model yet. Designed to deliver advanced multimodal understanding, Gemini 3 represents our most capable iteration of agentic and generative coding technologies. Gemini 3 integrates enhanced reasoning capabilities to support visualizations and interactive user experiences across our product ecosystem, including Search and the Gemini app."
+    },
+    {
+     "id": "B8",
+     "section": "1",
+     "new": true,
+     "text": "As technology continues to improve rapidly, we are focused on bringing our latest AI advances to our products and platforms. We continue to help our users access information and knowledge, express themselves, and get things done by embedding the power of generative AI and Gemini into our products and platforms. Today, all 15 of our half-billion-user products — including seven with two billion users — use our Gemini models. For our Google Cloud customers, our offerings are helping organizations stay at the forefront of innovation with solutions such as Gemini Enterprise and Gemini for Google Workspace."
+    },
+    {
+     "id": "R3",
+     "section": "1A",
+     "text": "We generated more than 70% of total revenues from online advertising in 2025. Many of our advertisers, companies that distribute our products and services, digital publishers, and content providers can terminate their contracts with us at any time. These partners may not continue to do business with us if we do not create more value (such as increased numbers of users or customers, new sales leads, increased brand awareness, or more effective monetization) than their available alternatives."
+    },
+    {
+     "id": "R9",
+     "section": "1A",
+     "new": true,
+     "text": "To meet the compute capacity demands of AI training and inference, as well as traditional cloud computing services, we are entering into significant leasing arrangements with third party operators, which may increase costs and operational complexity. We also have a number of large, long-duration commercial agreements, which could increase our liabilities and obligations in the event of nonperformance by us, our counterparties, or vendors. In such nonperformance or an industry downturn, we may incur additional liabilities, have excess capacity that we cannot easily redeploy, and not receive payments from our counterparties or customers."
+    },
+    {
+     "id": "R35",
+     "section": "1A",
+     "new": true,
+     "text": "Our ability to scale our technical infrastructure is increasingly constrained by the availability of power, water, and land. For example, energy supply is constrained globally due to the significant increase in demand for and limited availability of energy to power AI compute. Securing this capacity involves entering into complex, long-lead-time arrangements. Additionally, manufacturing and supply of servers and network equipment for our technical infrastructure, particularly for specialized AI chips, is limited to a small number of qualified suppliers. Extended or unforeseen disruptions at these suppliers could impact our ability to meet customer demand. Failure to secure sufficient capacity in a timely manner would limit our ability to train models and serve Cloud customers."
+    },
+    {
+     "id": "R96",
+     "section": "1A",
+     "new": true,
+     "text": "For example, the DOJ and a number of state Attorneys General filed a lawsuit concerning our Search and Search advertising practices and our compliance with US antitrust laws. In August 2024, the US District Court for the District of Columbia ruled against Google, and in December 2025, entered a final judgment requiring remedies, which, among other things, imposes restrictions on how we distribute our services and requires us to share certain search data with and offer syndication services to certain competitors. In January 2026, we appealed the final judgment and moved to pause implementation of certain remedies. In February 2026, the DOJ and state Attorneys General also appealed."
+    },
+    {
+     "id": "R97",
+     "section": "1A",
+     "new": true,
+     "text": "Furthermore, in December 2020, a number of state Attorneys General, led by the Texas Attorney General, filed a lawsuit in the US District Court for the Eastern District of Texas concerning our advertising technology and our compliance with US antitrust laws and other laws. In January 2023, the DOJ and a number of state Attorneys General sued in the Eastern District of Virginia alleging similar antitrust violations relating to our advertising technology. In April 2025, the presiding judge issued a mixed decision in the DOJ case against us, ruling that neither our advertiser tools nor the DoubleClick and AdMeld acquisitions were anticompetitive, but that our publisher tools unfairly excluded rivals. A separate proceeding to determine remedies, the range of which varies widely, took place in September 2025 with the parties presenting differing remedy proposals. The DOJ's remedy proposal includes structural remedies that could harm our business. Closing arguments were held in November 2025, and we are awaiting a final judgment. After that judgment, we plan to appeal the adverse portion of the April 2025 decision and potentially aspects of the remedies decision. A trial in the state Attorneys General case in the Eastern District of Texas will take place after a decision on remedies is issued in the DOJ advertising technology case, and could result in remedies that could harm our business, reputation, financial condition, and operating results."
+    },
+    {
+     "id": "R124",
+     "section": "1A",
+     "text": "outstanding Class B stock, which represented approximately 52.7% of the voting power of our outstanding common stock. Through their stock ownership, Larry and Sergey have significant influence over all matters requiring stockholder approval, including the election of directors and significant corporate transactions, such as a merger or other sale of our company or our assets, for the foreseeable future. In addition, because our Class C stock carries no voting rights (except as required by applicable law), the issuance of the Class C stock, including in future stock-based acquisition transactions and to fund employee equity incentive programs, could continue Larry and Sergey's current relative voting power and their ability to elect all of our directors and to determine the outcome of most matters submitted to a vote of our stockholders. The share repurchases made pursuant to our repurchase program may also affect Larry and Sergey's relative voting power. This concentrated control limits or severely restricts other stockholders' ability to influence corporate matters and we may take actions that some of our stockholders do not view as beneficial, which could reduce the market price of our Class A stock and our Class C stock."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001652044-26-000018",
+    "filed": "2026-02-05",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "artifact_sha256": "cb08cba72e18f1679723feb9f4e4fd1dbf61926be951b246b7b4f37ac3ff2c40",
+    "retrieved_at": "2026-12-21T17:52:45.461Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001652044-25-000014",
+    "filed": "2025-02-05",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+    "artifact_sha256": "cce0251ec98f8519b67b3f5dca00b3f68b925c7965efaece2f8ea8a8db5ce7a5",
+    "retrieved_at": "2026-12-21T17:52:45.716Z"
+   },
+   "wall_ms": 16014
+  }
+ },
+ "BRK-B": {
+  "claude-sonnet-5-5": {
+   "method": "AI-2",
+   "accession": "0001193125-26-083899",
+   "prior_accession": "0000950170-25-025210",
+   "input_sha256": "84760af7a55795548ebfc0a65f47f79ea3bc04d8f4d91227ec22d81e6e502931",
+   "generated_at": "2026-12-21T17:53:10.866Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 9,
+    "removed_paragraphs": 5
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 50113,
+    "output_tokens": 1412,
+    "cost_usd_equivalent": 0.2082851,
+    "duration_ms": 8488
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Insurers hold exceptionally high capital: combined U.S. statutory surplus about $333 billion, rated AA+ by S&P and A++ by A.M. Best.",
+       "cites": [
+        {
+         "id": "B14",
+         "quote": "The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025."
+        }
+       ]
+      },
+      {
+       "text": "GEICO is the third-largest U.S. private passenger auto insurer, with about 11.6% market share, using cost-efficient direct response marketing.",
+       "cites": [
+        {
+         "id": "B23",
+         "quote": "GEICO’s market share being the third largest at approximately 11.6%"
+        }
+       ]
+      },
+      {
+       "text": "Float grew from about $138 billion at end of 2020 to about $176 billion at end of 2025, funding investments.",
+       "cites": [
+        {
+         "id": "B48",
+         "quote": "float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Major investment and capital allocation decisions now rest with new CEO Greg Abel, succeeding Warren Buffett effective January 1, 2026; loss of key people could materially hurt operations.",
+       "cites": [
+        {
+         "id": "R10",
+         "quote": "Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026"
+        }
+       ]
+      },
+      {
+       "text": "Equity portfolio is concentrated in few issuers; a large decline would cut shareholders' equity, earnings and insurers' statutory surplus.",
+       "cites": [
+        {
+         "id": "R14",
+         "quote": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers."
+        }
+       ]
+      },
+      {
+       "text": "Willingness to take outsized single-event insurance risk, with catastrophe aggregation capped near $15 billion, and $151.8 billion of unpaid P&C losses with imprecise estimates.",
+       "cites": [
+        {
+         "id": "R27",
+         "quote": "more risk from a single event than any other insurer has knowingly assumed"
+        },
+        {
+         "id": "R29",
+         "quote": "($151.8 billion at December 31, 2025)"
+        }
+       ]
+      },
+      {
+       "text": "Regulated energy subsidiaries face wildfire losses and litigation, and costs not recovered through approved rates could hurt results materially.",
+       "cites": [
+        {
+         "id": "R35",
+         "quote": "our regulated energy subsidiaries are exposed to losses arising from wildfires and related litigation and judicial outcomes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "Completed OxyChem acquisition from Occidental on January 2, 2026; Occidental retained legacy environmental liabilities. Top-three North American PVC and chlor-alkali producer.",
+       "cites": [
+        {
+         "id": "B128",
+         "quote": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026"
+        },
+        {
+         "id": "B129",
+         "quote": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC)"
+        }
+       ]
+      },
+      {
+       "text": "Acquired Bell Laboratories, a rodenticide and rodent control products maker, on July 31, 2025.",
+       "cites": [
+        {
+         "id": "B127",
+         "quote": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025."
+        }
+       ]
+      },
+      {
+       "text": "New regulatory item: EPA finalized rescission of the 2009 Endangerment Finding on February 11, 2026, expected to be challenged in court over several years.",
+       "cites": [
+        {
+         "id": "B78",
+         "quote": "The EPA finalized the Endangerment Finding Rescission on February 11, 2026."
+        }
+       ]
+      },
+      {
+       "text": "New BNSF risk: disruptions at connecting ports, passenger trains or other railroads, and rail mergers, could cause network-wide operational disruption.",
+       "cites": [
+        {
+         "id": "R34",
+         "quote": "Significant consolidation or integration involving participants within the freight transportation industry"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B14",
+     "section": "1",
+     "text": "Berkshire’s insurance companies maintain capital strength at exceptionally high levels, which differentiates them from their competitors. The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025. Berkshire’s major insurance subsidiaries are rated AA+ by Standard & Poor’s and A++ (superior) by A.M. Best with respect to their financial condition and claims paying ability."
+    },
+    {
+     "id": "B23",
+     "section": "1",
+     "text": "GEICO competes for private passenger automobile insurance customers in the preferred, standard and non-standard risk markets with other companies that sell directly to the customer and with companies that use agency sales forces, including State Farm, Progressive, Allstate and USAA. According to the A.M. Best data for 2024 published in 2025, the five largest private passenger automobile insurers had a combined market share of approximately 63.6% based on written premiums, with GEICO’s market share being the third largest at approximately 11.6%."
+    },
+    {
+     "id": "B48",
+     "section": "1",
+     "text": "Invested assets derive from shareholder capital as well as funds provided from policyholders through insurance and reinsurance businesses (“float”). Float represents the approximate net policyholder funds generated through underwriting activities that are held for investment. The major components of float are unpaid losses and loss adjustment expenses, life, annuity and health benefit insurance liabilities (excluding the effects of discount rate changes that are recorded in accumulated other comprehensive income), unearned insurance premiums and other insurance policyholder liabilities less premium and reinsurance receivables, deferred policy acquisition costs and deferred charges on assumed retroactive reinsurance contracts. On a consolidated basis, float has increased from approximately $138 billion at the end of 2020 to approximately $176 billion at the end of 2025. The cost of float can be measured as the net pre-tax underwriting earnings (or loss) as a percentage of the average float balance."
+    },
+    {
+     "id": "B78",
+     "section": "1",
+     "new": true,
+     "text": "In July 2025, the EPA proposed a rule that would repeal the EPA’s 2009 Endangerment Finding, a determination that greenhouse gas emissions qualify as air pollution that endangers human health or the environment. The EPA finalized the Endangerment Finding Rescission on February 11, 2026. The EPA said that Section 202(a) of the Clean Air Act does not allow the agency to enact emissions regulations for vehicles in a way that addresses climate change, so there is no legal basis to issue the endangerment finding and any resulting regulations. The EPA further argues that the Clean Air Act was never intended to allow for regulation of greenhouse gases because climate change is a global phenomenon. The final rule is expected to be challenged in the U.S. Court of Appeals for the District of Columbia Circuit and ultimately appealed to the U.S. Supreme Court for final adjudication. The legal process could take several years. The EPA has indicated it intends to address greenhouse gas rules for individual industry sectors in separate and subsequent actions."
+    },
+    {
+     "id": "B127",
+     "section": "1",
+     "new": true,
+     "text": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025. Bell Laboratories produces high quality rodenticides and other rodent control products for commercial, agricultural and retail markets and is headquartered in Windsor, Wisconsin."
+    },
+    {
+     "id": "B128",
+     "section": "1",
+     "new": true,
+     "text": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026, pursuant to a definitive agreement as of October 1, 2025. Pursuant to the agreement, Occidental retained OxyChem’s legacy environmental liabilities. See Note 2 to the accompanying Consolidated Financial Statements. OxyChem is a leading producer of basic chemicals that support critical applications in water treatment, pharmaceuticals, healthcare, manufacturing, automotive, personal hygiene and construction and other industries. OxyChem is headquartered in Dallas, Texas and operates 21 manufacturing plants in the U.S. in ten states and two international sites in Canada and Chile. OxyChem has approximately 4,000 employees and contractors."
+    },
+    {
+     "id": "B129",
+     "section": "1",
+     "new": true,
+     "text": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC), chlor-alkali products and chlorinated organic chemicals. OxyChem concentrates on the chlorovinyl chain, beginning with the co-production of caustic soda and chlorine, which are marketed to external customers. In addition, chlorine, together with ethylene, is converted through a series of intermediate products into PVC. OxyChem is subject to federal, state, local and foreign government regulations, including environmental and worker safety regulations, and invests significant resources to ensure the safety of employees and the communities in which it operates and to maintain full compliance with environmental and governmental regulations."
+    },
+    {
+     "id": "R10",
+     "section": "1A",
+     "text": "In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel."
+    },
+    {
+     "id": "R14",
+     "section": "1A",
+     "text": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings."
+    },
+    {
+     "id": "R27",
+     "section": "1A",
+     "text": "When properly paid for the risk assumed, we have been and will continue to be willing to assume more risk from a single event than any other insurer has knowingly assumed. Accordingly, we could incur a significant loss from a single catastrophe event resulting from a natural disaster or man-made catastrophes such as terrorism or cyber-attacks. We employ various disciplined underwriting practices intended to mitigate potential losses, attempt to consider all possible correlations and avoid writing groups of policies from which pre-tax losses from a single catastrophe event might aggregate in excess of $15 billion. However, despite our efforts, it is possible that losses could manifest in ways that we do not anticipate and that our risk mitigation strategies are not designed to address. Various provisions of our policies, negotiated to limit our risk, such as limitations or exclusions from coverage, may not be enforceable in the manner we intend, as it is possible that a court or regulatory authority could nullify or void an exclusion or limitation, or legislation could be enacted modifying or barring the use of these exclusions and limitations. Our tolerance for significant insurance losses may result in lower reported earnings in a future period."
+    },
+    {
+     "id": "R29",
+     "section": "1A",
+     "text": "As industry practices and legal, social and environmental conditions evolve, unexpected and unintended issues related to claims and coverage may emerge, including new or expanded theories of liability, increased frequency of litigation driven, in part, by the increasing trend of third-party litigation funding, and other social inflation trends such as juries awarding increasingly larger verdicts. These or other changes could impose new financial obligations on us by extending coverage beyond our underwriting intent and result in increased litigation costs and adverse judicial awards. In some instances, these changes may not become apparent until sometime after we have issued insurance or reinsurance contracts that are affected by the changes. As a result, the full extent of liability under our insurance or reinsurance contracts may not be known for many years after a contract is issued. Our estimated unpaid losses arising under contracts covering property and casualty insurance risks are large ($151.8 billion at December 31, 2025), and a small percentage increase to those liabilities can result in a material reduction in reported earnings."
+    },
+    {
+     "id": "R34",
+     "section": "1A",
+     "new": true,
+     "text": "The U.S. freight transportation infrastructure is integrated. BNSF’s operations may be negatively affected by service disruptions of other entities, such as ports, passenger trains, and other railroads, which interchange with BNSF Railway. A prolonged service disruption at any of these entities could have adverse consequences on BNSF. Significant consolidation or integration involving participants within the freight transportation industry, including mergers among major rail carriers, may lead to operational disruptions across the rail network and broader supply chain, which could negatively impact BNSF’s operating results, financial condition and liquidity."
+    },
+    {
+     "id": "R35",
+     "section": "1A",
+     "text": "Our utilities and energy businesses operated under BHE are highly regulated by numerous federal, state, local and foreign governmental authorities in the jurisdictions in which they operate. These laws and regulations are complex, dynamic and subject to new interpretations or change. Regulations affect almost every aspect of our utilities and energy businesses. Regulations broadly apply and may limit management’s ability to independently make and implement decisions regarding numerous matters including: acquiring businesses; constructing, acquiring, disposing or retiring of operating assets; operating and maintaining generating facilities and transmission and distribution system assets; complying with pipeline safety and integrity and environmental requirements; setting rates charged to customers; establishing capital structures and issuing debt; managing and reporting transactions between our domestic utilities and our other subsidiaries and affiliates; and paying dividends or similar distributions. Failure to comply with or reinterpretations of existing regulations and new legislation or regulations, such as those relating to air quality, climate change, emissions performance standards, water quality, coal ash disposal and other environmental matters, or changes in the nature of the regulatory process may have a significant adverse impact on our financial results. Furthermore, our regulated energy subsidiaries are exposed to losses arising from wildfires and related litigation and judicial outcomes. The energy rates charged by our regulated energy subsidiaries to customers are based on the costs of the business and require regulatory approval. To the extent costs are not recoverable through approved rates, the operating results and financial condition of these businesses can be negatively impacted, perhaps materially."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001193125-26-083899",
+    "filed": "2026-03-02",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+    "artifact_sha256": "50b39ee7c4a0334c7472a82cb29f4730d2b9600036848961a5bca4833ae4723f",
+    "retrieved_at": "2026-12-21T17:53:10.351Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000950170-25-025210",
+    "filed": "2025-02-24",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm",
+    "artifact_sha256": "65cdd2c80f85630079baa39c1703ee8d7ca6d1adb7e6d1e8ace5449921088a48",
+    "retrieved_at": "2026-12-21T17:53:10.643Z"
+   },
+   "wall_ms": 9047
+  },
+  "claude-haiku-5-5": {
+   "method": "AI-2",
+   "accession": "0001193125-26-083899",
+   "prior_accession": "0000950170-25-025210",
+   "input_sha256": "84760af7a55795548ebfc0a65f47f79ea3bc04d8f4d91227ec22d81e6e502931",
+   "generated_at": "2026-12-21T17:53:19.913Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 9,
+    "removed_paragraphs": 5
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 50134,
+    "output_tokens": 4246,
+    "cost_usd_equivalent": 0.011843510000000002,
+    "duration_ms": 16012
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Insurance capital strength is exceptionally high; U.S. insurers' combined statutory surplus was about $333 billion at 12/31/2025.",
+       "cites": [
+        {
+         "id": "B14",
+         "quote": "The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion"
+        }
+       ]
+      },
+      {
+       "text": "GEICO is the third-largest U.S. private passenger auto insurer, with about 11.6% written-premium share (2024 data).",
+       "cites": [
+        {
+         "id": "B23",
+         "quote": "GEICO’s market share being the third largest at approximately 11.6%"
+        }
+       ]
+      },
+      {
+       "text": "Forest River holds about 36% of the U.S. RV market, in an industry concentrated in a few companies.",
+       "cites": [
+        {
+         "id": "B160",
+         "quote": "Forest River held a market share of approximately 36% at that time."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "Equity holdings are concentrated in few issuers; a significant decline in larger positions could materially cut equity and earnings.",
+       "cites": [
+        {
+         "id": "R14",
+         "quote": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers."
+        }
+       ]
+      },
+      {
+       "text": "Willing to assume more single-event risk than any insurer; policies aim to avoid single-catastrophe pre-tax losses above $15 billion.",
+       "cites": [
+        {
+         "id": "R27",
+         "quote": "avoid writing groups of policies from which pre-tax losses from a single catastrophe event might aggregate in excess of $15 billion"
+        }
+       ]
+      },
+      {
+       "text": "Unpaid P&C losses of $151.8 billion; a small percentage increase could materially reduce reported earnings.",
+       "cites": [
+        {
+         "id": "R29",
+         "quote": "a small percentage increase to those liabilities can result in a material reduction in reported earnings"
+        }
+       ]
+      },
+      {
+       "text": "Dependent on a few key people for capital allocation; Gregory Abel succeeded Buffett as CEO effective January 1, 2026.",
+       "cites": [
+        {
+         "id": "R9",
+         "quote": "We are dependent on a few key people for our major investment and capital allocation decisions."
+        },
+        {
+         "id": "R10",
+         "quote": "to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "Acquired Bell Laboratories, a rodenticide maker headquartered in Windsor, Wisconsin, on July 31, 2025.",
+       "cites": [
+        {
+         "id": "B127",
+         "quote": "Berkshire acquired Bell Laboratories, LLC"
+        }
+       ]
+      },
+      {
+       "text": "Completed purchase of Occidental's OxyChem chemicals business on January 2, 2026; OxyChem is a top three North American PVC maker.",
+       "cites": [
+        {
+         "id": "B128",
+         "quote": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business"
+        },
+        {
+         "id": "B129",
+         "quote": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC)"
+        }
+       ]
+      },
+      {
+       "text": "EPA finalized rescission of the 2009 Endangerment Finding on February 11, 2026; legal challenges expected to take years.",
+       "cites": [
+        {
+         "id": "B78",
+         "quote": "The EPA finalized the Endangerment Finding Rescission on February 11, 2026."
+        }
+       ]
+      },
+      {
+       "text": "Prior-year disclosure of stakes in Kraft Heinz (about 27%) and Occidental (about 28%) is no longer included.",
+       "cites": [
+        {
+         "id": "X5",
+         "quote": "Berkshire or a subsidiary owned approximately 27% of the outstanding common stock of The Kraft Heinz Company"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B14",
+     "section": "1",
+     "text": "Berkshire’s insurance companies maintain capital strength at exceptionally high levels, which differentiates them from their competitors. The combined statutory surplus of Berkshire’s U.S.-based insurers was approximately $333 billion at December 31, 2025. Berkshire’s major insurance subsidiaries are rated AA+ by Standard & Poor’s and A++ (superior) by A.M. Best with respect to their financial condition and claims paying ability."
+    },
+    {
+     "id": "B23",
+     "section": "1",
+     "text": "GEICO competes for private passenger automobile insurance customers in the preferred, standard and non-standard risk markets with other companies that sell directly to the customer and with companies that use agency sales forces, including State Farm, Progressive, Allstate and USAA. According to the A.M. Best data for 2024 published in 2025, the five largest private passenger automobile insurers had a combined market share of approximately 63.6% based on written premiums, with GEICO’s market share being the third largest at approximately 11.6%."
+    },
+    {
+     "id": "B78",
+     "section": "1",
+     "new": true,
+     "text": "In July 2025, the EPA proposed a rule that would repeal the EPA’s 2009 Endangerment Finding, a determination that greenhouse gas emissions qualify as air pollution that endangers human health or the environment. The EPA finalized the Endangerment Finding Rescission on February 11, 2026. The EPA said that Section 202(a) of the Clean Air Act does not allow the agency to enact emissions regulations for vehicles in a way that addresses climate change, so there is no legal basis to issue the endangerment finding and any resulting regulations. The EPA further argues that the Clean Air Act was never intended to allow for regulation of greenhouse gases because climate change is a global phenomenon. The final rule is expected to be challenged in the U.S. Court of Appeals for the District of Columbia Circuit and ultimately appealed to the U.S. Supreme Court for final adjudication. The legal process could take several years. The EPA has indicated it intends to address greenhouse gas rules for individual industry sectors in separate and subsequent actions."
+    },
+    {
+     "id": "B127",
+     "section": "1",
+     "new": true,
+     "text": "Berkshire acquired Bell Laboratories, LLC (“Bell Laboratories”) on July 31, 2025. Bell Laboratories produces high quality rodenticides and other rodent control products for commercial, agricultural and retail markets and is headquartered in Windsor, Wisconsin."
+    },
+    {
+     "id": "B128",
+     "section": "1",
+     "new": true,
+     "text": "Berkshire completed the acquisition of Occidental Petroleum Corporation’s chemicals business (“OxyChem”) on January 2, 2026, pursuant to a definitive agreement as of October 1, 2025. Pursuant to the agreement, Occidental retained OxyChem’s legacy environmental liabilities. See Note 2 to the accompanying Consolidated Financial Statements. OxyChem is a leading producer of basic chemicals that support critical applications in water treatment, pharmaceuticals, healthcare, manufacturing, automotive, personal hygiene and construction and other industries. OxyChem is headquartered in Dallas, Texas and operates 21 manufacturing plants in the U.S. in ten states and two international sites in Canada and Chile. OxyChem has approximately 4,000 employees and contractors."
+    },
+    {
+     "id": "B129",
+     "section": "1",
+     "new": true,
+     "text": "OxyChem is a top three North American manufacturer of polyvinyl chloride (PVC), chlor-alkali products and chlorinated organic chemicals. OxyChem concentrates on the chlorovinyl chain, beginning with the co-production of caustic soda and chlorine, which are marketed to external customers. In addition, chlorine, together with ethylene, is converted through a series of intermediate products into PVC. OxyChem is subject to federal, state, local and foreign government regulations, including environmental and worker safety regulations, and invests significant resources to ensure the safety of employees and the communities in which it operates and to maintain full compliance with environmental and governmental regulations."
+    },
+    {
+     "id": "B160",
+     "section": "1",
+     "text": "The RV industry is highly competitive. Competition is based primarily on price, design, quality and service. The industry has consolidated over the past several years and is concentrated in a few companies, the largest of which had a market share of approximately 39% based on industry data as of December 2025. Forest River held a market share of approximately 36% at that time. Forest River is subject to regulations of the National Traffic and Motor Vehicle Safety Act, the safety standards for recreational vehicles established by the U.S. Department of Transportation and similar laws and regulations issued by the Canadian government. Forest River is a member of the Recreational Vehicle Industry Association, a voluntary association of RV manufacturers which promotes safety standards for RVs. Forest River believes its products comply in all material respects with the standards that govern their products."
+    },
+    {
+     "id": "R9",
+     "section": "1A",
+     "text": "We are dependent on a few key people for our major investment and capital allocation decisions."
+    },
+    {
+     "id": "R10",
+     "section": "1A",
+     "text": "In May 2025, Berkshire’s Board of Directors appointed Mr. Gregory E. Abel to succeed Mr. Warren E. Buffett as Chief Executive Officer effective January 1, 2026. Major capital allocation and investment decisions are the responsibility of Mr. Abel. Mr. Ajit Jain is Vice Chairman of Berkshire’s insurance operations. Mr. Adam Johnson is President of Berkshire’s Consumer Products, Service and Retailing operations. Mr. Jain and Mr. Johnson each report directly to Mr. Abel."
+    },
+    {
+     "id": "R14",
+     "section": "1A",
+     "text": "We concentrate a high percentage of the equity security investments of our insurance subsidiaries in relatively small number of issuers. A significant decline in the fair values of our larger investments in equity securities may produce a material decline in our consolidated shareholders’ equity and our consolidated earnings."
+    },
+    {
+     "id": "R27",
+     "section": "1A",
+     "text": "When properly paid for the risk assumed, we have been and will continue to be willing to assume more risk from a single event than any other insurer has knowingly assumed. Accordingly, we could incur a significant loss from a single catastrophe event resulting from a natural disaster or man-made catastrophes such as terrorism or cyber-attacks. We employ various disciplined underwriting practices intended to mitigate potential losses, attempt to consider all possible correlations and avoid writing groups of policies from which pre-tax losses from a single catastrophe event might aggregate in excess of $15 billion. However, despite our efforts, it is possible that losses could manifest in ways that we do not anticipate and that our risk mitigation strategies are not designed to address. Various provisions of our policies, negotiated to limit our risk, such as limitations or exclusions from coverage, may not be enforceable in the manner we intend, as it is possible that a court or regulatory authority could nullify or void an exclusion or limitation, or legislation could be enacted modifying or barring the use of these exclusions and limitations. Our tolerance for significant insurance losses may result in lower reported earnings in a future period."
+    },
+    {
+     "id": "R29",
+     "section": "1A",
+     "text": "As industry practices and legal, social and environmental conditions evolve, unexpected and unintended issues related to claims and coverage may emerge, including new or expanded theories of liability, increased frequency of litigation driven, in part, by the increasing trend of third-party litigation funding, and other social inflation trends such as juries awarding increasingly larger verdicts. These or other changes could impose new financial obligations on us by extending coverage beyond our underwriting intent and result in increased litigation costs and adverse judicial awards. In some instances, these changes may not become apparent until sometime after we have issued insurance or reinsurance contracts that are affected by the changes. As a result, the full extent of liability under our insurance or reinsurance contracts may not be known for many years after a contract is issued. Our estimated unpaid losses arising under contracts covering property and casualty insurance risks are large ($151.8 billion at December 31, 2025), and a small percentage increase to those liabilities can result in a material reduction in reported earnings."
+    },
+    {
+     "id": "X5",
+     "section": "1",
+     "removed": true,
+     "text": "As of December 31, 2024, Berkshire or a subsidiary owned approximately 27% of the outstanding common stock of The Kraft Heinz Company (“Kraft Heinz”) and 28% of the outstanding Occidental Petroleum Corporation (“Occidental”) common stock. Kraft Heinz manufactures and markets food and beverage products, including condiments and sauces, cheese and dairy, meals, meats, refreshment beverages, coffee and other grocery products. Occidental is an international energy company, including oil and natural gas exploration, development and production, and chemicals manufacturing businesses. Occidental’s midstream businesses purchase, market, gather, process, transport and store various oil, natural gas, carbon dioxide and other products. Information concerning these investments is included in Note 5 to Berkshire’s Consolidated Financial Statements."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001193125-26-083899",
+    "filed": "2026-03-02",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+    "artifact_sha256": "50b39ee7c4a0334c7472a82cb29f4730d2b9600036848961a5bca4833ae4723f",
+    "retrieved_at": "2026-12-21T17:53:10.351Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0000950170-25-025210",
+    "filed": "2025-02-24",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm",
+    "artifact_sha256": "65cdd2c80f85630079baa39c1703ee8d7ca6d1adb7e6d1e8ace5449921088a48",
+    "retrieved_at": "2026-12-21T17:53:10.643Z"
+   },
+   "wall_ms": 16571
+  }
+ },
+ "MP": {
+  "claude-sonnet-5-5": {
+   "method": "AI-2",
+   "accession": "0001801368-26-000008",
+   "prior_accession": "0001801368-25-000009",
+   "input_sha256": "eceb7986010c878cf4528ad0b27ef3375c1886bbc13a93659e256cfefbff52b5",
+   "generated_at": "2026-12-21T17:53:37.404Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 61,
+    "removed_paragraphs": 64
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 55828,
+    "output_tokens": 1603,
+    "cost_usd_equivalent": 0.2330551,
+    "duration_ms": 10542
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Mountain Pass is the only scaled, vertically integrated rare earth mining and processing site in North America; company cites location, scale and integration as advantage over non-U.S. producers.",
+       "cites": [
+        {
+         "id": "B35",
+         "quote": "The Company believes its location, scale, and integration provide a competitive advantage relative to non-U.S. rare earth producers."
+        }
+       ]
+      },
+      {
+       "text": "DoW price floor of $110/kg on NdPr, with DoW guaranteeing at least $140 million EBITDA at the 10X Facility and holding purchase rights on its magnets.",
+       "cites": [
+        {
+         "id": "R26",
+         "quote": "provides a price floor of $110 per kilogram (“kg”) for NdPr products"
+        },
+        {
+         "id": "B5",
+         "quote": "the DoW has guaranteed that the 10X Facility will generate at least $140 million of EBITDA"
+        }
+       ]
+      },
+      {
+       "text": "Dry tailings process recycles water, meeting about 95% of beneficiation water needs and eliminating wet tailings ponds; roasting step removes cerium early to cut costs.",
+       "cites": [
+        {
+         "id": "B59",
+         "quote": "satisfying approximately 95% of those processes’ water needs at Mountain Pass"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "DoW funding and support could be modified, challenged or impaired given unconventional use of DPA Title III; company may rely heavily on DoW as largest magnet customer.",
+       "cites": [
+        {
+         "id": "R31",
+         "quote": "the funding of and support for the transactions contemplated by the DoW Transaction Agreements will not be modified, challenged or impaired in the future"
+        },
+        {
+         "id": "R33",
+         "quote": "the DoW may become our largest customer of magnets"
+        }
+       ]
+      },
+      {
+       "text": "DoW covenants require building the 10X Facility, samarium and chlor-alkali projects; restrict asset sales and foreign equity issuance above 14.9%; default could trigger termination or loan acceleration.",
+       "cites": [
+        {
+         "id": "R38",
+         "quote": "knowingly issuing more than 14.9% of the common stock to person(s) from foreign jurisdictions"
+        },
+        {
+         "id": "R39",
+         "quote": "acceleration of maturity of the Samarium Project Loan"
+        }
+       ]
+      },
+      {
+       "text": "Mountain Pass is the only mining and processing site; midstream is still scaling with limited experience, and failure to hit production rates or customer specifications would hurt revenue and costs.",
+       "cites": [
+        {
+         "id": "R55",
+         "quote": "Our only rare earth mining and processing facility at this time is Mountain Pass."
+        },
+        {
+         "id": "R90",
+         "quote": "We have limited experience running and are still scaling our midstream operations."
+        }
+       ]
+      },
+      {
+       "text": "Credit Agreement requires at least $500.0 million of unrestricted cash until the covenant trigger, then leverage and interest coverage tests; breach could force immediate repayment.",
+       "cites": [
+        {
+         "id": "R162",
+         "quote": "the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "July 2025 DoW public-private partnership added: Independence expansion to 3,000 MTs, a 10X Facility, NdPr price floor and EBITDA guarantee.",
+       "cites": [
+        {
+         "id": "B4",
+         "quote": "establishing a transformational public-private partnership with the DoW"
+        },
+        {
+         "id": "B31",
+         "quote": "it will produce an estimated 7,000 MTs of magnets per year"
+        }
+       ]
+      },
+      {
+       "text": "Ceased all sales to China in July 2025, ending the Shenghe concentrate offtake dependence; prior Shenghe, VREX Holdco and China-policy risks are no longer listed.",
+       "cites": [
+        {
+         "id": "B61",
+         "quote": "the Company ceased all sales of its products to China"
+        }
+       ]
+      },
+      {
+       "text": "Magnetics started revenue from precursor sales to GM in Q1 2025, began NdFeB magnet manufacturing in December 2025, and signed a long-term Apple supply and recycling agreement.",
+       "cites": [
+        {
+         "id": "B30",
+         "quote": "commenced the manufacturing of its NdFeB permanent magnets"
+        },
+        {
+         "id": "B65",
+         "quote": "entered into a definitive, long-term supply agreement with Apple"
+        }
+       ]
+      },
+      {
+       "text": "New risk factors: dilution from DoW Series A Preferred and Warrant (15% of prior common), and Credit Agreement covenants requiring $500.0 million cash.",
+       "cites": [
+        {
+         "id": "R142",
+         "quote": "collectively represented 15% of the Company’s issued and outstanding common stock"
+        },
+        {
+         "id": "R162",
+         "quote": "The Credit Agreement is subject to financial covenants that are tested at the end of each fiscal quarter."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B4",
+     "section": "1",
+     "new": true,
+     "text": "On July 9, 2025, the Company entered into definitive agreements with the United States Department of War (the “DoW”), formerly known as the Department of Defense, (collectively, the “DoW Transaction Agreements”) establishing a transformational public-private partnership with the DoW to accelerate the build-out of an end-to-end U.S. rare earth magnet supply chain and reduce foreign dependency (the “DoW Transactions”). This partnership is further described in Note 3, “Public-Private Partnership with U.S. Department of War,” in the notes to the Consolidated Financial Statements, which includes certain defined terms related to the DoW Transaction Agreements."
+    },
+    {
+     "id": "B5",
+     "section": "1",
+     "new": true,
+     "text": "In connection with the DoW Transactions, the Company will expand its Independence Facility, construct a second domestic magnet manufacturing facility (the “10X Facility”) and extend its heavy rare earth elements (“HREE”) refining capability at Mountain Pass. Additionally, as outlined in the DoW Offtake Agreement, the DoW has guaranteed that the 10X Facility will generate at least $140 million of EBITDA (as defined in the DoW Offtake Agreement, and subject to annual escalation) and has the right to purchase all of the magnets produced at the 10X Facility (which may instead be commercially syndicated). Separately, the Company entered into an NdPr price floor protection agreement with the DoW (the “Price Protection Agreement” or “PPA”) for the Company’s NdPr products produced at Mountain Pass that are sold or produced and stockpiled starting in the fourth quarter of 2025."
+    },
+    {
+     "id": "B30",
+     "section": "1",
+     "new": true,
+     "text": "In 2024, the Company commissioned electrowinning capabilities at the Independence Facility to produce NdPr metal from NdPr oxide, and in 2025, the Company added strip casting capabilities to produce NdFeB alloy flake, a key precursor product that is utilized as the material feedstock for magnet manufacturing. At the end of 2025, the Company began commissioning the remaining commercial scale equipment for magnet manufacturing and commenced the manufacturing of its NdFeB permanent magnets."
+    },
+    {
+     "id": "B31",
+     "section": "1",
+     "new": true,
+     "text": "Additionally, as part of its commitment to the DoW, the Company agreed to construct the 10X Facility, which will be the Company’s second domestic rare earth magnet manufacturing facility. The 10X Facility is expected to begin commissioning in 2028, and once completed and scaled, it will produce an estimated 7,000 MTs of magnets per year. When combined with the Independence Facility’s 3,000 MTs per year of magnets, the Company’s overall U.S. rare earth magnet production capacity will expand to an estimated 10,000 MTs per year, thus significantly scaling domestic output to serve both defense and commercial customers."
+    },
+    {
+     "id": "B35",
+     "section": "1",
+     "new": true,
+     "text": "The U.S. government continues to emphasize the importance of supply chain security for critical minerals and related components, particularly those required for industrial capacity, national defense, and technological leadership. This focus is reflected in initiatives to encourage domestic production and processing of rare earth materials, including the Company’s public-private partnership with the DoW to accelerate the build-out of an end-to-end U.S. rare earth magnet supply chain. The Company believes its location, scale, and integration provide a competitive advantage relative to non-U.S. rare earth producers."
+    },
+    {
+     "id": "B59",
+     "section": "1",
+     "text": "The Company believes it is unique among scaled rare earth producers in its use of a dry tailings process that allows recycling of the water used in the milling and flotation circuit and eliminates the need for high-risk wet tailings ponds and traditional impoundment dams. The Company’s tailings and concentrate dewatering methods provide a closed-loop water resource for its beneficiation process satisfying approximately 95% of those processes’ water needs at Mountain Pass. The Company also has a variety of initiatives underway at Mountain Pass to limit freshwater withdrawal and maximize recycling. In addition, the Company remains focused on ensuring the most efficient use of energy to minimize hydrocarbon consumption and greenhouse gas (“GHG”) emissions."
+    },
+    {
+     "id": "B61",
+     "section": "1",
+     "new": true,
+     "text": "Historically, the Company sold the vast majority of its rare earth concentrate to a single, principal distributor in China under the terms of the Shenghe Offtake Agreement (as defined in Note 21, “Related-Party Transactions,” in the notes to the Consolidated Financial Statements). In July 2025, to align with the terms of the DoW Transaction Agreements and in further support of its domestic supply chain objectives, the Company ceased all sales of its products to China."
+    },
+    {
+     "id": "B65",
+     "section": "1",
+     "new": true,
+     "text": "In July 2025, the Company entered into a definitive, long-term supply agreement with Apple for the development, manufacture, and supply of magnets from the Independence Facility, as well as the development and installation of scaled recycling capabilities at Mountain Pass to produce the contained rare earths from post-industrial and post-consumer recycled rare earth feedstocks."
+    },
+    {
+     "id": "R26",
+     "section": "1A",
+     "new": true,
+     "text": "Because our revenue is, and will be for the foreseeable future, from the sale of rare earth products, changes in demand for, and the market price of (including taxes and other tariffs and fees imposed upon) REE and magnet materials could significantly affect our profitability. The Company’s arrangements with the DoW are intended to significantly mitigate the risks of commodity price fluctuations associated with NdPr on our results of operations. In particular, the Company entered into the Price Protection Agreement, which provides a price floor of $110 per kilogram (“kg”) for NdPr products stockpiled, sold to internal affiliates, or sold to third parties. If market prices fall below this threshold, the Company will receive a quarterly payment from the DoW to offset the shortfall. Conversely, once the 10X Facility reaches full production capacity, if the price of NdPr exceeds the threshold, the Company will remit a portion of the upside to the DoW, equal to 30% of the NdPr sales price in excess of $110 per kg. This arrangement allows the Company to sell NdPr at a more stable price, with limited exposure to price declines while retaining upside exposure. This moderates the Company’s exposure to the fluctuations in the NdPr commodity market which the Company has experienced in recent years."
+    },
+    {
+     "id": "R31",
+     "section": "1A",
+     "new": true,
+     "text": "There can be no assurances that the funding of and support for the transactions contemplated by the DoW Transaction Agreements will not be modified, challenged or impaired in the future, which would have a material adverse effect on our business, results of operations and financial position."
+    },
+    {
+     "id": "R33",
+     "section": "1A",
+     "new": true,
+     "text": "The DoW Transaction Agreements require the Company to make substantial investments in and commitments to specific aspects of our business, namely the expansion of our midstream separation capabilities and development of our 10X Facility. Furthermore, under the terms of the DoW Offtake Agreement, we anticipate that the DoW may become our largest customer of magnets and that the obligations of the DoW under the Price Protection Agreement and DoW Offtake Agreement may represent a significant source of our revenue. As such, we may be heavily reliant upon the continued availability of funding provided by the DoW (including its ability to secure sufficient funding from the legislative branch), as well as the DoW’s long-term pricing and offtake commitments in planning our operations and formulating our strategic plan. If, for any reason, contractually agreed to (but currently unavailable) funding is not timely appropriated by the legislative branch or otherwise becomes unavailable, reduced, restricted, or delayed, we may need to seek alternate financing arrangements, and there can be no assurance that we would be able to secure replacement financing on acceptable terms, at favorable pricing, in a timely manner or at all. If we are not successful in generating alternate financing from operations or in equity or debt capital raising transactions, we may need to reduce our costs, which measures could include selling or consolidating certain operations or assets, and delaying, canceling or scaling back our development projects. Further, historically, market prices for rare earth metals and their downstream products have been subject to a high degree of volatility. If the DoW were to fail to meet its obligations with respect to its pricing and offtake commitments, or to be delayed in doing so, our products may not be cost-optimized to compete in the market, and our profitability may be materially adversely impacted if we choose to offer our products at a reduced price. Additionally, because many of our products may be designed to satisfy DoW specifications and requirements, our products may not find customers in the commercial marketplace, and our profitability may be materially adversely impacted if we are unable to identify alternative sales channels. Failure by either or both of the Company and the DoW to perform its obligations under the Price Protection Agreement and the DoW Offtake Agreement would have a material adverse impact on our business, prospects, results of operations and financial position, and may result in increased volatility in and an adverse effect on the price of our common stock."
+    },
+    {
+     "id": "R38",
+     "section": "1A",
+     "new": true,
+     "text": "The DoW Transaction Agreements contain affirmative covenants requiring us to take certain actions and negative covenants restricting our ability to take certain actions. The affirmative covenants impose obligations on us with respect to, among other things, (i) constructing the 10X Facility, (ii) extending HREE refining capability at Mountain Pass to include the separation of samarium oxide, (iii) recommissioning the chlor-alkali facilities at Mountain Pass, and (iv) expanding capacity at the Independence Facility to a projected 3,000 MTs of magnets annually. The negative covenants in the DoW Transaction Agreements restrict us with respect to, among other things, (i) consummating certain fundamental events other than to person(s) from certain permitted jurisdictions, (ii) selling any equity or material assets of the Project Company (as such term is defined in the DoW Offtake Agreement), (iii) selling assets or products identified by the DoW as a priority to U.S. national security interests, (iv) knowingly issuing more than 14.9% of the common stock to person(s) from foreign jurisdictions other than certain permitted jurisdictions, (v) consummating certain fundamental events subject to the jurisdiction of the Committee on Foreign Investment in the United States (“CFIUS”) without obtaining CFIUS clearance prior to consummation or (vi) selling NdPr or magnets to any customer qualifying as a “Restricted Buyer” under the Price Protection Agreement or permitting any customer to resell NdPr or magnets to a Restricted Buyer (other than any NdPr or magnets that are included in another finished product sold by such customer)."
+    },
+    {
+     "id": "R39",
+     "section": "1A",
+     "new": true,
+     "text": "Compliance with the affirmative and negative covenants contained in the DoW Transaction Agreements could restrict our ability to take actions that management believes are important to our long-term strategy. If strategic transactions we wish to undertake are prohibited by the DoW Transaction Agreements, our ability to execute our long-term strategy could be materially adversely affected. A failure to comply with these covenants could give rise to an event of default under the applicable DoW Transaction Agreements. If any such event of default is not waived by the DoW, the DoW would have the right to exercise remedies, which may include, without limitation, termination of one or more of the DoW Transaction Agreements, acceleration of maturity of the Samarium Project Loan, and/or seeking damages. Any such remedies could materially adversely affect our business, results of operations and financial position, and could cause volatility in or otherwise adversely affect, the price of our common stock."
+    },
+    {
+     "id": "R55",
+     "section": "1A",
+     "text": "Our only rare earth mining and processing facility at this time is Mountain Pass. Our continued growth is based on reaching anticipated production rates for the separation of REE in accordance with our expected timeframe. The deterioration or destruction of any part of Mountain Pass, or a failure of any necessary equipment to operate as designed, may significantly hinder our ability to reach or maintain anticipated production rates within the expected timeframe or at all. If we are unsuccessful in reaching and maintaining expected production rates for REE at Mountain Pass, including by failing to reach anticipated throughput, recoveries, uptimes, yields, product quality, or any combination thereof, within expected timeframes or at all, we may not be able to reach our full revenue potential or achieve our anticipated cost structure."
+    },
+    {
+     "id": "R90",
+     "section": "1A",
+     "text": "In our midstream operations, we must be able to process REE to meet exacting and ever-stricter customer needs and specifications. We have limited experience running and are still scaling our midstream operations. In the event that certain equipment fails to consistently perform as designed or we are unable to maintain consistent product quality, we may struggle to meet individual customer specifications, which may have a material adverse effect on our financial condition or results of operations. In addition, customer needs and specifications may change with time. Any delay or failure in developing processes to meet changing customer needs and specifications may have a material adverse effect on our financial condition or results of operations."
+    },
+    {
+     "id": "R142",
+     "section": "1A",
+     "new": true,
+     "text": "The shares of common stock into which the shares of Series A Preferred Stock are initially convertible and for which the Warrant is initially exercisable collectively represented 15% of the Company’s issued and outstanding common stock prior to the DoW Transactions, without giving effect to the issuance of such shares. The Series A Preferred Stock and the Warrant are"
+    },
+    {
+     "id": "R162",
+     "section": "1A",
+     "new": true,
+     "text": "The Credit Agreement is subject to financial covenants that are tested at the end of each fiscal quarter. From the inception of the Credit Agreement until the earlier of the fiscal quarter in which Consolidated EBITDA (as calculated and defined in the Credit Agreement) of the Company equals or exceeds $400.0 million for the test period and the fiscal quarter ending June 30, 2027 (the “Covenant Trigger Event”), the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million. Following the Covenant Trigger Event, the Company is required to maintain a total leverage ratio of less than 4.00:1.00, or 4.50:1.00 for the fiscal quarter of and the three consecutive fiscal quarters following any material acquisition, and a cash interest coverage ratio greater than 3.0:1.0."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001801368-26-000008",
+    "filed": "2026-02-26",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+    "artifact_sha256": "cf54f4b08e42908cc6ff90af11ec62b3c49ef2823e3a92cfd58fdc4e02fb24e9",
+    "retrieved_at": "2026-12-21T17:53:36.892Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001801368-25-000009",
+    "filed": "2025-02-28",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mp-20241231.htm",
+    "artifact_sha256": "2bafdcd17769e6cd01e259826cc09866be5f1fcd634a2efa2167e3f62ad51fbb",
+    "retrieved_at": "2026-12-21T17:53:37.271Z"
+   },
+   "wall_ms": 11076
+  },
+  "claude-haiku-5-5": {
+   "method": "AI-2",
+   "accession": "0001801368-26-000008",
+   "prior_accession": "0001801368-25-000009",
+   "input_sha256": "eceb7986010c878cf4528ad0b27ef3375c1886bbc13a93659e256cfefbff52b5",
+   "generated_at": "2026-12-21T17:53:48.480Z",
+   "inputs": {
+    "item1": true,
+    "item1a": true,
+    "prior": true,
+    "new_paragraphs": 61,
+    "removed_paragraphs": 64
+   },
+   "available": true,
+   "label": "Written by AI (Claude) from the 10-K only. Every item links to the filing passage it quotes; the quotes are checked word for word, the rest is not checked by a person. No ratings or valuation.",
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 55849,
+    "output_tokens": 5040,
+    "cost_usd_equivalent": 0.013383510000000001,
+    "duration_ms": 19133
+   },
+   "fields": [
+    {
+     "key": "edge",
+     "title": "What sets it apart",
+     "items": [
+      {
+       "text": "Largest rare earth producer in the Western Hemisphere; Mountain Pass is the only rare earth mining and processing site of scale in North America.",
+       "cites": [
+        {
+         "id": "B1",
+         "quote": "the largest producer of rare earth materials in the Western Hemisphere"
+        },
+        {
+         "id": "B1",
+         "quote": "the only rare earth mining and processing site of scale in North America"
+        }
+       ]
+      },
+      {
+       "text": "DoW guarantees 10X Facility at least $140 million of EBITDA; NdPr price floor of $110 per kg under the Price Protection Agreement.",
+       "cites": [
+        {
+         "id": "B5",
+         "quote": "the DoW has guaranteed that the 10X Facility will generate at least $140 million of EBITDA"
+        },
+        {
+         "id": "R26",
+         "quote": "price floor of $110 per kilogram"
+        }
+       ]
+      },
+      {
+       "text": "Upstream scale lowers per-unit REO costs; company believes it has achieved world-class production cost levels for concentrate.",
+       "cites": [
+        {
+         "id": "B39",
+         "quote": "economies of scale to lower production costs per unit of REO produced in concentrate"
+        },
+        {
+         "id": "B22",
+         "quote": "the Company believes it has achieved world-class production cost levels for rare earth concentrate"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "risks",
+     "title": "Main risks",
+     "items": [
+      {
+       "text": "DoW funding and support for the DoW Transaction Agreements could be modified, challenged or impaired, materially affecting results and stock price.",
+       "cites": [
+        {
+         "id": "R31",
+         "quote": "There can be no assurances that the funding of and support for the transactions contemplated by the DoW Transaction Agreements will not be modified, challenged or impaired in the future"
+        }
+       ]
+      },
+      {
+       "text": "Failure to meet DoW covenants could trigger default and remedies including termination and acceleration of the Samarium Project Loan.",
+       "cites": [
+        {
+         "id": "R39",
+         "quote": "A failure to comply with these covenants could give rise to an event of default"
+        }
+       ]
+      },
+      {
+       "text": "Heavy reliance on DoW funding and offtake; DoW may become largest magnet customer, and non-performance would materially hurt profitability.",
+       "cites": [
+        {
+         "id": "R33",
+         "quote": "we may be heavily reliant upon the continued availability of funding provided by the DoW"
+        }
+       ]
+      },
+      {
+       "text": "Revenue potential depends on reaching midstream production rates at Mountain Pass; shortfalls in throughput or recovery would hurt results.",
+       "cites": [
+        {
+         "id": "R55",
+         "quote": "If we are unsuccessful in reaching and maintaining expected production rates for REE at Mountain Pass"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "changes",
+     "title": "What changed since last year's 10-K",
+     "items": [
+      {
+       "text": "Ceased all product sales to China in July 2025 to align with DoW Transaction Agreements, after historically selling most concentrate to one Chinese distributor.",
+       "cites": [
+        {
+         "id": "B61",
+         "quote": "the Company ceased all sales of its products to China"
+        }
+       ]
+      },
+      {
+       "text": "DoW transactions: NdPr price floor of $110/kg; 10X Facility to produce an estimated 7,000 MTs of magnets per year.",
+       "cites": [
+        {
+         "id": "R26",
+         "quote": "the Company entered into the Price Protection Agreement, which provides a price floor of $110 per kilogram"
+        },
+        {
+         "id": "B31",
+         "quote": "it will produce an estimated 7,000 MTs of magnets per year"
+        }
+       ]
+      },
+      {
+       "text": "Commenced NdFeB permanent magnet manufacturing at Independence at end of 2025; signed long-term Apple magnet supply agreement in July 2025.",
+       "cites": [
+        {
+         "id": "B30",
+         "quote": "commenced the manufacturing of its NdFeB permanent magnets"
+        },
+        {
+         "id": "B65",
+         "quote": "entered into a definitive, long-term supply agreement with Apple"
+        }
+       ]
+      },
+      {
+       "text": "New Credit Agreement requires at least $500.0 million unrestricted cash until a covenant trigger event, then leverage and interest coverage tests.",
+       "cites": [
+        {
+         "id": "R162",
+         "quote": "the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "removed": [],
+   "passages": [
+    {
+     "id": "B1",
+     "section": "1",
+     "text": "MP Materials Corp., including its subsidiaries (the “Company,” “MP Materials,” “we,” “our,” and “us”), is the largest producer of rare earth materials in the Western Hemisphere. Headquartered in Las Vegas, Nevada, the Company owns and operates the Mountain Pass Rare Earth Mine and Processing Facility (“Mountain Pass”) located near Mountain Pass, San Bernardino County, California, the only rare earth mining and processing site of scale in North America. Additionally, the Company owns and operates a rare earth metal, alloy and magnet manufacturing facility in Fort Worth, Texas (“Independence” or the “Independence Facility”), where the Company produces and sells magnetic precursor products and commenced the manufacturing of neodymium-iron-boron (“NdFeB”) permanent magnets in December 2025. The Company’s operations are organized into two reportable segments: Materials and Magnetics."
+    },
+    {
+     "id": "B5",
+     "section": "1",
+     "new": true,
+     "text": "In connection with the DoW Transactions, the Company will expand its Independence Facility, construct a second domestic magnet manufacturing facility (the “10X Facility”) and extend its heavy rare earth elements (“HREE”) refining capability at Mountain Pass. Additionally, as outlined in the DoW Offtake Agreement, the DoW has guaranteed that the 10X Facility will generate at least $140 million of EBITDA (as defined in the DoW Offtake Agreement, and subject to annual escalation) and has the right to purchase all of the magnets produced at the 10X Facility (which may instead be commercially syndicated). Separately, the Company entered into an NdPr price floor protection agreement with the DoW (the “Price Protection Agreement” or “PPA”) for the Company’s NdPr products produced at Mountain Pass that are sold or produced and stockpiled starting in the fourth quarter of 2025."
+    },
+    {
+     "id": "B22",
+     "section": "1",
+     "text": "Following the acquisition of Mountain Pass in July 2017, the Company implemented an upstream operations optimization plan that established stable and scaled production of rare earth concentrate by leveraging the site’s existing processing facilities. As a result, the Company believes it has achieved world-class production cost levels for rare earth concentrate. The upstream operations include the mining of primarily bastnaesite ore followed by comminution, which involves crushing and grinding the ore into a milled slurry. The slurry is then processed by froth flotation, whereby the bastnaesite is carried to the surface while the gangue, or non-desired, elements are suppressed and disposed as tailings."
+    },
+    {
+     "id": "B30",
+     "section": "1",
+     "new": true,
+     "text": "In 2024, the Company commissioned electrowinning capabilities at the Independence Facility to produce NdPr metal from NdPr oxide, and in 2025, the Company added strip casting capabilities to produce NdFeB alloy flake, a key precursor product that is utilized as the material feedstock for magnet manufacturing. At the end of 2025, the Company began commissioning the remaining commercial scale equipment for magnet manufacturing and commenced the manufacturing of its NdFeB permanent magnets."
+    },
+    {
+     "id": "B31",
+     "section": "1",
+     "new": true,
+     "text": "Additionally, as part of its commitment to the DoW, the Company agreed to construct the 10X Facility, which will be the Company’s second domestic rare earth magnet manufacturing facility. The 10X Facility is expected to begin commissioning in 2028, and once completed and scaled, it will produce an estimated 7,000 MTs of magnets per year. When combined with the Independence Facility’s 3,000 MTs per year of magnets, the Company’s overall U.S. rare earth magnet production capacity will expand to an estimated 10,000 MTs per year, thus significantly scaling domestic output to serve both defense and commercial customers."
+    },
+    {
+     "id": "B39",
+     "section": "1",
+     "new": true,
+     "text": "The success of the Company’s business reflects its ability to manage its costs. The Company’s production achievements in its upstream operations have provided economies of scale to lower production costs per unit of REO produced in concentrate."
+    },
+    {
+     "id": "B61",
+     "section": "1",
+     "new": true,
+     "text": "Historically, the Company sold the vast majority of its rare earth concentrate to a single, principal distributor in China under the terms of the Shenghe Offtake Agreement (as defined in Note 21, “Related-Party Transactions,” in the notes to the Consolidated Financial Statements). In July 2025, to align with the terms of the DoW Transaction Agreements and in further support of its domestic supply chain objectives, the Company ceased all sales of its products to China."
+    },
+    {
+     "id": "B65",
+     "section": "1",
+     "new": true,
+     "text": "In July 2025, the Company entered into a definitive, long-term supply agreement with Apple for the development, manufacture, and supply of magnets from the Independence Facility, as well as the development and installation of scaled recycling capabilities at Mountain Pass to produce the contained rare earths from post-industrial and post-consumer recycled rare earth feedstocks."
+    },
+    {
+     "id": "R26",
+     "section": "1A",
+     "new": true,
+     "text": "Because our revenue is, and will be for the foreseeable future, from the sale of rare earth products, changes in demand for, and the market price of (including taxes and other tariffs and fees imposed upon) REE and magnet materials could significantly affect our profitability. The Company’s arrangements with the DoW are intended to significantly mitigate the risks of commodity price fluctuations associated with NdPr on our results of operations. In particular, the Company entered into the Price Protection Agreement, which provides a price floor of $110 per kilogram (“kg”) for NdPr products stockpiled, sold to internal affiliates, or sold to third parties. If market prices fall below this threshold, the Company will receive a quarterly payment from the DoW to offset the shortfall. Conversely, once the 10X Facility reaches full production capacity, if the price of NdPr exceeds the threshold, the Company will remit a portion of the upside to the DoW, equal to 30% of the NdPr sales price in excess of $110 per kg. This arrangement allows the Company to sell NdPr at a more stable price, with limited exposure to price declines while retaining upside exposure. This moderates the Company’s exposure to the fluctuations in the NdPr commodity market which the Company has experienced in recent years."
+    },
+    {
+     "id": "R31",
+     "section": "1A",
+     "new": true,
+     "text": "There can be no assurances that the funding of and support for the transactions contemplated by the DoW Transaction Agreements will not be modified, challenged or impaired in the future, which would have a material adverse effect on our business, results of operations and financial position."
+    },
+    {
+     "id": "R33",
+     "section": "1A",
+     "new": true,
+     "text": "The DoW Transaction Agreements require the Company to make substantial investments in and commitments to specific aspects of our business, namely the expansion of our midstream separation capabilities and development of our 10X Facility. Furthermore, under the terms of the DoW Offtake Agreement, we anticipate that the DoW may become our largest customer of magnets and that the obligations of the DoW under the Price Protection Agreement and DoW Offtake Agreement may represent a significant source of our revenue. As such, we may be heavily reliant upon the continued availability of funding provided by the DoW (including its ability to secure sufficient funding from the legislative branch), as well as the DoW’s long-term pricing and offtake commitments in planning our operations and formulating our strategic plan. If, for any reason, contractually agreed to (but currently unavailable) funding is not timely appropriated by the legislative branch or otherwise becomes unavailable, reduced, restricted, or delayed, we may need to seek alternate financing arrangements, and there can be no assurance that we would be able to secure replacement financing on acceptable terms, at favorable pricing, in a timely manner or at all. If we are not successful in generating alternate financing from operations or in equity or debt capital raising transactions, we may need to reduce our costs, which measures could include selling or consolidating certain operations or assets, and delaying, canceling or scaling back our development projects. Further, historically, market prices for rare earth metals and their downstream products have been subject to a high degree of volatility. If the DoW were to fail to meet its obligations with respect to its pricing and offtake commitments, or to be delayed in doing so, our products may not be cost-optimized to compete in the market, and our profitability may be materially adversely impacted if we choose to offer our products at a reduced price. Additionally, because many of our products may be designed to satisfy DoW specifications and requirements, our products may not find customers in the commercial marketplace, and our profitability may be materially adversely impacted if we are unable to identify alternative sales channels. Failure by either or both of the Company and the DoW to perform its obligations under the Price Protection Agreement and the DoW Offtake Agreement would have a material adverse impact on our business, prospects, results of operations and financial position, and may result in increased volatility in and an adverse effect on the price of our common stock."
+    },
+    {
+     "id": "R39",
+     "section": "1A",
+     "new": true,
+     "text": "Compliance with the affirmative and negative covenants contained in the DoW Transaction Agreements could restrict our ability to take actions that management believes are important to our long-term strategy. If strategic transactions we wish to undertake are prohibited by the DoW Transaction Agreements, our ability to execute our long-term strategy could be materially adversely affected. A failure to comply with these covenants could give rise to an event of default under the applicable DoW Transaction Agreements. If any such event of default is not waived by the DoW, the DoW would have the right to exercise remedies, which may include, without limitation, termination of one or more of the DoW Transaction Agreements, acceleration of maturity of the Samarium Project Loan, and/or seeking damages. Any such remedies could materially adversely affect our business, results of operations and financial position, and could cause volatility in or otherwise adversely affect, the price of our common stock."
+    },
+    {
+     "id": "R55",
+     "section": "1A",
+     "text": "Our only rare earth mining and processing facility at this time is Mountain Pass. Our continued growth is based on reaching anticipated production rates for the separation of REE in accordance with our expected timeframe. The deterioration or destruction of any part of Mountain Pass, or a failure of any necessary equipment to operate as designed, may significantly hinder our ability to reach or maintain anticipated production rates within the expected timeframe or at all. If we are unsuccessful in reaching and maintaining expected production rates for REE at Mountain Pass, including by failing to reach anticipated throughput, recoveries, uptimes, yields, product quality, or any combination thereof, within expected timeframes or at all, we may not be able to reach our full revenue potential or achieve our anticipated cost structure."
+    },
+    {
+     "id": "R162",
+     "section": "1A",
+     "new": true,
+     "text": "The Credit Agreement is subject to financial covenants that are tested at the end of each fiscal quarter. From the inception of the Credit Agreement until the earlier of the fiscal quarter in which Consolidated EBITDA (as calculated and defined in the Credit Agreement) of the Company equals or exceeds $400.0 million for the test period and the fiscal quarter ending June 30, 2027 (the “Covenant Trigger Event”), the Company must maintain unrestricted cash and cash equivalents of at least $500.0 million. Following the Covenant Trigger Event, the Company is required to maintain a total leverage ratio of less than 4.00:1.00, or 4.50:1.00 for the fiscal quarter of and the three consecutive fiscal quarters following any material acquisition, and a cash interest coverage ratio greater than 3.0:1.0."
+    }
+   ],
+   "source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001801368-26-000008",
+    "filed": "2026-02-26",
+    "period_end": "2025-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+    "artifact_sha256": "cf54f4b08e42908cc6ff90af11ec62b3c49ef2823e3a92cfd58fdc4e02fb24e9",
+    "retrieved_at": "2026-12-21T17:53:36.892Z"
+   },
+   "prior_source": {
+    "publisher": "SEC",
+    "kind": "10-K",
+    "section": "Item 1. Business",
+    "form": "10-K",
+    "accession": "0001801368-25-000009",
+    "filed": "2025-02-28",
+    "period_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136825000009/mp-20241231.htm",
+    "artifact_sha256": "2bafdcd17769e6cd01e259826cc09866be5f1fcd634a2efa2167e3f62ad51fbb",
+    "retrieved_at": "2026-12-21T17:53:37.271Z"
+   },
+   "wall_ms": 19606
+  }
+ }
+}
