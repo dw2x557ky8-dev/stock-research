@@ -1,0 +1,28 @@
+# TEMPORARY model trial; remove before any PR.
+name: AI model trial
+on:
+  push:
+    branches: [claude/project-thread-wa2gn8]
+    paths: [scripts/ai-trial.mjs, .github/workflows/ai-trial.yml]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346
+      - name: Trial
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/ai-trial.mjs
+      - name: Save results to the branch
+        if: always()
+        run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -f tmp/ai-trial && git commit -m "AI model trial results (temporary)" && git push || echo "nothing to save"
