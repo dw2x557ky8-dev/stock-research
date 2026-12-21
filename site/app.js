@@ -35,16 +35,8 @@ function fmt(f) {
     default: return typeof v === 'number' ? v.toLocaleString('en-US', {maximumFractionDigits: 2}) : esc(v);
   }
 }
-// Short axis labels: $416B, 45%, 1.2×.
-function short(v, unit) {
-  const a = Math.abs(v), sign = v < 0 ? '-' : '';
-  if (unit === 'USD') return a >= 1e12 ? `${sign}$${(a / 1e12).toFixed(1)}T` : a >= 1e9 ? `${sign}$${(a / 1e9).toFixed(a >= 1e11 ? 0 : 1)}B` : a >= 1e6 ? `${sign}$${(a / 1e6).toFixed(0)}M` : `${sign}$${a.toFixed(0)}`;
-  if (unit === 'USD/shares') return `${sign}$${a.toFixed(2)}`;
-  if (unit === 'ratio') return `${v.toFixed(1)}×`;
-  if (/^percent/.test(unit ?? '')) return `${v.toFixed(a >= 10 ? 0 : 1)}%`;
-  if (unit === 'shares') return a >= 1e9 ? `${(a / 1e9).toFixed(1)}B` : `${(a / 1e6).toFixed(0)}M`;
-  return v.toLocaleString('en-US', {maximumFractionDigits: 1});
-}
+// Chart labels (axis, hover, sparkline high/low) use the same decimals as the filed figures.
+const short = (v, unit) => fmt({value: v, unit});
 // A fact as clickable text, or "n/a" with its reason. Never a bare blank.
 function val(f, text) {
   if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">${f?.loss ? 'Loss' : 'n/a'}</span>`;
