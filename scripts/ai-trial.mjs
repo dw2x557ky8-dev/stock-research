@@ -25,4 +25,4 @@ for (const t of tickers) {
   }
 }
 fs.mkdirSync('tmp/ai-trial', {recursive: true});
-fs.writeFileSync('tmp/ai-trial/results.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(`tmp/ai-trial/${process.env.OUT ?? 'results'}.json`, JSON.stringify(out, null, 1));

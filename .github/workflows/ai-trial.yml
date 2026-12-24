@@ -15,9 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install -g @anthropic-ai/claude-code@2.1.346
+      - run: npm install -g @anthropic-ai/claude-code@latest && claude --version
       - name: Trial
         env:
+          MODELS: claude-opus-5-6,claude-sonnet-5-6
+          OUT: results-1224
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: node scripts/ai-trial.mjs
