@@ -58,7 +58,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          npm install -g @anthropic-ai/claude-code@2.1.346
+          npm install -g @anthropic-ai/claude-code@2.1.358
           gh release download ai-summary -R "${{ github.repository }}" -p ai-summaries.json -D ai || echo "No AI summaries yet."
 
       # A lookup researches only the new company; the others come from the last build, kept in the

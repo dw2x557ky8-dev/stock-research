@@ -83,5 +83,7 @@ test('the command line is called with no tools, the schema and the prompt on std
   assert.equal(r.usage.input_tokens, 15);
   assert.equal(call.args[call.args.indexOf('--tools') + 1], '');
   assert.equal(call.o.input, 'P');
+  assert.equal(call.args[call.args.indexOf('--model') + 1], 'claude-sonnet-5-6');
+  assert.equal(call.o.env.DISABLE_PROMPT_CACHING, '1');
   assert.match(runClaude({system: 's', prompt: 'p', schema: SCHEMA, spawn: () => ({status: 1, stdout: JSON.stringify({is_error: true, result: 'Invalid bearer token'})})}).reason, /Invalid bearer token/);
 });
