@@ -288,7 +288,8 @@ quoted as filed and labeled as the company's own words, with a link to the filin
 ## 5f. Part 2 stage 2: Claude's summary (`AI-2`)
 
 Who the company is and what it does comes from the filed description (`DESC-1`, Item 1 quoted).
-Claude (Opus 5.5) adds a short, dense read in three fields: what sets it apart (up to 3 points),
+Claude (Sonnet 5.6, chosen 2026-12-24 after a 5-company trial against Opus 5.5/5.6, Sonnet 5.5 and
+Haiku 5.5; prompt caching off, since each 10-K is read once) adds a short, dense read in three fields: what sets it apart (up to 3 points),
 main risks (up to 4, from Item 1A) and what changed since last year's 10-K (up to 4). Each point
 aims for about 20 words. It runs in the research build through the Claude Code command line
 (`claude -p`, no tools, structured output) on the owner's Claude subscription
