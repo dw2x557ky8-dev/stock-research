@@ -16,25 +16,26 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preload" href="plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <!-- Solid band at the very top for the iOS Home Screen app; see .edge-band in styles.css -->
 <div class="edge-band" aria-hidden="true"></div>
-<div id="strip" class="strip" aria-label="Macro dashboard headlines"><div class="asof">MACRO&gt; <span class="muted">loading…</span></div></div>
+<div id="strip" class="strip" aria-label="Economy"></div>
 <div id="backdrop-open" class="backdrop-open" hidden></div>
 <header class="top">
-  <div><button type="button" id="back" class="back" hidden aria-label="Back">‹ Back</button><a class="brand" href="#/">RESEARCH&gt;</a><span>Company research terminal</span></div>
+  <button type="button" id="back" class="back" hidden>Back</button>
+  <a class="brand" href="#/">Research</a>
   <form id="lookup" class="lookup" autocomplete="off" role="search">
-    <label for="q">/</label>
-    <input id="q" name="q" list="tickers" placeholder="look up a ticker or company, e.g. aapl, berkshire" aria-label="Ticker or company name">
+    <input id="q" name="q" type="search" enterkeyhint="go" list="tickers" placeholder="Ticker or company" aria-label="Ticker or company">
     <datalist id="tickers"></datalist>
-    <button type="submit">Go</button>
   </form>
 </header>
-<main id="app"><p class="muted">Loading…</p></main>
-<footer id="foot" class="muted">
-  <p class="disclaimer"><b>For information only. Not investment advice.</b> This is a personal research project. It pulls numbers from public filings and market data, and they can be wrong, late or incomplete. Verdicts and fair values come from fixed formulas, not from a financial adviser, and they don't know your situation. Do your own research before you buy or sell anything.</p>
+<main id="app"></main>
+<footer id="foot">
+  <p><b>For information only. Not investment advice.</b> This is a personal research project. It pulls numbers from public filings and market data, and they can be wrong, late or incomplete. Verdicts and fair values come from fixed formulas, not from a financial adviser, and they don't know your situation. Do your own research before you buy or sell anything.</p>
   <p id="build"></p>
 </footer>
 <script type="module" src="app.js"></script>

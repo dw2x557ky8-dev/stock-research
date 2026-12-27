@@ -1,5 +1,7 @@
 // Research site: renders the JSON written by scripts/run.mjs. Routes: #/, #/company/TICKER, #/sector/ID.
-// Every number can be opened to show where it came from (its source, formula and inputs).
+// Layout rules (Joshua, 2026-12-27): the answer opens the page, everything below is a row that opens in
+// place, badges mark only what failed, and nothing opens over the page. Every number's row, or its line
+// in a table, says where the number came from (its source, formula and inputs).
 import {lineChart, sparkline, redrawIn} from './chart.js';
 
 const app = document.getElementById('app');
@@ -11,442 +13,406 @@ const get = async url => {
   if (!r.ok || !/json/.test(r.headers.get('content-type') ?? '')) throw Object.assign(Error(r.ok ? 'not found' : `${r.status}`), {status: r.ok ? 404 : r.status});
   return r.json();
 };
-const facts = new Map(); let factId = 0;
 
-// ---------- number formatting ----------
+// ---------- numbers and dates ----------
 function money(v) {
   if (v < 0) return `-${money(-v)}`;
-  const a = Math.abs(v);
-  if (a >= 1e12) return `$${(v / 1e12).toFixed(2)}T`;
-  if (a >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
-  if (a >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
+  if (v >= 1e12) return `$${(v / 1e12).toFixed(2)}T`;
+  if (v >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+  if (v >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
   return `$${v.toLocaleString('en-US', {maximumFractionDigits: 2})}`;
 }
+const usd = v => `${v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`;
+const num = v => v.toLocaleString('en-US', {maximumFractionDigits: 2});
+const signed = (v, digits) => `${v >= 0 ? '+' : ''}${v.toFixed(digits)}`;
 function fmt(f) {
   const v = f.value;
   switch (f.unit) {
     case 'USD': return money(v);
-    case 'USD/shares': return `${v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`;
+    case 'USD/shares': return usd(v);
     case 'shares': return v >= 1e9 ? `${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v.toLocaleString('en-US');
     case 'ratio': return `${v.toFixed(1)}×`;
     case 'percent': return `${v.toFixed(1)}%`;
-    case 'percent a year': return `${v.toFixed(1)}%/yr`;
-    case 'percentage points': return `${v >= 0 ? '+' : ''}${v.toFixed(2)} pts`;
-    default: return typeof v === 'number' ? v.toLocaleString('en-US', {maximumFractionDigits: 2}) : esc(v);
+    case 'percent a year': return `${v.toFixed(1)}% a year`;
+    case 'percentage points': return `${signed(v, 2)} pts`;
+    default: return typeof v === 'number' ? num(v) : esc(v);
   }
 }
 // Chart labels (axis, hover, sparkline high/low) use the same decimals as the filed figures.
 const short = (v, unit) => fmt({value: v, unit});
-// A fact as clickable text, or "n/a" with its reason. Never a bare blank.
-function val(f, text) {
-  if (!f || f.available === false || typeof f.value !== 'number') return `<span class="na" title="${esc(f?.reason ?? 'Not available')}">${f?.loss ? 'Loss' : 'n/a'}</span>`;
-  const id = ++factId; facts.set(id, f);
-  return `<span class="src" data-fact="${id}" title="Where this number came from">${text ?? fmt(f)}</span>`;
-}
-const reasonLine = f => f && f.available === false ? `<div class="small muted">${esc(f.reason)}</div>` : '';
-const tone = (t, label) => `<span class="tone ${esc(t ?? 'neutral')}">${esc(label)}</span>`;
-const ARROW = {up: '▲', down: '▼', flat: '▶'};
-const arrow = move => ARROW[move] ? `<span class="arrow" aria-label="${esc(move)}">${ARROW[move]}</span>` : '';
+const has = f => !!f && f.available !== false && typeof f.value === 'number';
+// A fact as text, or "n/a" ("Loss" for a P/E on a loss). Never a bare blank; the row's body has the reason.
+const val = (f, text) => has(f) ? text ?? fmt(f) : `<span class="na">${f?.loss ? 'Loss' : 'n/a'}</span>`;
+const change = f => !has(f) ? val(f)
+  // P1-3: from a loss, the change is in the metric's own unit ($, $ per share, ×), not percent.
+  : f.absolute ? `${f.value >= 0 ? '+' : ''}${fmt(f)}` : f.unit === 'percentage points' ? fmt(f) : `${signed(f.value, 1)}%`;
+const day = iso => { if (/^\d{4}(Q\d)?$/.test(iso)) return esc(iso);
+  const d = new Date(/^\d{4}-\d\d-\d\d$/.test(iso) ? `${iso}T12:00:00Z` : iso);
+  return isNaN(d) ? esc(iso) : d.toLocaleDateString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric'}); };
+const year = iso => esc(String(iso).slice(0, 4));
+const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
+const lower = s => /^(On|Quarter|Fiscal)/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const cap = s => upper(esc(s));
+const stop = s => /[.!?]$/.test(s) ? s : `${s}.`;
+const p = (html, cls = '') => html ? `<p${cls ? ` class="${cls}"` : ''}>${html}</p>` : '';
+const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
 
-// ---------- source dialog ----------
-const dialog = document.createElement('dialog');
-document.body.append(dialog);
-function describeSource(s) {
+// ---------- where a number came from ----------
+// The data's own names in words: no underscores, "last 12 months" for TTM, dates written out.
+const plain = s => esc(String(s ?? '').replace(/_/g, ' ').replace(/\bFY\b/g, 'fiscal year').replace(/\b9M\b/g, '9 months').replace(/\badj close\b/g, 'adjusted close').replace(/\s*\(?\bttm\b\)?/gi, ' (last 12 months)').replace(/\b\d{4}-\d\d-\d\d\b/g, day));
+function period(q) {
+  if (!q?.end) return '';
+  if (q.type === 'FY') return `Fiscal year to ${day(q.end)}`;
+  if (q.type === 'TTM') return `12 months to ${day(q.end)}`;
+  if (q.type === 'Q') return `Quarter to ${day(q.end)}`;
+  return q.start ? `${day(q.start)} to ${day(q.end)}` : `On ${day(q.end)}`;
+}
+function sourceText(s) {
   if (!s) return '';
-  if (s.publisher === 'SEC') return `SEC ${esc(s.form ?? s.kind)} ${s.accession ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.accession)}</a>` : ''}, filed ${esc(s.filed ?? '')}${s.concept ? `, concept <code>${esc(s.concept)}</code>` : ''}`;
-  if (s.publisher === 'Tiingo') return `Tiingo end-of-day price for ${esc(s.date)}`;
-  if (s.publisher === 'macro-dashboard') return `Macro dashboard snapshot, series <code>${esc(s.series)}</code>${s.observation_id ? ` (observation ${esc(s.observation_id)})` : ''}`;
-  return esc(JSON.stringify(s));
+  if (s.publisher === 'SEC') return `SEC ${s.url ? link(s.url, `${esc(s.form ?? s.kind)} filed ${day(s.filed)}`) : esc(s.form ?? s.kind)}${s.concept ? `, reported as ${esc(s.concept.replace('us-gaap:', ''))}` : ''}`;
+  if (s.publisher === 'Tiingo') return `Tiingo closing price, ${day(s.date)}`;
+  if (s.publisher === 'macro-dashboard') return `Macro dashboard, series ${esc(s.series)}`;
+  if (s.publisher === 'Finnhub') return `Finnhub${s.month ? `, ${day(s.month).replace(/ \d+,/, '')}` : ''}`;
+  if (s.publisher === 'CBO') return link(s.canonical ?? s.url, esc(s.vintage ?? 'Congressional Budget Office'));
+  if (s.derived) return `${plain(s.derived.formula)}`;
+  return esc([s.publisher, s.holdings, s.coverage].filter(Boolean).join(', ')) || esc(JSON.stringify(s));
 }
-// Footnotes under sections and charts show one line until tapped.
-document.addEventListener('click', e => {
-  const f = e.target.closest('.foot');
-  if (f && !e.target.closest('a, [data-fact], button')) f.classList.toggle('open');
-});
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-fact]');
-  if (!el) return;
-  const f = facts.get(Number(el.dataset.fact));
-  const inputs = (f.inputs ?? []).map(i => i.publisher ? `<li>${describeSource(i)}</li>` : `<li>${esc(i.name ?? i.ticker ?? '')}${typeof i.value === 'number' ? ` = ${esc(i.value.toLocaleString('en-US'))}` : ''}${i.period?.end ? ` (${esc(i.period.start ? i.period.start + ' to ' : '')}${esc(i.period.end)})` : ''}${i.source ? `: ${describeSource(i.source)}` : ''}${i.calculation ? `: ${esc(i.calculation.formula)}` : ''}</li>`).join('');
-  dialog.innerHTML = `<h3>${esc(fmt(f))}</h3>
-    ${f.period ? `<p>Period: ${esc(f.period.start ? f.period.start + ' to ' : '')}${esc(f.period.end ?? '')} ${esc(f.period.type ?? '')}</p>` : ''}
-    ${f.source ? `<p>Source: ${describeSource(f.source)}</p>` : ''}
-    ${f.calculation ? `<p>Formula (${esc(f.calculation.method)}): <code>${esc(f.calculation.formula)}</code></p>` : ''}
-    ${inputs ? `<p>Inputs:</p><ul>${inputs}</ul>` : ''}
-    ${f.note ? `<p class="muted">${esc(f.note)}</p>` : ''}
-    ${f.superseded ? `<p class="muted">Earlier filed values: ${f.superseded.map(x => `${esc(x.value.toLocaleString('en-US'))} (${esc(x.accession)}, ${esc(x.filed)})`).join('; ')}</p>` : ''}
-    <details><summary>Raw record</summary><pre>${esc(JSON.stringify(f, null, 1))}</pre></details>
-    <form method="dialog"><button class="link">Close</button></form>`;
-  dialog.showModal();
-});
-
-// ---------- macro backdrop ----------
-// Dashboard-style tiles: label, status in its tone, direction arrow. Copied from the snapshot as is.
-const tile = (name, f, extra = '') => f.available
-  ? `<div class="card ${esc(f.tone ?? '')}"><div class="label">${esc(name)}</div><div>${tone(f.tone, f.label)}${arrow(f.move)}</div>${extra}</div>`
-  : `<div class="card"><div class="label">${esc(name)}</div><div class="muted small">${esc(f.reason)}</div></div>`;
-function backdrop(b, {all = false} = {}) {
-  if (!b?.available) return `<section class="panel"><h3>Macro links</h3><p class="muted">Not available: ${esc(b?.reason ?? 'no macro snapshot')}</p></section>`;
-  const h = b.headlines, rr = h.recession_risk, ns = h.nominal_spending;
-  const head = !all ? '' : `<div class="grid">${tile('Recession risk', rr, rr.available ? `<div class="small muted">${esc(rr.explain ?? '')}</div>` : '')}
-    ${tile(`Nominal spending vs ${ns.target ?? 4.5}% target`, {...ns, move: ns.direction?.move}, ns.available ? `<div class="small muted">${esc(ns.value)}% (${ns.gap >= 0 ? '+' : ''}${esc(ns.gap)} pts, ${esc(ns.reference)})</div>` : '')}</div>`;
-  const list = all ? b.strip.map(m => ({...m, why: ''})) : (b.modules ?? []).map(m => m.available ? {id: m.id, name: m.name, available: true, label: m.status.label, tone: m.status.tone, move: m.direction?.move, direction: m.direction?.label} : m);
-  const mods = list.length ? `<h3 style="margin-top:${all ? 14 : 0}px">${all ? 'Where things stand' : `${esc(b.sector?.name ?? '')} links <span class="muted small" style="text-transform:none;letter-spacing:0;font-weight:400">(${esc(b.sector?.why ?? '')})</span>`}</h3>
-    <div class="grid">${list.map(m => tile(m.name ?? m.id, m, m.available && m.direction ? `<div class="small muted">${esc(m.direction)}</div>` : '')).join('')}</div>` : '';
-  const outlook = !all ? '' : `<h3 style="margin-top:14px">Outlook, 3 to 6 months</h3><div class="grid">${b.outlook.map(o => `<div class="card ${esc(o.tone)}${o.related || all ? '' : ' muted'}"><div class="label">${esc(o.question ?? o.cell)}</div>${tone(o.tone, o.verdict)}</div>`).join('')}</div>`;
-  const stale = b.stale ? `<div class="warnbox">${esc(b.stale.reason)}</div>` : '';
-  return `<section class="panel">${stale}${head}${mods}${outlook}
-    <p class="foot">From the macro dashboard snapshot at ${esc(b.as_of.cutoff)} (${esc(b.as_of.window)}), id ${esc((b.provenance?.snapshot_id ?? '').slice(0, 12))}. Labels and colors are the dashboard's own.${all ? '' : ' Select the strip at the top for the full backdrop.'}</p></section>`;
+function inputText(i) {
+  if (i.publisher) return sourceText(i);
+  const amount = typeof i.value === 'number' ? (i.unit ? fmt(i) : i.value.toLocaleString('en-US', {maximumFractionDigits: 4})) : '';
+  const from = i.source ? sourceText(i.source) : i.calculation ? upper(plain(i.calculation.formula)) : '';
+  const name = plain(i.name ?? i.ticker ?? '');
+  return `${upper(name)}${amount ? `: ${amount}` : i.market_cap ? `: market value ${money(i.market_cap)}, net income ${money(i.net_income_ttm)}` : ''}${i.period?.end && !/\d{4}-\d\d-\d\d/.test(i.name ?? '') ? `, ${lower(period(i.period))}` : ''}${from ? `. ${from}` : ''}`;
+}
+const bullets = list => `<ul class="inputs">${list.map(x => `<li>${x}</li>`).join('')}</ul>`;
+// The full record behind a fact, in words. An unavailable fact gives its reason instead.
+function origin(f, {when = true} = {}) {
+  if (!f) return '';
+  if (!has(f) && f.available === false) return p(stop(plain(f.reason ?? 'Not available')));
+  const inputs = f.inputs ?? [];
+  return [when && f.period?.end ? p(`${period(f.period)}.`) : '',
+    f.source ? p(`${sourceText(f.source)}.`) : '',
+    f.calculation ? p(`Worked out as: ${plain(f.calculation.formula)}.`) : '',
+    inputs.length > 6 ? more(`${inputs.length} figures used`, bullets(inputs.map(inputText))) : inputs.length ? bullets(inputs.map(inputText)) : '',
+    f.superseded ? p(`Filed earlier as ${f.superseded.map(x => `${x.value.toLocaleString('en-US')} (${day(x.filed)})`).join('; ')}.`) : ''].join('');
+}
+// One line for a table: links to the filings behind a figure, however deep they sit in its inputs.
+function filings(f) {
+  const seen = new Map();
+  const walk = x => { if (!x) return; if (x.publisher === 'SEC' && x.url) seen.set(x.url, x); walk(x.source); (x.inputs ?? []).forEach(walk); };
+  walk(f);
+  const list = [...seen.values()].map(s => link(s.url, `${esc(s.form ?? 'Filing')}, ${day(s.filed)}`)).join('<br>');
+  return list || (f.calculation ? plain(f.calculation.formula) : '');
 }
 
-// ---------- macro ticker strip (every page) ----------
-const asOfText = iso => { const d = new Date(iso); if (isNaN(d)) return esc(iso);
-  const o = {timeZone: 'America/New_York'};
-  return `<span class="wide">${d.toLocaleString('en-US', {...o, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})} ET</span><span class="narrow">${d.toLocaleString('en-US', {...o, month: 'numeric', day: 'numeric'})}</span>`; };
+// ---------- building blocks ----------
+const CHEVRON = '<svg class="chev" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+// A row: name, value, and what is behind it. The whole row opens it.
+const row = (name, value, body, {badge = '', mid = '', cls = '', lazy = ''} = {}) => `<details class="row ${cls}"${lazy ? ` data-lazy="${esc(lazy)}"` : ''}><summary><span class="n">${name}</span>${badge ? `<span class="badge">${esc(badge)}</span>` : ''}${mid}${value ? `<span class="v">${value}</span>` : ''}${CHEVRON}</summary><div class="body">${body}</div></details>`;
+const factRow = (name, f, note = '', opts = {}) => row(name, val(f, opts.text), `${p(note)}${origin(f)}`, opts);
+const rows = (...list) => `<div class="rows">${list.flat().filter(Boolean).join('')}</div>`;
+const section = (title, summary, body, {open = false} = {}) => `<details class="sec"${open ? ' open' : ''}><summary><b>${title}</b><span>${summary}</span>${CHEVRON}</summary><div class="in">${body}</div></details>`;
+const more = (title, body) => `<details class="more"><summary>${title}${CHEVRON}</summary>${body}</details>`;
+const facts = list => `<dl class="facts">${list.filter(Boolean).map(([k, v, cls = '']) => `<div><dt>${k}</dt><dd class="${cls}">${v}</dd></div>`).join('')}</dl>`;
+
+// Contents built when a row is first opened (metric details with their charts), by key. Charts drawn while
+// hidden have no width, so any opened element redraws the charts inside it.
+const lazy = new Map();
+app.addEventListener('toggle', e => {
+  const d = e.target; if (!d.open) return;
+  const make = d.dataset.lazy && lazy.get(d.dataset.lazy);
+  if (make && !d.dataset.made) { d.dataset.made = '1'; make(d.querySelector('.body')); }
+  redrawIn(d);
+}, true);
+
+// ---------- the economy: strip on every page, and what matters for one sector ----------
+const watch = t => t === 'bad' || t === 'warn' ? t : '';   // only what deserves a second look is colored
+const macroList = list => facts(list.map(m => m.available === false ? [esc(m.name ?? m.id), `<span class="na">n/a</span><small>${plain(m.reason)}</small>`]
+  : [esc(m.name ?? m.id), `<span class="${watch(m.tone)}">${esc(m.label)}</span>${m.direction ? `<small>${esc(m.direction)}</small>` : ''}`]));
+const staleNote = b => b.stale ? p(plain(b.stale.reason), 'alert') : '';
+const macroAsOf = b => p(`From the macro dashboard, ${day(b.as_of.cutoff)}.`, 'cap');
+function economy(b, extra = '') {
+  if (!b?.available) return p(stop(`Not available: ${plain(b?.reason ?? 'no macro snapshot')}`));
+  return `${staleNote(b)}${macroList((b.modules ?? []).map(m => m.available ? {name: m.name, label: m.status.label, tone: m.status.tone, direction: m.direction?.label} : {...m, available: false}))}${extra}${macroAsOf(b)}`;
+}
+const economyLine = b => {
+  const m = (b?.modules ?? []).filter(x => x.available), n = m.filter(x => watch(x.status.tone)).length;
+  return !m.length ? 'Not available' : n ? `${n} of ${m.length} readings ${n === 1 ? 'needs' : 'need'} watching` : 'Nothing needs watching';
+};
+function fullBackdrop(b) {
+  const rr = b.headlines.recession_risk, ns = b.headlines.nominal_spending;
+  const head = (name, f, why) => ({name, ...f, direction: f.available ? why : ''});
+  return `<div class="wrap">${staleNote(b)}
+    ${macroList([head('Recession risk', rr, rr.explain), head(`Nominal spending against the ${ns.target ?? 4.5}% target`, ns, ns.available ? `${ns.value}% in ${ns.reference}` : '')])}
+    <h3>Where things stand</h3>${macroList(b.strip)}
+    <h3>Outlook, 3 to 6 months</h3>${macroList(b.outlook.map(o => ({name: o.question ?? o.cell, label: o.verdict, tone: o.tone})))}${macroAsOf(b)}</div>`;
+}
 function renderStrip(b) {
   const el = document.getElementById('strip'), open = document.getElementById('backdrop-open');
-  if (!b?.available) { el.innerHTML = `<div class="asof">MACRO&gt; <span class="muted">unavailable: ${esc(b?.reason ?? 'no snapshot')}</span></div>`; return; }
-  const items = b.strip.map(m => `<span class="item"><b>${esc(m.name)}</b>${m.available ? `<span class="${esc(m.tone ?? 'neutral')}">${esc(m.label)}</span>${arrow(m.move)}` : `<span class="muted">n/a</span>`}</span>`).join('');
-  el.innerHTML = `<div class="asof">MACRO&gt; <span class="muted">${asOfText(b.as_of.cutoff)}${b.stale ? ' · stale' : ''}</span></div>
-    <div class="view" role="button" tabindex="0" aria-expanded="false" aria-controls="backdrop-open" title="Show the full macro backdrop">
-      <div class="track">${items}<span class="dup" aria-hidden="true" style="display:contents">${items}</span></div></div>`;
+  if (!b?.available) { el.innerHTML = `<div class="view still">Economy: ${plain(b?.reason ?? 'not available')}</div>`; return; }
+  const items = b.strip.map(m => `<span class="item">${esc(m.name)} <b class="${watch(m.tone)}">${m.available ? esc(m.label) : 'n/a'}</b></span>`).join('');
+  el.innerHTML = `<div class="view" role="button" tabindex="0" aria-expanded="false" aria-controls="backdrop-open" aria-label="Economy, full picture">
+      <div class="track">${items}<span class="dup" aria-hidden="true">${items}</span></div></div>`;
   el.querySelector('.track').style.setProperty('--strip-secs', `${Math.max(30, b.strip.length * 5)}s`);
   const view = el.querySelector('.view');
   const toggle = () => {
     const show = open.hidden; open.hidden = !show; view.setAttribute('aria-expanded', show); el.classList.toggle('paused', show);
-    if (show) open.innerHTML = backdrop(b, {all: true});
+    if (show) { open.innerHTML = fullBackdrop(b); window.scrollTo(0, 0); }
   };
   view.onclick = toggle;
   view.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
 }
 
-// ---------- price chart (PX-1 data from the build) ----------
-function priceChart(points, method) {
-  const rows = points.map(p => [p[0], p[2]]), sma = points.filter(p => p.length > 3).map(p => [p[0], p[3]]);
+// ---------- company: the answer ----------
+const NOT_ADVICE = '<p class="nia">For information only. Not investment advice.</p>';
+const isare = n => n === 1 ? 'check' : 'checks';
+// "3 of 3 checks pass", or what failed or could not be decided.
+function tally(checks) {
+  const all = Object.values(checks), failed = all.filter(c => c.available && !c.pass).length, open = all.filter(c => !c.available).length;
+  if (failed) return `${failed} of ${all.length} ${isare(all.length)} fail${failed === 1 ? 's' : ''}${open ? `, ${open} can’t be decided` : ''}`;
+  return open ? `${all.length - open} of ${all.length} checks pass, ${open} can’t be decided` : `${all.length} of ${all.length} checks pass`;
+}
+function qualityLine(d) {
+  const all = Object.values(d.checks), failed = all.filter(c => c.available && !c.pass), open = all.filter(c => !c.available);
+  if (failed.length) return `It fails ${failed.length} of ${all.length} checks for a lasting business: ${esc(failed.map(c => c.failure).filter(Boolean).join(', ').toLowerCase())}.`;
+  return open.length ? `${open.length} of ${all.length} checks for a lasting business can’t be decided from its filings.` : `It passes all ${all.length} checks for a lasting business.`;
+}
+function priceLine(v, word) {
+  const pct = (a, b) => `${Math.abs((a / b - 1) * 100).toFixed(0)}%`;
+  if (word === 'expensive') return `The price is ${pct(v.price, v.high.per_share)} above the top of what its cash is estimated to be worth.`;
+  if (word === 'fair') return 'The price is no higher than its cash is estimated to be worth, but not low enough to be a discount.';
+  return `The price is ${pct(v.price, v.margin_of_safety_price)} under the buy-below price.`;
+}
+// Price against the estimated worth: one track, the worth band, the buy-below mark and today's price.
+function scale(v) {
+  const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100)).toFixed(1);
+  const at = x(v.price), side = at > 50 ? `right:${(100 - at).toFixed(1)}%` : `left:${at}%`;
+  const worth = `${usd(v.low.per_share)} to ${usd(v.high.per_share)}`;
+  return `<div class="scale" role="img" aria-label="Price ${usd(v.price)}. Buy below ${usd(v.margin_of_safety_price)}. Estimated worth ${worth}.">
+      <div class="pin"><span style="${side}">Price ${usd(v.price)}</span></div>
+      <div class="track"><i class="worth" style="left:${x(v.low.per_share)}%;width:${(x(v.high.per_share) - x(v.low.per_share)).toFixed(1)}%"></i><i class="buy" style="left:${x(v.margin_of_safety_price)}%"></i><i class="now" style="left:${at}%"></i></div>
+      <div class="labels"><span><i class="buy"></i>Buy below<b>${usd(v.margin_of_safety_price)}</b></span><span><i class="worth"></i>Estimated worth<b>${worth}</b></span></div></div>`;
+}
+function answer(p3) {
+  const f = p3?.finance, k = p3?.checks;
+  if (f) return `<h2 class="verdict">Not covered</h2><p class="why">${stop(plain(f.reason))}</p>${NOT_ADVICE}`;
+  if (!k) return '';
+  const v = k.value_range, w = k.verdict;
+  return `<h2 class="verdict">${cap(w.word)}</h2>
+    <p class="why">${qualityLine(k.durability)} ${v.available ? priceLine(v, w.price_word) : stop(plain(v.reason))}</p>
+    ${v.available ? scale(v) : ''}${NOT_ADVICE}`;
+}
+
+// ---------- company: price ----------
+function priceChart(points) {
+  const sma = points.filter(q => q.length > 3).map(q => [q[0], q[3]]);
   return lineChart({
-    label: 'Adjusted close price and 200-day average',
-    series: [{name: 'Adjusted close', points: rows}, {name: '200-day average', points: sma, dash: true, color: 'var(--series-2)'}],
+    label: 'Share price and its 200-day average',
+    series: [{name: 'Price', points: points.map(q => [q[0], q[2]])}, {name: '200-day average', points: sma, dash: true, color: 'var(--series-2)'}],
     ranges: [{id: '1y', label: '1Y', years: 1}, {id: '5y', label: '5Y', years: 5}, {id: '10y', label: '10Y', years: 10}], range: '5y',
     format: v => `$${v.toFixed(v < 10 ? 2 : 0)}`,
     empty: 'No price history.',
-    footnote: `Tiingo end-of-day adjusted close (splits and dividends) · ${esc(method?.id ?? 'PX-1')}: 200-day average = ${esc(method?.sma200_adj ?? '')} · ${esc(method?.sampling ?? '')}`,
   });
 }
-
-// ---------- pages ----------
-async function home() {
-  const ix = await get('data/index.json');
-  const rows = ix.companies.map(c => c.available === false
-    ? `<tr><td>${esc(c.ticker)}</td><td colspan="5" class="muted">${esc(c.reason)}</td></tr>`
-    : `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td class="sec">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a>` : '<span class="muted">n/a</span>'}</td>
-       <td data-label="Price">${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td data-label="Mkt cap">${val(c.market_cap)}</td><td data-label="P/E">${val(c.pe_ttm)}</td><td data-label="1y">${val(c.return_1y)}</td></tr>`).join('');
-  app.innerHTML = `<p class="sub">Companies and sectors against the macro dashboard's latest snapshot. Select any number to see where it came from; select the strip at the top for the full macro backdrop.</p>
-    <h2>Tracked companies</h2><div class="scroll"><table class="companies"><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>1-year return</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${sp500Table(ix.sp500)}
-    <h2>Sectors</h2><div class="grid">${ix.sectors.map(s => `<a class="card" href="#/sector/${esc(s.id)}"><div class="label">FF${esc(s.ff)} ${esc(s.code)}</div><div style="font-weight:700">${esc(s.name)}</div><div class="small muted">${s.members.length ? esc(s.members.join(', ')) : 'No tracked companies yet'}</div></a>`).join('')}</div>`;
-}
-
-function sp500Table(sp) {
-  if (!sp) return '';
-  if (!sp.available) return `<h2>S&amp;P 500 P/E</h2><p class="muted">${esc(sp.reason)}</p>`;
-  const row = (name, f, href) => `<tr><td>${href ? `<a href="${href}">${name}</a>` : name}</td><td>${val(f, times(f))}</td><td class="small muted">${f.coverage ? `${f.coverage.members}/${f.coverage.members_total} · ${Math.round(f.coverage.share_of_weight_pct)}%` : ''}</td></tr>`;
-  const fact = x => x.available ? {...x, calculation: {formula: sp.formula, method: sp.method}, inputs: [{name: `SPY holdings ${sp.holdings_as_of}, prices ${sp.price_date}`, source: {publisher: 'S&P 500 batch (VAL-3)', file_sha256: sp.file_sha256}}]} : x;
-  return `<h2>S&amp;P 500 P/E</h2><div class="scroll"><table><thead><tr><th>Group</th><th>P/E</th><th>Covered</th></tr></thead><tbody>
-    ${row('<b>S&amp;P 500</b>', fact(sp.index))}${sp.sectors.map(x => row(`<span title="${esc(x.name)}">FF${esc(x.ff)} ${esc(x.code)}</span>`, fact(x), `#/sector/${esc(x.id)}`)).join('')}</tbody></table></div>
-    <p class="foot">${esc(sp.method)}: ${esc(sp.formula)}. SPY holdings of ${esc(sp.holdings_as_of)}, Finnhub prices of ${esc(sp.price_date)}, SEC filings. Covered: members used and share of the group's weight. Hover a group for its full name.</p>
-    ${sp.excluded.length ? `<details class="small"><summary>Left out: ${sp.excluded.length} members, ${esc(sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2))}% of the weight</summary><ul>${sp.excluded.map(x => `<li>${esc(x.ticker)} (${esc(x.weight)}%): ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
-}
-
-const card = (label, f, extra = '') => `<div class="card"><div class="label">${label}</div><div class="value">${val(f)}</div>${reasonLine(f)}${extra}</div>`;
-
-// ---------- Part 1: financial metrics (P1-3, trend rule TR-2) ----------
-const TIER_RANK = {basic: 0, advanced: 1, all: 2};
-function changeText(f) {
-  if (!f?.available) return val(f);
-  const up = f.value > 0, down = f.value < 0;
-  // P1-3: from a loss, the change is in the metric's own unit ($, $ per share, ×), not percent.
-  const text = f.absolute ? `${f.value >= 0 ? '+' : ''}${fmt(f)}` : `${f.value >= 0 ? '+' : ''}${f.value.toFixed(f.unit === 'percentage points' ? 2 : 1)}${f.unit === 'percentage points' ? ' pts' : '%'}`;
-  return `<span class="${up ? 'up' : down ? 'down' : ''}">${arrow(up ? 'up' : down ? 'down' : 'flat')} ${val(f, text)}</span>`;
-}
-function part1Rows(p, tier) {
-  const shown = p.metrics.filter(m => TIER_RANK[m.tier] <= TIER_RANK[tier]);
-  return Object.entries(p.groups).map(([g, gname]) => {
-    const ms = shown.filter(m => m.group === g); if (!ms.length) return '';
-    return `<tr class="group"><td colspan="6">${esc(gname)}</td></tr>` + ms.map(m => {
-      // Row charts show the last 5 fiscal years (Joshua, 2026-12-14); the quarterly view is in the metric's details.
-      const spark = (m.annual ?? (m.fiscal_years ?? m.series).slice(m.fiscal_years ? -5 : 0)).map(f => f.available ? f.value : undefined);
-      const when = m.latest.available ? (m.latest.period?.type === 'TTM' ? 'TTM' : m.annual ? `FY ${m.latest.period.end.slice(0, 4)}` : esc(m.latest.period?.end ?? '')) : '';
-      const extra = m.cagr5 ? `5y growth ${val(m.cagr5)}` : m.change5 ? `5y change ${val(m.change5)}` : m.average ? `5y avg ${val(m.average)}${m.average.available ? ` <span class="muted">(${m.average.min.toFixed(1)}% to ${m.average.max.toFixed(1)}%)</span>` : ''}` : '';
-      const tr = m.trend.available ? `<span class="tone ${esc(m.trend.tone)}">${val(m.trend, esc(m.trend.label))}${arrow(m.trend.move)}</span>` : `<span class="na" title="${esc(m.trend.reason)}">${m.annual ? 'see 5y avg' : 'n/a'}</span>`;
-      return `<tr class="m-row"><td><button type="button" class="m-open" data-m="${esc(m.id)}" aria-expanded="false"><span class="caret">▸</span>${esc(m.name)}</button> <span class="muted small">${when}</span></td><td>${val(m.latest)}</td><td>${changeText(m.change)}</td><td class="spark">${sparkline(spark, {label: `${m.name}, ${m.annual || m.fiscal_years ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, (m.latest.available ? m.latest : (m.annual ?? m.series).find(f => f.available))?.unit)})}</td><td>${tr}</td><td class="small">${extra}</td></tr><tr class="m-detail" data-m="${esc(m.id)}" hidden><td colspan="6"></td></tr>`;
-    }).join('');
-  }).join('');
-}
-// One metric's filed figures, opened from its Part 1 row: a chart and the values, annual or quarterly.
-const fmtPeriod = f => f.period.type === 'FY' ? `FY ${f.period.end}` : f.period.type === 'I' ? f.period.end : `Quarter ending ${f.period.end}`;
-function metricDetail(m, mode) {
-  const annualOnly = !m.series, list = annualOnly ? m.annual : mode === 'annual' ? m.fiscal_years ?? [] : m.series;
-  const unit = (list.find(f => f.available) ?? {}).unit;
-  const pts = list.filter(f => f.available).map(f => [f.period.end, f.value]);
-  const tabs = annualOnly ? '<span class="small muted">Annual only: returns on capital use fiscal-year figures</span>'
-    : `<div class="tabs m-mode">${['annual', 'quarterly'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${k === 'annual' ? 'Annual' : 'Quarterly'}</button>`).join('')}</div>`;
-  const keep = annualOnly ? list.length : mode === 'annual' ? 5 : 8, recent = list.slice(-keep), older = list.slice(0, -keep);
-  const rows = fs => [...fs].reverse().map(f => `<tr><td>${esc(fmtPeriod(f))}</td><td class="num">${val(f)}</td></tr>`).join('');
-  const chart = pts.length >= 2 ? lineChart({label: `${m.name}, ${mode}`, series: [{name: m.name, points: pts, gapDays: mode === 'annual' || annualOnly ? 400 : 100}],
-    ...(mode === 'annual' && !annualOnly && pts.length > 5 ? {ranges: [{id: '5y', label: '5Y', years: 5}, {id: 'all', label: 'All'}], range: '5y'} : {}),
-    format: v => short(v, unit), footnote: `${esc(m.name)}, ${annualOnly || mode === 'annual' ? 'each filed fiscal year' : 'each quarter (fourth quarters = full year minus nine months)'} · SEC 10-K and 10-Q filings · select a value for its source`})
-    : `<p class="muted small">Not enough ${mode} values for a chart.</p>`;
-  return `<div class="m-body">${tabs}${chart}
-    <div class="scroll"><table class="m-figs"><thead><tr><th>Period</th><th class="num">${esc(m.name)}</th></tr></thead><tbody>${rows(recent)}</tbody></table></div>
-    ${older.length ? `<details class="older"><summary class="small">${mode === 'annual' ? `Older years (${older.length}; trend calls use only the last 5)` : `Older quarters (${older.length})`}</summary><table class="m-figs"><tbody>${rows(older)}</tbody></table></details>` : ''}</div>`;
-}
-function wireMetricRows(tbody, p) {
-  const byId = Object.fromEntries(p.metrics.map(m => [m.id, m]));
-  tbody.onclick = e => {
-    // The name, or anywhere on the row except a number (which opens its source), opens and closes the details.
-    const open = e.target.closest('.m-open') ?? (!e.target.closest('.src, a, .na') ? e.target.closest('tr.m-row')?.querySelector('.m-open') : null), tab = e.target.closest('.m-mode button');
-    if (open) {
-      const row = tbody.querySelector(`tr.m-detail[data-m="${open.dataset.m}"]`), show = row.hidden;
-      row.hidden = !show; open.setAttribute('aria-expanded', show); open.querySelector('.caret').textContent = show ? '▾' : '▸';
-      if (show && !row.dataset.mode) { row.dataset.mode = 'annual'; row.firstElementChild.innerHTML = metricDetail(byId[open.dataset.m], 'annual'); }
-    } else if (tab) {
-      const row = tab.closest('tr.m-detail'); row.dataset.mode = tab.dataset.mode;
-      row.firstElementChild.innerHTML = metricDetail(byId[row.dataset.m], tab.dataset.mode);
-    }
-  };
-}
-function analystBlock(a) {
-  if (!a?.available) return `<p class="small muted">Analyst ratings: ${esc(a?.reason ?? 'not available')}</p>`;
-  const w = n => (n / a.total * 100).toFixed(1);
-  return `<div class="card analyst"><div class="label">Analyst ratings · Finnhub, ${esc(a.source.month.slice(0, 7))}</div>
-    <div><span class="good">${a.buy} buy</span> · <span class="neutral">${a.hold} hold</span> · <span class="bad">${a.sell} sell</span> → ${val(a, `${a.value}% buy`)}</div>
-    <div class="bar" role="img" aria-label="${a.buy} buy, ${a.hold} hold, ${a.sell} sell"><i style="width:${w(a.buy)}%;background:var(--good)"></i><i style="width:${w(a.hold)}%;background:var(--neutral)"></i><i style="width:${w(a.sell)}%;background:var(--bad)"></i></div>
-    <div class="small muted">${esc(a.note)}</div></div>`;
-}
-function part1(p) {
-  if (!p) return '<p class="muted">Part 1 is not in this build.</p>';
-  const counts = Object.fromEntries(Object.keys(TIER_RANK).map(t => [t, p.metrics.filter(m => TIER_RANK[m.tier] <= TIER_RANK[t]).length]));
-  const id = `p1${++factId}`;
-  setTimeout(() => { const tabs = document.getElementById(`${id}-t`); if (!tabs) return; wireMetricRows(document.getElementById(`${id}-b`), p);
-    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      document.getElementById(`${id}-b`).innerHTML = part1Rows(p, b.dataset.t); }; });
-  const q = p.quarters;
-  return `<div class="tabs" id="${id}-t" style="margin-bottom:8px">${Object.keys(TIER_RANK).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === 'basic'}">${t[0].toUpperCase() + t.slice(1)} ${counts[t]}</button>`).join('')}</div>
-    <div class="scroll"><table class="metrics"><thead><tr><th>Metric</th><th>Latest</th><th>vs a year ago</th><th>5 fiscal years</th><th>Trend</th><th></th></tr></thead><tbody id="${id}-b">${part1Rows(p, 'basic')}</tbody></table></div>
-    <p class="small muted" style="margin:6px 0 0">Select a metric's name to see its filed figures, annual or quarterly.</p>
-    <p class="foot">SEC 10-Q and 10-K filings, ${esc(q[0]?.end ?? '')} to ${esc(q.at(-1)?.end ?? '')}; fourth quarters derived as full year minus nine months · ${esc(p.method)} · trend rule ${esc(p.trend_rule.version)}: ${esc(p.trend_rule.text)}</p>
-    ${analystBlock(p.analyst)}`;
-}
-
-// ---------- Part 2: company description (DESC-1: the company's own words from its 10-K) ----------
-function part2(d) {
-  if (!d) return '<p class="muted">Part 2 is not in this build.</p>';
-  const facts = [
-    d.sic_description ? `<div><span class="muted small">SEC industry</span><br>${esc(d.sic_description)} <span class="muted small">(SIC ${esc(String(d.sic).padStart(4, '0'))})</span></div>` : '',
-    d.address ? `<div><span class="muted small">Headquarters</span><br>${esc(d.address)}${d.phone ? ` · ${esc(d.phone)}` : ''}</div>` : '',
-    d.website ? `<div><span class="muted small">Website</span><br><a href="${esc(/^https?:/.test(d.website) ? d.website : `https://${d.website}`)}" target="_blank" rel="noopener">${esc(d.website)}</a></div>` : '',
-  ].filter(Boolean).join('');
-  const i = d.item1, src = i?.source;
-  const filed = src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.form)} filed ${esc(src.filed)}</a>${src.period_end ? ` for the year ended ${esc(src.period_end)}` : ''}` : '';
-  const quote = i?.available
-    ? `<blockquote class="quote10k">${i.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}${i.complete ? '' : '<p class="muted">[…]</p>'}</blockquote>
-      <p class="foot">${esc(d.method)}: ${esc(i.label)}. ${esc(i.heading)}, ${filed}. Quoted: the first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words; the rest is in the filing.</p>`
-    : `<p class="muted">10-K description: ${esc(i?.reason ?? 'not available')}${filed ? ` (${filed})` : ''}</p>`;
-  // Two sections that open and close on their own: the filed description, then Claude's short read.
-  const sub = (title, body) => `<details class="sub" open><summary><h3>${title}</h3></summary>${body}</details>`;
-  return `<div class="grid facts">${facts}</div>${sub('Company description <span class="muted small">(from the 10-K)</span>', quote)}${aiSummary(d.ai_summary, sub)}`;
-}
-
-// Part 2 stage 2 (AI-2): Claude's short read of the 10-K (edge, risks, changes); every item cites the filing
-// paragraphs it quotes, and the cited passages are shown below word for word.
-function aiSummary(a, sub) {
-  if (!a) return '';
-  const title = 'Claude\'s summary <span class="tag ai-tag">AI</span>';
-  if (!a.available) return sub(title, `<p class="muted small">${esc(a.reason)}</p>`);
-  const id = `ai${++factId}`;
-  const cites = x => x.cites.map(c => `<a href="#" class="cite" data-ai="${id}" data-p="${esc(c.id)}" title="${esc(`"${c.quote}"`)}">${esc(c.id)}</a>`).join('');
-  const field = f => `<div class="ai-field"><div class="label">${esc(f.title)}</div>${f.items.length
-    ? `<ul class="ai">${f.items.map(x => `<li>${esc(x.text)} ${cites(x)}</li>`).join('')}</ul>` : `<p class="muted small">${esc(f.note)}</p>`}</div>`;
-  const src = a.source, prior = a.prior_source, u = a.usage;
-  const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.form)} filed ${esc(s.filed)}</a>`;
-  const where = p => p.removed ? 'last year\'s 10-K, no longer in the latest' : `${p.section === '1A' ? 'Item 1A. Risk Factors' : 'Item 1. Business'}${p.new ? ', new this year' : ''}`;
-  return sub(title, `<div class="ai-grid">${a.fields.map(field).join('')}</div>
-    <details class="older" id="${id}"><summary>Cited passages from the 10-K (${a.passages.length})</summary>
-      ${a.passages.map(p => `<blockquote class="quote10k" data-p="${esc(p.id)}"><p><b>${esc(p.id)}</b> <span class="muted small">${esc(where(p))}</span><br>${esc(p.text)}</p></blockquote>`).join('')}</details>
-    <p class="foot">${esc(a.method)}: ${esc(a.label)} Model ${esc(a.model)}, written ${esc(a.generated_at.slice(0, 10))} from ${src ? link(src) : 'the 10-K'}${prior ? `, compared with ${link(prior)}` : ''}${u ? `; ${Number(u.input_tokens).toLocaleString('en-US')} tokens in, ${Number(u.output_tokens).toLocaleString('en-US')} out` : ''}.${a.removed.length ? ` ${a.removed.length} item${a.removed.length > 1 ? 's' : ''} dropped by the quote check: ${a.removed.map(r => `${esc(r.field)} (${esc(r.reason)})`).join('; ')}.` : ''}</p>`);
-}
-document.addEventListener('click', e => {
-  const c = e.target.closest('a.cite'); if (!c) return;
-  e.preventDefault();
-  const box = document.getElementById(c.dataset.ai); if (!box) return;
-  box.open = true;
-  const q = box.querySelector(`blockquote[data-p="${c.dataset.p}"]`);
-  box.querySelectorAll('blockquote').forEach(b => b.classList.toggle('hit', b === q));
-  q?.scrollIntoView({behavior: 'smooth', block: 'center'});
-});
-
-// ---------- Part 3: fair value (stage 1: P/E comparisons, VAL-2) ----------
-function part3(p3) {
-  const h = p3?.own_pe;
-  if (!h?.available) return `<p class="muted">Own-history P/E: ${esc(h?.reason ?? 'not in this build')}</p>${marketPart(p3?.market, h)}${checksPart(p3?.checks, p3?.management)}${financePart(p3?.finance)}`;
-  const cap = Math.round(h.p75.value * 3), capped = h.chart.some(p => p[1] > cap);
-  const chart = lineChart({
-    label: 'P/E over the last 5 years against its own median and middle half',
-    series: [{name: 'P/E', points: h.chart, gapDays: 12}, {name: `5-year median ${h.median.value}×`, points: h.chart.map(([d]) => [d, h.median.value]), dash: true, color: 'var(--series-2)'}],
-    band: {name: '25th to 75th percentile', points: h.chart.map(([d]) => [d, h.p25.value, h.p75.value])},
-    ranges: [{id: '1y', label: '1Y', years: 1}, {id: '5y', label: '5Y', years: 5}], range: '5y',
-    format: v => `${v.toFixed(0)}×`, yCap: cap, xEnd: h.last_day,
-    footnote: `${esc(h.method)}: ${esc(h.formula)}.${capped ? ` The axis stops at ${cap}× (three times the 75th percentile); higher values, from earnings near zero, run off the top and show in the tooltip.` : ''} Gaps in the line are days with no P/E. Only figures filed by each day are used; fourth quarters derived from the 10-K. ${esc(h.note)}${h.splits.length ? ` Splits applied: ${h.splits.map(x => `${esc(x.date)} ${esc(Number(x.factor.toFixed(2)))}:1`).join(', ')}.` : ''}`,
-  });
-  return `<h3>Against its own history</h3>
-    <div class="grid">${card('P/E now', h.current)}${card('5-year median', h.median)}<div class="card"><div class="label">Middle half of 5 years</div><div class="value">${val(h.p25, `${h.p25.value.toFixed(1)}×`)}–${val(h.p75, `${h.p75.value.toFixed(1)}×`)}</div><div class="small muted">25th to 75th percentile</div></div>${card('Cheaper than today on', h.rank, '<div class="small muted">of the last 5 years\' trading days</div>')}</div>
-    <div style="margin-top:10px">${chart}</div>
-    ${marketPart(p3.market, h)}${checksPart(p3.checks, p3.management)}${financePart(p3.finance)}`;
-}
-
-// Against the S&P 500 and the company's Fama-French sector (VAL-3).
-const times = f => f?.available ? `${f.value.toFixed(2)}×` : undefined;
-function coverLine(f) { const c = f?.coverage; return c ? `<div class="small muted" title="${c.members} of ${c.members_total} members, ${c.share_of_weight_pct}% of the weight${c.losses ? `, ${c.losses} with losses` : ''}">${c.members}/${c.members_total} members · ${Math.round(c.share_of_weight_pct)}% of weight</div>` : ''; }
-function vsLine(f, what) {
-  if (!f?.available) return '';
-  const pct = Math.round((f.value - 1) * 100);
-  return `<div class="small muted">${pct === 0 ? `in line with ${what}` : `${Math.abs(pct)}% ${pct > 0 ? 'above' : 'below'} ${what}`}</div>`;
-}
-const vsCard = (label, f, what) => `<div class="card"><div class="label">${label}</div><div class="value">${val(f, times(f))}</div>${reasonLine(f)}${vsLine(f, what)}</div>`;
-function marketPart(m, own) {
-  if (!m?.available) return `<h3>Against the S&amp;P 500 and its sector</h3><p class="muted">${esc(m?.reason ?? 'Not in this build')}</p>`;
-  const sec = m.sector_info ? `${esc(m.sector_info.code)}` : 'Sector';
-  const h = m.history.rows;
-  const chart = h.length >= 2 ? lineChart({
-    label: 'P/E of the company, the S&P 500 and its sector, from the nightly batch',
-    series: [{name: 'Company', points: h.filter(r => r[3] != null).map(r => [r[0], r[3]])}, {name: 'S&P 500', points: h.map(r => [r[0], r[1]]), color: 'var(--series-2)'},
-      ...(m.sector_info ? [{name: `${m.sector_info.code} sector`, points: h.filter(r => r[2] != null).map(r => [r[0], r[2]]), dash: true, color: 'var(--text-2)'}] : [])],
-    format: v => `${v.toFixed(0)}×`,
-    footnote: `${esc(m.method)}: nightly S&amp;P 500 batch since ${esc(m.history.start)}. The company line is its own P/E (VAL-2) on the same days.`,
-  }) : `<p class="small muted">The nightly history of the S&amp;P 500 and sector P/E starts ${esc(m.history.start ?? m.price_date)}; its chart appears once there are two nights.</p>`;
-  return `<h3>Against the S&amp;P 500 and its sector</h3>
-    <div class="grid">${card('P/E now', own?.current ?? {available: false, reason: own?.reason}, '<div class="small muted">price over the last 4 quarters\' earnings</div>')}${card('S&amp;P 500 P/E', m.index, coverLine(m.index))}${card(`${sec} sector P/E`, m.sector, coverLine(m.sector))}
-      ${vsCard('Against the S&amp;P 500', m.vs_index, 'the index')}${vsCard(`Against the ${sec} sector`, m.vs_sector, 'the sector')}</div>
-    <div style="margin-top:10px">${chart}</div>
-    <p class="foot">${esc(m.method)}: ${esc(m.formula)}. S&amp;P 500 members from the SPY holdings of ${esc(m.holdings_as_of)}; prices from Finnhub on ${esc(m.price_date)}; earnings from SEC filings; sectors from each member's SIC code grouped by the Fama-French 12 map. Members that fail a check are left out of both sums and listed on the home page.</p>`;
-}
-
-// Buffett-style checks (VAL-4): durability, owner earnings, value range and fixed verdict words.
-const VERDICT_TONE = {'at a discount': 'good', fair: 'neutral', expensive: 'bad'};
-// The average return on capital over the years measured, shown whatever the check's result.
-function avgLine(c) {
-  if (c.average_percent == null) return '';
-  const yrs = c.average_years === 1 ? `in FY ${c.average_to.slice(0, 4)}` : `over ${c.average_years} years, FY ${c.average_from.slice(0, 4)} to ${c.average_to.slice(0, 4)}`;
-  return `<div class="small">averaged <b class="${c.average_percent > 0 ? '' : 'bad'}">${c.average_percent.toLocaleString('en-US', {maximumFractionDigits: 1})}%</b> a year ${yrs}</div>`;
-}
-function checkRow(name, c) {
-  if (!c.available) return `<tr><td>${esc(name)}${c.rule ? `<div class="small muted">${esc(c.rule)}</div>` : ''}</td><td><span class="na">n/a</span></td><td class="small muted">${esc(c.reason)}${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</td></tr>`;
-  const f = {...c, unit: undefined}, shown = typeof c.value === 'number' ? val(f, `${c.value.toLocaleString('en-US', {maximumFractionDigits: 2})}`) : c.pass || c.no_ratio ? '' : '<span class="bad">∞</span>';
-  return `<tr><td>${esc(name)}<div class="small muted">${esc(c.rule)}</div></td><td class="${c.pass ? 'good nowrap' : 'bad'}">${c.pass ? '✓ pass' : `✗ ${esc(c.failure ?? 'fail')}`}</td><td>${shown} <span class="muted small">${esc(c.unit)}</span>${avgLine(c)}${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}${c.trend_points_per_year != null ? `<div class="small muted">trend ${c.trend_points_per_year >= 0 ? '+' : ''}${c.trend_points_per_year} pts a year; lowest to highest ${c.range_points} pts</div>` : ''}</td></tr>`;
-}
-function rangeBar(v) {
-  const share = (r, label) => ({available: true, value: r.per_share, unit: 'USD/shares', calculation: {formula: `${v.calculation.formula}; ${label}: r = ${r.discount_rate}%, equity value ${money(r.equity_value)}`, method: v.calculation.method}, inputs: v.inputs});
-  const mos = {available: true, value: v.margin_of_safety_price, unit: 'USD/shares', calculation: {formula: 'middle value x (1 - margin of safety)', method: v.calculation.method}, inputs: [{name: 'middle value', value: v.middle.per_share}]};
-  // A price scale split into the three verdict zones (at a discount / fair / expensive), with the
-  // estimated worth range drawn over it and a pin at today's price.
-  const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100));
-  const m = x(v.margin_of_safety_price), h = x(v.high.per_share), lo = x(v.low.per_share), p = x(v.price);
-  const usd = n => `$${Math.round(n).toLocaleString('en-US')}`;
-  const zone = (cls, from, to, name) => `<div class="pz-zone ${cls}" style="left:${from}%;width:${to - from}%">${to - from > (name.length > 5 ? 24 : 12) ? `<span>${name}</span>` : ''}</div>`;
-  return `<div class="pscale" role="img" aria-label="Price ${usd(v.price)} against an estimated worth of ${usd(v.low.per_share)} to ${usd(v.high.per_share)}; at a discount below ${usd(v.margin_of_safety_price)}, expensive above ${usd(v.high.per_share)}">
-      <div class="pz-pin" style="left:${p}%"><span class="${p > 70 ? 'r' : p < 30 ? 'l' : ''}">Price ${usd(v.price)}</span></div>
-      <div class="pz-bar">${zone('good', 0, m, 'discount')}${zone('neutral', m, h, 'fair')}${zone('bad', h, 100, 'expensive')}
-        <div class="pz-worth" style="left:${lo}%;width:${h - lo}%"></div><div class="pz-now" style="left:${p}%"></div></div>
-      <div class="pz-ticks"><span style="left:${m}%">${usd(v.margin_of_safety_price)}</span><span style="left:${lo}%" class="${lo - m < 12 ? 'hide' : ''}">${usd(v.low.per_share)}</span><span style="left:${h}%">${usd(v.high.per_share)}</span></div>
-      <div class="pz-key small muted"><i class="sw worth"></i>estimated worth ${usd(v.low.per_share)}–${usd(v.high.per_share)} · buy-below mark ${usd(v.margin_of_safety_price)}</div></div>
-    <div class="grid" style="margin-top:8px">
-      ${`<div class="card"><div class="label">Value range per share</div><div class="value">${val(share(v.low, 'low'))}–${val(share(v.high, 'high'))}</div><div class="small muted">what the cash is worth per share if you ask ${v.high.discount_rate}% to ${v.low.discount_rate}% a year</div></div>`}
-      <div class="card"><div class="label">Middle value</div><div class="value">${val(share(v.middle, 'middle'))}</div><div class="small muted">the midpoint, asking ${v.middle.discount_rate}% a year</div></div>
-      <div class="card"><div class="label">Buy-below mark</div><div class="value">${val(mos)}</div><div class="small muted">buy-below mark: midpoint less 25% for safety</div></div>
-      <div class="card"><div class="label">Price</div><div class="value">${val({available: true, value: v.price, unit: 'USD/shares', period: {end: v.price_date}})}</div><div class="small muted">share price at the close on ${esc(v.price_date)}</div></div></div>`;
-}
-// How owner earnings are built: each step with its figure, so the growth-spending estimate is visible.
-function oeSteps(oe) {
-  if (!oe?.available) return '';
-  const $ = v => val({available: true, value: v, unit: 'USD'}), get = n => oe.inputs.find(i => i.name.startsWith(n))?.value;
-  const s = oe.capex_split, rows = [['Net income', '', $(get('net income'))], ['+ Depreciation and amortization', 'non-cash cost added back', $(get('depreciation'))],
-    ['− All capital spending', '', $(get('capital spending'))]];
-  if (s.available) {
-    const ratio = (s.ratio * 100).toFixed(1), years = s.inputs.filter(i => i.name.startsWith('net PP&E')).length;
-    rows.push(['+ Spending to grow, left out', s.case === 'normal'
-      ? `${ratio}% (plant per dollar of sales, ${years}-year average) × ${$(s.sales_rise)} rise in sales`
-      : `${ratio}% plant per dollar of sales; ${esc(s.case)}`, $(s.growth_capex)]);
-  } else rows.push(['+ Spending to grow, left out', `not estimated: ${esc(s.reason)}`, $(0)]);
-  rows.push(['= Owner earnings', s.available ? `with all capital spending counted it would be ${$(oe.all_capex_value)}` : '', $(oe.value)]);
-  return `<div class="scroll"><table class="metrics oe-steps"><tbody>${rows.map(([a, b, c], i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><td>${a}${b ? `<div class="small muted">${b}</div>` : ''}</td><td class="num">${c}</td></tr>`).join('')}</tbody></table></div>`;
-}
-// Management checks (MGMT-1): what management did with the owners' money, against fixed bars.
-// Shown only; they do not change the verdict.
-function mgmtPart(m) {
-  if (!m) return '';
-  const c = m.checks, yrs = m.window ? ` FY ${m.window.start.slice(0, 4)} to ${m.window.end.slice(0, 4)},` : '';
-  return `<h3>Management <span class="muted small">(${esc(m.summary)}; shown only, not in the verdict)</span></h3>
-    <p class="small muted" style="margin:0 0 8px">What management did with the owners' money over the last 5 fiscal years,${esc(yrs)} each against a fixed bar.</p>
-    <div class="scroll"><table class="metrics checks4 mgmt"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
-      ${checkRow('Value from profit kept', c.value_kept)}${checkRow('Return on new capital', c.new_capital)}${checkRow('Share count', c.dilution)}${checkRow('Buyback prices', c.buybacks)}${checkRow('Write-offs', c.write_offs)}${checkRow('Earnings backed by cash', c.cash_backing)}</tbody></table></div>
-    <p class="foot">${esc(m.method)}. Market value at a year end = closing price × diluted shares for that year. Share counts and prices are put on today's share basis using the stock splits in the price history${m.splits?.length ? ` (${m.splits.map(s => `${esc(s.date)}: ${s.factor} for 1`).join(', ')})` : ''}${m.ignored_adjustments?.length ? `; price adjustments that are not whole-number splits, such as spin-offs, are left out (${m.ignored_adjustments.map(s => `${esc(s.date)}: ${s.factor}`).join(', ')})` : ''}. A year with no dividends, buybacks, acquisitions or write-offs filed counts as zero.</p>`;
-}
-function checksPart(k, mgmt) {
-  if (!k) return '';
-  const d = k.durability, v = k.value_range, w = k.verdict, m = k.macro;
-  const tn = !v.available ? 'neutral' : w.durability === 'not durable' ? 'warn' : VERDICT_TONE[w.price_word];
-  const yieldCard = k.owner_earnings_yield.available
-    ? card('Owner earnings yield', k.owner_earnings_yield, `<div class="small muted">that cash as a share of the company's market value</div><div class="small">vs 10-year Treasury ${val(k.owner_earnings_yield.vs_10y)}</div>`) : card('Owner earnings yield', k.owner_earnings_yield);
-  const g = k.growth;
-  const macroLine = [
-    m.ten_year.available ? `discount rate starts from the 10-year Treasury, ${val({...m.ten_year, unit: 'percent'})} on ${esc(m.ten_year.period.end)}` : `10-year Treasury: ${esc(m.ten_year.reason)}`,
-    m.long_run?.available ? `after 10 years the cash grows at CBO's long-run nominal GDP growth, ${val(m.long_run)} a year (${esc(m.long_run.period.start)} to ${esc(m.long_run.period.end)}, ${esc(m.long_run.source.vintage)})` : `long-run growth: ${esc(m.long_run?.reason ?? 'not loaded')}`,
-    m.nominal_gdp_now.available ? `nominal GDP grew ${val({...m.nominal_gdp_now, unit: 'percent'})} over the four quarters to ${esc(m.nominal_gdp_now.period.end)} (shown for context, not used)` : '',
-  ].filter(Boolean).join('; ');
-  return `<h3>Buffett-style checks <span class="muted small">(stage 2, ${esc(k.method)})</span></h3>
-    <div class="card verdict ${esc(tn)}"><div class="label">Verdict, from fixed rules</div><div class="value">${tone(tn, w.word)}</div><div class="small muted">${esc(w.reason ?? `Price is ${w.price_word}; ${w.durability}.`)}</div></div>
-    <h3>Durability <span class="muted small">(${esc(d.summary)})</span></h3>
-    <div class="scroll"><table class="metrics checks4"><thead><tr><th>Check and rule</th><th>Result</th><th>Value</th></tr></thead><tbody>
-      ${checkRow('Returns on capital', d.checks.roic)}${checkRow('Gross margin trend', d.checks.margins)}${checkRow('Debt load', d.checks.debt)}</tbody></table></div>
-    ${mgmtPart(mgmt)}
-    <h3>Price vs. estimated worth</h3>
-    <p class="small muted" style="margin:0 0 8px">How much cash the business makes for its owners, and what a steady stream of that cash would be worth today, set against the share price.</p>
-    <div class="grid">${card('Owner earnings (TTM)', k.owner_earnings, '<div class="small muted">cash left for owners in the last 12 months, after the spending needed to keep the business as it is</div>')}${yieldCard}${card('Growth used', g, g.available ? `<div class="small muted">${g.capped ? `the company's 5-year sales growth was ${g.company_value}%, capped at ${g.cap}% for year 1,` : `the company's 5-year sales growth for year 1,`} easing to ${g.long_run.value}% (the economy's long-run growth, per CBO) by year ${g.stage_years} and staying there</div>` : '')}</div>
-    <details class="oe-how"><summary class="small">How owner earnings are worked out</summary>${oeSteps(k.owner_earnings)}</details>
-    ${v.available ? `<div style="margin-top:10px">${rangeBar(v)}</div>` : `<p class="muted">Value range: ${esc(v.reason)}</p>`}
-    <p class="foot">${esc(k.method)}. Owner earnings: ${esc(k.owner_earnings_text)}. Value: ${esc(k.rules.model)}; ${esc(k.rules.discount)} (4 to 6 points); g = ${esc(k.rules.growth)}. Per-share values scale equity value by today's price over market cap. This is a range, not a price target. ${esc(k.rules.verdict)}</p>
-    <p class="foot">Macro tie-ins: ${macroLine}. Measured inflation and GDP sensitivity and balance-sheet rate exposure are not in this stage.</p>`;
-}
-
-// Finance companies (FIN-1): no Buffett-style checks; book value, return on equity and price to book.
-function financePart(f) {
-  if (!f) return '';
-  const years = (f.book_value_growth.series ?? []).map(b => b.end), roeBy = new Map((f.roe_average.series ?? []).map(r => [r.end, r]));
-  const bvBy = new Map((f.book_value_growth.series ?? []).map(b => [b.end, b]));
-  const ends = [...new Set([...years, ...roeBy.keys()])].sort();
-  const table = ends.length ? `<div class="scroll"><table class="metrics fin"><thead><tr><th>Fiscal year</th><th>Book value per share</th><th>Return on equity</th></tr></thead><tbody>
-      ${ends.map(e => `<tr><td>FY ${esc(e.slice(0, 4))} <span class="muted small">to ${esc(e)}</span></td><td class="num" data-label="Book value / share">${val(bvBy.get(e))}</td><td class="num" data-label="Return on equity">${val(roeBy.get(e))}</td></tr>`).join('')}</tbody></table></div>` : '';
-  const avg = f.roe_average.available ? `<div class="small muted">plain average over ${f.roe_average.years} fiscal years, FY ${esc(f.roe_average.from.slice(0, 4))} to ${esc(f.roe_average.to.slice(0, 4))}</div>` : '';
-  return `<h3>Finance company <span class="muted small">(${esc(f.method)})</span></h3>
-    <div class="card verdict neutral"><div class="label">Durability, worth and verdict</div><div class="value">${tone('neutral', 'not covered')}</div><div class="small muted">${esc(f.reason)}</div></div>
-    <div class="grid" style="margin-top:10px">${card('Book value per share', f.book_value_per_share, '<div class="small muted">common equity per share, latest balance sheet</div>')}
-      ${card('Book value growth', f.book_value_growth, f.book_value_growth.available ? `<div class="small muted">per share, a year, FY ${esc(f.book_value_growth.period.start.slice(0, 4))} to ${esc(f.book_value_growth.period.end.slice(0, 4))}</div>` : '')}
-      ${card('Price / book', f.price_to_book, '<div class="small muted">market value over common equity</div>')}
-      ${card('Return on equity (TTM)', f.roe_ttm, '<div class="small muted">last 12 months\' net income over latest common equity</div>')}
-      ${card('Return on equity, average', f.roe_average, avg)}</div>
-    ${table ? `<div style="margin-top:10px">${table}</div>` : ''}
-    <p class="foot">${esc(f.method)}. Common equity is shareholders' equity less preferred stock. Return on equity for a year is net income over the average of opening and closing common equity (net income still includes any preferred dividends); book value per share at a year end is common equity over that year's weighted average diluted shares (or net income over diluted EPS where no share count is filed). Price / book here uses common equity, so it can differ from the Valuation section's figure. ${esc(f.gains_note)}</p>`;
-}
-
-// Day change from the last two daily closes in the build's price data (raw close, so a split day
-// shows its split; the dialog names both inputs).
+// Day change from the last two daily closes in the build's price data.
 function dayChange(c) {
-  const p = c.chart, a = p.at(-2), b = p.at(-1);
+  const [a, b] = c.chart.slice(-2);
   if (!a || !b || Date.parse(b[0]) - Date.parse(a[0]) > 5 * 864e5) return {available: false, reason: 'Fewer than two recent daily closes'};
-  return {available: true, value: Number(((b[2] / a[2] - 1) * 100).toFixed(2)), unit: 'percent', period: {start: a[0], end: b[0]},
-    calculation: {formula: 'adj_close(last) / adj_close(previous) - 1', method: c.chart_method?.id ?? 'PX-1'},
-    inputs: [{name: `Adjusted close ${a[0]}`, value: a[2], source: {publisher: 'Tiingo', date: a[0]}}, {name: `Adjusted close ${b[0]}`, value: b[2], source: {publisher: 'Tiingo', date: b[0]}}]};
+  return {available: true, value: Number(((b[2] / a[2] - 1) * 100).toFixed(2)), unit: 'percent',
+    calculation: {formula: 'last adjusted close / previous adjusted close - 1'},
+    inputs: [a, b].map(q => ({name: 'adjusted close', value: q[2], source: {publisher: 'Tiingo', date: q[0]}}))};
 }
+function pricePart(c) {
+  const d = dayChange(c), m = c.chart_method, r = c.returns;
+  return `${priceChart(c.chart)}${rows(
+    factRow('Change on the day', d, '', {text: has(d) ? `${signed(d.value, 2)}%` : undefined}),
+    factRow('1-year return', r['1y'], 'With dividends reinvested.'), factRow('3-year return', r['3y'], 'With dividends reinvested.'), factRow('5-year return', r['5y'], 'With dividends reinvested.'),
+    row('About the chart', '', `${p('Tiingo daily closes, adjusted for splits and dividends.')}${m?.sma200_adj ? p(`200-day average: ${stop(esc(m.sma200_adj))}`) : ''}${m?.sampling ? p(stop(cap(m.sampling))) : ''}`))}`;
+}
+
+// ---------- company: fair value ----------
+// How owner earnings are built: each step with its figure, so the growth-spending estimate is visible.
+function ownerSteps(oe) {
+  if (!oe?.available) return '';
+  const input = n => oe.inputs.find(i => i.name.startsWith(n))?.value, s = oe.capex_split;
+  const step = (name, v, note = '', cls = '') => `<tr class="${cls}"><th scope="row">${name}${note ? `<small>${note}</small>` : ''}</th><td>${v == null ? 'n/a' : money(v)}</td></tr>`;
+  const years = s.available ? s.inputs.filter(i => i.name.startsWith('net PP&E')).length : 0;
+  return `<table class="t steps"><tbody>${step('Net income', input('net income'))}${step('Plus depreciation and amortization', input('depreciation'), 'a cost that takes no cash')}
+    ${step('Minus all capital spending', input('capital spending'))}
+    ${step('Plus spending to grow', s.available ? s.growth_capex : 0, !s.available ? `not estimated: ${plain(s.reason)}`
+      : s.case === 'normal' ? `${(s.ratio * 100).toFixed(1)}% of plant per dollar of sales (${years}-year average) on a ${money(s.sales_rise)} rise in sales` : esc(s.case))}
+    ${step('Owner earnings', oe.value, s.available ? `${money(oe.all_capex_value)} if all capital spending counted` : '', 'total')}</tbody></table>`;
+}
+function worthRows(k) {
+  const v = k.value_range, oe = k.owner_earnings, y = k.owner_earnings_yield, g = k.growth, ten = k.macro.ten_year;
+  const lr = g.available ? g.long_run : undefined;
+  const rate = r => `At ${r.discount_rate}% a year: ${usd(r.per_share)} a share, ${money(r.equity_value)} for the whole company.`;
+  return rows(
+    row('Owner earnings', val(oe), `${p('The cash left for owners over the last 12 months, after the spending needed to keep the business as it is.')}${ownerSteps(oe)}${origin(oe, {when: false})}`),
+    factRow('Owner earnings yield', y, `Owner earnings as a share of market value.${has(y?.vs_10y) ? ` That is ${Math.abs(y.vs_10y.value).toFixed(2)} points ${y.vs_10y.value < 0 ? 'below' : 'above'} the 10-year Treasury.` : ''}`),
+    row('Growth used', val(g), g.available ? `${p(`${g.capped ? `Sales grew ${g.company_value}% a year over 5 years, capped at ${g.cap}%` : 'Its own sales growth over 5 years'}, easing to ${lr.value}% a year by year ${g.stage_years}, the long-run growth forecast for the economy.`)}${origin(g)}` : origin(g)),
+    v.available && row('Estimated worth', `${usd(v.low.per_share)} to ${usd(v.high.per_share)}`, `${p('What that cash is worth per share, depending on the yearly return you ask for: the 10-year Treasury plus 4 to 6 points.')}
+      ${p(`${rate(v.high)}<br>${rate(v.middle)}<br>${rate(v.low)}`)}${has(ten) ? p(`10-year Treasury ${ten.value}% on ${day(ten.period.end)}. ${sourceText(ten.source)}.`) : ''}${origin({...v, value: 0})}`),
+    v.available && row('Buy below', usd(v.margin_of_safety_price), p(`The middle estimate, ${usd(v.middle.per_share)}, less ${Math.round((1 - v.margin_of_safety_price / v.middle.per_share) * 100)}% for safety.`)),
+    !v.available && row('Estimated worth', '<span class="na">n/a</span>', p(stop(plain(v.reason)))),
+    row('How the verdict is decided', '', [k.rules.verdict, k.owner_earnings_text, k.rules.growth].map(t => p(stop(cap(t)))).join('')));
+}
+const coverage = f => f?.coverage ? `Covers ${f.coverage.members} of ${f.coverage.members_total} members, ${Math.round(f.coverage.share_of_weight_pct)}% of the weight${f.coverage.losses ? `; ${f.coverage.losses} of them had losses` : ''}.` : '';
+// Price to earnings: the company against its own past, its sector and the S&P 500, as rows with bars.
+function pePart(p3, v) {
+  const h = p3?.own_pe, m = p3?.market, own = h?.available ? h.current : v.pe_ttm;
+  const values = [own, h?.median, m?.sector, m?.index].filter(has).map(f => f.value), top = Math.max(...values, 0);
+  const bar = f => `<span class="bar"><i style="width:${has(f) && f.value > 0 ? Math.max(1, f.value / top * 100).toFixed(1) : 0}%"></i></span>`;
+  const pe = (name, f, body, cls = '') => row(name, val(f), body, {mid: bar(f), cls: `pe ${cls}`});
+  const cap3 = h?.available ? Math.round(h.p75.value * 3) : 0;
+  const ownChart = !h?.available ? '' : lineChart({
+    label: 'Price to earnings over the last 5 years against its median and middle half',
+    series: [{name: 'P/E', points: h.chart, gapDays: 12}, {name: 'Median', points: h.chart.map(([d]) => [d, h.median.value]), dash: true, color: 'var(--series-2)'}],
+    band: {name: 'Middle half', points: h.chart.map(([d]) => [d, h.p25.value, h.p75.value])},
+    ranges: [{id: '1y', label: '1Y', years: 1}, {id: '5y', label: '5Y', years: 5}], range: '5y',
+    format: x => `${x.toFixed(0)}×`, yCap: cap3, xEnd: h.last_day,
+  });
+  const hist = m?.available ? m.history.rows : [];
+  const marketChart = hist.length < 2 ? '' : lineChart({
+    label: 'Price to earnings of the company, the S&P 500 and its sector',
+    series: [{name: 'Company', points: hist.filter(r => r[3] != null).map(r => [r[0], r[3]])}, {name: 'S&P 500', points: hist.map(r => [r[0], r[1]]), color: 'var(--series-2)'},
+      ...(m.sector_info ? [{name: 'Sector', points: hist.filter(r => r[2] != null).map(r => [r[0], r[2]]), dash: true, color: 'var(--text)'}] : [])],
+    format: x => `${x.toFixed(0)}×`,
+  });
+  const against = (f, what) => !has(f) ? '' : p(Math.round((f.value - 1) * 100) === 0 ? `In line with ${what}.` : `This company is ${Math.abs(Math.round((f.value - 1) * 100))}% ${f.value > 1 ? 'above' : 'below'} ${what}.`);
+  const list = [pe('This company', own, `${p('Price over the last four quarters of earnings.')}${origin(own)}`, 'on')];
+  list.push(h?.available ? pe('Its 5-year median', h.median, `${ownChart}${p(`The middle half of the last five years ran from ${fmt(h.p25)} to ${fmt(h.p75)}.${h.chart.some(q => q[1] > cap3) ? ` The chart stops at ${cap3}×; higher values came from earnings near zero.` : ''}`)}
+      ${p(`${stop(esc(h.note))}${h.splits.length ? ` Splits applied: ${h.splits.map(s => `${day(s.date)}, ${num(s.factor)} for 1`).join('; ')}.` : ''}`)}${origin(h.median)}`)
+    : pe('Its 5-year median', undefined, p(stop(plain(h?.reason ?? 'Not in this build')))));
+  if (m?.available) list.push(
+    pe(m.sector_info ? `${esc(m.sector_info.name)} sector` : 'Its sector', m.sector, `${against(m.vs_sector, 'its sector')}${p(coverage(m.sector))}${m.sector_info ? p(`<a href="#/sector/${esc(m.sector_info.id)}">See the sector</a>`) : ''}${origin(m.sector)}`),
+    pe('S&amp;P 500', m.index, `${marketChart}${against(m.vs_index, 'the index')}${p(coverage(m.index))}${origin(m.index)}`));
+  else list.push(pe('S&amp;P 500 and its sector', undefined, p(stop(plain(m?.reason ?? 'Not in this build')))));
+  return `<h3>Price to earnings</h3>${rows(list)}${h?.available && has(h.rank) ? p(`It was cheaper than this on ${fmt(h.rank)} of trading days in the last five years.`, 'cap') : ''}`;
+}
+function otherMeasures(v) {
+  const s = v.earnings_yield_spread, vs = (f, what) => has(f) ? `${Math.abs(f.value).toFixed(2)} points ${f.value < 0 ? 'below' : 'above'} ${what}` : '';
+  return `<h3>Other measures</h3>${rows(
+    factRow('Market value', v.market_cap), factRow('Enterprise value', v.enterprise_value, 'Market value plus debt, minus cash.'),
+    factRow('Enterprise value to operating income', v.ev_ebit_ttm), factRow('Enterprise value to sales', v.ev_sales_ttm), factRow('Price to book', v.pb),
+    factRow('Free cash flow yield', v.fcf_yield_ttm, 'Free cash flow as a share of market value.'),
+    s.available ? factRow('Earnings yield', s.earnings_yield, stop(cap([vs(s.vs_10y_nominal, 'the 10-year Treasury'), vs(s.vs_10y_real, 'the inflation-adjusted one')].filter(Boolean).join(', and ')))) : factRow('Earnings yield', s),
+    factRow('Dividend yield', v.dividend_yield_ttm))}`;
+}
+
+// ---------- company: checks ----------
+// What each check shows on its row. A failed check also gets a badge naming the failure.
+const CHECK_VALUE = {
+  // The average return is always stated, whether the check passes, fails or can't be decided.
+  roic: c => c.average_percent == null ? '' : `${c.average_percent.toLocaleString('en-US', {maximumFractionDigits: 1})}%`,
+  margins: c => c.pass ? 'Steady' : /erratic/i.test(c.failure) ? `${c.value} pts of wobble` : `${signed(c.trend_points_per_year, 2)} pts a year`,
+  debt: c => c.value == null ? 'No free cash flow' : `${num(c.value)} years`,
+  value_kept: c => `${usd(c.value)} per $1`,
+  new_capital: c => c.no_ratio ? cap(c.unit.replace(' on ', ', ')) : `${num(c.value)}%`,
+  dilution: c => `${num(c.value)}% a year`,
+  buybacks: c => { const n = /^of \d+/.exec(c.unit ?? '')?.[0]; return `${c.value} ${n ? `${n} years` : ''}`; },
+  write_offs: c => `${num(c.value)}%`,
+  cash_backing: c => `${num(c.value)}×`,
+};
+function checkRow(id, name, c) {
+  const average = c.average_percent == null ? '' : p(`Averaged ${CHECK_VALUE.roic(c)} a year ${c.average_years === 1 ? `in fiscal ${year(c.average_to)}` : `over ${c.average_years} years, fiscal ${year(c.average_from)} to ${year(c.average_to)}`}${c.available ? `. ${c.value} ${esc(c.unit)}` : ''}.`);
+  const margin = c.trend_points_per_year == null ? '' : p(`Wobbled ${c.value} points around its trend, which ${c.trend_points_per_year < 0 ? 'fell' : 'rose'} ${Math.abs(c.trend_points_per_year)} points a year. Lowest to highest: ${c.range_points} points.`);
+  const inputs = c.available ? origin({...c, value: 0, source: undefined}, {when: false}) : '';
+  const shown = c.available || (id === 'roic' && c.average_percent != null) ? CHECK_VALUE[id](c) : '';
+  return row(name, shown || '<span class="na">n/a</span>', `${c.available ? '' : p(stop(`Can’t be decided. ${plain(c.reason)}`))}${average}${margin}${c.note ? p(stop(upper(plain(c.note))), 'lines') : ''}${c.rule ? p(`Passes when: ${stop(esc(c.rule.charAt(0).toLowerCase() + c.rule.slice(1)))}`) : ''}${inputs}`,
+    {badge: c.available && !c.pass ? c.failure ?? 'Fails' : ''});
+}
+const durabilityPart = d => rows(checkRow('roic', 'Returns on capital', d.checks.roic), checkRow('margins', 'Gross margin', d.checks.margins), checkRow('debt', 'Debt', d.checks.debt));
+// Management checks (MGMT-1) are shown only; they do not change the verdict.
+function managementPart(m) {
+  const c = m.checks;
+  return `${p(`Not part of the verdict.${m.window ? ` Fiscal ${year(m.window.start)} to ${year(m.window.end)}.` : ''}`, 'cap')}${rows(
+    checkRow('value_kept', 'Value from profit kept', c.value_kept), checkRow('new_capital', 'Return on new capital', c.new_capital), checkRow('dilution', 'Share count', c.dilution),
+    checkRow('buybacks', 'Buyback prices', c.buybacks), checkRow('write_offs', 'Write-offs', c.write_offs), checkRow('cash_backing', 'Earnings backed by cash', c.cash_backing))}
+    ${m.splits?.length || m.ignored_adjustments?.length ? p([m.splits?.length ? `Share counts are adjusted for splits: ${m.splits.map(s => `${day(s.date)}, ${s.factor} for 1`).join('; ')}.` : '', m.ignored_adjustments?.length ? `Price adjustments that are not whole splits, such as spin-offs, are left out: ${m.ignored_adjustments.map(s => `${day(s.date)}, ${s.factor}`).join('; ')}.` : ''].filter(Boolean).join(' '), 'cap') : ''}`;
+}
+
+// Finance companies (FIN-1): no verdict; book value, return on equity and price to book instead.
+function financePart(f) {
+  const roe = new Map((f.roe_average.series ?? []).map(r => [r.end, r])), book = new Map((f.book_value_growth.series ?? []).map(b => [b.end, b]));
+  const ends = [...new Set([...book.keys(), ...roe.keys()])].sort().reverse();
+  const g = f.book_value_growth, a = f.roe_average;
+  return `${rows(
+    factRow('Book value per share', f.book_value_per_share, 'What shareholders own per share, from the latest balance sheet, less preferred stock.'),
+    factRow('Book value growth', g, g.available ? `Per share, a year, fiscal ${year(g.period.start)} to ${year(g.period.end)}.` : ''),
+    factRow('Price to book', f.price_to_book, 'Market value over common equity.'),
+    factRow('Return on equity', f.roe_ttm, 'Net income over the last 12 months, over the latest common equity.'),
+    factRow('Average return on equity', a, a.available ? `Over ${a.years} fiscal years, ${year(a.from)} to ${year(a.to)}.` : ''))}
+    ${ends.length ? `<h3>By fiscal year</h3><table class="t"><thead><tr><th scope="col">Fiscal year</th><th scope="col">Book value per share</th><th scope="col">Return on equity</th></tr></thead><tbody>
+      ${ends.map(e => `<tr><th scope="row">${year(e)}</th><td>${val(book.get(e))}</td><td>${val(roe.get(e))}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${p(esc(f.gains_note), 'cap')}`;
+}
+
+// ---------- company: financials (P1-3, trend rule TR-2) ----------
+const METRIC_NAME = {eps_diluted: 'Earnings per share', capex_to_revenue: 'Capital spending, share of revenue', debt_to_equity: 'Debt to equity'};
+const metricName = m => METRIC_NAME[m.id] ?? esc(m.name);
+const metricUnit = m => (has(m.latest) ? m.latest : (m.annual ?? m.series).find(has))?.unit;
+// Row charts show the last 5 fiscal years (Joshua, 2026-12-14); quarters are in the metric's details.
+function metricRow(m) {
+  const recent = (m.annual ?? (m.fiscal_years ?? m.series).slice(m.fiscal_years ? -5 : 0)).map(f => has(f) ? f.value : undefined), unit = metricUnit(m);
+  lazy.set(`m-${m.id}`, box => metricBody(box, m, 'annual'));
+  return row(metricName(m), val(m.latest), '', {cls: 'm', lazy: `m-${m.id}`,
+    mid: `<span class="c">${change(m.change)}<span class="onphone"> in a year</span></span><span class="sp">${sparkline(recent, {label: `${m.name}, ${m.annual || m.fiscal_years ? 'last 5 fiscal years' : 'last 20 quarters'}`, format: v => short(v, unit)})}</span>`});
+}
+function metricBody(box, m, mode) {
+  const annualOnly = !m.series, yearly = annualOnly || mode === 'annual', list = annualOnly ? m.annual : yearly ? m.fiscal_years ?? [] : m.series, unit = (list.find(has) ?? {}).unit;
+  const points = list.filter(has).map(f => [f.period.end, f.value]), keep = annualOnly ? list.length : yearly ? 5 : 8, older = list.slice(0, -keep);
+  const long = m.cagr5 ? ['Growth over 5 years', m.cagr5] : m.change5 ? ['Change over 5 years', m.change5] : m.average ? ['5-year average', m.average] : undefined;
+  const head = has(m.latest) ? `${period(m.latest.period)}.${long && has(long[1]) ? ` ${long[0]}: ${fmt(long[1])}${m.average?.available ? `, from ${fmt({...m.average, value: m.average.min})} to ${fmt({...m.average, value: m.average.max})}` : ''}.` : ''}${m.trend?.available ? ` Trend: ${esc(m.trend.label.toLowerCase())}. ${stop(esc(m.trend.explain ?? ''))}` : ''}` : stop(plain(m.latest?.reason ?? 'Not available'));
+  const lines = fs => [...fs].reverse().map(f => `<tr><th scope="row">${f.period.type === 'FY' ? `Fiscal ${year(f.period.end)}` : f.period.type === 'Q' ? `To ${day(f.period.end)}` : period(f.period)}</th><td>${val(f)}</td><td class="from">${has(f) ? filings(f) : plain(f.reason ?? '')}</td></tr>`).join('');
+  const table = fs => `<table class="t figures"><thead><tr><th scope="col">${yearly ? 'Year' : 'Quarter'}</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead><tbody>${lines(fs)}</tbody></table>`;
+  box.innerHTML = `${p(head)}${annualOnly ? '' : `<div class="tabs mode" role="group" aria-label="Annual or quarterly">${['annual', 'quarterly'].map(k => `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${cap(k)}</button>`).join('')}</div>`}
+    ${points.length < 2 ? '' : lineChart({label: `${m.name}, ${yearly ? 'by fiscal year' : 'by quarter'}`, series: [{name: m.name, points, gapDays: yearly ? 400 : 100}],
+      ...(yearly && !annualOnly && points.length > 5 ? {ranges: [{id: '5y', label: '5Y', years: 5}, {id: 'all', label: 'All'}], range: '5y'} : {}), format: v => short(v, unit)})}
+    ${table(list.slice(-keep))}${older.length ? more(`${older.length} older ${yearly ? 'years' : 'quarters'}`, table(older)) : ''}
+    ${has(m.latest) && m.latest.calculation ? `<h4>How the latest figure is worked out</h4>${origin(m.latest, {when: false})}` : ''}`;
+  const tabs = box.querySelector('.mode');
+  if (tabs) tabs.onclick = e => { const b = e.target.closest('button'); if (b) metricBody(box, m, b.dataset.mode); };
+}
+function analystRow(a) {
+  if (!a?.available) return row('Analyst ratings', '<span class="na">n/a</span>', p(stop(plain(a?.reason ?? 'Not available'))));
+  return row('Analyst ratings', `${a.buy} of ${a.total} say buy`, `${p(`${a.hold} say hold and ${a.sell} say sell.`)}${p(esc(a.note))}${p(`${sourceText(a.source)}.`)}`);
+}
+function financialsPart(p1) {
+  const basic = p1.metrics.filter(m => m.tier === 'basic'), rest = p1.metrics.filter(m => m.tier !== 'basic');
+  return `<div class="mhead" aria-hidden="true"><span>Latest</span><span>Change in a year</span><span>Five fiscal years</span></div>
+    ${rows(basic.map(metricRow))}${rest.length ? more(`${rest.length} more figures`, rows(rest.map(metricRow))) : ''}${rows(analystRow(p1.analyst))}`;
+}
+function financialsLine(p1) {
+  const f = p1.metrics.find(m => m.id === 'revenue')?.change;
+  return !has(f) ? 'From its filings' : f.absolute ? `Revenue ${change(f)} in a year` : f.value === 0 ? 'Revenue flat in a year' : `Revenue ${f.value > 0 ? 'up' : 'down'} ${Math.abs(f.value).toFixed(1)}% in a year`;
+}
+
+// ---------- company: what it does (DESC-1 the 10-K's own words, AI-2 Claude's summary) ----------
+function aboutPart(d) {
+  const i = d.item1, src = i?.source;
+  const filed = src ? `${link(src.url, `${esc(src.form)} filed ${day(src.filed)}`)}` : 'its 10-K';
+  // Open with enough of the description to read as an answer; the rest of the quote is one tap away.
+  let n = 0, words = 0; const paras = i?.available ? i.paragraphs : [];
+  while (n < paras.length && words < 40) words += paras[n++].split(/\s+/).length;
+  const quote = i?.available
+    ? `<div class="read">${paras.slice(0, n).map(t => p(esc(t))).join('')}${p(`The company’s own words, from ${filed}.`, 'cap')}</div>${paras.length > n ? more('More from the 10-K', `<div class="read">${paras.slice(n).map(t => p(esc(t))).join('')}${i.complete ? '' : p(`The first ${esc(i.words_quoted)} of ${esc(i.words_in_item)} words. The rest is in ${filed}.`, 'cap')}</div>`) : ''}`
+    : p(stop(`No description: ${plain(i?.reason ?? 'not available')}`));
+  return `${quote}${aiPart(d.ai_summary)}`;
+}
+function aiPart(a) {
+  if (!a) return '';
+  const title = '<h3>Claude’s summary of the 10-K</h3>';
+  if (!a.available) return `${title}${p(stop(plain(a.reason)))}`;
+  const passage = new Map(a.passages.map(q => [q.id, q]));
+  const where = q => !q ? '10-K' : q.removed ? 'Last year’s 10-K, no longer in the latest' : `10-K, ${q.section === '1A' ? 'Risk Factors' : 'Business'}${q.new ? ', new this year' : ''}`;
+  const item = x => row(esc(x.text), '', x.cites.map(c => `<blockquote>“${esc(c.quote)}”<small>${where(passage.get(c.id))}</small></blockquote>`).join(''), {cls: 'text'});
+  const dated = s => link(s.url, `${esc(s.form)} filed ${day(s.filed)}`);
+  return `${title}${a.fields.map(f => `<h4>${esc(f.title)}</h4>${f.items.length ? rows(f.items.map(item)) : p(esc(f.note), 'cap')}`).join('')}
+    ${p(`Written by AI${a.source ? ` from the ${dated(a.source)}` : ''}${a.prior_source ? `, compared with the ${dated(a.prior_source)}` : ''}. Each quote is checked word for word; the summary is not checked by a person.${a.removed.length ? ` ${a.removed.length} ${a.removed.length === 1 ? 'point' : 'points'} left out: ${a.removed.map(r => plain(r.reason)).join('; ')}.` : ''}`, 'cap')}`;
+}
+
+// ---------- company: sources and data checks ----------
 // The newest 10-K or 10-Q behind any statement line.
 function latestFiling(lines) {
   let best;
@@ -455,61 +421,100 @@ function latestFiling(lines) {
   }
   return best;
 }
+// A data check in words: the balance sheet adds up, or a filed line stopped being updated.
+const checkText = k => `${k.id.startsWith('fresh:') ? '' : `${plain(k.id.replace(/^identity:/, 'balance sheet, ').replace(/\s*([=+])\s*/g, ' $1 '))}${k.date ? `, ${day(k.date)}` : ''}: `}${plain(k.detail).replace(/\b\d{5,}\b/g, n => Number(n).toLocaleString('en-US'))}${k.warning ? ` (${plain(k.warning)})` : ''}`;
+const flagText = f => `${day(f.date)}: ${plain(f.detail)}`;
+// What deserves a look now. Large price moves over a year old are kept in a row of their own.
+function dataIssues(c) {
+  const h = c.health, yearAgo = new Date(Date.parse(c.price.date ?? c.as_of.date) - 366 * 864e5).toISOString().slice(0, 10);
+  return {now: [...c.statements.checks.filter(k => !k.ok).map(k => upper(checkText(k))),
+    ...(h.price_rejected ? [`${h.price_rejected} price ${h.price_rejected === 1 ? 'row' : 'rows'} rejected`] : []), ...h.price_flags.filter(f => f.date >= yearAgo).map(f => `Price on ${flagText(f)}`)],
+  old: h.price_flags.filter(f => f.date < yearAgo)};
+}
+function sourcesPart(c, {now, old}) {
+  const f = latestFiling(c.statements.lines), s = c.sector, d = c.part2, passed = c.statements.checks.filter(k => k.ok);
+  const site = d?.website && (/^https?:/.test(d.website) ? d.website : `https://${d.website}`);
+  const methods = [c.valuation?.pe_ttm?.calculation?.method, c.part1?.method, c.part1?.trend_rule?.version, c.part2?.method, c.part2?.ai_summary?.method, c.part3?.own_pe?.method, c.part3?.market?.method, c.part3?.checks?.method, c.part3?.management?.method, c.part3?.finance?.method, c.chart_method?.id].filter(Boolean);
+  return `${facts([
+    f && ['Latest filing', link(f.url, `${esc(f.form)}, ${day(f.filed)}`)],
+    ['All SEC filings', link(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(c.cik)}`, `CIK ${esc(c.cik)}`)],
+    ['Sector', s?.id ? `<a href="#/sector/${esc(s.id)}">${esc(s.name)}</a><small>${esc(s.basis)}</small>` : plain(s?.reason ?? 'n/a')],
+    c.profile.sic_description && ['SEC industry', esc(c.profile.sic_description)],
+    d?.address && ['Headquarters', esc(d.address)], d?.phone && ['Phone', esc(d.phone)], site && ['Website', link(site, esc(d.website))]])}
+    ${now.length ? `<h3>Needs a look</h3>${bullets(now)}` : ''}
+    ${rows(row('Checks that passed', String(passed.length), bullets(passed.map(k => upper(checkText(k))))),
+      old.length ? row('Older price jumps', String(old.length), `${p('Large one-day moves in the price data, kept as they are.')}${bullets(old.map(flagText))}`) : '',
+      c.health.unavailable.length ? row('Figures not available', String(c.health.unavailable.length), bullets(c.health.unavailable.map(u => upper(plain(u))))) : '',
+      row('Calculation methods', '', `${p(`Versions: ${[...new Set(methods)].map(esc).join(', ')}.`)}${c.part1?.trend_rule ? p(`Trends: ${esc(c.part1.trend_rule.text)}`) : ''}${p('Fourth quarters are the full year minus the first nine months.')}`))}`;
+}
+
+// ---------- pages ----------
+// The one loading shape, the same as the company page it turns into.
+const skeleton = () => `<div class="skeleton" aria-busy="true" aria-label="Loading"><i class="s-name"></i><i class="s-verdict"></i><i class="s-why"></i><i class="s-scale"></i>${'<i class="s-row"></i>'.repeat(6)}</div>`;
+
+const priceOf = c => has({...c.price, value: c.price?.close}) ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price ?? {available: false};
+// A list where each row is a link. Columns after the first two are hidden on phones.
+function companyList(list) {
+  return `<div class="list companies"><div class="lhead" aria-hidden="true"><span></span><span>Price</span><span>1-year return</span><span>Market value</span><span>Price to earnings</span></div>${list.map(c => c.available === false
+    ? `<div class="lrow gone"><span class="n">${esc(c.ticker)}<small>${plain(c.reason)}</small></span></div>`
+    : `<a class="lrow" href="#/company/${esc(c.ticker)}"><span class="n">${esc(c.name)}<small>${esc(c.ticker)}</small></span><span class="v">${val(priceOf(c))}</span><span class="c">${has(c.return_1y) ? `${signed(c.return_1y.value, 1)}%` : val(c.return_1y)}<span class="onphone"> in a year</span></span><span class="x">${val(c.market_cap)}</span><span class="x">${val(c.pe_ttm)}</span>${CHEVRON}</a>`).join('')}</div>`;
+}
+async function home() {
+  const ix = await get('data/index.json'), sp = ix.sp500, pe = new Map((sp?.available ? sp.sectors : []).map(s => [s.id, s]));
+  const sectors = ix.sectors.map(s => `<a class="lrow" href="#/sector/${esc(s.id)}"><span class="n">${esc(s.name)}${s.members.length ? `<small>${esc(s.members.join(', '))}</small>` : ''}</span><span class="v">${pe.size ? val({...pe.get(s.id), unit: 'ratio'}) : ''}</span>${CHEVRON}</a>`).join('');
+  const excluded = sp?.available && sp.excluded.length ? row('Companies left out', String(sp.excluded.length), `${p(`${sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2)}% of the index by weight.`)}${bullets(sp.excluded.map(x => `${esc(x.ticker)}, ${esc(x.weight)}%: ${plain(x.reason)}`))}`) : '';
+  app.innerHTML = `<h1>Companies</h1>${companyList(ix.companies)}
+    <h2>Sectors</h2>${sp?.available ? `${p('Price to earnings of S&amp;P 500 members.', 'cap')}${rows(row('S&amp;P 500', val(sp.index), `${p(coverage(sp.index))}${p(`Worked out as: ${plain(sp.formula)}.`)}${p(`SPY holdings of ${day(sp.holdings_as_of)}, Finnhub prices of ${day(sp.price_date)}, earnings from SEC filings.`)}`), excluded)}` : sp ? p(stop(`No price to earnings: ${plain(sp.reason)}`), 'cap') : ''}
+    <div class="list">${sectors}</div>`;
+}
 
 async function company(t) {
   let c;
   try { c = await get(`data/companies/${encodeURIComponent(t)}.json`); }
   catch (e) { if (e.status === 404) return lookupStart(t); throw e; }
-  const v = c.valuation, s = c.summary, h = v.history;
-  const spread = v.earnings_yield_spread;
-  const day = dayChange(c);
-  const filing = latestFiling(c.statements.lines);
-  app.innerHTML = `<h1>${esc(c.ticker)} <span class="muted">${esc(c.name)}</span></h1>
-    <div class="quote">${c.price.available ? `<span class="price">${val({...c.price, value: c.price.close, unit: 'USD/shares'})}</span> ${day.available ? `<span class="${day.value > 0 ? 'good' : day.value < 0 ? 'bad' : 'neutral'}">${arrow(day.value > 0 ? 'up' : day.value < 0 ? 'down' : 'flat')} ${val(day, `${day.value >= 0 ? '+' : ''}${day.value.toFixed(2)}%`)}</span>` : ''} <span class="muted small">close ${esc(c.price.date)}</span>` : `<span class="muted">Price: ${esc(c.price.reason)}</span>`}</div>
-    <p class="sub">${c.sector?.id ? `<a href="#/sector/${esc(c.sector.id)}">${esc(c.sector.name)}</a> <span title="${esc(c.sector.basis)}">(Fama-French ${esc(c.sector.ff)} ${esc(c.sector.code)}, SIC ${esc(String(c.sector.sic).padStart(4, '0'))})</span>` : `Sector: ${esc(c.sector?.reason)}`}
-      · ${esc(c.profile.sic_description ?? '')} · CIK <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(c.cik)}" target="_blank" rel="noopener">${esc(c.cik)}</a>
-      · ${filing ? `latest filing <a href="${esc(filing.url)}" target="_blank" rel="noopener">${esc(filing.form)} ${esc(filing.filed)}</a>` : 'no filing found'}</p>
-    <h2>Price</h2>${priceChart(c.chart, c.chart_method)}
-    <div class="grid g3" style="margin-top:10px">${card('1-year total return', c.returns['1y'])}${card('3-year total return', c.returns['3y'])}${card('5-year total return', c.returns['5y'])}</div>
-    <h2>Valuation <span class="muted small">(VAL-1)</span></h2>
-    <div class="grid g3">${card('Market cap', v.market_cap)}${card('Enterprise value', v.enterprise_value)}${card('P/E (TTM)', v.pe_ttm, h.available && h.pe.available ? `<div class="small muted">FY range ${h.pe.min}× to ${h.pe.max}×, median ${h.pe.median}× (${h.pe.years} yrs)</div>` : '')}
-      ${card('EV / EBIT (TTM)', v.ev_ebit_ttm)}${card('EV / sales (TTM)', v.ev_sales_ttm)}${card('Price / book', v.pb)}${card('Free cash flow yield', v.fcf_yield_ttm)}${card('Dividend yield', v.dividend_yield_ttm)}
-      ${spread.available ? card('Earnings yield', spread.earnings_yield, `<div class="small">vs 10y Treasury ${val(spread.vs_10y_nominal)} · vs 10y real ${val(spread.vs_10y_real)}</div>`) : card('Earnings yield', spread)}</div>
-    <details class="part" data-part><summary><h2>Part 1: Financials <span class="muted small">(${esc(c.part1?.method ?? '')})</span></h2></summary>${part1(c.part1)}</details>
-    <details class="part" data-part><summary><h2>Part 2: Company <span class="muted small">(${esc(c.part2?.method ?? '')}${c.part2?.ai_summary?.method ? `, ${esc(c.part2.ai_summary.method)}` : ''})</span></h2></summary>${part2(c.part2)}</details>
-    <details class="part" data-part><summary><h2>Part 3: Fair value <span class="muted small">(VAL-2, VAL-3, ${esc(c.part3?.finance?.method ?? c.part3?.checks?.method ?? 'VAL-4')})</span></h2></summary><p class="disclaimer note">Not investment advice. The verdicts and value ranges below come from fixed formulas run on public data. They are not a recommendation to buy or sell, and they can be wrong.</p>${part3(c.part3)}</details>
-    <details class="part" data-part="macro"><summary><h2>Macro links</h2></summary>${backdrop(c.backdrop)}</details>
-    <h2>Data checks</h2>
-    <ul class="small checks">${c.statements.checks.map(k => `<li>${k.ok ? '✓' : k.warning ? '!' : '✗'} ${esc(k.id)}${k.date ? ` (${esc(k.date)})` : ''}: ${esc(k.detail)}${k.warning ? ` <span class="muted">(${esc(k.warning)})</span>` : ''}</li>`).join('')}
-      <li>${c.health.price_rejected} price rows rejected; ${c.health.price_flags.length} flagged${c.health.price_flags.length ? ': ' + c.health.price_flags.slice(0, 5).map(f => `${esc(f.date)} ${esc(f.detail)}`).join('; ') : ''}</li>
-      ${c.health.unavailable.map(u => `<li class="muted">${esc(u)}</li>`).join('')}</ul>`;
-  // Parts 1 to 3 start open; the macro links start closed (Joshua, 2026-12-14).
-  app.querySelectorAll('details[data-part]').forEach(d => { d.open = d.dataset.part !== 'macro'; d.addEventListener('toggle', () => d.open && redrawIn(d)); });
+  lazy.clear();
+  const v = c.valuation, p3 = c.part3, k = p3?.checks, f = p3?.finance, m = p3?.management, year1 = c.returns['1y'], b = c.backdrop, gdp = k?.macro?.nominal_gdp_now;
+  const pe = p3?.own_pe?.available ? p3.own_pe.current : v.pe_ttm, issues = dataIssues(c), n = issues.now.length;
+  app.innerHTML = `<div class="title"><h1>${esc(c.name)} <span>${esc(c.ticker)}</span></h1>${c.price.available ? `<p class="price">${usd(c.price.close)}</p><p class="cap">Close on ${day(c.price.date)}</p>` : `<p class="cap">${stop(`No price: ${plain(c.price.reason)}`)}</p>`}</div>
+    ${answer(p3)}
+    <div class="secs">
+    ${section('Price', has(year1) ? `${year1.value < 0 ? 'Down' : 'Up'} ${Math.abs(year1.value).toFixed(1)}% in a year` : 'Not a full year of prices', pricePart(c), {open: true})}
+    ${f ? section('Book value and returns', has(f.roe_average) ? `Earned ${fmt(f.roe_average)} a year on equity` : 'From its filings', financePart(f)) : ''}
+    ${section('Fair value', k?.value_range.available ? `Worth ${usd(k.value_range.low.per_share)} to ${usd(k.value_range.high.per_share)} a share` : has(pe) ? `${fmt(pe)} earnings` : 'Can’t be estimated', `${k ? worthRows(k) : ''}${pePart(p3, v)}${otherMeasures(v)}`)}
+    ${k ? section('Lasting business', tally(k.durability.checks), durabilityPart(k.durability)) : ''}
+    ${m ? section('Management', tally(m.checks), managementPart(m)) : ''}
+    ${c.part1 ? section('Financials', financialsLine(c.part1), financialsPart(c.part1)) : ''}
+    ${c.part2 ? section('What it does', esc(c.part2.sic_description ?? c.profile.sic_description ?? ''), aboutPart(c.part2)) : ''}
+    ${section('Economy', economyLine(b), economy(b, has(gdp) ? p(`Nominal GDP grew ${gdp.value.toFixed(1)}% over the four quarters to ${esc(gdp.period.end)}. The verdict doesn’t use it.`) : ''))}
+    ${section('Sources and data checks', n ? `${n} ${n === 1 ? 'thing needs' : 'things need'} a look` : 'No problems found', sourcesPart(c, issues))}</div>`;
 }
 
 async function sector(id) {
   const s = await get(`data/sectors/${encodeURIComponent(id)}.json`);
-  const r = s.rollups;
-  const roll = (label, f) => card(label, f, f?.available ? `<div class="small muted">${f.members_used} of ${f.members_total} companies</div>` : '');
-  app.innerHTML = `<h1>${esc(s.name)}</h1><p class="sub">Fama-French 12 group ${esc(s.ff)} (${esc(s.code)})${s.detail ? `: ${esc(s.detail)}` : ''} · ${esc(s.rule_version)}</p>
-    <p class="small muted">SIC codes: ${s.sic_ranges.length ? esc(s.sic_ranges.map(r => r.map(n => String(n).padStart(4, '0')).join('-')).join(', ')) : 'every code outside groups 1 to 11'} ·
-      source <a href="${esc(s.classification.url)}" target="_blank" rel="noopener">${esc(s.classification.publisher)}</a> (sha256 ${esc(s.classification.file_sha256.slice(0, 12))}) · macro links: ${esc(s.why)}</p>
-    ${backdrop(s.macro)}
-    <h2>Tracked companies</h2>
-    ${s.companies.length ? `<div class="scroll"><table><thead><tr><th>Company</th><th>Price</th><th>Market cap</th><th>P/E (TTM)</th><th>Operating margin</th><th>1-year return</th></tr></thead><tbody>
-      ${s.companies.map(c => `<tr><td><a href="#/company/${esc(c.ticker)}">${esc(c.ticker)}</a> <span class="muted">${esc(c.name)}</span></td><td>${val(c.price?.available ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price)}</td><td>${val(c.market_cap)}</td><td>${val(c.pe_ttm)}</td><td>${val(c.operating_margin)}</td><td>${val(c.return_1y)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet. Look one up to add it.</p>'}
-    <h2>S&amp;P 500 members in this sector</h2>${s.sp500?.available ? `<div class="grid">${card('Sector P/E (S&amp;P 500 members)', s.sp500, coverLine(s.sp500))}</div><p class="foot">VAL-3, SPY holdings of ${esc(s.sp500.holdings_as_of)}, prices of ${esc(s.sp500.price_date)}.</p>` : `<p class="muted">${esc(s.sp500?.reason ?? 'Not in this build')}</p>`}
-    <h2>Rollups</h2>${r.available === false ? `<p class="muted">${esc(r.reason)}</p>` : `<div class="grid">${roll('Aggregate P/E', r.pe_aggregate)}${roll('Median P/E', r.pe_median)}${roll('Median EV / sales', r.ev_sales_median)}${roll('Median operating margin', r.operating_margin_median)}${roll('Median revenue growth', r.revenue_growth_median)}${roll('Median debt / equity', r.debt_to_equity_median)}${roll('Median 1-year return', r.return_1y_median)}</div>`}`;
+  const r = s.rollups, sp = s.sp500;
+  const used = f => has(f) ? `From ${f.members_used} of ${f.members_total} companies.` : '';
+  const roll = (name, f) => factRow(name, f, used(f));
+  app.innerHTML = `<h1>${esc(s.name)}</h1>${s.detail ? p(esc(s.detail), 'cap') : ''}
+    <h2>Companies</h2>${s.companies.length ? companyList(s.companies) : p('None yet. Look one up to add it.')}
+    <h2>Averages</h2>${rows(
+      sp?.available ? factRow('Price to earnings, S&amp;P 500 members', sp, coverage(sp)) : row('Price to earnings, S&amp;P 500 members', '<span class="na">n/a</span>', p(stop(plain(sp?.reason ?? 'Not in this build')))),
+      ...(r.available === false ? [] : [roll('Price to earnings, all together', r.pe_aggregate), roll('Price to earnings, median', r.pe_median), roll('Enterprise value to sales, median', r.ev_sales_median), roll('Operating margin, median', r.operating_margin_median),
+        roll('Revenue growth, median', r.revenue_growth_median), roll('Debt to equity, median', r.debt_to_equity_median), roll('1-year return, median', r.return_1y_median)]))}
+    ${r.available === false ? p(stop(plain(r.reason)), 'cap') : ''}
+    <h2>Economy</h2>${economy(s.macro)}
+    ${rows(row('How companies are sorted into sectors', '', `${p(`By the SEC industry code each company files under, using the ${link(s.classification.url, 'Fama-French 12 industries')} (group ${esc(s.ff)}, ${esc(s.code)}).`)}${p(`Codes in this group: ${s.sic_ranges.length ? esc(s.sic_ranges.map(q => q.map(n => String(n).padStart(4, '0')).join('-')).join(', ')) : 'every code outside groups 1 to 11'}.`)}`))}`;
 }
 
 // ---------- lookup ----------
 let tickerList;
 async function tickers() { tickerList ??= await get('data/tickers.json').catch(() => []); return tickerList; }
 const q = document.getElementById('q'), dl = document.getElementById('tickers');
-q.addEventListener('input', async () => {
+q.addEventListener('input', async e => {
   const s = q.value.trim().toUpperCase(); if (s.length < 1) return;
   const hits = (await tickers()).filter(([t, n]) => t.startsWith(s) || n.toUpperCase().includes(s)).slice(0, 12);
   dl.innerHTML = hits.map(([t, n]) => `<option value="${esc(t)}">${esc(n)}</option>`).join('');
+  // Picking a suggestion opens it; browsers mark that as a replacement, or give no input type.
+  if ((!e.inputType || e.inputType === 'insertReplacementText') && hits.some(([t]) => t === s)) document.getElementById('lookup').requestSubmit();
 });
 document.getElementById('lookup').addEventListener('submit', async e => {
   e.preventDefault();
@@ -517,6 +522,7 @@ document.getElementById('lookup').addEventListener('submit', async e => {
   const list = await tickers();
   const hit = list.find(([t]) => t === s) ?? list.find(([, n]) => n.toUpperCase().includes(s));
   location.hash = `#/company/${encodeURIComponent(hit ? hit[0] : s)}`;
+  q.value = ''; q.blur();
 });
 
 // The research runs on GitHub Actions (functions/api/lookup.js starts it), so it carries on when
@@ -529,12 +535,12 @@ async function lookupStart(t, {retry = false} = {}) {
   if (list.length && !known) {
     const near = list.filter(([x, n]) => x.startsWith(t) || x.startsWith(t.slice(0, -1)) && x.length === t.length).slice(0, 6);
     app.innerHTML = `<h1>${esc(t)}</h1><p>No SEC-registered company has the ticker ${esc(t)}, so there is nothing to research. Check the spelling, or type the company name in the box above.</p>
-      ${near.length ? `<p>Close matches: ${near.map(([x, n]) => `<a href="#/company/${esc(x)}">${esc(x)}</a> <span class="muted">${esc(n)}</span>`).join(' · ')}</p>` : ''}`;
+      ${near.length ? `<p>Close matches: ${near.map(([x, n]) => `<a href="#/company/${esc(x)}">${esc(x)}</a> ${esc(n)}`).join(', ')}</p>` : ''}`;
     return;
   }
-  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span class="muted">${esc(t)}</span></h1>
+  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span>${esc(t)}</span></h1>
     <p>Not researched yet. Gathering filings and prices on the server now; this takes about a minute. You can close this page or lock your phone: the research keeps going, and the company is here when you come back.</p>
-    <p class="muted small" id="lk">Starting…</p><p id="lk-act"></p>`;
+    <p class="cap" id="lk">Starting…</p><p id="lk-act"></p>`;
   const me = {}, here = () => watching === me && location.hash.endsWith(`/${encodeURIComponent(t)}`);
   const status = (m, {again = false, run} = {}) => {
     if (!here()) return;
@@ -595,10 +601,9 @@ async function lookupStart(t, {retry = false} = {}) {
 
 // ---------- router ----------
 async function route() {
-  facts.clear();
   const [, kind, id] = location.hash.split('/').map(decodeURIComponent);
   try {
-    if (kind === 'company' && id) await company(id.toUpperCase());
+    if (kind === 'company' && id) { app.innerHTML = skeleton(); await company(id.toUpperCase()); }
     else if (kind === 'sector' && id) await sector(id);
     else await home();
   } catch (e) {
@@ -621,5 +626,5 @@ document.addEventListener('visibilitychange', () => {
 });
 // "/" jumps to the search box, as on the dashboard.
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); q.focus(); } });
-get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('build').textContent = `Built ${ix.generated_at} · data cutoff ${ix.as_of.cutoff} · methods ${Object.values(ix.lineage.methods).join(', ')}`; }).catch(() => {});
+get('data/index.json').then(ix => { renderStrip(ix.backdrop); document.getElementById('build').textContent = `Updated ${day(ix.generated_at)}, with data up to ${day(ix.as_of.cutoff)}.`; }).catch(() => {});
 route();
