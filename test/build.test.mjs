@@ -23,6 +23,11 @@ test('offline build writes a valid research-snapshot/1, company, sector and inde
     assert.equal(snap.sectors.find(s => s.id === 'enrgy').rollups.available, false);
     const c = JSON.parse(fs.readFileSync(path.join(out, 'data/companies/XMPL.json')));
     assert.equal(c.backdrop.sector.id, 'buseq');
+    // The home list, the sector list and the sector median show the company page's own P/E.
+    const own = c.part3.own_pe, pe = own.available ? own.current : c.valuation.pe_ttm, read = f => JSON.parse(fs.readFileSync(path.join(out, f)));
+    assert.deepEqual(read('data/index.json').companies.find(x => x.ticker === 'XMPL').pe_ttm, pe);
+    assert.deepEqual(read('data/sectors/buseq.json').companies[0].pe_ttm, pe);
+    assert.equal(tech.rollups.pe_median.value, pe.available ? pe.value : undefined);
     assert.ok(c.chart.length > 100);
     assert.ok(fs.existsSync(path.join(out, 'index.html')) && fs.existsSync(path.join(out, 'macro-snapshot.json')));
     for (const f of ['research-snapshot.json', 'data/index.json', 'data/companies/XMPL.json', 'data/sectors/buseq.json'])

@@ -28,6 +28,7 @@ import {getRecommendations} from '../sources/finnhub.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
 import {buildCompany} from '../lib/company.mjs';
 import {buildSectors} from '../lib/sectors.mjs';
+import {shownPe} from '../lib/pe-history.mjs';
 import {loadSectorMap} from '../lib/sector-map.mjs';
 import {macroBackdrop} from '../lib/backdrop.mjs';
 import {loadSp500} from '../lib/market.mjs';
@@ -197,7 +198,7 @@ async function main() {
     backdrop: macroBackdrop(macro, {sector: c.sector?.id ? {...sectors.sectors.find(s => s.id === c.sector.id), version: sectors.version} : undefined, outlookModules: sectors.outlook_modules})});
   for (const s of sectorViews) writeJson(path.join(out, `data/sectors/${s.id}.json`), {generated_at: snap.generated_at, as_of: snap.as_of, ...s,
     sp500: sp500.available ? {...(sp500.latest.sectors.find(x => x.id === s.id) ?? {available: false, reason: 'Not in the batch'}), price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of} : {available: false, reason: sp500.reason},
-    companies: companies.filter(c => c.sector?.id === s.id).map(c => ({ticker: c.ticker, name: c.name, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, operating_margin: c.ratios.operating_margin, return_1y: c.returns['1y']}))});
+    companies: companies.filter(c => c.sector?.id === s.id).map(c => ({ticker: c.ticker, name: c.name, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: shownPe(c), operating_margin: c.ratios.operating_margin, return_1y: c.returns['1y']}))});
   // With reused companies, the site's data cutoff is the oldest company's.
   const oldest = [...built.values()].reduce((o, b) => b.as_of.cutoff < o.cutoff ? b.as_of : o, snap.as_of);
   writeJson(path.join(out, 'data/index.json'), {generated_at: snap.generated_at, as_of: oldest, lineage: snap.lineage,
@@ -205,7 +206,7 @@ async function main() {
     backdrop: macroBackdrop(macro, {outlookModules: sectors.outlook_modules}),
     sp500: sp500.available ? {available: true, method: sp500.latest.method, formula: sp500.latest.formula, price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of, file_sha256: sp500.source.sha256,
       index: sp500.latest.index, sectors: sp500.latest.sectors.map(x => ({id: x.id, ff: x.ff, code: x.code, name: x.name, available: x.available, value: x.value, reason: x.reason, coverage: x.coverage})), excluded: sp500.latest.excluded} : {available: false, reason: sp500.reason},
-    companies: [...companies.map(c => ({ticker: c.ticker, name: c.name, sector: c.sector, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: c.valuation.pe_ttm, return_1y: c.returns['1y']})),
+    companies: [...companies.map(c => ({ticker: c.ticker, name: c.name, sector: c.sector, price: c.price, market_cap: c.valuation.market_cap, pe_ttm: shownPe(c), return_1y: c.returns['1y']})),
       ...failed.map(f => ({ticker: f.ticker, available: false, reason: f.reason}))],
     sectors: sectorViews.map(s => ({id: s.id, ff: s.ff, code: s.code, name: s.name, detail: s.detail, members: s.members})),
     ...(lookupFailed ? {lookup_failed: lookupFailed} : {})});

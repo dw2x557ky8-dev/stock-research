@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {peHistory, knownAt, percentile} from '../lib/pe-history.mjs';
+import {peHistory, knownAt, percentile, shownPe} from '../lib/pe-history.mjs';
 
 // 6 years of weekday prices with a 2:1 split on 2024-01-02; quarters filed 30 days after they end.
 const days = []; for (let d = Date.parse('2020-01-01'); d <= Date.parse('2025-12-31'); d += 864e5) { const t = new Date(d); if (t.getUTCDay() % 6) days.push(t.toISOString().slice(0, 10)); }
@@ -67,4 +67,12 @@ test('a share count restated after a split keeps the restated filing as its spli
   const restated = sh.map(f => ({...f, value: 200, source: {...f.source, filed: f.source.filed >= SPLIT ? f.source.filed : '2024-05-01', first_filed: f.source.filed}}));
   const x = peHistory({...statements, lines: {...statements.lines, diluted_shares: {series: restated}}}, {rows}, {ticker: 'X'});
   assert.ok(x.chart.every(([, pe]) => pe === 100), JSON.stringify(x.chart.slice(0, 3)));
+});
+
+test('one P/E for every page: its own history when available, else the VAL-1 ratio', () => {
+  const val1 = {available: true, value: 37.2}, val2 = {available: true, value: 37.7}, loss = {available: false, loss: true, reason: 'loss'};
+  assert.equal(shownPe({valuation: {pe_ttm: val1}, part3: {own_pe: {available: true, current: val2}}}), val2);
+  assert.equal(shownPe({valuation: {pe_ttm: val1}, part3: {own_pe: {available: true, current: loss}}}), loss);
+  assert.equal(shownPe({valuation: {pe_ttm: val1}, part3: {own_pe: {available: false, reason: 'x'}}}), val1);
+  assert.equal(shownPe({valuation: {pe_ttm: val1}}), val1);
 });

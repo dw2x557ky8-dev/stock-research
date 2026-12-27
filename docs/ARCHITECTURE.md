@@ -233,6 +233,8 @@ already filed by that day.
   no share count, net income / diluted EPS of the same quarter stands in (flagged as implied).
 - **Gaps**: days with non-positive trailing earnings, stale quarters or no share count have no
   P/E; they are counted and shown as gaps, never filled. Fewer than 250 P/E days: unavailable.
+- **One P/E on every page** (`shownPe`): the company page, the home and sector lists and the sector
+  median all show this current P/E, falling back to the `VAL-1` ratio when the history is unavailable.
 - **Outputs** (`part3.own_pe`): current P/E (unavailable unless the latest trading day has one),
   5-year median, 25th/75th percentile, rank (share of days at or below today's), the chart
   (daily for the last year, weekly before) and the splits applied. The page caps the chart axis
