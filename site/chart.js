@@ -1,27 +1,25 @@
 // Chart framework for the research pages: time-series line charts with optional dashed series and
-// a shaded band, range tabs, a crosshair tooltip and a source footnote under every chart; plus
+// a shaded band, range tabs and a crosshair tooltip; plus
 // sparklines for table rows. Plain SVG, no dependencies.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let seq = 0;
 
 // spec: {label, series: [{name, color?, dash?, points: [[isoDate, value]]}], band?: {name, points: [[isoDate, lo, hi]]},
-//        ranges?: [{id, label, years?}] (years omitted = all), range?: default id, format?: v => text, footnote,
+//        ranges?: [{id, label, years?}] (years omitted = all), range?: default id, format?: v => text,
 //        yCap?: top of the axis (higher values run off the top, the tooltip still shows them),
 //        xEnd?: isoDate the axis runs to}; a series' gapDays breaks its line where points are further apart
 // Returns HTML; the chart draws itself once the HTML is in the page.
 export function lineChart(spec) {
   const has = spec.series.some(s => s.points.length);
-  if (!has) return `<p class="muted">${esc(spec.empty ?? 'No data for this chart.')}</p>`;
+  if (!has) return `<p>${esc(spec.empty ?? 'No data for this chart.')}</p>`;
   const id = `ch${++seq}`;
   const ranges = spec.ranges ?? [];
   const range = spec.range ?? ranges.at(-1)?.id;
   setTimeout(() => draw(id, spec, range));
   const legend = spec.series.length + (spec.band ? 1 : 0) > 1
-    ? `<div class="legend">${spec.series.map((s, i) => `<span><i class="${s.dash ? 'dash' : ''}" style="border-color:${s.color ?? `var(--series-${i + 1})`}"></i>${esc(s.name)}</span>`).join('')}${spec.band ? `<span><i style="border-top:8px solid var(--band)"></i>${esc(spec.band.name)}</span>` : ''}</div>` : '<span></span>';
-  const tabs = ranges.length > 1 ? `<div class="tabs" id="${id}-r">${ranges.map(r => `<button type="button" data-r="${esc(r.id)}" aria-pressed="${r.id === range}">${esc(r.label)}</button>`).join('')}</div>` : '';
-  return `<div class="chart-head">${legend}${tabs}</div>
-    <div class="chart" id="${id}"><svg role="img" aria-label="${esc(spec.label)}"></svg><div class="tip"></div></div>
-    <p class="foot">${spec.footnote}</p>`;
+    ? `<div class="legend">${spec.series.map((s, i) => `<span><i class="${s.dash ? 'dash' : ''}" style="border-color:${s.color ?? `var(--series-${i + 1})`}"></i>${esc(s.name)}</span>`).join('')}${spec.band ? `<span><i style="border-top:8px solid var(--band)"></i>${esc(spec.band.name)}</span>` : ''}</div>` : '';
+  const tabs = ranges.length > 1 ? `<div class="tabs" id="${id}-r" role="group" aria-label="Chart range">${ranges.map(r => `<button type="button" data-r="${esc(r.id)}" aria-pressed="${r.id === range}">${esc(r.label)}</button>`).join('')}</div>` : '';
+  return `<div class="plot">${legend}<div class="chart" id="${id}"><svg role="img" aria-label="${esc(spec.label)}"></svg><div class="tip"></div></div>${tabs}</div>`;
 }
 
 // Redraw the charts inside an element that was hidden when they were first drawn (a closed part).
@@ -41,15 +39,15 @@ function draw(id, spec, range) {
   const band = spec.band ? spec.band.points.filter(p => p[0] >= from) : [];
   const fmt = spec.format ?? (v => v.toLocaleString('en-US', {maximumFractionDigits: 2}));
   const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
-  const W = box.clientWidth || 800, H = 280, L = 8, T = 12, B = 30;
+  const W = box.clientWidth || 800, H = 280, L = 0, T = 12, B = 30;
   const all = [...series.flatMap(s => s.pts.map(p => p[1])), ...band.flatMap(p => [p[1], p[2]])];
   const dates = [...series.flatMap(s => s.pts.map(p => p[0])), ...band.map(p => p[0]), ...(spec.xEnd ? [spec.xEnd] : [])].sort();
   if (!dates.length) { svg.innerHTML = ''; return; }
   const x0 = Date.parse(dates[0]), x1 = Date.parse(dates.at(-1));
   const lo = Math.min(...all), hi = Math.min(Math.max(...all), spec.yCap ?? Infinity), pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.05 || 1;
   const ticks = [...Array(4)].map((_, i) => lo - pad + (hi - lo + 2 * pad) * (i + 0.5) / 4);
-  // Room on the right for the widest tick label (11px monospace is about 6.7px a character).
-  const R = Math.max(64, Math.ceil(Math.max(...ticks.map(v => String(fmt(v)).length)) * 6.7) + 10);
+  // Room on the right for the widest tick label (12px digits are about 7px a character).
+  const R = Math.max(40, Math.ceil(Math.max(...ticks.map(v => String(fmt(v)).length)) * 7) + 10);
   const X = d => L + (Date.parse(d) - x0) / Math.max(x1 - x0, 1) * (W - L - R);
   const Y = v => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
   const path = (pts, gapDays = Infinity) => pts.map((p, i) => `${i && Date.parse(p[0]) - Date.parse(pts[i - 1][0]) <= gapDays * 864e5 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
@@ -60,7 +58,7 @@ function draw(id, spec, range) {
     + (band.length ? `<path d="${band.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join('')}${[...band].reverse().map(p => `L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}Z" fill="var(--band)"/>` : '')
     + series.map(s => s.pts.length ? `<path clip-path="url(#${clip})" d="${path(s.pts, s.gapDays)}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.5 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>` : '').join('')
     + `<line class="xh" y1="${T}" y2="${H - B}" stroke="var(--text-2)" stroke-width="1" visibility="hidden"/>`
-    + series.map((s, i) => `<circle class="dot" data-s="${i}" r="3.5" fill="${s.color}" stroke="var(--panel)" stroke-width="2" visibility="hidden"/>`).join('')
+    + series.map((s, i) => `<circle class="dot" data-s="${i}" r="3.5" fill="${s.color}" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>`).join('')
     + `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
   const xh = svg.querySelector('.xh'), dots = [...svg.querySelectorAll('.dot')];
   const base = series.find(s => s.pts.length).pts;
@@ -70,7 +68,7 @@ function draw(id, spec, range) {
     let p = base[0], bd = Infinity; for (const q of base) { const k = Math.abs(X(q[0]) - px); if (k < bd) { bd = k; p = q; } }
     const cx = X(p[0]);
     xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.setAttribute('visibility', 'visible');
-    const lines = [esc(p[0])];
+    const lines = [new Date(`${p[0]}T12:00:00Z`).toLocaleDateString('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'})];
     series.forEach((s, i) => { const q = s === series.find(x => x.pts === base) ? p : near(s.pts, p[0]); const dot = dots[i];
       if (q) { dot.setAttribute('cx', X(q[0])); dot.setAttribute('cy', Math.max(T, Y(q[1]))); dot.setAttribute('visibility', 'visible'); lines.push(`${esc(s.name)} ${esc(fmt(q[1]))}`); }
       else dot.setAttribute('visibility', 'hidden'); });
