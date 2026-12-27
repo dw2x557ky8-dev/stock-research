@@ -41,6 +41,16 @@ export function joinRows(old, fresh) {
   return [...old.filter(r => r.date < first.date).map(r => restated ? {...r, adjClose: r.adjClose * factor} : r), ...fresh.filter(r => r.date >= first.date)];
 }
 
+// Whether a kept history can have anything new to download. A weekday's prices count as ready at 23:30
+// UTC. Nothing is new when the last weekday is already kept, or when Tiingo was asked at least three
+// hours after it was ready and had no row for it (a market holiday).
+export function upToDate(have, now) {
+  const ready = new Date(now);
+  ready.setUTCHours(23, 30, 0, 0);
+  while (ready > now || ready.getUTCDay() % 6 === 0) ready.setUTCDate(ready.getUTCDate() - 1);
+  return have.rows.at(-1).date >= ready.toISOString().slice(0, 10) || Date.parse(have.artifact?.retrieved_at) >= +ready + 3 * 36e5;
+}
+
 // stored: an earlier result's `history`. Returns {rows, artifact, history} like getPrices; when Tiingo
 // refuses, the kept rows come back with `stale` saying why. Throws only when there is nothing kept.
 export async function updatePrices(ticker, stored, opts = {}) {
@@ -51,6 +61,7 @@ export async function updatePrices(ticker, stored, opts = {}) {
     return {...r, rows, ...(rows.length ? {history: {format: 'price-history/1', ticker, full_at: now().toISOString(), artifact: r.artifact, rows}} : {})};
   };
   if (!have) return full();
+  if (upToDate(have, now())) return {rows: have.rows, artifact: have.artifact, history: have};
   try {
     if (now() - Date.parse(have.full_at) < REFRESH_DAYS * DAY) {
       const from = new Date(Date.parse(have.rows.at(-1).date) - OVERLAP_DAYS * DAY).toISOString().slice(0, 10);

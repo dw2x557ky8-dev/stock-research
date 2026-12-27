@@ -5,7 +5,7 @@ import {checkPrices, latestPrice, totalReturns, closeOn} from '../lib/prices.mjs
 import {buildStatements} from '../lib/statements.mjs';
 import {valuation, tradedShares} from '../lib/valuation.mjs';
 import {loadMacroSnapshotFile} from '../sources/macro.mjs';
-import {getPrices, updatePrices, joinRows, REFRESH_DAYS} from '../sources/tiingo.mjs';
+import {getPrices, updatePrices, joinRows, upToDate, REFRESH_DAYS} from '../sources/tiingo.mjs';
 import {parseCoverShares, latestPeriodicFiling, instanceUrl} from '../sources/edgar.mjs';
 
 const load = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
@@ -185,4 +185,17 @@ test('when Tiingo refuses, kept prices stay and the reason is given', async () =
   await assert.rejects(updatePrices('XMPL', undefined, {apiKey: 'K', now: NOW, fetch}), /429/);
   const empty = await updatePrices('XMPL', {...kept, full_at: '2026-01-01T00:00:00Z'}, {apiKey: 'K', now: NOW, fetch: tiingo(() => [200, []])});
   assert.equal(empty.rows.length, 3); assert.ok(empty.stale);
+});
+
+test('nothing is asked of Tiingo when no trading day has closed since the kept prices', async () => {
+  const to = (date, retrieved_at) => ({...kept, artifact: {url: 'old', retrieved_at}, rows: [...kept.rows, day(date, 105)]});
+  const friday = to('2026-12-18', '2026-12-18T23:50:00Z');
+  const never = async () => { throw Error('asked'); };
+  const r = await updatePrices('XMPL', friday, {apiKey: 'K', now: NOW, fetch: never});   // Sunday
+  assert.equal(r.rows.length, 4); assert.equal(r.stale, undefined);
+  assert.equal(upToDate(friday, new Date('2026-12-21T22:00:00Z')), true);     // Monday, before its prices are ready
+  assert.equal(upToDate(friday, new Date('2026-12-21T23:45:00Z')), false);    // Monday's nightly build
+  // Dec 25 is a holiday: asked once that night, then not again until Monday's prices.
+  assert.equal(upToDate(to('2026-12-24', '2026-12-25T03:00:00Z'), new Date('2026-12-26T03:30:00Z')), false);
+  assert.equal(upToDate(to('2026-12-24', '2026-12-26T03:30:00Z'), new Date('2026-12-27T14:00:00Z')), true);
 });

@@ -74,7 +74,7 @@ A lookup box on every page takes a ticker or company name:
 6. Prices are kept between builds (2026-12-27). Tiingo's free account has a monthly bandwidth limit;
    downloading every full history in every build used it up on 2026-12-23, and the site was published
    without prices. Price history now stays in the Actions cache (`--prices`, private like the companies
-   cache), so a build downloads only the days since the last one, and the full history every 60 days or
+   cache), so a build downloads only the days since the last one (nothing when no trading day has closed since), and the full history every 60 days or
    when a kept close was corrected. If Tiingo refuses, the kept prices stay; a company with no kept
    prices keeps its last build that had them (`--fallback`), with that build's date. Both are flagged
    on the company page and as warnings on the run.
