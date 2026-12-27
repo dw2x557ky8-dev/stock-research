@@ -5,7 +5,7 @@ import {checkPrices, latestPrice, totalReturns, closeOn} from '../lib/prices.mjs
 import {buildStatements} from '../lib/statements.mjs';
 import {valuation, tradedShares} from '../lib/valuation.mjs';
 import {loadMacroSnapshotFile} from '../sources/macro.mjs';
-import {getPrices} from '../sources/tiingo.mjs';
+import {getPrices, updatePrices, joinRows, REFRESH_DAYS} from '../sources/tiingo.mjs';
 import {parseCoverShares, latestPeriodicFiling, instanceUrl} from '../sources/edgar.mjs';
 
 const load = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
@@ -142,4 +142,47 @@ test('latest periodic filing and its instance URL', () => {
   const f = latestPeriodicFiling(sub);
   assert.equal(f.accession, '0001193125-26-452412');
   assert.equal(instanceUrl('0001067983', f), 'https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brk-20260930_htm.xml');
+});
+
+// Kept price history: only new days are downloaded, and a refusal never loses what was kept.
+const day = (date, close, adjClose = close, more = {}) => ({date, close, adjClose, divCash: 0, splitFactor: 1, volume: 1, ...more});
+const tiingo = (reply, asked = []) => async url => { asked.push(new URL(url).searchParams.get('startDate')); const [status, body] = reply(asked.at(-1));
+  return {ok: status === 200, status, arrayBuffer: async () => Buffer.from(JSON.stringify(body)), text: async () => String(body)}; };
+const NOW = () => new Date('2026-12-20T00:00:00Z');
+const kept = {format: 'price-history/1', ticker: 'XMPL', full_at: '2026-12-01T00:00:00Z', artifact: {url: 'old'}, rows: [day('2026-12-15', 100), day('2026-12-16', 102), day('2026-12-17', 104)]};
+
+test('newer price rows join the kept ones, and a dividend or split restates the earlier adjusted closes', () => {
+  const div = joinRows(kept.rows, [day('2026-12-16', 102, 100.98), day('2026-12-17', 104, 102.96), day('2026-12-18', 103, 103, {divCash: 1.04})]);
+  assert.deepEqual(div.map(r => r.date), ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18']);
+  assert.ok(Math.abs(div[0].adjClose - 99) < 1e-9);
+  assert.equal(div[0].close, 100);
+  assert.equal(joinRows(kept.rows, [day('2026-12-18', 105)]), undefined);          // no shared day
+  assert.equal(joinRows(kept.rows, [day('2026-12-16', 51), day('2026-12-18', 52)]), undefined);   // a close was corrected
+});
+
+test('a build downloads only recent days, and the whole history when it must', async () => {
+  let asked = [];
+  const all = [...kept.rows, day('2026-12-18', 105)];
+  const recent = await updatePrices('XMPL', kept, {apiKey: 'K', now: NOW, fetch: tiingo(() => [200, all.slice(1)], asked)});
+  assert.deepEqual(asked, ['2026-12-07']);
+  assert.equal(recent.rows.length, 4); assert.equal(recent.stale, undefined);
+  assert.equal(recent.history.full_at, kept.full_at);
+  for (const stored of [undefined, {...kept, full_at: new Date(NOW() - (REFRESH_DAYS + 1) * 864e5).toISOString()}]) {
+    asked = [];
+    const r = await updatePrices('XMPL', stored, {apiKey: 'K', now: NOW, fetch: tiingo(() => [200, all], asked)});
+    assert.deepEqual(asked, ['1990-01-01']); assert.equal(r.history.full_at, NOW().toISOString());
+  }
+  asked = [];   // corrected close: read again in full
+  await updatePrices('XMPL', kept, {apiKey: 'K', now: NOW, fetch: tiingo(from => [200, from === '1990-01-01' ? all : [day('2026-12-16', 50)]], asked)});
+  assert.deepEqual(asked, ['2026-12-07', '1990-01-01']);
+});
+
+test('when Tiingo refuses, kept prices stay and the reason is given', async () => {
+  const fetch = tiingo(() => [429, '{"detail":"Error: You have run over your\\n bandwidth"}']);
+  const r = await updatePrices('XMPL', kept, {apiKey: 'K', now: NOW, fetch});
+  assert.deepEqual(r.rows, kept.rows); assert.equal(r.artifact.url, 'old');
+  assert.match(r.stale, /429 for XMPL: You have run over your bandwidth/);
+  await assert.rejects(updatePrices('XMPL', undefined, {apiKey: 'K', now: NOW, fetch}), /429/);
+  const empty = await updatePrices('XMPL', {...kept, full_at: '2026-01-01T00:00:00Z'}, {apiKey: 'K', now: NOW, fetch: tiingo(() => [200, []])});
+  assert.equal(empty.rows.length, 3); assert.ok(empty.stale);
 });

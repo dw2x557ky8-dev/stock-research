@@ -19,6 +19,10 @@ on:
         description: Run the S&P 500 batch instead of the build
         type: boolean
         default: false
+      prices_from:
+        description: Bring back prices from an earlier build's cache (run id and attempt, e.g. 123-1-a), for when the newest has none
+        type: string
+        default: ''
 
 permissions:
   contents: write   # commit the tracked list, publish research-snapshot release assets
@@ -61,16 +65,25 @@ jobs:
           npm install -g @anthropic-ai/claude-code@2.1.358
           gh release download ai-summary -R "${{ github.repository }}" -p ai-summaries.json -D ai || echo "No AI summaries yet."
 
-      # A lookup researches only the new company; the others come from the last build, kept in the
+      # A lookup researches only the new company; the others come from the last build. A full build falls
+      # back on it for a company whose prices can't be read. It is kept in the
       # Actions cache (private to this repository's workflows; the repo is public, and the cache holds
       # Tiingo price history, which must not be republished). Every build saves a fresh copy.
       - name: Last build's companies
-        if: inputs.ticker != ''
         uses: actions/cache/restore@v4
         with:
-          path: cache
-          key: research-companies-none
+          path: cache-out
+          key: research-companies-${{ inputs.prices_from || 'none' }}
           restore-keys: research-companies-
+
+      # Tiingo's free account caps monthly bandwidth, so each build downloads only the days since the
+      # last one. Private like the cache above; saved even when a build fails later on.
+      - name: Price history from earlier builds
+        uses: actions/cache/restore@v4
+        with:
+          path: prices
+          key: price-history-none
+          restore-keys: price-history-
 
       # FC-1: filing layouts (statement roles and calculation arcs) never change once filed, so each
       # is fetched from SEC once and kept here for later builds.
@@ -90,7 +103,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           TICKER: ${{ inputs.ticker }}
-        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --cache-out cache-out/companies-latest.json --layouts layouts ${TICKER:+--add "$TICKER" --reuse cache --ai-later}
+        run: node scripts/run.mjs --out dist --sp500 sp500 --summaries ai --cache-out cache-out/companies-latest.json --layouts layouts --prices prices --fallback cache-out ${TICKER:+--add "$TICKER" --reuse cache-out --ai-later}
 
       - name: Save the tracked list
         if: inputs.ticker != ''
@@ -101,6 +114,14 @@ jobs:
             git commit -m "Track ${{ inputs.ticker }} (lookup)" config/coverage.json
             git push origin HEAD:main
           fi
+
+      - name: Save price history
+        if: always() && hashFiles('prices/*.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: prices
+          key: price-history-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save filing layouts
         continue-on-error: true

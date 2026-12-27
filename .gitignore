@@ -2,3 +2,5 @@ node_modules/
 runtime/
 dist/
 *.sqlite
+prices/
+cache-out/

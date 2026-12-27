@@ -428,7 +428,7 @@ const flagText = f => `${day(f.date)}: ${plain(f.detail)}`;
 function dataIssues(c) {
   const h = c.health, yearAgo = new Date(Date.parse(c.price.date ?? c.as_of.date) - 366 * 864e5).toISOString().slice(0, 10);
   return {now: [...c.statements.checks.filter(k => !k.ok).map(k => upper(checkText(k))),
-    ...(h.price_rejected ? [`${h.price_rejected} price ${h.price_rejected === 1 ? 'row' : 'rows'} rejected`] : []), ...h.price_flags.filter(f => f.date >= yearAgo).map(f => `Price on ${flagText(f)}`)],
+    ...(h.prices_stale ? [`${c.price.date ? `Prices stop at ${day(c.price.date)}` : 'No prices'}. The price source refused newer ones: ${plain(h.prices_stale)}`] : []), ...(h.price_rejected ? [`${h.price_rejected} price ${h.price_rejected === 1 ? 'row' : 'rows'} rejected`] : []), ...h.price_flags.filter(f => f.date >= yearAgo).map(f => `Price on ${flagText(f)}`)],
   old: h.price_flags.filter(f => f.date < yearAgo)};
 }
 function sourcesPart(c, {now, old}) {
@@ -455,9 +455,11 @@ const skeleton = () => `<div class="skeleton" aria-busy="true" aria-label="Loadi
 const priceOf = c => has({...c.price, value: c.price?.close}) ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price ?? {available: false};
 // A list where each row is a link. Columns after the first two are hidden on phones.
 function companyList(list) {
-  return `<div class="list companies"><div class="lhead" aria-hidden="true"><span></span><span>Price</span><span>1-year return</span><span>Market value</span><span>Price to earnings</span></div>${list.map(c => c.available === false
+  // One date for the list; a company whose price is older says so on its own row.
+  const latest = list.map(c => c.price?.date).filter(Boolean).sort().at(-1);
+  return `${latest ? p(`Closing prices from ${day(latest)}.`, 'cap') : ''}<div class="list companies"><div class="lhead" aria-hidden="true"><span></span><span>Price</span><span>1-year return</span><span>Market value</span><span>Price to earnings</span></div>${list.map(c => c.available === false
     ? `<div class="lrow gone"><span class="n">${esc(c.ticker)}<small>${plain(c.reason)}</small></span></div>`
-    : `<a class="lrow" href="#/company/${esc(c.ticker)}"><span class="n">${esc(c.name)}<small>${esc(c.ticker)}</small></span><span class="v">${val(priceOf(c))}</span><span class="c">${has(c.return_1y) ? `${signed(c.return_1y.value, 1)}%` : val(c.return_1y)}<span class="onphone"> in a year</span></span><span class="x">${val(c.market_cap)}</span><span class="x">${val(c.pe_ttm)}</span>${CHEVRON}</a>`).join('')}</div>`;
+    : `<a class="lrow" href="#/company/${esc(c.ticker)}"><span class="n">${esc(c.name)}<small>${esc(c.ticker)}${c.price?.date && c.price.date !== latest ? `, ${day(c.price.date)}` : ''}</small></span><span class="v">${val(priceOf(c))}</span><span class="c">${has(c.return_1y) ? `${signed(c.return_1y.value, 1)}%<span class="onphone"> in a year</span>` : val(c.return_1y)}</span><span class="x">${val(c.market_cap)}</span><span class="x">${val(c.pe_ttm)}</span>${CHEVRON}</a>`).join('')}</div>`;
 }
 async function home() {
   const ix = await get('data/index.json'), sp = ix.sp500, pe = new Map((sp?.available ? sp.sectors : []).map(s => [s.id, s]));
