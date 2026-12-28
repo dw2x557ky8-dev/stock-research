@@ -23,7 +23,7 @@ import path from 'node:path';
 import {loadMacroSnapshot, loadMacroSnapshotFile} from '../sources/macro.mjs';
 import {getJson, TICKERS_URL, submissionsUrl, companyFactsUrl, resolveCompany, normalizeTicker, profileOf, coverShares, annualReportHtml, filingLayout} from '../sources/edgar.mjs';
 import {layoutNeeds} from '../lib/filing-calc.mjs';
-import {getPrices} from '../sources/tiingo.mjs';
+import {updatePrices} from '../sources/tiingo.mjs';
 import {getRecommendations} from '../sources/finnhub.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
 import {buildCompany} from '../lib/company.mjs';
@@ -31,7 +31,7 @@ import {buildSectors} from '../lib/sectors.mjs';
 import {shownPe} from '../lib/pe-history.mjs';
 import {loadSectorMap} from '../lib/sector-map.mjs';
 import {macroBackdrop} from '../lib/backdrop.mjs';
-import {loadSp500} from '../lib/market.mjs';
+import {loadSp500, marketCompare} from '../lib/market.mjs';
 import {htmlToBlocks, extractItem} from '../lib/business.mjs';
 import {summarize, METHOD as AI_METHOD} from '../lib/summary.mjs';
 import {loadLongRun} from '../lib/longrun.mjs';
@@ -81,6 +81,9 @@ async function aiSummary(ticker, name, annual, fetchPrior) {
   return r;
 }
 
+// Tiingo price history kept between builds (--prices); never published.
+const priceDir = opt('--prices') ? path.resolve(opt('--prices')) : undefined;
+
 // FC-1: layouts of the filings that could fill a gap, from the --layouts folder or SEC.
 const layoutDir = opt('--layouts') ? path.resolve(opt('--layouts')) : undefined;
 async function layoutsFor(cik, companyFacts) {
@@ -110,6 +113,14 @@ async function main() {
   // Last build's companies, by ticker, with when each was built (--reuse).
   const reuseFile = opt('--reuse') ? path.join(path.resolve(opt('--reuse')), 'companies-latest.json') : undefined;
   const reused = new Map(), built = new Map();
+  // --fallback: the same file, used only for a company whose prices can't be read and were never kept.
+  const fallbackFile = opt('--fallback') ? path.join(path.resolve(opt('--fallback')), 'companies-latest.json') : undefined;
+  const fallback = new Map();
+  if (fallbackFile && fs.existsSync(fallbackFile)) {
+    const cache = JSON.parse(fs.readFileSync(fallbackFile, 'utf8'));
+    if (cache.format === 'research-cache/1') for (const c of cache.companies) if (c.company.price?.available) fallback.set(c.company.ticker, c);
+    log(`Earlier companies with prices to fall back on: ${fallback.size}`);
+  }
   if (reuseFile && fs.existsSync(reuseFile)) {
     const cache = JSON.parse(fs.readFileSync(reuseFile, 'utf8'));
     if (cache.format === 'research-cache/1') for (const c of cache.companies) reused.set(c.company.ticker, c);
@@ -134,6 +145,7 @@ async function main() {
         log(`Tracking ${r.ticker} (${r.name})`);
       }
     }
+    let priceLimit;   // Tiingo's monthly limit was reached: don't ask it again for the other companies
     for (const {ticker} of coverage.companies) {
       try {
         const again = reused.get(ticker);
@@ -156,12 +168,30 @@ async function main() {
         let annual;
         try { annual = await annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { annual = {available: false, reason: e.message}; }
         const layouts = companyFacts ? await layoutsFor(r.cik, companyFacts) : [];
-        let priceRows = [], priceArtifact, priceReason;
-        try { const p = await getPrices(r.ticker, {apiKey: env.TIINGO_API_KEY}); priceRows = p.rows; priceArtifact = p.artifact; priceReason = p.reason; }
-        catch (e) { priceReason = e.message; }
+        let priceRows = [], priceArtifact, priceReason, priceStale;
+        try {
+          const file = priceDir && path.join(priceDir, `${r.ticker}.json`), stored = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
+          const p = await updatePrices(r.ticker, stored, {apiKey: env.TIINGO_API_KEY, ...(priceLimit ? {fetch: async () => { throw Error(priceLimit); }} : {})});
+          priceRows = p.rows; priceArtifact = p.artifact; priceReason = p.reason; priceStale = p.stale;
+          if (file && p.history && !p.stale) writeJson(file, p.history);
+        } catch (e) { priceReason = e.message; priceStale = e.message; }
+        if (/monthly bandwidth/i.test(priceStale)) priceLimit ??= priceStale.replace(` for ${r.ticker}`, '');
+        if (priceStale) console.log(`::warning::${r.ticker}: no new prices. ${priceStale}`);
+        // No prices at all: keep the last build that had them, with its own date, rather than show n/a.
+        const last = priceStale && !priceRows.length ? fallback.get(r.ticker) : undefined;
+        if (last) {
+          const company = last.company;
+          company.health = {...company.health, prices_stale: priceStale};
+          if (company.part3) company.part3.market = marketCompare(company.part3.own_pe, company.sector, sp500);
+          if (company.part2 && !company.part2.ai_summary?.available) company.part2.ai_summary = await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
+          companies.push(company); built.set(r.ticker, last.built);
+          log(`${r.ticker}: kept from the build of ${last.built.generated_at}, prices to ${company.price.date}`);
+          continue;
+        }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
         companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual, layouts}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, mgmt, fin, longRun}));
+        if (priceStale) companies.at(-1).health.prices_stale = priceStale;
         companies.at(-1).part2.ai_summary = r.ticker === aiLater && !aiCache.companies[r.ticker]
           ? {available: false, pending: true, reason: 'Being written now; reload this page in about a minute'}
           : await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
@@ -202,7 +232,7 @@ async function main() {
   // With reused companies, the site's data cutoff is the oldest company's.
   const oldest = [...built.values()].reduce((o, b) => b.as_of.cutoff < o.cutoff ? b.as_of : o, snap.as_of);
   writeJson(path.join(out, 'data/index.json'), {generated_at: snap.generated_at, as_of: oldest, lineage: snap.lineage,
-    ...(built.size ? {reused: {companies: built.size, note: 'A lookup researches only the new company; the others come from an earlier build and keep its date'}} : {}),
+    ...(built.size ? {reused: {companies: built.size, note: 'These companies come from an earlier build and keep its date'}} : {}),
     backdrop: macroBackdrop(macro, {outlookModules: sectors.outlook_modules}),
     sp500: sp500.available ? {available: true, method: sp500.latest.method, formula: sp500.latest.formula, price_date: sp500.latest.price_date, holdings_as_of: sp500.latest.holdings_as_of, file_sha256: sp500.source.sha256,
       index: sp500.latest.index, sectors: sp500.latest.sectors.map(x => ({id: x.id, ff: x.ff, code: x.code, name: x.name, available: x.available, value: x.value, reason: x.reason, coverage: x.coverage})), excluded: sp500.latest.excluded} : {available: false, reason: sp500.reason},

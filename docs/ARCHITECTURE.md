@@ -71,6 +71,13 @@ A lookup box on every page takes a ticker or company name:
    company's AI summary follows in a second pass (`--ai-later`, then `--ai-only`) and a second
    publish, and the waiting page opens the company as soon as its file is up. Lookups do not
    publish the research snapshot; the nightly full build does.
+6. Prices are kept between builds (2026-12-27). Tiingo's free account has a monthly bandwidth limit;
+   downloading every full history in every build used it up on 2026-12-23, and the site was published
+   without prices. Price history now stays in the Actions cache (`--prices`, private like the companies
+   cache), so a build downloads only the days since the last one (nothing when no trading day has closed since), and the full history every 60 days or
+   when a kept close was corrected. If Tiingo refuses, the kept prices stay; a company with no kept
+   prices keeps its last build that had them (`--fallback`), with that build's date. Both are flagged
+   on the company page and as warnings on the run.
 
 Why not compute in the Worker directly: a large company's EDGAR facts file is several MB of JSON,
 which needs more CPU time than the free Workers plan allows, and it would mean a second copy of the
