@@ -368,6 +368,9 @@ stocks did better, so the page describes the price and makes no call.
 - **D&A** (`FM-14`): where the figure comes from `us-gaap:Depreciation`, which is depreciation alone,
   `us-gaap:AmortizationOfIntangibleAssets` for the same period is added. Interim periods follow their
   fiscal year, and are withheld when only the year has the amortization.
+- **Capital spending tags for named companies** (`FM-15`): 15 S&P 500 companies file it under another tag.
+  Each such tag is read only for its companies (`for_companies` in `config/concepts.json`), because for
+  others it can be a partial figure. The segment-note tag fills only a fiscal year with no other figure.
 - A lookup does not reuse a cached company researched under an older version of these rules. A company
   kept from an earlier build because Tiingo refuses its prices gets these checks worked out again, from
   today's filings and that build's price and market value.

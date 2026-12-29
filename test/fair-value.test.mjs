@@ -161,3 +161,18 @@ test('a company kept without new prices gets its checks under the current rules'
   assert.equal(kept.part3.checks.method, cfg.version); assert.equal(kept.part3.checks.verdict, undefined);
   const bank = {part3: {finance: {}}}; refreshChecks(bank, input, options); assert.deepEqual(bank, {part3: {finance: {}}});
 });
+
+test('FM-15: capital spending tags approved for named companies are read only for them', () => {
+  const row = (start, end, val, form = '10-K') => ({start, end, val, accn: `a-${end}`, form, filed: form === '10-K' ? `${Number(end.slice(0, 4)) + 1}-02-20` : `${end.slice(0, 4)}-11-20`});
+  const build = (cik, concepts) => buildStatements({cik, entityName: 'X', facts: {'us-gaap': Object.fromEntries(Object.entries(concepts).map(([k, v]) => [k, {units: {USD: v}}]))}}, fm, {cutoff: '2026-12-28T00:00:00Z'}).lines.capex.series.filter(f => f.available);
+  const y24 = ['2024-01-01', '2024-12-31'], y25 = ['2025-01-01', '2025-12-31'], nine = ['2025-01-01', '2025-09-30'];
+  const LLY = 59478, URI = 1067701, AAPL = 320193, other = {PaymentsToAcquireOtherPropertyPlantAndEquipment: [row(...y25, 7841)]};
+  assert.equal(build(LLY, other)[0].value, 7841);
+  assert.equal(build(AAPL, other).length, 0);
+  // The usual tag still wins where both are filed.
+  assert.equal(build(LLY, {...other, PaymentsToAcquirePropertyPlantAndEquipment: [row(...y25, 9000)]})[0].value, 9000);
+  // The segment figure: only the missing fiscal year, and no quarter worked out from it.
+  const seg = {PaymentsToAcquireProductiveAssets: [row(...y24, 4130), row(...nine, 3000, '10-Q')], SegmentExpenditureAdditionToLongLivedAssets: [row(...y24, 4000), row(...y25, 4568), row(...nine, 1, '10-Q')]};
+  assert.deepEqual(build(URI, seg).map(f => [f.period.type, f.value]), [['FY', 4130], ['9M', 3000], ['FY', 4568]]);
+  assert.equal(build(AAPL, seg).some(f => f.value === 4568), false);
+});
