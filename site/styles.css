@@ -200,6 +200,9 @@ svg.sparkline { display: block; width: 84px; height: 30px; }
 .tabs button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); font-weight: 600; }
 
 /* ---------- lists of companies and sectors: each row is a link ---------- */
+.listhead { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.listhead h1, .listhead .tabs { margin: 0; }
+.listhead button { padding: 0 14px; white-space: nowrap; }
 .lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 12px; align-items: center; min-height: 60px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 a.lrow:hover { color: inherit; }
 .lrow.gone { display: block; color: var(--text-2); }
