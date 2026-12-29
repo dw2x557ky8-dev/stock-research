@@ -26,7 +26,7 @@ import {layoutNeeds} from '../lib/filing-calc.mjs';
 import {updatePrices} from '../sources/tiingo.mjs';
 import {getRecommendations} from '../sources/finnhub.mjs';
 import {checkPrices, latestPrice, totalReturns} from '../lib/prices.mjs';
-import {buildCompany} from '../lib/company.mjs';
+import {buildCompany, refreshChecks} from '../lib/company.mjs';
 import {buildSectors} from '../lib/sectors.mjs';
 import {shownPe} from '../lib/pe-history.mjs';
 import {loadSectorMap} from '../lib/sector-map.mjs';
@@ -48,8 +48,8 @@ const readJson = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, JSON.stringify(v) + '\n'); };
 const log = (...m) => console.error(...m);
 
-const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json'), part1 = readJson('config/part1.json'), val4 = readJson('config/val4.json'), mgmt = readJson('config/mgmt.json'), fin = readJson('config/fin.json');
-const longRun = loadLongRun(root, val4.long_run, new Date(cutoff).getUTCFullYear());
+const fm = readJson('config/concepts.json'), sectors = loadSectorMap(root), shareClasses = readJson('config/share-classes.json'), part1 = readJson('config/part1.json'), val5 = readJson('config/val5.json'), mgmt = readJson('config/mgmt.json'), fin = readJson('config/fin.json');
+const longRun = loadLongRun(root, val5.long_run, new Date(cutoff).getUTCFullYear());
 const coverageFile = path.join(root, 'config/coverage.json');
 const coverage = JSON.parse(fs.readFileSync(coverageFile, 'utf8'));
 const env = process.env;
@@ -116,14 +116,20 @@ async function main() {
   // --fallback: the same file, used only for a company whose prices can't be read and were never kept.
   const fallbackFile = opt('--fallback') ? path.join(path.resolve(opt('--fallback')), 'companies-latest.json') : undefined;
   const fallback = new Map();
+  // The last build's wording, for the half-point rule (VAL-5). A lookup researches a company
+  // again when it was last built under older rules, rather than show the two side by side.
+  const lastWord = new Map(), current = c => !c.company.part3?.checks || c.company.part3.checks.method === val5.version;
   if (fallbackFile && fs.existsSync(fallbackFile)) {
     const cache = JSON.parse(fs.readFileSync(fallbackFile, 'utf8'));
-    if (cache.format === 'research-cache/1') for (const c of cache.companies) if (c.company.price?.available) fallback.set(c.company.ticker, c);
+    if (cache.format === 'research-cache/1') for (const c of cache.companies) {
+      if (c.company.part3?.checks?.word) lastWord.set(c.company.ticker, c.company.part3.checks.word);
+      if (c.company.price?.available) fallback.set(c.company.ticker, c);
+    }
     log(`Earlier companies with prices to fall back on: ${fallback.size}`);
   }
   if (reuseFile && fs.existsSync(reuseFile)) {
     const cache = JSON.parse(fs.readFileSync(reuseFile, 'utf8'));
-    if (cache.format === 'research-cache/1') for (const c of cache.companies) reused.set(c.company.ticker, c);
+    if (cache.format === 'research-cache/1') for (const c of cache.companies) if (current(c)) reused.set(c.company.ticker, c);
     log(`Reusing ${reused.size} companies from the build of ${cache.generated_at}`);
   } else if (reuseFile) log('No earlier build to reuse; researching every company');
   const aiOnly = opt('--ai-only')?.toUpperCase(), aiLater = args.includes('--ai-later') ? opt('--add')?.toUpperCase() : undefined;
@@ -132,7 +138,7 @@ async function main() {
     const rows = synthPrices();
     companies.push(buildCompany({ticker: 'XMPL', profile: {cik: '0000000001', name: 'Synthetic Example Corp (test data)', sic: 3571, sic_description: 'Electronic computers', exchanges: ['test'], tickers: ['XMPL'], source: {publisher: 'SEC', kind: 'fixture'}},
       companyFacts: facts, factsArtifact: {sha256: 'fixture', retrieved_at: cutoff}, priceRows: rows, priceArtifact: {url: 'fixture', retrieved_at: cutoff}, macro},
-      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, mgmt, fin, longRun}));
+      {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val5, mgmt, fin, longRun, market: checkPrices(rows, {cutoff})}));
   } else {
     tickers = (await sec(TICKERS_URL)).json;
     const add = opt('--add');
@@ -146,6 +152,21 @@ async function main() {
       }
     }
     let priceLimit;   // Tiingo's monthly limit was reached: don't ask it again for the other companies
+    // The S&P 500 fund's prices for the risk line; a few years are enough, which saves Tiingo's bandwidth.
+    // Asked for only once a company is researched, so a build that reuses them all costs nothing.
+    let market, marketAsked = false;
+    const loadMarket = async () => {
+      if (marketAsked) return;
+      marketAsked = true;
+      try {
+        const t = val5.risk.benchmark, file = priceDir && path.join(priceDir, `${t}.json`), stored = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
+        const from = new Date(Date.parse(cutoff) - val5.risk.history_years * 365.25 * 864e5).toISOString().slice(0, 10);
+        const p = await updatePrices(t, stored, {apiKey: env.TIINGO_API_KEY, startDate: from});
+        market = checkPrices(p.rows, {cutoff});
+        if (file && p.history && !p.stale) writeJson(file, p.history);
+        if (/monthly bandwidth/i.test(p.stale)) priceLimit = p.stale.replace(` for ${t}`, '');
+      } catch (e) { log(`S&P 500 fund prices: ${e.message}`); if (/monthly bandwidth/i.test(e.message)) priceLimit = e.message.replace(` for ${val5.risk.benchmark}`, ''); }
+    };
     for (const {ticker} of coverage.companies) {
       try {
         const again = reused.get(ticker);
@@ -168,6 +189,7 @@ async function main() {
         let annual;
         try { annual = await annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT}); } catch (e) { annual = {available: false, reason: e.message}; }
         const layouts = companyFacts ? await layoutsFor(r.cik, companyFacts) : [];
+        await loadMarket();
         let priceRows = [], priceArtifact, priceReason, priceStale;
         try {
           const file = priceDir && path.join(priceDir, `${r.ticker}.json`), stored = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
@@ -177,11 +199,13 @@ async function main() {
         } catch (e) { priceReason = e.message; priceStale = e.message; }
         if (/monthly bandwidth/i.test(priceStale)) priceLimit ??= priceStale.replace(` for ${r.ticker}`, '');
         if (priceStale) console.log(`::warning::${r.ticker}: no new prices. ${priceStale}`);
+        const input = {ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, annual, layouts, previousWord: lastWord.get(r.ticker)}, options = {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val5, mgmt, fin, longRun, market};
         // No prices at all: keep the last build that had them, with its own date, rather than show n/a.
         const last = priceStale && !priceRows.length ? fallback.get(r.ticker) : undefined;
         if (last) {
           const company = last.company;
           company.health = {...company.health, prices_stale: priceStale};
+          refreshChecks(company, input, options);
           if (company.part3) company.part3.market = marketCompare(company.part3.own_pe, company.sector, sp500);
           if (company.part2 && !company.part2.ai_summary?.available) company.part2.ai_summary = await aiSummary(r.ticker, profile.name, annual, () => annualReportHtml(r.cik, sub.json, {userAgent: env.SEC_USER_AGENT, which: 1}));
           companies.push(company); built.set(r.ticker, last.built);
@@ -190,7 +214,7 @@ async function main() {
         }
         let recommendations;
         try { recommendations = await getRecommendations(r.ticker, {apiKey: env.FINNHUB_API_KEY}); } catch (e) { recommendations = {available: false, reason: `Finnhub: ${e.message}`}; }
-        companies.push(buildCompany({ticker: r.ticker, profile, companyFacts, factsArtifact, priceRows, priceArtifact, priceReason, macro, cover, recommendations, annual, layouts}, {fm, sectors, shareClasses, coverage, cutoff, part1, sp500, val4, mgmt, fin, longRun}));
+        companies.push(buildCompany({...input, recommendations}, options));
         if (priceStale) companies.at(-1).health.prices_stale = priceStale;
         companies.at(-1).part2.ai_summary = r.ticker === aiLater && !aiCache.companies[r.ticker]
           ? {available: false, pending: true, reason: 'Being written now; reload this page in about a minute'}

@@ -324,12 +324,35 @@ is too high. Code in `lib/summary.mjs`.
   accession and method, so Claude is asked about once a year per company. At most `AI_MAX_NEW`
   (default 8) new summaries per run. A failed call is retried on the next run.
 
-## 5e. Part 3 stage 2: Buffett-style checks (`VAL-4`)
+## 5e. Part 3 stage 2: the return offered (`VAL-5`)
 
-Fixed, versioned rules in `config/val4.json`, computed in `lib/buffett.mjs` from figures already
-built and checked (statements, Part 1, `VAL-1`, the macro snapshot). Any missing input makes that
-check unavailable with its reason.
+Fixed, versioned rules in `config/val5.json`, approved by Joshua 2026-12-29 after a backtest over
+2014 to 2026. `lib/fair-value.mjs` computes them from figures already built and checked (statements,
+Part 1, `VAL-1`, the macro snapshot, the S&P 500 batch). Any missing input makes a figure unavailable
+with its reason. It replaced `VAL-4`: the discount, fair and expensive words, Treasury plus 4 to 6
+points, the 25% margin of safety and Greenwald's split of capital spending. No figure here predicted which
+stocks did better, so the page describes the price and makes no call.
 
+- **Earnings base**: average over the last 3 fiscal years of net income + D&A - min(capital spending, D&A).
+  All three years must have all three figures.
+- **Own growth**: the lower of 5-year yearly sales growth and the 10-year trend (least-squares line
+  through log sales, at least 6 years), capped at 15%.
+- **Growth path**: a straight line from own growth to the long-run rate by year 10, then the long-run rate forever.
+- **Return offered**: the yearly rate at which those earnings add up to the market value, shown also against the 10-year Treasury.
+- **Typical return**: the median return offered by S&P 500 companies outside Fama-French group 11, one
+  row a company, from the nightly batch (`typical_return` in `sp500-latest.json`; at least 200
+  companies). Members whose price or share count fails the batch's checks are left out and listed.
+  A batch over 7 days old is not used: the page then shows the return and the Treasury gap alone.
+- **Wording**: more than 1 point over typical reads "above", within 1 "near", more than 1 under
+  "below". A word already set changes only once the gap passes its line by an extra half point. The
+  last word comes from the previous build's cached companies; with no cache the plain 1-point rule applies.
+- **Growth needed**: the year-1 growth at which the return offered would equal the typical return.
+- **Worth per share**: the price at which it would offer the typical return.
+- **Warnings**: a return over 12%; a loss in the last 3 fiscal years; 5-year growth at least 5 points above
+  the trend; capital spending over 1.5 times D&A, which also shows the return with all of it charged.
+- **Risk line**: the slope of the stock's daily returns on SPY's over 2 years (504 shared days, at least 400).
+  Over 1.1 has tended to fall more than the market, under 0.9 less. It changes nothing else.
+  SPY is one more Tiingo symbol, 3 years of history.
 - **Durability**, three checks: return on invested capital above 12% in at least 4 of the last 5
   fiscal years; gross margin wobble at most 2 percentage points around its trend line over the last 5
   fiscal years (standard deviation of the residuals of a least-squares line, n - 2; `VAL-4.3`,
@@ -337,38 +360,18 @@ check unavailable with its reason.
   the trend line falling no faster than 0.5 points a year. Failures are named: low returns on capital,
   erratic margins, shrinking margins, too much debt; debt (latest quarter) repayable from at most 3 years of free cash flow (TTM). Durable when
   all three pass, not durable when any fails, otherwise not determined.
-- **Owner earnings** (TTM, `VAL-4.2`, 2026-12-14): net income + depreciation and amortization -
-  maintenance capital spending (Greenwald). Growth capex = average of net PP&E / revenue over the
-  last 5 fiscal year ends (at least 3 needed) x the rise in revenue from the prior twelve months to
-  the trailing twelve months; maintenance = all capex - growth capex. Sales flat or down: growth
-  capex is zero. Growth estimate above all capex: maintenance is zero (never negative). PP&E not
-  filed for enough years: all capex counted as upkeep (the `VAL-4` reading), with the reason. The
-  page shows each step and the all-capex figure for comparison. PP&E is line `ppe_net` (`FM-5`).
-- **Owner earnings yield** = owner earnings / market cap, shown against the 10-year Treasury.
-- **Value range** (`VAL-4.1`, 2026-12-14; replaced `VAL-4`'s 4.5% cap, which is the dashboard's
-  nominal spending test, not a growth forecast): two stages. For 10 years owner earnings grow at a
-  rate that starts at the company's 5-year revenue growth (compound), capped at 15% (Joshua, 2026-12-14), and fades in a straight line
-  to the long-run rate by year 10; each year is discounted at r. After year 10 they grow at the
-  long-run rate forever: year-10 owner earnings x (1 + long-run) / (r - long-run), discounted 10
-  years. r = 10-year Treasury + 4, 5 or 6 points (high, middle and low value). Per share = equity
-  value x price / market cap. Refused when r is under 1 point above the long-run rate or owner
-  earnings are not positive. Margin-of-safety (buy-below) mark = middle value less 25%. No price
-  targets.
 - **Long-run rate**: compound annual growth of CBO's projected nominal GDP from the year the
   10-year stage ends to CBO's last projected year (3.65% a year, 2036 to 2056, for a 2026 build).
   From CBO's long-term economic projections (February 2026), vendored in `config/cbo/` from CBO's
   own open-data repository (US-CBO/cbo-data, pinned commit) because cbo.gov refuses automated
   downloads; sha256-checked at every build. Replace the file when CBO publishes a new outlook.
-- **Verdict words**: at or below the margin-of-safety mark "at a discount", up to the high value
-  "fair", above it "expensive"; with durability: "quality at a discount", "quality, fairly priced",
-  "quality, but expensive", or the price word with "not durable" / "durability not determined".
-  "Not enough history" without owner earnings or 5 years of revenue; "cannot be valued" when
-  owner earnings are zero or negative.
-- **Macro tie-ins** in this stage: the discount rate (10y) and the long-run growth rate (CBO).
-  Nominal GDP growth over the last four quarters is shown for context. Measured sensitivity (margins through 2021-23 inflation, revenue
-  against nominal GDP) and balance-sheet rate exposure need history the snapshot does not carry
-  (it holds latest values only) and are a later step.
-
+- **D&A** (`FM-14`): where the figure comes from `us-gaap:Depreciation`, which is depreciation alone,
+  `us-gaap:AmortizationOfIntangibleAssets` for the same period is added. Interim periods follow their
+  fiscal year, and are withheld when only the year has the amortization.
+- A lookup does not reuse a cached company researched under an older version of these rules. A company
+  kept from an earlier build because Tiingo refuses its prices gets these checks worked out again, from
+  today's filings and that build's price and market value.
+- Nominal GDP growth over the last four quarters is shown for context and is not used.
 
 ## 5g. Part 3: management checks (`MGMT-1`)
 
@@ -401,7 +404,7 @@ is the last 5 fiscal years of net income, back to back; the base is the fiscal y
   out and listed.
 - **Zero years**: dividends, buybacks, acquisitions and write-offs are filed only in years when they
   happen; a year with nothing filed counts as 0 and says so in the inputs.
-- Lines (`FM-13`): `shares_repurchased`, `buyback_value`, `acquisitions`, `impairment_goodwill`,
+- Lines (since `FM-13`): `shares_repurchased`, `buyback_value`, `acquisitions`, `impairment_goodwill`,
   `impairment_intangibles`, `investment_write_downs` (the `FC-1` write-down tags, first filed tag per
   period). None is checked for freshness.
 

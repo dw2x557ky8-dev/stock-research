@@ -76,6 +76,7 @@ main > p { max-width: 68ch; margin-top: 10px; }
 .price { font-size: 20px; line-height: 1.3; font-weight: 600; }
 .verdict { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; margin: 18px 0 10px; }
 .why { max-width: 60ch; font-size: 17px; }
+.why + .why { margin-top: 10px; }
 .nia { color: var(--text-2); font-size: 14px; margin: 14px 0 0; }
 .scale { margin: 20px 0 0; }
 .scale .pin { position: relative; height: 26px; font-size: 14px; font-weight: 600; }

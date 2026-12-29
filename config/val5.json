@@ -1,0 +1,69 @@
+{
+ "version": "VAL-5",
+ "note": "Part 3 stage 2 (docs/ARCHITECTURE.md section 5e). Fixed, versioned rules; a change to any number here is a new version. VAL-5 (approved by Joshua 2026-12-29) leads with the yearly return today's price offers and compares it with the typical S&P 500 company. It replaces VAL-4's discount, fair and expensive words, its Treasury plus 4 to 6 point rates and its 25% margin of safety. The durability checks are unchanged from VAL-4.3 and are shown separately.",
+ "years": 5,
+ "durability": {
+  "roic_min_percent": 12,
+  "roic_years_needed": 4,
+  "gross_margin_max_wobble_points": 2,
+  "gross_margin_max_decline_points_per_year": 0.5,
+  "debt_max_years_of_fcf": 3
+ },
+ "earnings_base": {
+  "fiscal_years": 3,
+  "max_age_days": 500,
+  "text": "For each of the last 3 fiscal years: net income plus depreciation and amortization, minus the smaller of capital spending and depreciation and amortization. The base is the average of the three."
+ },
+ "growth": {
+  "short_years": 5,
+  "trend_years": 10,
+  "trend_min_years": 6,
+  "cap_percent": 15,
+  "text": "Own growth is the lower of the 5-year yearly sales growth and the 10-year sales trend (at least 6 years needed), capped at 15%. It moves in a straight line to the long-run rate by year 10 and stays there."
+ },
+ "return_offered": {
+  "max_percent": 300,
+  "text": "The return offered is the yearly rate at which the future earnings add up to today's market value."
+ },
+ "typical": {
+  "min_companies": 200,
+  "min_spread_points": 1,
+  "share_count_max_ratio": 1.5,
+  "text": "The typical return is the median return offered by S&P 500 companies outside finance, from the nightly S&P 500 run. A median is relative: if the whole market is expensive, so is the typical company."
+ },
+ "wording": {
+  "band_points": 1,
+  "extra_points_to_change": 0.5,
+  "text": "More than 1 point over the typical return reads above. Within 1 point reads near. More than 1 point under reads below. Once set, the word changes only when the figure passes the line by an extra half point."
+ },
+ "growth_needed": {
+  "min_percent": -60,
+  "max_percent": 150
+ },
+ "warnings": {
+  "high_return_percent": 12,
+  "loss_fiscal_years": 3,
+  "growth_gap_points": 5,
+  "capex_to_depreciation": 1.5
+ },
+ "risk": {
+  "days": 504,
+  "min_days": 400,
+  "more_above": 1.1,
+  "less_below": 0.9,
+  "max_gap_days": 10,
+  "benchmark": "SPY",
+  "history_years": 3,
+  "text": "The slope of the stock's daily returns on those of an S&P 500 fund (SPY), dividends included, over the last 2 years of shared trading days. It describes the past and does not change the return, the worth or the wording."
+ },
+ "long_run": {
+  "stage_years": 10,
+  "file": "config/cbo/long-term-economic-levels_2026-02.csv",
+  "sha256": "94f7ccc10117dd72407129b1a33e903ff0e9c0b8c78d81639dc53261ff7205fe",
+  "vintage": "CBO, The Long-Term Budget Outlook: 2026 to 2056 (February 2026), economic projections",
+  "url": "https://raw.githubusercontent.com/US-CBO/cbo-data/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data/economic/long_term_economic/levels_2026-02.csv",
+  "canonical": "https://www.cbo.gov/data/budget-economic-data",
+  "retrieved": "2026-12-14",
+  "rule": "compound annual growth of CBO's projected nominal GDP from the year the 10-year stage ends to CBO's last projected year; replace the file when CBO publishes a new long-term outlook"
+ }
+}
