@@ -2,6 +2,7 @@
 // Layout rules (Joshua, 2026-12-27): the answer opens the page, everything below is a row that opens in
 // place, badges mark only what failed, and nothing opens over the page. Every number's row, or its line
 // in a table, says where the number came from (its source, formula and inputs).
+import {tidy, byName, bySector, sectorGroups} from './names.js';
 import {lineChart, sparkline, redrawIn} from './chart.js';
 
 const app = document.getElementById('app');
@@ -455,20 +456,28 @@ const skeleton = () => `<div class="skeleton" aria-busy="true" aria-label="Loadi
 
 const priceOf = c => has({...c.price, value: c.price?.close}) ? {...c.price, value: c.price.close, unit: 'USD/shares'} : c.price ?? {available: false};
 // A list where each row is a link. Columns after the first two are hidden on phones.
-function companyList(list) {
+function companyList(list, groups) {
   // One date for the list; a company whose price is older says so on its own row.
   const latest = list.map(c => c.price?.date).filter(Boolean).sort().at(-1);
-  return `${latest ? p(`Closing prices from ${day(latest)}.`, 'cap') : ''}<div class="list companies"><div class="lhead" aria-hidden="true"><span></span><span>Price</span><span>1-year return</span><span>Market value</span><span>Price to earnings</span></div>${list.map(c => c.available === false
+  return `${latest ? p(`Closing prices from ${day(latest)}.`, 'cap') : ''}<div class="list companies"><div class="lhead" aria-hidden="true"><span></span><span>Price</span><span>1-year return</span><span>Market value</span><span>Price to earnings</span></div>${(groups ?? [{list}]).map(g => `${g.name ? `<h3>${esc(g.name)}</h3>` : ''}${[...g.list].sort(byName).map(c => c.available === false
     ? `<div class="lrow gone"><span class="n">${esc(c.ticker)}<small>${plain(c.reason)}</small></span></div>`
-    : `<a class="lrow" href="#/company/${esc(c.ticker)}"><span class="n">${esc(c.name)}<small>${esc(c.ticker)}${c.price?.date && c.price.date !== latest ? `, ${day(c.price.date)}` : ''}</small></span><span class="v">${val(priceOf(c))}</span><span class="c">${has(c.return_1y) ? `${signed(c.return_1y.value, 1)}%<span class="onphone"> in a year</span>` : val(c.return_1y)}</span><span class="x">${val(c.market_cap)}</span><span class="x">${val(c.pe_ttm)}</span>${CHEVRON}</a>`).join('')}</div>`;
+    : `<a class="lrow" href="#/company/${esc(c.ticker)}"><span class="n">${esc(tidy(c.name, c.ticker))}<small>${esc(c.ticker)}${c.price?.date && c.price.date !== latest ? `, ${day(c.price.date)}` : ''}</small></span><span class="v">${val(priceOf(c))}</span><span class="c">${has(c.return_1y) ? `${signed(c.return_1y.value, 1)}%<span class="onphone"> in a year</span>` : val(c.return_1y)}</span><span class="x">${val(c.market_cap)}</span><span class="x">${val(c.pe_ttm)}</span>${CHEVRON}</a>`).join('')}`).join('')}</div>`;
 }
+const savedOrder = () => { try { return localStorage.getItem('order'); } catch { return null; } };
 async function home() {
   const ix = await get('data/index.json'), sp = ix.sp500, pe = new Map((sp?.available ? sp.sectors : []).map(s => [s.id, s]));
-  const sectors = ix.sectors.map(s => `<a class="lrow" href="#/sector/${esc(s.id)}"><span class="n">${esc(s.name)}${s.members.length ? `<small>${esc(s.members.join(', '))}</small>` : ''}</span><span class="v">${pe.size ? val({...pe.get(s.id), unit: 'ratio'}) : ''}</span>${CHEVRON}</a>`).join('');
+  const sectors = [...ix.sectors].sort(bySector).map(s => `<a class="lrow" href="#/sector/${esc(s.id)}"><span class="n">${esc(s.name)}</span><span class="v">${pe.size ? val({...pe.get(s.id), unit: 'ratio'}) : ''}</span>${CHEVRON}</a>`).join('');
   const excluded = sp?.available && sp.excluded.length ? row('Companies left out', String(sp.excluded.length), `${p(`${sp.excluded.reduce((a, x) => a + x.weight, 0).toFixed(2)}% of the index by weight.`)}${bullets(sp.excluded.map(x => `${esc(x.ticker)}, ${esc(x.weight)}%: ${plain(x.reason)}`))}`) : '';
-  app.innerHTML = `<h1>Companies</h1>${companyList(ix.companies)}
+  const groups = sectorGroups(ix.sectors, ix.companies), az = savedOrder() === 'az';
+  app.innerHTML = `<div class="listhead"><h1>Companies</h1><div class="tabs" id="order" role="group" aria-label="Order"><button type="button" aria-pressed="${!az}">By sector</button><button type="button" aria-pressed="${az}">A to Z</button></div></div><div id="cos">${companyList(ix.companies, az ? undefined : groups)}</div>
     <h2>Sectors</h2>${sp?.available ? `${p('Price to earnings of S&amp;P 500 members.', 'cap')}${rows(row('S&amp;P 500', val(sp.index), `${p(coverage(sp.index))}${p(`Worked out as: ${plain(sp.formula)}.`)}${p(`SPY holdings of ${day(sp.holdings_as_of)}, Finnhub prices of ${day(sp.price_date)}, earnings from SEC filings.`)}`), excluded)}` : sp ? p(stop(`No price to earnings: ${plain(sp.reason)}`), 'cap') : ''}
     <div class="list">${sectors}</div>`;
+  const tabs = [...document.querySelectorAll('#order button')];
+  tabs.forEach((b, i) => b.onclick = () => {
+    try { localStorage.setItem('order', i ? 'az' : 'sector'); } catch { /* storage blocked: the choice lasts until the page is left */ }
+    tabs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.getElementById('cos').innerHTML = companyList(ix.companies, i ? undefined : groups);
+  });
 }
 
 async function company(t) {
@@ -478,7 +487,7 @@ async function company(t) {
   lazy.clear();
   const v = c.valuation, p3 = c.part3, k = p3?.checks, f = p3?.finance, m = p3?.management, year1 = c.returns['1y'], b = c.backdrop, gdp = k?.macro?.nominal_gdp_now;
   const pe = p3?.own_pe?.available ? p3.own_pe.current : v.pe_ttm, issues = dataIssues(c), n = issues.now.length;
-  app.innerHTML = `<div class="title"><h1>${esc(c.name)} <span>${esc(c.ticker)}</span></h1>${c.price.available ? `<p class="price">${usd(c.price.close)}</p><p class="cap">Close on ${day(c.price.date)}</p>` : `<p class="cap">${stop(`No price: ${plain(c.price.reason)}`)}</p>`}</div>
+  app.innerHTML = `<div class="title"><h1>${esc(tidy(c.name, c.ticker))} <span>${esc(c.ticker)}</span></h1>${c.price.available ? `<p class="price">${usd(c.price.close)}</p><p class="cap">Close on ${day(c.price.date)}</p>` : `<p class="cap">${stop(`No price: ${plain(c.price.reason)}`)}</p>`}</div>
     ${answer(p3)}
     <div class="secs">
     ${section('Price', has(year1) ? `${year1.value < 0 ? 'Down' : 'Up'} ${Math.abs(year1.value).toFixed(1)}% in a year` : 'Not a full year of prices', pricePart(c), {open: true})}
@@ -541,7 +550,7 @@ async function lookupStart(t, {retry = false} = {}) {
       ${near.length ? `<p>Close matches: ${near.map(([x, n]) => `<a href="#/company/${esc(x)}">${esc(x)}</a> ${esc(n)}`).join(', ')}</p>` : ''}`;
     return;
   }
-  app.innerHTML = `<h1>${esc(known?.[1] ?? t)} <span>${esc(t)}</span></h1>
+  app.innerHTML = `<h1>${esc(tidy(known?.[1] ?? t, t))} <span>${esc(t)}</span></h1>
     <p>Not researched yet. Gathering filings and prices on the server now; this takes about a minute. You can close this page or lock your phone: the research keeps going, and the company is here when you come back.</p>
     <p class="cap" id="lk">Starting…</p><p id="lk-act"></p>`;
   const me = {}, here = () => watching === me && location.hash.endsWith(`/${encodeURIComponent(t)}`);
