@@ -343,6 +343,12 @@ stocks did better, so the page describes the price and makes no call.
   row a company, from the nightly batch (`typical_return` in `sp500-latest.json`; at least 200
   companies). Members whose price or share count fails the batch's checks are left out and listed.
   A batch over 7 days old is not used: the page then shows the return and the Treasury gap alone.
+- **How the page says it** (2026-12-29): the page opens with the worth per share as "Fair value: about $181 a share",
+  in whole dollars (cents under $20) because the estimate is not exact; the row below has the exact figure. It says
+  the estimate did not predict returns, and a return over 12% is flagged straight after the headline. The
+  return follows as bars beside the typical company and the Treasury. Without a worth, the headline says why
+  or leads with the return. On the page "return offered" reads "yearly return at this price", "own growth"
+  reads "growth we assume at the start" and "earnings base" reads "average yearly profit, adjusted".
 - **Wording**: more than 1 point over typical reads "above", within 1 "near", more than 1 under
   "below". A word already set changes only once the gap passes its line by an extra half point. The
   last word comes from the previous build's cached companies; with no cache the plain 1-point rule applies.
