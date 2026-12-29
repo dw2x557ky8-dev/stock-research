@@ -79,7 +79,7 @@ function sourceText(s) {
 }
 function inputText(i) {
   if (i.publisher) return sourceText(i);
-  const amount = typeof i.value === 'number' ? (i.unit ? fmt(i) : i.value.toLocaleString('en-US', {maximumFractionDigits: 4})) : '';
+  const amount = typeof i.value === 'number' ? (i.unit === 'percent a year' ? `${num(i.value)}% a year` : i.unit ? fmt(i) : i.value.toLocaleString('en-US', {maximumFractionDigits: 4})) : '';
   const from = i.source ? sourceText(i.source) : i.calculation ? upper(plain(i.calculation.formula)) : '';
   const name = plain(i.name ?? i.ticker ?? '');
   return `${upper(name)}${amount ? `: ${amount}` : i.market_cap ? `: market value ${money(i.market_cap)}, net income ${money(i.net_income_ttm)}` : ''}${i.period?.end && !/\d{4}-\d\d-\d\d/.test(i.name ?? '') ? `, ${lower(period(i.period))}` : ''}${from ? `. ${from}` : ''}`;
@@ -177,30 +177,35 @@ function qualityLine(d) {
   if (failed.length) return `It fails ${failed.length} of ${all.length} checks for a lasting business: ${esc(failed.map(c => c.failure).filter(Boolean).join(', ').toLowerCase())}.`;
   return open.length ? `${open.length} of ${all.length} checks for a lasting business can’t be decided from its filings.` : `It passes all ${all.length} checks for a lasting business.`;
 }
-function priceLine(v, word) {
-  const pct = (a, b) => `${Math.abs((a / b - 1) * 100).toFixed(0)}%`;
-  if (word === 'expensive') return `The price is ${pct(v.price, v.high.per_share)} above the top of what its cash is estimated to be worth.`;
-  if (word === 'fair') return 'The price is no higher than its cash is estimated to be worth, but not low enough to be a discount.';
-  return `The price is ${pct(v.price, v.margin_of_safety_price)} under the buy-below price.`;
+const rate = v => `${v.toFixed(1)}%`;
+// "At $467.00, this stock offers about 8.7% a year if growth eases from 14.5% to 3.65%. ..."
+function offerLine(k) {
+  const o = k.return_offered, t = k.typical, ten = k.macro.ten_year;
+  const others = [has(t) && `The typical S&amp;P 500 company offers ${rate(t.value)}`, has(ten) && `the 10-year Treasury ${has(t) ? '' : 'pays '}${rate(ten.value)}`].filter(Boolean).join(', and ');
+  const move = Math.abs(o.start_growth - o.long_run) < 0.05 ? `stays near ${o.long_run}%` : `${o.start_growth > o.long_run ? 'eases' : 'rises'} from ${rate(o.start_growth)} to ${o.long_run}%`;
+  return `At ${usd(o.price)}, this stock offers about ${rate(o.value)} a year if its growth ${move}. ${others ? `${upper(others)}.` : ''}`;
 }
-// Price against the estimated worth: one track, the worth band, the buy-below mark and today's price.
-function scale(v) {
-  const top = Math.max(v.high.per_share, v.price) * 1.12, x = n => Math.min(100, Math.max(0, n / top * 100)).toFixed(1);
-  const at = x(v.price), side = at > 50 ? `right:${(100 - at).toFixed(1)}%` : `left:${at}%`;
-  const worth = `${usd(v.low.per_share)} to ${usd(v.high.per_share)}`;
-  return `<div class="scale" role="img" aria-label="Price ${usd(v.price)}. Buy below ${usd(v.margin_of_safety_price)}. Estimated worth ${worth}.">
-      <div class="pin"><span style="${side}">Price ${usd(v.price)}</span></div>
-      <div class="track"><i class="worth" style="left:${x(v.low.per_share)}%;width:${(x(v.high.per_share) - x(v.low.per_share)).toFixed(1)}%"></i><i class="buy" style="left:${x(v.margin_of_safety_price)}%"></i><i class="now" style="left:${at}%"></i></div>
-      <div class="labels"><span><i class="buy"></i>Buy below<b>${usd(v.margin_of_safety_price)}</b></span><span><i class="worth"></i>Estimated worth<b>${worth}</b></span></div></div>`;
+const riskLine = r => !has(r) ? '' : r.word === 'same' ? 'It has tended to move about as much as the market.' : `It has tended to fall ${r.word} than the market.`;
+// The return offered on one track, with the typical company's (and the point either side that reads "near") and the Treasury's.
+function scale(k) {
+  const o = k.return_offered.value, t = k.typical, ten = k.macro.ten_year, marks = [o, has(t) ? t.value + 1 : 0, has(ten) ? ten.value : 0];
+  if (!has(t)) return '';
+  const lo = Math.min(0, ...marks), top = Math.max(...marks) * 1.12, x = n => Math.min(100, Math.max(0, (n - lo) / (top - lo) * 100)).toFixed(1), at = x(o);
+  return `<div class="scale" role="img" aria-label="Return offered ${rate(o)} a year. Typical S&amp;P 500 company ${rate(t.value)}.${has(ten) ? ` 10-year Treasury ${rate(ten.value)}.` : ''}">
+      <div class="pin"><span style="${at > 50 ? `right:${(100 - at).toFixed(1)}%` : `left:${at}%`}">Offers ${rate(o)}</span></div>
+      <div class="track"><i class="worth" style="left:${x(t.value - 1)}%;width:${(x(t.value + 1) - x(t.value - 1)).toFixed(1)}%"></i>${has(ten) ? `<i class="buy" style="left:${x(ten.value)}%"></i>` : ''}<i class="now" style="left:${at}%"></i></div>
+      <div class="labels">${has(ten) ? `<span><i class="buy"></i>10-year Treasury<b>${rate(ten.value)}</b></span>` : ''}<span><i class="worth"></i>Near typical<b>${rate(t.value - 1)} to ${rate(t.value + 1)}</b></span></div></div>`;
 }
 function answer(p3) {
   const f = p3?.finance, k = p3?.checks;
   if (f) return `<h2 class="verdict">Not covered</h2><p class="why">${stop(plain(f.reason))}</p>${NOT_ADVICE}`;
   if (!k) return '';
-  const v = k.value_range, w = k.verdict;
-  return `<h2 class="verdict">${cap(w.word)}</h2>
-    <p class="why">${qualityLine(k.durability)} ${v.available ? priceLine(v, w.price_word) : stop(plain(v.reason))}</p>
-    ${v.available ? scale(v) : ''}${NOT_ADVICE}`;
+  const o = k.return_offered, quality = `${riskLine(k.risk)} ${qualityLine(k.durability)}`;
+  if (!has(o)) return `<h2 class="verdict">${cap(k.state)}</h2><p class="why">${stop(plain(k.reason))} ${quality}</p>${NOT_ADVICE}`;
+  return `<h2 class="verdict">${rate(o.value)} a year${k.word.available ? `, ${esc(k.word.word)} typical` : ''}</h2>
+    <p class="why">${offerLine(k)}</p>${k.warnings.map(w => `<p class="why warn">${esc(w.text)}</p>`).join('')}
+    <p class="why">${quality}</p>
+    ${scale(k)}${NOT_ADVICE}`;
 }
 
 // ---------- company: price ----------
@@ -231,31 +236,27 @@ function pricePart(c) {
 }
 
 // ---------- company: fair value ----------
-// How owner earnings are built: each step with its figure, so the growth-spending estimate is visible.
-function ownerSteps(oe) {
-  if (!oe?.available) return '';
-  const input = n => oe.inputs.find(i => i.name.startsWith(n))?.value, s = oe.capex_split;
-  const step = (name, v, note = '', cls = '') => `<tr class="${cls}"><th scope="row">${name}${note ? `<small>${note}</small>` : ''}</th><td>${v == null ? 'n/a' : money(v)}</td></tr>`;
-  const years = s.available ? s.inputs.filter(i => i.name.startsWith('net PP&E')).length : 0;
-  return `<table class="t steps"><tbody>${step('Net income', input('net income'))}${step('Plus depreciation and amortization', input('depreciation'), 'a cost that takes no cash')}
-    ${step('Minus all capital spending', input('capital spending'))}
-    ${step('Plus spending to grow', s.available ? s.growth_capex : 0, !s.available ? `not estimated: ${plain(s.reason)}`
-      : s.case === 'normal' ? `${(s.ratio * 100).toFixed(1)}% of plant per dollar of sales (${years}-year average) on a ${money(s.sales_rise)} rise in sales` : esc(s.case))}
-    ${step('Owner earnings', oe.value, s.available ? `${money(oe.all_capex_value)} if all capital spending counted` : '', 'total')}</tbody></table>`;
+// The earnings base, year by year.
+function baseTable(b) {
+  const line = (name, k, note = '', cls = '') => `<tr class="${cls}"><th scope="row">${name}${note ? `<small>${note}</small>` : ''}</th>${b.years.map(y => `<td>${money(y[k])}</td>`).join('')}</tr>`;
+  return `<table class="t steps"><thead><tr><th scope="col">Fiscal year to</th>${b.years.map(y => `<th scope="col">${day(y.end)}</th>`).join('')}</tr></thead><tbody>${line('Net income', 'net_income')}${line('Plus depreciation and amortization', 'depreciation', 'a cost that takes no cash')}
+    ${line('Minus upkeep', 'upkeep', 'the smaller of capital spending and depreciation')}${line('Earnings', 'value', '', 'total')}</tbody></table>`;
 }
-function worthRows(k) {
-  const v = k.value_range, oe = k.owner_earnings, y = k.owner_earnings_yield, g = k.growth, ten = k.macro.ten_year;
-  const lr = g.available ? g.long_run : undefined;
-  const rate = r => `At ${r.discount_rate}% a year: ${usd(r.per_share)} a share, ${money(r.equity_value)} for the whole company.`;
+function fairRows(k) {
+  const o = k.return_offered, b = k.earnings_base, g = k.growth, t = k.typical, n = k.growth_needed, w = k.worth, r = k.risk, ten = k.macro.ten_year, lr = k.macro.long_run;
+  const needed = !has(n) ? undefined : n.value <= 0 ? 'None' : `${n.or_more ? 'Over ' : ''}${rate(n.value)} a year`;
+  const held = k.word.held ? p(`It still reads “${esc(k.word.word)}” because the gap hasn’t passed the line by the extra half point.`) : '';
   return rows(
-    row('Owner earnings', val(oe), `${p('The cash left for owners over the last 12 months, after the spending needed to keep the business as it is.')}${ownerSteps(oe)}${origin(oe, {when: false})}`),
-    factRow('Owner earnings yield', y, `Owner earnings as a share of market value.${has(y?.vs_10y) ? ` That is ${Math.abs(y.vs_10y.value).toFixed(2)} points ${y.vs_10y.value < 0 ? 'below' : 'above'} the 10-year Treasury.` : ''}`),
-    row('Growth used', val(g), g.available ? `${p(`${g.capped ? `Sales grew ${g.company_value}% a year over 5 years, capped at ${g.cap}%` : 'Its own sales growth over 5 years'}, easing to ${lr.value}% a year by year ${g.stage_years}, the long-run growth forecast for the economy.`)}${origin(g)}` : origin(g)),
-    v.available && row('Estimated worth', `${usd(v.low.per_share)} to ${usd(v.high.per_share)}`, `${p('What that cash is worth per share, depending on the yearly return you ask for: the 10-year Treasury plus 4 to 6 points.')}
-      ${p(`${rate(v.high)}<br>${rate(v.middle)}<br>${rate(v.low)}`)}${has(ten) ? p(`10-year Treasury ${ten.value}% on ${day(ten.period.end)}. ${sourceText(ten.source)}.`) : ''}${origin({...v, value: 0})}`),
-    v.available && row('Buy below', usd(v.margin_of_safety_price), p(`The middle estimate, ${usd(v.middle.per_share)}, less ${Math.round((1 - v.margin_of_safety_price / v.middle.per_share) * 100)}% for safety.`)),
-    !v.available && row('Estimated worth', '<span class="na">n/a</span>', p(stop(plain(v.reason)))),
-    row('How the verdict is decided', '', [k.rules.verdict, k.owner_earnings_text, k.rules.growth].map(t => p(stop(cap(t)))).join('')));
+    factRow('Return offered', o, k.rules.return_offered),
+    has(k.all_capex_return) && factRow('Return with all spending charged', k.all_capex_return, `Capital spending averaged ${num(b.capex_to_depreciation)} times depreciation over 3 years.`),
+    factRow('Against the 10-year Treasury', k.over_treasury, has(ten) ? `The Treasury pays ${ten.value}%.` : ''),
+    row('Typical S&amp;P 500 company', val(t), `${has(t) ? `${p(esc(k.rules.typical))}${has(k.gap) ? p(`This company offers ${Math.abs(k.gap.value).toFixed(2)} points ${k.gap.value < 0 ? 'less' : 'more'}.`) : ''}${held}` : ''}${origin(t)}`),
+    row('Growth needed for a typical return', val(n, needed), `${has(n) ? p(n.value <= 0 ? `Its earnings could ${n.or_less ? 'shrink by more than' : 'start out shrinking by'} ${rate(-n.value)} a year and still give the typical return at today’s price.` : `The starting growth today’s price needs to give the typical return. Its own growth is ${has(g) ? rate(g.value) : 'not known'}.`) : ''}${origin(n)}`),
+    row('Its own growth', val(g), `${has(g) ? `${p(`Sales grew ${g.five_year.value}% a year over 5 years.${has(g.trend) ? ` The trend over ${g.trend.years} years is ${g.trend.value}% a year.` : ''} The lower one is used${g.capped ? `, capped at ${g.cap}%` : ''}.`)}${has(lr) ? p(`It moves to ${lr.value}% a year by year ${o.stage_years ?? 10}, the long-run growth forecast for the economy. ${sourceText(lr.source)}.`) : ''}` : ''}${origin(g)}`),
+    row('Yearly earnings used', val(b), `${has(b) ? `${p('The average of the last 3 fiscal years, after the spending needed to keep the business as it is.')}${baseTable(b)}` : ''}${origin(b, {when: false})}`),
+    factRow('Worth at a typical return', w, 'The share price at which it would offer the typical return.'),
+    factRow('Moves with the market', r, has(r) ? `${riskLine(r)} When the S&amp;P 500 fund moved 1%, it moved about ${Math.abs(r.value).toFixed(2)}% ${r.value < 0 ? 'the other' : 'the same'} way on average.` : '', {text: has(r) ? `${r.value.toFixed(2)}×` : undefined}),
+    row('How this is decided', '', [k.rules.earnings, k.rules.growth, k.rules.return_offered, k.rules.wording, k.rules.risk].map(x => p(esc(x))).join('')));
 }
 const coverage = f => f?.coverage ? `Covers ${f.coverage.members} of ${f.coverage.members_total} members, ${Math.round(f.coverage.share_of_weight_pct)}% of the weight${f.coverage.losses ? `; ${f.coverage.losses} of them had losses` : ''}.` : '';
 // Price to earnings: the company against its own past, its sector and the S&P 500, as rows with bars.
@@ -323,16 +324,16 @@ function checkRow(id, name, c) {
     {badge: c.available && !c.pass ? c.failure ?? 'Fails' : ''});
 }
 const durabilityPart = d => rows(checkRow('roic', 'Returns on capital', d.checks.roic), checkRow('margins', 'Gross margin', d.checks.margins), checkRow('debt', 'Debt', d.checks.debt));
-// Management checks (MGMT-1) are shown only; they do not change the verdict.
+// Management checks (MGMT-1) are shown only; they do not change the return offered.
 function managementPart(m) {
   const c = m.checks;
-  return `${p(`Not part of the verdict.${m.window ? ` Fiscal ${year(m.window.start)} to ${year(m.window.end)}.` : ''}`, 'cap')}${rows(
+  return `${p(`Not part of the return offered.${m.window ? ` Fiscal ${year(m.window.start)} to ${year(m.window.end)}.` : ''}`, 'cap')}${rows(
     checkRow('value_kept', 'Value from profit kept', c.value_kept), checkRow('new_capital', 'Return on new capital', c.new_capital), checkRow('dilution', 'Share count', c.dilution),
     checkRow('buybacks', 'Buyback prices', c.buybacks), checkRow('write_offs', 'Write-offs', c.write_offs), checkRow('cash_backing', 'Earnings backed by cash', c.cash_backing))}
     ${m.splits?.length || m.ignored_adjustments?.length ? p([m.splits?.length ? `Share counts are adjusted for splits: ${m.splits.map(s => `${day(s.date)}, ${s.factor} for 1`).join('; ')}.` : '', m.ignored_adjustments?.length ? `Price adjustments that are not whole splits, such as spin-offs, are left out: ${m.ignored_adjustments.map(s => `${day(s.date)}, ${s.factor}`).join('; ')}.` : ''].filter(Boolean).join(' '), 'cap') : ''}`;
 }
 
-// Finance companies (FIN-1): no verdict; book value, return on equity and price to book instead.
+// Finance companies (FIN-1): no return offered; book value, return on equity and price to book instead.
 function financePart(f) {
   const roe = new Map((f.roe_average.series ?? []).map(r => [r.end, r])), book = new Map((f.book_value_growth.series ?? []).map(b => [b.end, b]));
   const ends = [...new Set([...book.keys(), ...roe.keys()])].sort().reverse();
@@ -482,12 +483,12 @@ async function company(t) {
     <div class="secs">
     ${section('Price', has(year1) ? `${year1.value < 0 ? 'Down' : 'Up'} ${Math.abs(year1.value).toFixed(1)}% in a year` : 'Not a full year of prices', pricePart(c), {open: true})}
     ${f ? section('Book value and returns', has(f.roe_average) ? `Earned ${fmt(f.roe_average)} a year on equity` : 'From its filings', financePart(f)) : ''}
-    ${section('Fair value', k?.value_range.available ? `Worth ${usd(k.value_range.low.per_share)} to ${usd(k.value_range.high.per_share)} a share` : has(pe) ? `${fmt(pe)} earnings` : 'Can’t be estimated', `${k ? worthRows(k) : ''}${pePart(p3, v)}${otherMeasures(v)}`)}
+    ${section('Fair value', has(k?.worth) ? `Worth ${usd(k.worth.value)} a share at a typical return` : has(pe) ? `${fmt(pe)} earnings` : 'Can’t be estimated', `${k ? fairRows(k) : ''}${pePart(p3, v)}${otherMeasures(v)}`)}
     ${k ? section('Lasting business', tally(k.durability.checks), durabilityPart(k.durability)) : ''}
     ${m ? section('Management', tally(m.checks), managementPart(m)) : ''}
     ${c.part1 ? section('Financials', financialsLine(c.part1), financialsPart(c.part1)) : ''}
     ${c.part2 ? section('What it does', esc(c.part2.sic_description ?? c.profile.sic_description ?? ''), aboutPart(c.part2)) : ''}
-    ${section('Economy', economyLine(b), economy(b, has(gdp) ? p(`Nominal GDP grew ${gdp.value.toFixed(1)}% over the four quarters to ${esc(gdp.period.end)}. The verdict doesn’t use it.`) : ''))}
+    ${section('Economy', economyLine(b), economy(b, has(gdp) ? p(`Nominal GDP grew ${gdp.value.toFixed(1)}% over the four quarters to ${esc(gdp.period.end)}. The return offered doesn’t use it.`) : ''))}
     ${section('Sources and data checks', n ? `${n} ${n === 1 ? 'thing needs' : 'things need'} a look` : 'No problems found', sourcesPart(c, issues))}</div>`;
 }
 
