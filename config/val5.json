@@ -12,24 +12,24 @@
  "earnings_base": {
   "fiscal_years": 3,
   "max_age_days": 500,
-  "text": "For each of the last 3 fiscal years: net income plus depreciation and amortization, minus the smaller of capital spending and depreciation and amortization. The base is the average of the three."
+  "text": "For each of the last 3 fiscal years: net income plus depreciation and amortization, minus the smaller of capital spending and depreciation and amortization. The figure used is the average of the three."
  },
  "growth": {
   "short_years": 5,
   "trend_years": 10,
   "trend_min_years": 6,
   "cap_percent": 15,
-  "text": "Own growth is the lower of the 5-year yearly sales growth and the 10-year sales trend (at least 6 years needed), capped at 15%. It moves in a straight line to the long-run rate by year 10 and stays there."
+  "text": "The growth we assume at the start is the lower of the 5-year yearly sales growth and the 10-year sales trend (at least 6 years needed), capped at 15%. It moves in a straight line to the long-run rate by year 10 and stays there."
  },
  "return_offered": {
   "max_percent": 300,
-  "text": "The return offered is the yearly rate at which the future earnings add up to today's market value."
+  "text": "The yearly rate at which all the future profit we assume adds up to what the whole company costs at this price. It is not a forecast of the share price."
  },
  "typical": {
   "min_companies": 200,
   "min_spread_points": 1,
   "share_count_max_ratio": 1.5,
-  "text": "The typical return is the median return offered by S&P 500 companies outside finance, from the nightly S&P 500 run. A median is relative: if the whole market is expensive, so is the typical company."
+  "text": "The middle company of the S&P 500, ranked by yearly return at its price, with banks and insurers left out. Worked out nightly. If the whole market is expensive, so is this yardstick."
  },
  "wording": {
   "band_points": 1,

@@ -343,13 +343,19 @@ stocks did better, so the page describes the price and makes no call.
   row a company, from the nightly batch (`typical_return` in `sp500-latest.json`; at least 200
   companies). Members whose price or share count fails the batch's checks are left out and listed.
   A batch over 7 days old is not used: the page then shows the return and the Treasury gap alone.
+- **How the page says it** (2026-12-29): the page opens with the worth per share as "Fair value: about $181 a share",
+  in whole dollars (cents under $20) because the estimate is not exact; the row below has the exact figure. It says
+  the estimate did not predict returns, and a return over 12% is flagged straight after the headline. The
+  return follows as bars beside the typical company and the Treasury. Without a worth, the headline says why
+  or leads with the return. On the page "return offered" reads "yearly return at this price", "own growth"
+  reads "growth we assume at the start" and "earnings base" reads "average yearly profit, adjusted".
 - **Wording**: more than 1 point over typical reads "above", within 1 "near", more than 1 under
   "below". A word already set changes only once the gap passes its line by an extra half point. The
   last word comes from the previous build's cached companies; with no cache the plain 1-point rule applies.
 - **Growth needed**: the year-1 growth at which the return offered would equal the typical return.
 - **Worth per share**: the price at which it would offer the typical return.
 - **Warnings**: a return over 12%; a loss in the last 3 fiscal years; 5-year growth at least 5 points above
-  the trend; capital spending over 1.5 times D&A, which also shows the return with all of it charged.
+  the trend; capital spending over 1.5 times D&A, which also shows the return and the worth per share with all of it charged (the worth approved by Joshua 2026-12-29).
 - **Risk line**: the slope of the stock's daily returns on SPY's over 2 years (504 shared days, at least 400).
   Over 1.1 has tended to fall more than the market, under 0.9 less. It changes nothing else.
   SPY is one more Tiingo symbol, 3 years of history.

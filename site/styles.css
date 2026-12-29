@@ -78,20 +78,11 @@ main > p { max-width: 68ch; margin-top: 10px; }
 .why { max-width: 60ch; font-size: 17px; }
 .why + .why { margin-top: 10px; }
 .nia { color: var(--text-2); font-size: 14px; margin: 14px 0 0; }
-.scale { margin: 20px 0 0; }
-.scale .pin { position: relative; height: 26px; font-size: 14px; font-weight: 600; }
-.scale .pin span { position: absolute; white-space: nowrap; }
-.scale .track { position: relative; height: 14px; margin: 6px 0 14px; background: var(--panel-2); border-radius: 4px; }
-.scale .track i { position: absolute; }
-.scale .track .worth { top: 0; height: 14px; }
-.scale .track .buy { top: -4px; height: 22px; }
-.scale .track .now { top: -6px; height: 26px; border-left: 3px solid var(--text); transform: translateX(-100%); }
-.scale .worth { background: var(--worth); opacity: .75; border-radius: 2px; }
-.scale .buy { border-left: 2px dashed var(--text); }
-.scale .labels { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 14px; color: var(--text-2); }
-.scale .labels b { display: block; color: var(--text); font-weight: 600; }
-.scale .labels i { display: inline-block; vertical-align: -1px; margin-right: 7px; height: 11px; }
-.scale .labels .worth { width: 11px; }
+.rates { max-width: 640px; margin: 12px 0 14px; }
+.rates > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; color: var(--text-2); }
+.rates > div + div { margin-top: 12px; }
+.rates dd { font-weight: 600; } .rates .bar { grid-column: 1 / 3; height: 8px; }
+.rates .on { color: var(--text); font-weight: 600; } .rates .on .bar i { background: var(--amber); }
 @media (min-width: 700px) { .verdict { font-size: 60px; } }
 
 /* ---------- sections and rows: the whole line opens it ---------- */
@@ -221,9 +212,9 @@ a.lrow:hover { color: inherit; }
 /* ---------- loading: one shape, the company page's own ---------- */
 .skeleton { padding-top: 12px; }
 .skeleton i { display: block; background: var(--panel); border-radius: 6px; }
-.s-name { width: 220px; height: 26px; } .s-verdict { width: 80%; height: 88px; margin-top: 18px; } .s-why { width: 90%; height: 76px; margin-top: 10px; }
-.s-scale { height: 110px; margin: 20px 0 67px; } .skeleton .s-row { height: 75px; margin-top: 1px; border-radius: 0; }
-@media (min-width: 700px) { .s-verdict { height: 66px; max-width: 640px; } .s-why { height: 51px; max-width: 540px; } .skeleton .s-row { height: 67px; } }
+.s-name { width: 220px; height: 26px; } .s-verdict { width: 80%; height: 88px; margin-top: 18px; } .s-why { width: 90%; height: 170px; margin-top: 10px; }
+.s-scale { height: 350px; margin: 50px 0 32px; } .skeleton .s-row { height: 75px; margin-top: 1px; border-radius: 0; }
+@media (min-width: 700px) { .s-verdict { height: 66px; max-width: 640px; } .s-why { height: 113px; max-width: 540px; } .s-scale { height: 260px; } .skeleton .s-row { height: 67px; } }
 
 /* ---------- Home Screen web app (iPhone) ---------- */
 @media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
