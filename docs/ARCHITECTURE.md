@@ -355,7 +355,7 @@ stocks did better, so the page describes the price and makes no call.
 - **Growth needed**: the year-1 growth at which the return offered would equal the typical return.
 - **Worth per share**: the price at which it would offer the typical return.
 - **Warnings**: a return over 12%; a loss in the last 3 fiscal years; 5-year growth at least 5 points above
-  the trend; capital spending over 1.5 times D&A, which also shows the return with all of it charged.
+  the trend; capital spending over 1.5 times D&A, which also shows the return and the worth per share with all of it charged (the worth approved by Joshua 2026-12-29).
 - **Risk line**: the slope of the stock's daily returns on SPY's over 2 years (504 shared days, at least 400).
   Over 1.1 has tended to fall more than the market, under 0.9 less. It changes nothing else.
   SPY is one more Tiingo symbol, 3 years of history.

@@ -252,6 +252,7 @@ function fairRows(k) {
   const dates = has(t) && has(o) && t.period?.end && t.period.end !== o.price_date ? p(`The typical figure uses prices from ${day(t.period.end)}; this stock’s price is from ${day(o.price_date)}.`) : '';
   return rows(
     factRow('Fair value per share', w, 'The share price at which this stock would offer the same yearly return as the typical S&amp;P 500 company.'),
+    k.all_capex_worth && factRow('Fair value if all spending counts as a cost', k.all_capex_worth, 'The same estimate with all spending on equipment and buildings taken off profit, not only enough to replace the yearly wear.'),
     factRow('Yearly return at this price', o, esc(k.rules.return_offered)),
     has(k.all_capex_return) && factRow('Return if all spending counts as a cost', k.all_capex_return, `Spending on equipment and buildings averaged ${num(b.capex_to_depreciation)} times the yearly wear (depreciation) over 3 years. The main figure counts only enough to replace the wear.`),
     row('Typical S&amp;P 500 company', val(t), `${has(t) ? `${p(esc(k.rules.typical))}${has(k.gap) ? p(`This stock offers ${Math.abs(k.gap.value).toFixed(2)} points ${k.gap.value < 0 ? 'less' : 'more'}.`) : ''}${held}${dates}` : ''}${origin(t)}`),

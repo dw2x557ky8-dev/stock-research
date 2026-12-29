@@ -98,6 +98,11 @@ test('special cases: no history, no steady profit, and the four warnings', () =>
   const heavy = run({capex: 60});
   assert.deepEqual(heavy.warnings.map(w => w.id), ['capex']);
   near(heavy.all_capex_return.value, solveReturn(70, 8, 3.65, 2500, cfg)); assert.ok(heavy.all_capex_return.value < heavy.return_offered.value);
+  const w = heavy.all_capex_worth;
+  near(w.value, heavy.worth.value * 70 / heavy.earnings_base.value, 0.02);
+  assert.match(heavy.warnings.find(x => x.id === 'capex').text, new RegExp(`fair value about \\$${w.value < 20 ? w.value.toFixed(2) : Math.round(w.value)}\\.`));
+  assert.equal(run({capex: 500}).all_capex_worth.available, false);
+  assert.equal(run({capex: 45}).all_capex_worth, undefined);
   assert.equal(run({capex: 45}).all_capex_return, undefined, 'exactly 1.5 times is not over it');
   assert.equal(run({capex: 500}).all_capex_return.available, false);
 });
