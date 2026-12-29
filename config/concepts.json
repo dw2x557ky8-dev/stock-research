@@ -1,5 +1,5 @@
 {
- "version": "FM-14",
+ "version": "FM-15",
  "note": "Statement lines mapped to XBRL concepts, tried in order; the first concept with a value for a period wins and is recorded on the fact. A change here is a new version.",
  "lines": {
   "revenue": {
@@ -129,7 +129,24 @@
    "concepts": [
     "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
     "us-gaap:PaymentsToAcquireProductiveAssets"
-   ]
+   ],
+   "for_companies": {
+    "0000059478": {"company": "LLY", "concepts": ["us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment"]},
+    "0000008670": {"company": "ADP", "concepts": ["us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment"]},
+    "0000783325": {"company": "WEC", "concepts": ["us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment"]},
+    "0000732712": {"company": "VZ", "concepts": ["us-gaap:PaymentsToAcquireOtherProductiveAssets"]},
+    "0000882835": {"company": "ROP", "concepts": ["us-gaap:PaymentsToAcquireOtherProductiveAssets"]},
+    "0000879169": {"company": "INCY", "concepts": ["us-gaap:PaymentsToAcquireOtherProductiveAssets"]},
+    "0000024741": {"company": "GLW", "concepts": ["us-gaap:PaymentsForCapitalImprovements"]},
+    "0000091440": {"company": "SNA", "concepts": ["us-gaap:PaymentsForCapitalImprovements"]},
+    "0000749251": {"company": "IT", "concepts": ["us-gaap:PaymentsForCapitalImprovements"]},
+    "0000821189": {"company": "EOG", "concepts": ["us-gaap:PaymentsToAcquireOilAndGasPropertyAndEquipment"]},
+    "0001539838": {"company": "FANG", "concepts": ["us-gaap:PaymentsToExploreAndDevelopOilAndGasProperties"]},
+    "0001047862": {"company": "ED", "concepts": ["us-gaap:PaymentsForConstructionInProcess"]},
+    "0001037038": {"company": "RL", "concepts": ["us-gaap:PaymentsToAcquireMachineryAndEquipment"]},
+    "0001067701": {"company": "URI", "fiscal_year_concepts": ["us-gaap:SegmentExpenditureAdditionToLongLivedAssets"]},
+    "0001035002": {"company": "VLO", "fiscal_year_concepts": ["us-gaap:SegmentExpenditureAdditionToLongLivedAssets"]}
+   }
   },
   "dividends_paid": {
    "kind": "duration",
@@ -369,6 +386,7 @@
   "FM-11": "Adds preferred_stock (us-gaap:PreferredStockValue, then PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount for JPMorgan, then PreferredStockIncludingAdditionalPaidInCapital for Bank of America; all approved by Joshua 2026-12-16) for common equity in the finance panel (FIN-1). Existing lines unchanged.",
   "FM-12": "Current debt falls back to us-gaap:NotesPayableCurrent (approved by Joshua 2026-12-18). Oracle files current debt each quarter only under it; its 10-K DebtCurrent values for May 2024, 2025 and 2026 are the same figures, and DebtCurrent is not filed after May 2026. Tried last, so periods already covered keep their concept. Noncurrent debt falls back to us-gaap:LongTermNotesAndLoans (approved by Joshua 2026-12-18): Oracle files its long-term notes only under it ($124.9B at 2026-11-30), so its noncurrent debt was blank and enterprise value counted no debt. Total assets and total liabilities are derived from total liabilities and equity for dates after the company last filed them (Lennar, August 2026 10-Q; approved by Joshua 2026-12-18). Short-term investments also come from us-gaap:DebtSecuritiesCurrent and us-gaap:EquitySecuritiesFvNi, summed, where the balance sheet adds them into current assets (FC-1 position rule; Nvidia from January 2026; approved by Joshua 2026-12-18, counted as cash-like).",
   "FM-13": "Management checks (MGMT-1, Joshua approved 2026-12-19): shares_repurchased (StockRepurchasedAndRetiredDuringPeriodShares, then StockRepurchasedDuringPeriodShares), buyback_value (StockRepurchasedAndRetiredDuringPeriodValue, then StockRepurchasedDuringPeriodValue; the same order in both lines so a year's pair comes from one tag family (TJX moved from one to the other); the three buyback tags approved by Joshua 2026-12-19, a dollar amount and a share count are used only as a pair from one filing), acquisitions (PaymentsToAcquireBusinessesNetOfCashAcquired), impairment_goodwill (GoodwillImpairmentLoss), impairment_intangibles (ImpairmentOfIntangibleAssetsExcludingGoodwill), and investment_write_downs (the FC-1 write-down tags as a line of their own). None is checked for freshness: each is filed only in years when it happens.",
-  "FM-14": "Depreciation and amortization adds us-gaap:AmortizationOfIntangibleAssets (approved by Joshua 2026-12-29) to a period whose figure comes from us-gaap:Depreciation, which covers depreciation alone (Broadcom, Danaher, AbbVie, Microsoft). Tags that already include amortization are unchanged. Interim periods follow their fiscal year, so quarters derived from the year stay on one basis."
+  "FM-14": "Depreciation and amortization adds us-gaap:AmortizationOfIntangibleAssets (approved by Joshua 2026-12-29) to a period whose figure comes from us-gaap:Depreciation, which covers depreciation alone (Broadcom, Danaher, AbbVie, Microsoft). Tags that already include amortization are unchanged. Interim periods follow their fiscal year, so quarters derived from the year stay on one basis.",
+  "FM-15": "Capital spending for 15 companies that file it under another tag (approved by Joshua 2026-12-29), each tag read only for the companies listed in for_companies and after the usual tags. fiscal_year_concepts come from the segment note, not the cash flow statement, and fill only a fiscal year with no other figure. Used for every company, these tags pick up partial figures."
  }
 }
