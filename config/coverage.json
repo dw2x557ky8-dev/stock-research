@@ -96,6 +96,10 @@
     {
       "ticker": "RIVN",
       "added": "2027-01-01"
+    },
+    {
+      "ticker": "AVGO",
+      "added": "2027-01-01"
     }
   ]
 }
